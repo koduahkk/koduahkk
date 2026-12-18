@@ -64,6 +64,7 @@ def render_shot(s, i, root, fps, W, H, tmp, length):
     z, x, y = (e.replace("P", p) for e in MOVES[s.get("move", "none")])
     grade = s.get("grade", "night")
     vf = ",".join([
+        f"fps={fps}" if not is_img else "null",  # normalise frame rate first: zoompan emits 1 frame per input frame
         f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase,crop={W*2}:{H*2}",
         f"zoompan=z='{z}':x='{x}':y='{y}':d={n if is_img else 1}:s={W}x{H}:fps={fps}",
         GRADES[grade], FINISH if grade != "none" else "null",
@@ -73,6 +74,10 @@ def render_shot(s, i, root, fps, W, H, tmp, length):
         else ["-stream_loop", "-1", "-t", f"{length:.3f}", "-i", src]
     run(["ffmpeg", "-v", "error", "-y", *inp, "-vf", vf, "-an", "-r", str(fps),
          "-c:v", "libx264", "-crf", "17", "-preset", "fast", out])
+    got = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
+                               capture_output=True, text=True).stdout or 0)
+    if abs(got - length) > 1.5 / fps:
+        sys.exit(f"shot {i} ({s['src']}): rendered {got:.2f}s, expected {length:.2f}s")
     return out
 
 
