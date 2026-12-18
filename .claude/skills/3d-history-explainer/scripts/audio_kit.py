@@ -11,7 +11,7 @@ Import it from a video's build_audio.py:
 
 Every generator returns a float32 array (n, 2) at SR = 44100. Levels are rough (peak ~0.5); set them with gain.
 
-Effects: wind, crickets, bleat (goat/sheep call), heli_ext (helicopter outside, distance curve),
+Effects: wind, rain (steady downpour, optional on glass/metal), jet (airliner: cabin hum or outside roar), crickets, bleat (goat/sheep call), heli_ext (helicopter outside, distance curve),
          heli_int (inside the cabin), whoosh, riser, boom, paper, clicks (typing), room_tone
 Music:   pad (sustained chord), pulse (bass ostinato), strings (high sustained line), swell
 Bus:     Track.add / Track.write, reverb(), fade()
@@ -126,6 +126,36 @@ def wind(d, strength=1.0):
     x = filt(b, "lowpass", 450) * g + hiss
     return norm(stereo(x, 1.0), 0.5 * strength)
 
+
+
+def rain(d, heavy=1.0, surface="ground", seed=5):
+    """steady rain: a bed of filtered noise plus thousands of tiny drop ticks. surface "glass" (on a window: brighter
+    ticks, softer bed) or "metal" (on a fuselage / roof: louder pings)."""
+    r = np.random.default_rng(seed)
+    bed = filt(noise(d, "pink"), "bandpass", [400, 9000]) * (0.35 if surface == "glass" else 0.55)
+    n = _n(d); ticks = np.zeros(n, np.float32)
+    k = int(d * 900 * heavy)
+    idx = r.integers(0, n - 300, k); amp = r.uniform(0.1, 1.0, k).astype(np.float32) ** 3
+    for i, a in zip(idx, amp):
+        ticks[i] += a
+    f = {"glass": [2500, 9000], "metal": [1200, 6000]}.get(surface, [1500, 7000])
+    drops = filt(ticks, "bandpass", f) * (2.0 if surface == "metal" else 1.2)
+    x = bed * (0.6 + 0.4 * heavy) + drops
+    return norm(stereo(x, 1.0), 0.5)
+
+
+def jet(d, inside=True, near=((0, 1),), seed=9):
+    """1960s–70s airliner. inside: the cabin's steady low roar with a faint turbine whine. outside: a broad roar with
+    a high whine following the distance curve near = [(t, 0..1)]."""
+    t = t_axis(d); k = env(d, list(near))
+    roar = filt(noise(d, "brown"), "lowpass", 260 if inside else 700) * (1.0 if inside else 0.8)
+    hiss = filt(noise(d, "pink"), "bandpass", [600, 3000]) * (0.12 if inside else 0.35)
+    whine = (np.sin(2 * np.pi * (3400 if inside else 4100) * t) + 0.5 * np.sin(2 * np.pi * 6900 * t)) * (0.004 if inside else 0.02)
+    x = roar + hiss + whine
+    if not inside:
+        x = filt(x, "lowpass", 900) * (1 - k) + x * k
+        x *= 0.1 + 0.9 * k
+    return norm(stereo(x, 0.8), 0.5) * (1.0 if inside else float(np.max(0.1 + 0.9 * k)))
 
 def crickets(d, voices=4, seed=3):
     """night insects: short trains of ~4–5 kHz pulses, a few voices panned apart."""

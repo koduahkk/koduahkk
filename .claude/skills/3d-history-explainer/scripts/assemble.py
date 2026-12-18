@@ -159,7 +159,10 @@ def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
         params = json.dumps(s.get("params", {}), sort_keys=True)
         shot_look = s.get("look", look)  # "" = 3D (default), "flat" = comic look
         engine = "".join(open(os.path.join(ENGINE, "lib", f)).read() for f in sorted(os.listdir(os.path.join(ENGINE, "lib"))))
-        key = hashlib.sha1(f"{open(scene).read()}{engine}{length}{fps}{W}{H}{params}{shot_look}".encode()).hexdigest()[:10]
+        # the scene's own folder too (shared helpers such as scenes/_common.js), so editing them re-renders
+        sib = "".join(open(os.path.join(os.path.dirname(scene), f)).read() for f in sorted(os.listdir(os.path.dirname(scene) or "."))
+                      if f.endswith((".js", ".mjs")))
+        key = hashlib.sha1(f"{sib}{engine}{length}{fps}{W}{H}{params}{shot_look}".encode()).hexdigest()[:10]
         out = os.path.join(tmp, f"scene{i:03d}_{key}.mp4")
         s["src"] = os.path.relpath(out, root)
         s.setdefault("grade", "none")  # already graded in-engine

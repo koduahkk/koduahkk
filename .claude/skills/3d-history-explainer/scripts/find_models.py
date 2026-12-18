@@ -79,6 +79,8 @@ def ph_get(aid, out, name, res="1k", kind="models", opt_w=4096):
     files = getj(f"https://api.polyhaven.com/files/{aid}")
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)
+    if aid not in ph_assets(kind):  # no --type given: find which kind the id is (model, texture or HDRI)
+        kind = next((k for k in ("models", "textures", "hdris") if aid in ph_assets(k)), kind)
     a = ph_assets(kind)[aid]
     if kind == "models":
         g = files["gltf"].get(res) or files["gltf"][sorted(files["gltf"])[0]]

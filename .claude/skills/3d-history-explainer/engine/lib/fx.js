@@ -211,3 +211,36 @@ export function clay(obj, color = 0xe9e6e0, { roughness = 0.85, emissive = 0x000
   obj.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial && !(o.material && o.material.transparent && o.material.isMeshBasicMaterial)) o.material = m; });
   return obj;
 }
+
+/**
+ * Falling rain: thin slanted streaks in a box round `centre`. Deterministic in t, so any frame renders the same.
+ * Returns a THREE.LineSegments; call rain.update(t, centre?) every frame (centre can follow the camera).
+ * size [x, y, z] metres, speed m/s, wind [x, z] m/s of slant, len = streak length in metres.
+ */
+export function rain({ count = 5000, size = [30, 16, 30], centre = [0, 0, 0], speed = 9, wind = [1.5, 0], len = 0.45,
+  color = 0xc8d4e8, opacity = 0.45, seed = 3 } = {}) {
+  let s = seed * 9301 + 49297; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const base = new Float32Array(count * 3); for (let i = 0; i < base.length; i++) base[i] = r();
+  const pos = new Float32Array(count * 6);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false, toneMapped: false, fog: false });
+  const lines = new THREE.LineSegments(g, m); lines.frustumCulled = false; lines.renderOrder = 10;
+  lines.userData.keepMaterial = true;
+  const dir = new THREE.Vector3(wind[0], -speed, wind[1]).normalize().multiplyScalar(len);
+  let c = centre;
+  lines.update = (t, cen) => {
+    if (cen) c = cen.isVector3 ? cen.toArray() : cen;
+    const [sx, sy, sz] = size;
+    for (let i = 0; i < count; i++) {
+      const fall = base[i * 3 + 1] * sy - t * speed * (0.85 + 0.3 * base[(i * 3 + 4) % base.length]);
+      const yy = ((fall % sy) + sy) % sy;                     // wraps inside the box
+      const x = c[0] + (((base[i * 3] * sx + wind[0] * t) % sx) + sx) % sx - sx / 2;
+      const z = c[2] + (((base[i * 3 + 2] * sz + wind[1] * t) % sz) + sz) % sz - sz / 2;
+      const y = c[1] + yy - sy / 2;
+      pos.set([x, y, z, x - dir.x, y - dir.y, z - dir.z], i * 6);
+    }
+    g.attributes.position.needsUpdate = true;
+  };
+  lines.update(0);
+  return lines;
+}

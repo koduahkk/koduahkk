@@ -1,0 +1,132 @@
+{
+ "title": "D. B. Cooper: 1-minute test 2",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "voiceover": "assets/voiceover.wav",
+ "music": "assets/music.wav",
+ "music_db": 3,
+ "sfx_db": 0,
+ "shots": [
+  {
+   "src": "assets/map1.mp4",
+   "dur": 6.7,
+   "grade": "none",
+   "hud": {
+    "label": "24 NOVEMBER 1971",
+    "label_size": 56
+   },
+   "sfx": [
+    [
+     "assets/fx.wav",
+     0
+    ]
+   ]
+  },
+  {
+   "src": "scenes/s2_counter.js",
+   "dur": 8.4,
+   "hud": {
+    "kicker": "One-way ticket, name given",
+    "label": "DAN COOPER",
+    "label_size": 56
+   }
+  },
+  {
+   "src": "scenes/s3_cabin.js",
+   "dur": 6.1,
+   "hud": {
+    "label": "FLIGHT 305",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s4_case.js",
+   "dur": 4.7
+  },
+  {
+   "src": "scenes/s5_money.js",
+   "dur": 5.5,
+   "hud": {
+    "readout": {
+     "value": "$200,000",
+     "unit": "IN $20 BILLS"
+    }
+   }
+  },
+  {
+   "src": "scenes/s6_tarmac.js",
+   "dur": 4.4,
+   "hud": {
+    "label": "SEATTLE-TACOMA",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s7_flight.js",
+   "dur": 4.6,
+   "params": {
+    "open": 0,
+    "cam": [
+     -30,
+     -4,
+     62
+    ],
+    "look": [
+     -4,
+     3,
+     0
+    ],
+    "pitch": -0.1,
+    "climb": 0.6
+   }
+  },
+  {
+   "src": "scenes/s7_flight.js",
+   "dur": 4.2,
+   "params": {
+    "lower": 1
+   }
+  },
+  {
+   "src": "scenes/s8_stair.js",
+   "dur": 4.3
+  },
+  {
+   "src": "assets/map2.mp4",
+   "dur": 4.0,
+   "grade": "none"
+  },
+  {
+   "src": "scenes/s9_river.js",
+   "dur": 7.5,
+   "xfade": 0.6,
+   "hud": {
+    "label": "FEBRUARY 1980",
+    "label_size": 56,
+    "readout": {
+     "value": "$5,800",
+     "unit": "FOUND"
+    }
+   }
+  },
+  {
+   "src": "scenes/s10_forest.js",
+   "dur": 5.0,
+   "xfade": 0.6,
+   "hud": {
+    "label": "NEVER FOUND",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "assets/2d/black.png",
+   "dur": 1.0,
+   "black": 0.8,
+   "grade": "none"
+  }
+ ]
+}

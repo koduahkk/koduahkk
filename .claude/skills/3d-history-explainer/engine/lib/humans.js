@@ -105,6 +105,19 @@ export const POSES = {
   push: { spine: [0, 1, 0.12], neck: [0, 1, 0.12], ...arms([0.12, -0.8, 0.55], [0.02, -0.3, 1], [0, -0.35, 1]), ...legsStand, grip: 0.7 },
   handsup: { spine: [0, 1, -0.02], neck: [0, 1, 0.05], ...arms([0.75, 0.6, 0.1], [0.05, 1, 0.05], [0, 1, 0]), ...legsStand },
 };
+/** blend two poses (names or objects): k = 0 gives a, 1 gives b. Use with setPose for smooth gestures:
+ *  p.userData.setPose(mixPose('sit', myReach, smoothstep(t, 1, 1.8))) */
+export function mixPose(a, b, k) {
+  a = typeof a === 'string' ? POSES[a] : a; b = typeof b === 'string' ? POSES[b] : b;
+  const out = {};
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const x = a[key], y = b[key];
+    if (Array.isArray(x) && Array.isArray(y)) out[key] = x.map((v, i) => v + (y[i] - v) * k);
+    else if (typeof x === 'number' && typeof y === 'number') out[key] = x + (y - x) * k;
+    else out[key] = k < 0.5 ? (x ?? y) : (y ?? x);
+  }
+  return out;
+}
 const UPPER = ['spine', 'neck', 'upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
 
 function applyPose(root, bones, pose, { upperOnly = false, w = 1 } = {}) {
@@ -380,7 +393,12 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   const upperPose = POSES[upper ?? (outfit === 'operator' ? 'lowready' : '')] || null;
   const phase = (seed * 0.37) % 1;
 
+  // idempotent per frame: a scene may call update(t) itself (to read bone positions for props) before the engine's
+  // automatic call with the same t; re-running the mixer at an unchanged time would leave the rest (T) pose.
+  let lastT = NaN, lastPose = null;
   const update = (t) => {
+    if (t === lastT && current === lastPose) return;
+    lastT = t; lastPose = current;
     for (const [k, q] of Object.entries(rest)) bones[k].quaternion.copy(q);
     bones.pelvis.position.copy(restPelvis);
     if (mixer) {
@@ -420,7 +438,7 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   };
   if (pose === 'sit') model.position.y = -0.46 * def.height / 1.77;
   update(0);
-  root.userData = { update, bones, rifle, setPose: (p) => { current = POSES[p] || current; },
+  root.userData = { update, bones, rifle, setPose: (p) => { current = (typeof p === 'object' ? p : POSES[p]) || current; },
     cycle: action ? action.getClip().duration / speed : 0 };  // one full walk cycle, seconds
   return root;
 }

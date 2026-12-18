@@ -78,7 +78,10 @@ const InkShader = {
         vec4 nn = texture2D(tNormal, uv);
         de = max(de, (lin(uv) - dc) / dc);            // far side of a depth jump draws the silhouette line
         if (nn.a > 0.5) ne = max(ne, 1.0 - dot(nc, nn.xyz * 2.0 - 1.0));
-        ce = max(ce, abs(sqrt(lum(texture2D(tDiffuse, uv).rgb)) - lc));
+        float dl = sqrt(lum(texture2D(tDiffuse, uv).rgb)) - lc;
+        // on sky / glow pixels (rain, wires, lamps drawn as lines or basic glows) only the darker side of a colour
+        // edge is inked, so thin bright streaks stay bright instead of turning into black hairlines
+        ce = max(ce, texture2D(tNormal, vUv).a < 0.5 ? max(dl, 0.0) : abs(dl));
       }
       float bg = 1.0 - texture2D(tNormal, vUv).a;     // nothing drawn here (sky / glows): no crease lines
       float e = max(smoothstep(0.03, 0.08, de), (1.0 - bg) * smoothstep(0.2, 0.45, ne));

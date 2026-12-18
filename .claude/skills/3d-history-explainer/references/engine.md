@@ -100,7 +100,13 @@ Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a re
   `1.25 × speed` m/s so feet don't slide). Operators walk at low ready, others with free arms;
   `upper: '<pose>'` overrides the upper body while walking.
 - `seed` varies the idle breathing and tie colour; `skinTint: 0xRRGGBB` multiplies skin colour.
-- `p.userData.setPose(name)` switches pose mid-shot; `p.userData.bones` exposes the skeleton.
+- `p.userData.setPose(name | poseObject)` switches pose mid-shot; `p.userData.bones` exposes the skeleton.
+- `humans.mixPose(a, b, k)` blends two poses (names or objects): animate a gesture smoothly with
+  `p.userData.setPose(humans.mixPose('sit', reach, THREE.MathUtils.smoothstep(t, 1, 2)))`. Custom poses are
+  `{ ...humans.POSES.sit, upperarm_l: [x, y, z], ... }` (directions in the character frame, +z forward, +x = its left).
+- To attach a prop to a hand (a note, a bag, a briefcase), call `p.userData.update(t)` and `p.updateWorldMatrix(true, true)`
+  in the frame function, then read `p.userData.bones.middle_01_r.getWorldPosition(...)`. update(t) is idempotent per
+  frame, so the engine's own call afterwards changes nothing.
 - Seated: `pose: 'sit'` lowers the body; put a chair behind it.
 - Period dress: `outfit: 'coat'` (knee-length overcoat, `coatColor`), `hat: 'flatcap' | 'cloche' | 'fedora' | 'bowler' | 'beret'`
   (hats are fitted to each model's hair, so they sit on the head from every angle)
@@ -132,6 +138,9 @@ Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a re
 - `holoGrid(size, div)`, `marker(radius)` (pulsing red ring), `lightCone({length, radius})`
 - `ease.linear / inOut / out / in / sine`
 - `textPlane(text, {color, height})` — flat Oswald text in the world
+- `rain({count, size: [x,y,z], speed, wind: [x,z], len, opacity})` — falling streaks (deterministic in t); add it and
+  call `rain.update(t, centreOrCamera)` each frame. `wind` = slant; for a fast jet give a big wind along the airflow.
+  Thin bright lines on the sky stay bright in the comic look (only the darker side of a colour edge gets ink there).
 - `measure(a, b, {label, up, tick, textH, onTop})` — red measurement line with end ticks and a label lying
   along it; `g.setProgress(k)` draws it on. The label turns itself to stay readable from any camera.
 - `xray(obj, {color, wire})` — blueprint: translucent blue body, bright edges, faint full wireframe
