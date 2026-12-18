@@ -146,3 +146,44 @@ export async function cards(pngs, { count = 300, area = [[-100, 100], [-100, 100
   });
   return g;
 }
+
+
+/**
+ * flipbook: a flat cut-out that plays a PNG sequence (e.g. remotion/render.mjs output) as its texture.
+ *   dir      folder of frames named 00.png, 01.png … (zero-padded to the digits of frames-1, Remotion's naming)
+ *   frames   how many frames there are
+ *   height   metres; width follows the image aspect
+ *   ground   where the ground line is, as a fraction of the image height from the top (1 = bottom edge);
+ *            the mesh's origin sits on it, horizontally centred (anchor: 'top' hangs it from its top edge)
+ *   fps / rate / start / loop   playback: frame = floor((t - start) * fps * rate), wrapped or held
+ *   flip     mirror left-right;  blend: soft alpha (light cones) instead of a hard cut-out
+ * The plane faces +z. Seen from behind it shows mirrored, which is right for a side-view vehicle.
+ * userData.frame holds the frame on screen, so a scene can sync lights to it.
+ */
+const FLIP = new Map();
+export async function flipbook(dir, { frames, height = 2, ground = 1, anchor = 'ground', fps = 30, rate = 1, start = 0,
+  loop = true, flip = false, blend = false, gain = 1.0 } = {}) {
+  const pad = String(frames - 1).length;
+  if (!FLIP.has(dir)) {  // frames are shared by every flipbook of the same folder (18 banners = one set)
+    FLIP.set(dir, Promise.all(Array.from({ length: frames }, (_, i) =>
+      texLoader.loadAsync(url(`${dir}/${String(i).padStart(pad, '0')}.png`)))).then((ts) => {
+      ts.forEach((t) => { t.colorSpace = THREE.SRGBColorSpace; }); return ts; }));
+  }
+  const texs = await FLIP.get(dir);
+  const { width: w0, height: h0 } = texs[0].image, w = height * w0 / h0;
+  const geo = new THREE.PlaneGeometry(w, height);
+  geo.translate(0, anchor === 'top' ? -height / 2 : height / 2 - height * (1 - ground), 0);
+  const mat = new THREE.MeshBasicMaterial({ map: texs[0], side: THREE.DoubleSide, fog: true,
+    ...(blend ? { transparent: true, depthWrite: false } : { alphaTest: 0.5 }) });
+  mat.color.setScalar(gain);
+  const m = new THREE.Mesh(geo, mat);
+  if (flip) m.scale.x = -1;
+  m.userData.keepMaterial = true; m.frustumCulled = false; m.userData.frame = 0;
+  m.userData.update = (t) => {
+    let f = Math.floor((t - start) * fps * rate);
+    f = loop ? ((f % frames) + frames) % frames : Math.max(0, Math.min(frames - 1, f));
+    m.userData.frame = f; mat.map = texs[f];
+  };
+  return m;
+}
+

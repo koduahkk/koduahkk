@@ -31,3 +31,16 @@ export async function cards(found, pngs, opts, gain = 1.45) {
   g.traverse((m) => { if (m.isMesh) m.material.color.setScalar(gain); });
   return g;
 }
+
+// Remotion drawings (../../.claude/skills/3d-history-explainer/remotion, rendered into assets/remotion):
+// frames, height in metres and where the ground line sits in each image (fraction from the top).
+const SPR = {
+  limo: { frames: 30, height: 2.5, ground: 498 / 520 },
+  touring: { frames: 30, height: 2.26, ground: 452 / 470 },
+  truck: { frames: 30, height: 3.3, ground: 540 / 560 },
+  pram: { frames: 46, height: 1.25, ground: 628 / 640 },
+  mine: { frames: 36, height: 3.15, ground: 196 / 700 },      // origin on the road surface
+  banner: { frames: 70, height: 11.5, ground: 1194 / 1200 },
+  lamp: { frames: 40, height: 2.3, anchor: 'top', blend: true, loop: false },
+};
+export const sprite = (found, id, opts = {}) => found.flipbook(A('remotion/' + id), { ...SPR[id], ...opts });

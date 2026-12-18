@@ -172,6 +172,18 @@ key fringes. `--frames N` bakes an animation (humans' `userData.cycle` gives the
 shared crop box, for `collage.py` sprites with `"frames"` and `"frame_fps"` = N / cycle.
 Orientation: period vehicles face right at yaw 0; humans face left at yaw 90 (flip in the collage).
 
+## Drawn objects in 3D (`found.flipbook`)
+A Remotion PNG sequence (`remotion/render.mjs`) as a flat animated cut-out in a 3D scene:
+```js
+const limo = await found.flipbook(A('remotion/limo'), { frames: 30, height: 2.5, ground: 498 / 520, rate: 1.5 });
+scene.add(limo);   // faces +z; frames advance by themselves (userData.update), userData.frame = frame on screen
+```
+Works where the camera sees the object side-on: convoys crossing the frame, a pram walked past, a cut-away face,
+banners, ceiling lamps (`blend: true` keeps a soft light cone, `anchor: 'top'` hangs it). Seen from behind it
+mirrors, which suits vehicles; head-on it vanishes, so keep 3D models for nose-on and orbiting shots. Frames of
+the same folder are loaded once however many copies there are. `videos/hitler-found-60s/scenes/_found.js` has a
+`sprite(found, id)` table of heights and ground lines for every drawn object.
+
 ## Found models (`found.model`)
 
 `await found.model(absPath, { length | height | width | size, yaw, paint: {'<part regex>': 0xhex}, tint, hide: '<regex>',

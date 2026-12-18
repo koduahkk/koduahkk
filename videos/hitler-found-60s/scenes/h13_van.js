@@ -1,4 +1,4 @@
-import { A, cards } from './_found.js';
+import { A, cards, sprite } from './_found.js';
 // 45.4–49.6 s: inside a parked van: a man in a flat cap kneels in the dark behind the half-open back doors, rifle
 // ready; outside, the motorcade slides across the doorway. Slow push over his shoulder.
 export const meta = { dur: 4.2, style: 'day', fov: 40, look: 'flat', shadowSize: 30, override: { fog: 0.002 } };
@@ -23,9 +23,9 @@ export async function build({ THREE, world, period, humans, found }) {
   sacks.position.set(-0.5, F + 0.25, -3.4); scene.add(sacks);
   const man = await humans.human({ body: 'man', outfit: 'coat', hat: 'flatcap', pose: 'aim', rifle: 'bolt', coatColor: 0x2a2826, hatColor: 0x3a352f });
   man.position.set(0.25, F - 0.55, -1.0); man.rotation.y = -0.15; scene.add(man); // kneeling: sunk to the knees
-  const kinds = [['open', 0], ['limo', -13], ['open', -29]];
-  const cars = kinds.map(([k, off], i) => { const c = period.vintageCar({ kind: k, flags: k === 'limo' ? 0xb5121b : false, speed: V, seed: i + 5 });
-    c.userData.off = off; scene.add(c); return c; });
+  const kinds = [['touring', 0], ['limo', -13], ['touring', -29]];
+  const cars = [];
+  for (const [k, off] of kinds) { const c = await sprite(found, k, { rate: 1.6 }); c.userData.off = off; scene.add(c); cars.push(c); }
   return (t, u) => {
     cars.forEach((c) => { c.position.set(-16 + c.userData.off + V * (t + 0.6), 0.02, 14); });
     camera.position.set(-0.45 + u * 0.15, F + 1.45, -3.3 + u * 0.7);

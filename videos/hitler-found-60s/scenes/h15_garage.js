@@ -1,4 +1,4 @@
-import { A } from './_found.js';
+import { A, sprite } from './_found.js';
 // 52.0–56.6 s: a dark garage; ceiling lamps flicker on one row at a time, then the parked limousines' headlights
 // come on. Slow dolly in down the aisle.
 export const meta = { dur: 4.6, style: 'interior', fov: 38, look: 'flat', shadowSize: 30, override: { fog: 0.02 } };
@@ -12,7 +12,7 @@ export async function build({ THREE, world, period, found }) {
   const lamps = [], glow = new THREE.MeshBasicMaterial({ color: 0xfff2d6 });
   for (let i = 0; i < 3; i++) for (const x of [-4, 4]) {
     const z = -1 - i * 6;
-    const d = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.05, 24), glow); d.position.set(x, 5.95, z); d.userData.keepMaterial = true; scene.add(d);
+    const d = await sprite(found, 'lamp', { start: 0.4 + i * 0.5 - 11 / 30 }); d.position.set(x, 6.2, z); scene.add(d);
     const l = new THREE.PointLight(0xffe7c2, 0, 14, 1.6); l.position.set(x, 5.6, z); scene.add(l);
     lamps.push([d, l, i]);
   }
@@ -29,7 +29,8 @@ export async function build({ THREE, world, period, found }) {
     }
   });
   return (t, u) => {
-    lamps.forEach(([d, l, i]) => { const on = t > 0.4 + i * 0.5 && !(t < 0.6 + i * 0.5 && Math.floor(t * 40) % 2); l.intensity = on ? 70 : 0; d.material = on ? glow : new THREE.MeshBasicMaterial({ color: 0x222222 }); });
+    // the drawing flickers on (frames 11-13, 18-19, 25+); the real light follows it
+    lamps.forEach(([d, l]) => { const f = d.userData.frame, on = (f >= 11 && f <= 13) || (f >= 18 && f <= 19) || f >= 25; l.intensity = on ? 70 : 0; });
     const hl = t > 2.4; heads.forEach(([sp, lens]) => { sp.intensity = hl ? 45 : 0; lens.material.color.set(hl ? 0xffffff : 0x555555); });
     camera.position.set(0.6, 1.6, 9 - u * 3.5);
     camera.lookAt(0, 1.0, -10);

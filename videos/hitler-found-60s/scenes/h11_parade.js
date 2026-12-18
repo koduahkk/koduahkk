@@ -1,4 +1,4 @@
-import { A, cards } from './_found.js';
+import { A, cards, sprite } from './_found.js';
 // 40.4–43.0 s: a wide old city square dressed for a parade: plain red banners on tall poles, crowds behind
 // a rope on both sides; low camera glides down the empty middle.
 export const meta = { dur: 2.6, style: 'day', fov: 38, look: 'flat', shadowSize: 70, override: { fog: 0.0015 } };
@@ -9,10 +9,12 @@ export async function build({ THREE, world, humans, found }) {
   g.rotation.x = -Math.PI / 2; g.receiveShadow = true; g.userData.keepMaterial = true; scene.add(g);
   const red = new THREE.MeshStandardMaterial({ color: 0xb3121c, roughness: 0.8, side: THREE.DoubleSide });
   const pole = new THREE.MeshStandardMaterial({ color: 0xd8c98a, roughness: 0.4, metalness: 0.6 });
+  const p = null;
   for (const s of [-1, 1]) for (let i = 0; i < 9; i++) {
     const z = -6 - i * 9, x = s * 9;
-    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 11, 10), pole); p.position.set(x, 5.5, z); scene.add(p);
-    const b = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 6.5, 1, 8), red); b.position.set(x, 7.2, z); b.rotation.y = s * 0.25; scene.add(b);
+    // drawn pole + banner (pole sits 0.63 m left of the image centre; the right-hand row is mirrored)
+    const b = await sprite(found, 'banner', { flip: s > 0, start: -i * 0.37 }); b.position.set(x - s * 0.63, 0, z); scene.add(b);
+    void p; void red; void pole;
   }
   // crowds: a few people instanced by cloning
   const looks = [['man', 'coat', 'fedora'], ['woman', 'coat', 'cloche'], ['man', 'suit', 'flatcap'], ['man', 'coat', 'fedora'], ['woman', 'coat', 'cloche']];

@@ -1,4 +1,4 @@
-import { A, FIRS, cards } from './_found.js';
+import { A, FIRS, cards, sprite } from './_found.js';
 // 37.0–40.4 s: a cut-away of the road: asphalt, gravel bed and soil, a round mine buried just under the surface;
 // the limousine's wheels roll in from the left above it. Camera at the cut face, slow push.
 export const meta = { dur: 3.4, style: 'day', fov: 32, look: 'flat', shadowSize: 30, override: { fog: 0.004 } };
@@ -26,11 +26,12 @@ export async function build({ THREE, world, period, fx, found }) {
   const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.05, 30), new THREE.MeshStandardMaterial({ color: 0x3c3f2a, roughness: 0.5, metalness: 0.4 }));
   plate.position.y = 0.09; mine.add(plate);
   for (let i = 0; i < 12; i++) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.03, 0.3), olive); r.rotation.y = i * Math.PI / 6; r.position.y = 0.075; mine.add(r); }
-  mine.position.set(0.6, -0.3, -0.05); scene.add(mine);
-  const ring = fx.marker(0.62, 0xff2a3a); ring.position.set(0.6, -0.36, 0.02); ring.rotation.x = Math.PI / 2; scene.add(ring);
-  const car = period.vintageCar({ kind: 'limo', flags: 0xb5121b, speed: V, seed: 2 }); car.position.z = -1.0; scene.add(car);
+  void mine;  // the 3D mine is replaced by the Remotion cut-away below
+  const face = await sprite(found, 'mine'); face.position.set(0.6, 0, 0.01); scene.add(face);
+  const car = await sprite(found, 'limo', { rate: 1.2 }); car.position.set(0, 0, -1.0); scene.add(car);
+  const ring = { scale: { setScalar() {} }, visible: true };
   return (t, u) => {
-    car.position.x = -9.5 + V * t;
+    car.position.x = -9.5 + V * t + 2.6;
     ring.scale.setScalar(0.9 + 0.12 * Math.sin(t * 6)); ring.visible = t > 0.6;
     camera.position.set(0.3 + u * 0.2, 0.15, 5.2 - u * 1.0);
     camera.lookAt(0.3, -0.05, -0.6);
