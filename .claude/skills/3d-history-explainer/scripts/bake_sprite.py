@@ -94,7 +94,14 @@ def main(a):
         im.save(p)
         print("wrote", p, im.size)
     name = os.path.splitext(os.path.basename(out))[0]
-    log(os.path.dirname(out), name, f"engine:{params['make']}", "own", "made in the engine (no attribution)")
+    person = (params.get("args") or {}).get("person")
+    if person:   # a ready-dressed person from the people library: carry its pack's licence and credit
+        lib = json.load(open(os.path.join(ENGINE, "assets", "people", "index.json")))
+        packs = json.load(open(os.path.join(ENGINE, "assets", "people", "packs.json")))
+        pk = packs[lib[person]["pack"]]
+        log(os.path.dirname(out), name, f"people:{person} ({pk['source']})", pk["licence"], pk["credit"])
+    else:
+        log(os.path.dirname(out), name, f"engine:{params['make']}", "own", "made in the engine (no attribution)")
 
 
 if __name__ == "__main__":

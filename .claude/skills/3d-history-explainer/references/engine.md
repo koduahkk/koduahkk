@@ -69,6 +69,38 @@ the origin), `style`. Adjust a preset per scene with e.g. `scene.fog.density = 0
   greys (see `videos/bin-laden-obstacles-demo/scenes/d3_studio.js`).
 
 ## humans (realistic people — use these for anyone the camera can see)
+### Library people (first choice)
+```js
+const agent = await humans.human({ person: 'citizen04', pose: 'stand' });        // black suit, teal tie
+const pax = await humans.human({ person: 'citizen13', walk: true, speed: 0.9, seed: 3 });
+const lib = await humans.peopleLibrary();   // { citizen01: { sex, height, look, era, pack, file }, ... }
+```
+Ready-dressed scanned people (`engine/assets/people/`, credits in `packs.json`). They have no rig of their own:
+`lib/people.js` rigs each one on load onto the MakeHuman skeleton of the same sex. It does this in four steps:
+1. It points the donor's arms at the person's hands and its legs at the person's feet.
+2. It copies skin weights from the nearest donor surface that faces the same way.
+3. Points inside an arm's capsule only take weights from that arm, and the webbing under the arm gets a blend of arm and torso weights.
+4. Finger weights are folded into the hand.
+
+Everything that takes `body` also takes `person`: `pose`, `walk`, `speed`, `seed`, `upper`, `hat`, `rifle`,
+`setPose` and `mixPose`. `height` overrides the default height of about 1.80 m for men and 1.65 m for women.
+`outfit`, `clothes`, `colours`, `facial` and `hairColor` are ignored, because their clothes are their own.
+The first call per person takes about 0.5 s; later calls reuse the fit.
+
+Checks:
+- `people_sheet.js` with `{"debug":true}` shows each person's wireframe (red) over the donor (blue) in the matched pose.
+- Test a new pack with walk, sit, point and crossed before using it.
+
+Known limits:
+- `handsup` stretches the shoulders.
+- The hands are mittens.
+- Skirts follow the thighs: fine for walking, too stiff for running.
+
+Add a pack (FBX/GLB/OBJ, A- or T-pose, facing the camera):
+`scripts/import_people.py pack.zip --pack NAME --credit "..."`. Then look at its sheet and fill in `sex`, `height`
+and `look` in `index.json`.
+
+### MakeHuman bodies (period clothes, uniforms, kit)
 ```js
 const op = await humans.human({ body: 'man', outfit: 'operator', walk: true, speed: 0.8, seed: 1 });
 const boss = await humans.human({ body: 'man', outfit: 'suit', pose: 'think' });
@@ -198,6 +230,8 @@ renders it on magenta and on green and recovers an exact alpha matte from the di
 key fringes. `--frames N` bakes an animation (humans' `userData.cycle` gives the walk-cycle length) with one
 shared crop box, for `collage.py` sprites with `"frames"` and `"frame_fps"` = N / cycle.
 Orientation: period vehicles face right at yaw 0; humans face left at yaw 90 (flip in the collage).
+Library people bake the same way and keep their pack's credit in `credits.json`:
+`bake_sprite.py assets/2d/agent.png --make humans.human --args '{"person":"citizen04","walk":true}' --yaw 90 --frames 8`
 
 ## Drawn objects in 3D (`found.flipbook`)
 A Remotion PNG sequence (`remotion/render.mjs`) as a flat animated cut-out in a 3D scene:

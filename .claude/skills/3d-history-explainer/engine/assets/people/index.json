@@ -1,0 +1,114 @@
+{
+ "citizen01": {
+  "file": "citizen/citizen01.glb",
+  "sex": "m",
+  "height": 1.8,
+  "look": "grey suit, white shirt, black tie, short dark hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen02": {
+  "file": "citizen/citizen02.glb",
+  "sex": "f",
+  "height": 1.66,
+  "look": "white blouse, navy A-line knee skirt, heels, bob haircut",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen03": {
+  "file": "citizen/citizen03.glb",
+  "sex": "m",
+  "height": 1.78,
+  "look": "black zip jacket over grey T-shirt, black jeans, shaggy hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen04": {
+  "file": "citizen/citizen04.glb",
+  "sex": "m",
+  "height": 1.8,
+  "look": "black suit, white shirt, teal tie, short hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen05": {
+  "file": "citizen/citizen05.glb",
+  "sex": "f",
+  "height": 1.68,
+  "look": "grey skirt suit (blazer + pencil skirt), heels, long straight hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen06": {
+  "file": "citizen/citizen06.glb",
+  "sex": "m",
+  "height": 1.78,
+  "look": "red V-neck sweater over shirt, black trousers, longish hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen07": {
+  "file": "citizen/citizen07.glb",
+  "sex": "f",
+  "height": 1.64,
+  "look": "white blouse, pale floral midi skirt, heels, long hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen08": {
+  "file": "citizen/citizen08.glb",
+  "sex": "m",
+  "height": 1.77,
+  "look": "navy blazer, checked shirt, khaki chinos, beard",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen09": {
+  "file": "citizen/citizen09.glb",
+  "sex": "f",
+  "height": 1.62,
+  "look": "beige T-shirt, orange pencil skirt, sandals, short hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen10": {
+  "file": "citizen/citizen10.glb",
+  "sex": "m",
+  "height": 1.78,
+  "look": "olive-green overshirt, white T-shirt, black jeans, beard",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen11": {
+  "file": "citizen/citizen11.glb",
+  "sex": "m",
+  "height": 1.79,
+  "look": "shaved head, navy shirt, black jeans",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen12": {
+  "file": "citizen/citizen12.glb",
+  "sex": "m",
+  "height": 1.78,
+  "look": "navy bomber jacket, white trousers, short hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen13": {
+  "file": "citizen/citizen13.glb",
+  "sex": "f",
+  "height": 1.62,
+  "look": "cream blouse, magenta pencil skirt, heels",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ },
+ "citizen14": {
+  "file": "citizen/citizen14.glb",
+  "sex": "f",
+  "height": 1.66,
+  "look": "cream blouse, red belt, white trousers, heels, short hair",
+  "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
+  "pack": "citizen"
+ }
+}

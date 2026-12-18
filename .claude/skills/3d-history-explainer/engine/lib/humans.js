@@ -12,6 +12,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { wear, PRESETS as CLOTHES } from './wardrobe.js';
+import { wearPerson, personDef, library as peopleLibrary } from './people.js';
+export { peopleLibrary };
 export { CLOTHES };
 
 const BASE = '/engine/assets/humans/';
@@ -347,8 +349,11 @@ async function getWalk() {
  * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
-  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor } = {}) {
-  const def = BODIES[body] || BODIES.man;
+  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch } = {}) {
+  let def = BODIES[body] || BODIES.man;
+  const pdef = person ? await personDef(person) : null;
+  if (pdef) { def = { ...BODIES[pdef.sex === 'f' ? 'woman2' : 'man'], height: height ?? pdef.height }; outfit = 'casual'; clothes = null; facial = null; }
+  else if (height) def = { ...def, height };
   const gltf = await load(def.file);
   const root = new THREE.Group();
   const model = SkeletonUtils.clone(gltf.scene);
@@ -361,7 +366,7 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
     }
   });
   const WARD = { suit: 'suit', coat: 'coat', civilian: 'tunic', uniform: 'uniform' };
-  const dressing = clothes ?? WARD[outfit];
+  const dressing = pdef ? null : clothes ?? WARD[outfit];
   if (!dressing) dress(model, outfit);
   if (hairColor != null) model.traverse((m) => { if (m.isMesh && /hair|brows/.test(m.name)) m.material.color.set(hairColor); });
   const bones = {};
@@ -371,6 +376,13 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   model.scale.setScalar(def.height / h0);
   model.updateWorldMatrix(true, true);
   const s = def.gear;
+  if (pdef) {   // a ready-dressed person from the people library, auto-rigged onto these bones
+    const q0 = Object.fromEntries(Object.entries(bones).map(([k, b]) => [k, b.quaternion.clone()]));
+    const res = await wearPerson(model, bones, person, point, debugMatch);
+    if (res.debug) { root.userData = { update: () => {}, bones, setPose: () => {} }; return root; }
+    for (const [k, q] of Object.entries(q0)) bones[k].quaternion.copy(q);
+    model.updateWorldMatrix(true, true);
+  }
   model.traverse((m) => { if (m.isMesh && /body/.test(m.name)) m.material.roughness = Math.max(m.material.roughness ?? 0.7, 0.72); });
   let rifle = null;
   if (outfit === 'operator') rifle = addOperatorKit(model, bones, s);

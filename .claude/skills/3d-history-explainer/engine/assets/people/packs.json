@@ -1,0 +1,10 @@
+{
+ "citizen": {
+  "title": "Citizen NPC Pack 1 Character Lowpoly Mobile",
+  "author": "00amza",
+  "source": "https://sketchfab.com/3d-models/citizen-npc-pack-1-character-lowpoly-mobile-711ee48bcf80426bbf98ad01e1b9da1c",
+  "licence": "CC BY 4.0",
+  "credit": "\"Citizen NPC Pack 1 Character Lowpoly Mobile\" by 00amza (Sketchfab), CC BY 4.0",
+  "notes": "14 people, modern clothes, A-pose, no rig (auto-rigged by lib/people.js). Converted to GLB with engine/convert.mjs; geometry and textures unchanged apart from scale."
+ }
+}
