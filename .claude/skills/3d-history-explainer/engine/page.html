@@ -7,7 +7,7 @@ const q = new URLSearchParams(location.search);
 const mod = await import(q.get('scene'));
 const meta = { dur: 5, style: 'night', ...(mod.meta || {}) };
 const w = +q.get('w'), h = +q.get('h');
-const world = kit.createWorld({ ...meta, w, h });
+const world = kit.createWorld({ ...meta, w, h, look: q.get('look') || meta.look });
 const params = JSON.parse(q.get('params') || '{}');
 const update = await mod.build({ ...kit, world, meta, params, THREE: kit.THREE });
 window.meta = meta;

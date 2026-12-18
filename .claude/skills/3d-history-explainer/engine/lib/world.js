@@ -33,6 +33,62 @@ export const STYLES = {
   },
 };
 
+// "flat" look: cel shading + ink outlines + posterised colour, so the same scenes read as 2D illustration.
+const InkShader = {
+  uniforms: { tDiffuse: { value: null }, res: { value: new THREE.Vector2(1920, 1080) },
+    ink: { value: 0.9 }, width: { value: 1.0 }, levels: { value: 6 }, ink_col: { value: new THREE.Vector3(0.04, 0.045, 0.07) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse; uniform vec2 res; uniform float ink, width, levels; uniform vec3 ink_col; varying vec2 vUv;
+    float L(vec2 o){ vec3 c = texture2D(tDiffuse, vUv + o * width / res).rgb; return pow(dot(c, vec3(0.299,0.587,0.114)), 0.5); }
+    void main(){
+      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      float gx = -L(vec2(-1,-1)) - 2.0*L(vec2(-1,0)) - L(vec2(-1,1)) + L(vec2(1,-1)) + 2.0*L(vec2(1,0)) + L(vec2(1,1));
+      float gy = -L(vec2(-1,-1)) - 2.0*L(vec2(0,-1)) - L(vec2(1,-1)) + L(vec2(-1,1)) + 2.0*L(vec2(0,1)) + L(vec2(1,1));
+      float e = smoothstep(0.10, 0.30, length(vec2(gx, gy)));
+      // posterise in a perceptual-ish space so shading falls into flat bands
+      vec3 p = pow(c, vec3(0.5)); p = floor(p * levels + 0.5) / levels; p = p * p;
+      c = mix(c, p, 0.75);
+      c = mix(c, ink_col, e * ink);
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+};
+
+function toonGradient(steps) {
+  const d = new Uint8Array(steps); for (let i = 0; i < steps; i++) d[i] = Math.round(95 + (160 * i) / (steps - 1));
+  const t = new THREE.DataTexture(d, steps, 1, THREE.RedFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t;
+}
+
+// procedural tiling noise textures (concrete, dirt) turn into blotches when posterised:
+// drop them and fold their average colour into the material colour. Model textures (skin, hair, labels) stay.
+const avgCache = new Map();
+function avgColour(t) {
+  if (avgCache.has(t)) return avgCache.get(t);
+  const c = document.createElement('canvas'); c.width = c.height = 1;
+  const g = c.getContext('2d'); g.drawImage(t.image, 0, 0, 1, 1);
+  const [r, gg, b] = g.getImageData(0, 0, 1, 1).data;
+  const col = new THREE.Color().setRGB(r / 255, gg / 255, b / 255, THREE.SRGBColorSpace);
+  avgCache.set(t, col); return col;
+}
+const isNoise = (t) => t && t.isCanvasTexture && t.wrapS === THREE.RepeatWrapping;
+
+/** swap lit materials for cel-shaded ones (once per material); emissive/basic (screens, holograms) are kept */
+function flatten(scene, grad) {
+  const cache = new Map();
+  const conv = (m) => {
+    if (!m || m.userData.flat || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial)) return m;
+    if (cache.has(m)) return cache.get(m);
+    const t = new THREE.MeshToonMaterial({
+      color: isNoise(m.map) ? m.color.clone().multiply(avgColour(m.map)) : m.color, map: isNoise(m.map) ? null : m.map, gradientMap: grad, transparent: m.transparent, opacity: m.opacity, side: m.side,
+      emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, alphaTest: m.alphaTest,
+      vertexColors: m.vertexColors, fog: m.fog,
+    });
+    t.userData.flat = true; cache.set(m, t); return t;
+  };
+  scene.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
+}
+
 const GradeShader = {
   uniforms: {
     tDiffuse: { value: null }, time: { value: 0 }, res: { value: new THREE.Vector2(1920, 1080) },
@@ -65,7 +121,13 @@ const GradeShader = {
  */
 export function createWorld(opts = {}) {
   const w = opts.w || 1920, h = opts.h || 1080;
+  const flat = opts.look === 'flat';
   const style = { ...STYLES[opts.style || 'night'], ...(opts.override || {}) };
+  if (flat) { // brighter, cleaner, no film grain: an illustrated look
+    style.exposure *= 0.95;
+    style.grade = { ...style.grade, sat: Math.min(1.1, style.grade.sat + 0.3), grain: 0.012, vig: style.grade.vig * 0.7, lift: 0.0 };
+    style.env = 0;
+  }
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
   renderer.setSize(w, h);
@@ -111,7 +173,7 @@ export function createWorld(opts = {}) {
   composer.setSize(w, h);
   composer.addPass(new RenderPass(scene, camera));
   let bokeh = null;
-  if (opts.dof !== false) {
+  if (opts.dof !== false && !flat) {
     const d = opts.dof || {};
     bokeh = new BokehPass(scene, camera, { focus: d.focus ?? 20, aperture: d.aperture ?? 0.0025, maxblur: d.maxblur ?? 0.008 });
     composer.addPass(bokeh);
@@ -121,6 +183,9 @@ export function createWorld(opts = {}) {
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), s, r, t));
   }
   composer.addPass(new OutputPass());
+  let ink = null;
+  if (flat) { ink = new ShaderPass(InkShader); ink.uniforms.res.value.set(w, h); ink.uniforms.width.value = w / 1920 * 1.3; composer.addPass(ink); }
+  const grad = flat ? toonGradient(3) : null;
   const grade = new ShaderPass(GradeShader);
   const g = style.grade;
   grade.uniforms.tint.value.set(...g.tint);
@@ -139,6 +204,6 @@ export function createWorld(opts = {}) {
     },
     /** point the key light's shadow box at a target */
     aimKey(x, y, z) { key.target.position.set(x, y, z); key.position.set(x + kp[0], y + kp[1], z + kp[2]); },
-    render(t) { grade.uniforms.time.value = t; composer.render(); },
+    render(t) { if (flat) flatten(scene, grad); grade.uniforms.time.value = t; composer.render(); },
   };
 }

@@ -2,6 +2,7 @@
 // Render a scene module to MP4, frame by frame, in headless Chromium (software WebGL).
 // usage: node render.mjs <scene.js> -o out.mp4 [--dur 6] [--fps 30] [--size 1920x1080]
 //        [--params '{"key":1}']  (passed to the scene's build() as `params`)
+//        [--look flat]  (2D illustrated look: cel shading + ink outlines)
 //        [--preview]  (960x540, 15 fps)   [--still 2.5 -o frame.jpg]  (one frame at t=2.5 s)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -23,6 +24,7 @@ const fps = +opt('--fps', preview ? 15 : 30);
 const out = path.resolve(opt('-o', scene.replace(/\.m?js$/, '.mp4')));
 const still = opt('--still');
 const params = opt('--params', '{}');
+const look = opt('--look', '');
 
 const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const server = http.createServer((req, res) => {
@@ -41,7 +43,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
 page.on('pageerror', async (e) => { console.error('[scene error]', e.message); await browser.close(); process.exit(1); });
-await page.goto(`http://localhost:${port}/engine/page.html?scene=/fs${scene}&w=${W}&h=${H}&params=${encodeURIComponent(params)}`);
+await page.goto(`http://localhost:${port}/engine/page.html?scene=/fs${scene}&w=${W}&h=${H}&params=${encodeURIComponent(params)}&look=${look}`);
 await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
 const meta = await page.evaluate('window.meta');
 const dur = +opt('--dur', meta.dur);

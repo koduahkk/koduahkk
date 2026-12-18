@@ -114,3 +114,10 @@ The same layout turned into `fx.hologram(...)` gives the planning-table shot for
 - One warm practical light at most in night scenes; red only on the subject of attention.
 - Subject in focus, foreground/background soft. No floating or intersecting objects.
 - Camera always moving, slowly.
+
+## 2D look (`--look flat`)
+
+Any scene can render as a 2D illustration (cel shading in 3 tone bands, ink outlines, posterised colour, no depth of field or grain):
+`node render.mjs scenes/compound_night.js --look flat --still 3 -o f.jpg`. A scene can also set `meta.look = 'flat'`.
+Procedural noise textures are replaced by their average colour; model textures (skin, hair, labels) stay.
+Best on exteriors and dioramas. Rooms lit by one near lamp can blow out walls, and dark interiors go very dark: raise `hemi` or lower the lamp.
