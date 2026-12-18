@@ -126,7 +126,7 @@ How it works (all in `lib/world.js`):
 - Procedural noise textures are replaced by their average colour, so walls and ground read as flat fills. Model textures (skin, hair, labels) stay.
 - Ink lines come from a second geometry pass (normals + depth): silhouettes where depth jumps, creases where the surface turns, plus strong colour edges. Line width scales with output size (about 1.6 px at 1080p).
 - Brightness is posterised (hue kept), with halftone dots in the shadows and a light paper texture. No depth of field or film grain.
-- Lighting is rebalanced per style through `style.flat = { hemi, point, exposure }`: ambient ×hemi, point and spot lamps ×point (hard rings on cel-shaded walls otherwise), exposure ×exposure. Defaults: night {hemi 2.4}, interior {hemi 4.2, point 0.4, exposure 1.15}, others {hemi 1.5, point 0.45, exposure 0.95}. A scene can override it: `createWorld({ override: { flat: {...} } })` or set `meta.override`.
+- Lighting is rebalanced per style through `style.flat = { hemi, point, exposure }`: ambient ×hemi, point and spot lamps ×point (hard rings on cel-shaded walls otherwise), exposure ×exposure. Defaults: night {hemi 2.4}, interior {hemi 4.2, point 0.4, exposure 1.15}, hologram {hemi 2.5, exposure 0.75}, others {hemi 1.5, point 0.45, exposure 0.95}. A scene can override it: `createWorld({ override: { flat: {...} } })` or set `meta.override`.
 - Costs about 1.7 s a frame at 1080p on the software renderer, from the extra geometry pass.
 - Debug: `--inkdebug 1` shows the normal buffer, `--inkdebug 2` the depth bands.
 

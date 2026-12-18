@@ -26,6 +26,7 @@ export const STYLES = {
     hemi: [0x5060a0, 0x050608, 0.9], key: [0xffd2a0, 2.2, [6, 20, 8]],
     grade: { tint: [0.95, 1.0, 1.1], sat: 1.05, lift: 0.0, gamma: 0.95, gain: 1.08, vig: 1.2, grain: 0.05 },
     bloom: [0.45, 0.4, 0.35],
+    flat: { hemi: 2.5, exposure: 0.75 },
   },
   interior: { // dim room, cool fill + warm practical
     bg: 0x090a10, fog: 0.03, exposure: 1.05,
