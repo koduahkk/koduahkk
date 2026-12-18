@@ -1,0 +1,20 @@
+{
+ "armchair": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "rocking": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "covered_car": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ }
+}

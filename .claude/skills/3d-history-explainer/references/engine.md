@@ -168,3 +168,14 @@ renders it on magenta and on green and recovers an exact alpha matte from the di
 key fringes. `--frames N` bakes an animation (humans' `userData.cycle` gives the walk-cycle length) with one
 shared crop box, for `collage.py` sprites with `"frames"` and `"frame_fps"` = N / cycle.
 Orientation: period vehicles face right at yaw 0; humans face left at yaw 90 (flip in the collage).
+
+## Found models (`found.model`)
+
+`await found.model(absPath, { length | height | width | size, yaw, paint: {'<part regex>': 0xhex}, tint, hide: '<regex>',
+flatColours, anim, names })` loads a glTF fetched by `scripts/find_models.py`, scales it to real size, stands it
+on y=0 centred, and adapts it: `paint` recolours matching meshes/materials (drops their texture), `hide` removes
+parts (modern plates, logos, extra props), `flatColours` swaps every texture for its average colour (clean comic
+fills), `anim` plays the model's own clip through `userData.update(t)`. `names: true` prints the part names
+(as `MODEL_PARTS` on stderr) so you know what to paint or hide. Orientation differs between sources: render a
+still and set `yaw` so vehicles face +x like the engine's own. Photoscans (Poly Haven) keep their textures and
+cel-shade into a gritty printed look; prefer models under ~150k faces.

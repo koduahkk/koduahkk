@@ -15,8 +15,10 @@ usage: bake_sprite.py out.png --make period.vintageCar --args '{"kind":"limo"}' 
   --frames N bake an animation cycle (e.g. a walk) as out_00.png ... out_NN.png, all cropped to one box so the
              feet stay put; --period defaults to the object's own walk-cycle length. Use them in collage.py as
              a sprite's "frames" list.
+  --src F    with --make found.model: a model fetched by find_models.py (args go to found.model: size, paint...)
 examples:
   bake_sprite.py assets/2d/limo.png --make period.vintageCar --args '{"kind":"limo","flags":true}'
+  bake_sprite.py assets/2d/barrel.png --make found.model --src assets/models/barrel/Barrel_01_1k.gltf --yaw 20
   bake_sprite.py assets/2d/woman.png --make humans.human --yaw 90 --frames 8 \\
       --args '{"body":"woman","outfit":"coat","hat":"cloche","walk":true,"upper":"push","speed":0.8}'
 """
@@ -59,6 +61,8 @@ def main(a):
     size, look, ink = int(opt("--size", 1600)), opt("--look", "flat"), int(opt("--ink", 4))
     params = {"make": opt("--make", "period.vintageCar"), "args": json.loads(opt("--args", "{}")),
               "yaw": float(opt("--yaw", 0)), "elev": float(opt("--elev", 6))}
+    if opt("--src"):  # a found model: --make found.model --src assets/models/x/x.gltf --args '{"length":5}'
+        params["src"] = os.path.abspath(opt("--src"))
     if opt("--setup"):
         params["setup"] = opt("--setup")
     if opt("--fov"):

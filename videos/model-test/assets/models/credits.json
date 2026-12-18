@@ -1,0 +1,20 @@
+{
+ "armchair": {
+  "source": "polyhaven:ArmChair_01",
+  "licence": "CC0-1.0",
+  "credit": "Arm Chair 01 by Kirill Sannikov, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/ArmChair_01"
+ },
+ "covered_car": {
+  "source": "polyhaven:covered_car",
+  "licence": "CC0-1.0",
+  "credit": "Covered Car by MP, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/covered_car"
+ },
+ "rocking": {
+  "source": "polyhaven:Rockingchair_01",
+  "licence": "CC0-1.0",
+  "credit": "Rockingchair 01 by Jorge Camacho, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/Rockingchair_01"
+ }
+}

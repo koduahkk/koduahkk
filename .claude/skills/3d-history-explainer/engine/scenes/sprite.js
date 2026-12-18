@@ -3,14 +3,14 @@
 // fov, bg: '#ff00ff' }. Animated objects are posed at the --still time. make is '<module>.<function>' from kit: period, props, humans (async ok).
 export const meta = { dur: 1, style: 'day', fov: 14, shadowSize: 30, override: { fog: 0, sky: null } };
 
-export async function build({ THREE, world, period, props, humans, params }) {
+export async function build({ THREE, world, period, props, humans, found, params }) {
   const { scene, camera } = world;
   scene.background = new THREE.Color(params.bg || '#ff00ff');
   scene.fog = null;
   scene.children.filter((o) => o.isMesh && o.material?.side === THREE.BackSide).forEach((o) => (o.visible = false));
   const [mod, fn] = (params.make || 'period.vintageCar').split('.');
-  const lib = { period, props, humans }[mod];
-  const obj = await lib[fn](params.args || {});
+  const lib = { period, props, humans, found }[mod];
+  const obj = mod === 'found' ? await found.model(params.src, params.args || {}) : await lib[fn](params.args || {});
   if (params.setup) new Function('obj', 'THREE', params.setup)(obj, THREE);  // e.g. "obj.rotation.y=.3"
   scene.add(obj);
   const box = new THREE.Box3().setFromObject(obj), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
