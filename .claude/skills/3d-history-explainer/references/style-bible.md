@@ -81,9 +81,9 @@ rendered on the same passage and scored on pitch, range, tone, warmth and pace:
 
 | Rank | Voice | ID | Note |
 |---|---|---|---|
-| 1 | George | `JBFqnCBsd6RMkjVDRZzb` | **default.** Same range, warmth and pace; ~2 semitones higher; British |
+| 1 | George | `JBFqnCBsd6RMkjVDRZzb` | closest by measurement. Same range, warmth and pace; ~2 semitones higher; British |
 | 2 | Adam | `pNInz6obpgDQGcFmaJgB` | exact pitch, a little brighter; American |
-| 3 | Daniel | `onwK4e9ZLuTAKqWW03F9` | steady newsreader feel; British, higher |
+| 3 | Daniel | `onwK4e9ZLuTAKqWW03F9` | **default (user's choice).** Steady newsreader feel; British, higher |
 | — | Josh `TxGEqnHWrfWFTfGW9XjX`, Roger `CwhRBWXzGAHq8TQ4Fs17` | | close pitch but brighter (Josh) / faster (Roger) |
 
 Settings: `eleven_multilingual_v2`, stability 0.55, similarity 0.75, style 0.15.
