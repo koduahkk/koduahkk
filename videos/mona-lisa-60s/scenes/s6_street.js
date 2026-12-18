@@ -7,7 +7,7 @@ export async function build({ THREE, world, humans, found }) {
   await found.sky(world, A('sky/cobblestone_parish_road/sky.jpg'), { yaw: -0.75, fog: 0.002, fogRow: 16 });
   const g = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0xcfcfcf, roughness: 1, map: await tex(THREE, found, 'tex/cobblestone_04', 140) }));
   g.rotation.x = -Math.PI / 2; g.receiveShadow = true; g.userData.keepMaterial = true; scene.add(g);
-  const man = await humans.human({ body: 'man', outfit: 'civilian', walk: true, speed: 0.85, seed: 4 });
+  const man = await humans.human({ body: 'man', clothes: 'smock', facial: 'moustache', hairColor: 0x2a1e16, walk: true, speed: 0.85, seed: 4 });
   man.rotation.y = Math.PI; scene.add(man);
   // the flat bundle under his smock: a pale slab held against his chest (only the edge shows from behind)
   const bundle = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.8, 0.06), new THREE.MeshStandardMaterial({ color: 0xbdb6a4 }));

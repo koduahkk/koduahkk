@@ -20,7 +20,7 @@ export async function build({ THREE, world, humans, found }) {
   const plate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.18, 0.01), new THREE.MeshStandardMaterial({ color: 0x8a8a80, metalness: 0.7 }));
   plate.position.set(1.0, 1.0, 0.032); pivot.add(plate);
   const glow = new THREE.PointLight(0xfff4dc, 0, 4, 2); glow.position.set(0, 1.6, 0.6); scene.add(glow);
-  const man = await humans.human({ body: 'man', outfit: 'casual', hat: 'flatcap', walk: true, speed: 0.9, seed: 7 });
+  const man = await humans.human({ body: 'man', clothes: 'labourer', hat: 'flatcap', hatColor: 0x3e3a36, facial: 'moustache', walk: true, speed: 0.9, seed: 7 });
   man.rotation.y = -Math.PI / 2; scene.add(man);
   return (t, u) => {
     const x = Math.max(1.0, 4.2 - t * 1.4);

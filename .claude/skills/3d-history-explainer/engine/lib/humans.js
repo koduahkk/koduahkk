@@ -11,6 +11,8 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { wear, PRESETS as CLOTHES } from './wardrobe.js';
+export { CLOTHES };
 
 const BASE = '/engine/assets/humans/';
 export const BODIES = {
@@ -217,23 +219,79 @@ function addCoat(root, bones, s, color) {
   const waist = bones.spine_02.getWorldPosition(new THREE.Vector3());
   attach(root, bones.pelvis, coat, waist.clone().add(V(0, -0.02 * s, 0.0)));
 }
+/** the top of the head (hair included) above the eyes, in world space: hats are fitted to it so they sit on the
+ *  hair instead of floating over it or sinking into it */
+function headFit(root) {
+  const { eyes } = headInfo(root);
+  let hair = null; root.traverse((m) => { if (m.isMesh && /^hair/.test(m.name)) hair = m; });
+  const b = new THREE.Box3(), v = new THREE.Vector3();
+  const add = (mesh) => {
+    if (!mesh) return;
+    mesh.updateWorldMatrix(true, false);
+    const n = mesh.geometry.attributes.position.count;
+    for (let i = 0; i < n; i++) {
+      if (mesh.isSkinnedMesh) mesh.getVertexPosition(i, v); else v.fromBufferAttribute(mesh.geometry.attributes.position, i);
+      v.applyMatrix4(mesh.matrixWorld);
+      if (v.y > eyes.y + 0.01 && Math.abs(v.x - eyes.x) < 0.14 && Math.abs(v.z - eyes.z) < 0.2) b.expandByPoint(v);
+    }
+  };
+  add(hair);
+  if (b.isEmpty()) { let body = null; root.traverse((m) => { if (m.isSkinnedMesh && m.name === 'body') body = m; }); add(body); }
+  const c = b.getCenter(new THREE.Vector3());
+  // up-dos and buns stick up: hats sit on the skull line, not on top of a bun
+  return { eyes, cx: c.x, cz: c.z, rx: Math.min(0.105, (b.max.x - b.min.x) / 2), rz: Math.min(0.125, (b.max.z - b.min.z) / 2), top: Math.min(b.max.y, eyes.y + 0.13), front: b.max.z };
+}
+
 function addHat(root, bones, s, kind, color) {
-  const { centre } = headInfo(root);
-  const m = fabric(color, 0.9), g = new THREE.Group();
+  const F = headFit(root);
+  const m = fabric(color, 0.9), g = new THREE.Group(); m.side = THREE.DoubleSide;
+  const rx = F.rx * 1.06, rz = F.rz * 1.04;
+  // dome from `base` (world y) up past the top of the hair
+  const dome = (base, extra, open = Math.PI / 2) => {
+    const d = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, Math.PI * 2, 0, open), m);
+    d.scale.set(rx, F.top - base + extra, rz); d.position.y = base; g.add(d); return d;
+  };
+  const brow = F.eyes.y + 0.045;
   if (kind === 'flatcap') {
-    const top = new THREE.Mesh(new THREE.SphereGeometry(0.135 * s, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2.2), m); top.scale.set(1.08, 0.62, 1.2); top.position.z = 0.01 * s; g.add(top);
-    const peak = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * s, 0.11 * s, 0.014, 16, 1, false, -Math.PI / 2, Math.PI), m); peak.position.set(0, 0.0, 0.085 * s); peak.scale.set(1, 1, 0.75); g.add(peak);
+    dome(brow, 0.008).scale.x *= 1.04;
+    const peak = new THREE.Mesh(new THREE.CylinderGeometry(rx * 0.95, rx * 0.95, 0.012, 20, 1, false, -Math.PI / 2, Math.PI), m);
+    peak.scale.set(1, 1, 0.62); peak.position.set(0, brow + 0.006, rz * 0.62); peak.rotation.x = 0.12; g.add(peak);
   } else if (kind === 'cloche') {
-    const top = new THREE.Mesh(new THREE.SphereGeometry(0.128 * s, 18, 12, 0, Math.PI * 2, 0, Math.PI / 1.9), m); top.scale.set(1, 0.92, 1.06); g.add(top);
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * s, 0.155 * s, 0.01, 24), m); brim.position.y = -0.01; g.add(brim);
+    dome(F.eyes.y + 0.015, 0.02);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(rx + 0.03, rx + 0.035, 0.008, 28), m); brim.scale.z = rz / rx; brim.position.y = F.eyes.y + 0.015; g.add(brim);
   } else if (kind === 'fedora') {
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * s, 0.118 * s, 0.11 * s, 18), m); top.position.y = 0.05 * s; g.add(top);
-    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.19 * s, 0.19 * s, 0.01, 24), m); g.add(brim);
-  } else {
-    const top = new THREE.Mesh(new THREE.SphereGeometry(0.13 * s, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2.8), m); top.scale.set(1.05, 0.5, 1.05); g.add(top);
+    const base = brow + 0.01, h = Math.max(0.1, F.top - base + 0.04);
+    const crown = new THREE.Mesh(new THREE.CylinderGeometry(rx * 0.92, rx * 1.0, h, 24), m); crown.scale.z = rz / rx; crown.position.y = base + h / 2; g.add(crown);
+    const dent = new THREE.Mesh(new THREE.CylinderGeometry(rx * 0.6, rx * 0.92, 0.015, 24), m); dent.scale.z = rz / rx * 0.8; dent.position.y = base + h; g.add(dent);
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(rx * 1.005, rx * 1.01, 0.022, 24), fabric(0x1a1817, 0.7)); band.scale.z = rz / rx; band.position.y = base + 0.016; g.add(band);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(rx + 0.065, rx + 0.065, 0.008, 32), m); brim.scale.z = (rz + 0.065) / (rx + 0.065); brim.position.y = base; g.add(brim);
+  } else if (kind === 'bowler') {
+    const base = brow + 0.012;
+    dome(base, 0.045);
+    const brim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.1, 6, 32), m); brim.rotation.x = Math.PI / 2; brim.scale.set(rx + 0.03, rz + 0.035, 0.12); brim.position.y = base; g.add(brim);
+    const fill = new THREE.Mesh(new THREE.CylinderGeometry(rx + 0.03, rx + 0.03, 0.006, 28), m); fill.scale.z = (rz + 0.035) / (rx + 0.03); fill.position.y = base; g.add(fill);
+  } else {    // beret / skull cap
+    dome(brow + 0.015, 0.012).scale.x *= kind === 'beret' ? 1.1 : 1.0;
   }
   g.traverse((o) => { o.castShadow = true; });
-  attach(root, bones.Head, g, centre.clone().add(V(0, (kind === 'flatcap' ? 0.035 : 0.055) * s, -0.005)));
+  attach(root, bones.Head, g, V(F.cx, 0, F.cz));
+}
+
+/** facial hair: 'moustache' | 'handlebar' | 'beard' (short full beard), coloured like the hair unless given */
+function addFacialHair(root, bones, s, kind, color) {
+  const { eyes } = headInfo(root);
+  const m = fabric(color, 0.95), g = new THREE.Group();
+  if (kind === 'beard') {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.075 * s, 18, 12, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), m);
+    b.scale.set(1.05, 1.0, 0.9); b.position.set(0, -0.045 * s, -0.04 * s); g.add(b);
+  }
+  const w = kind === 'handlebar' ? 0.03 : 0.024;
+  for (const sx of [-1, 1]) {
+    const t = new THREE.Mesh(new THREE.CapsuleGeometry(0.0075 * s, w * s, 4, 8), m);
+    t.rotation.z = sx * (Math.PI / 2 - (kind === 'handlebar' ? -0.25 : 0.35)); t.position.set(sx * 0.017 * s, -0.058 * s, 0.03 * s); g.add(t);
+  }
+  g.traverse((o) => { o.castShadow = true; });
+  attach(root, bones.Head, g, eyes.clone());
 }
 
 function addSuitDetails(root, bones, s, seed) {
@@ -248,12 +306,7 @@ function addSuitDetails(root, bones, s, seed) {
 function addCivilianDetails(root, bones, s) {
   const { centre } = headInfo(root);
   // knee-length tunic over the trousers: a flared lathe hung from the lower spine
-  const prof = [[0.15, 0.05], [0.165, -0.1], [0.18, -0.3], [0.2, -0.5], [0.215, -0.6]].map(([r, y]) => new THREE.Vector2(r * s, y * s));
-  const tunic = new THREE.Mesh(new THREE.LatheGeometry(prof, 24), fabric(0xa8a292, 1)); tunic.material.side = THREE.DoubleSide; tunic.scale.set(1, 1, 0.66);
-  const waist = bones.spine_02.getWorldPosition(new THREE.Vector3());
-  attach(root, bones.pelvis, tunic, waist.clone().add(V(0, 0.0, 0.0)));
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.118 * s, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2.6), fabric(0xf0eee8, 0.9));
-  attach(root, bones.Head, cap, centre.clone().add(V(0, 0.045 * s, -0.005)));
+  addHat(root, bones, s, 'skullcap', 0xf0eee8);
 }
 
 // ---------- the builder ----------
@@ -273,11 +326,15 @@ async function getWalk() {
  *   upper   pose for the upper body while walking (default: 'lowready' for operators; 'push' for a pram/cart)
  *   rifle   'carbine' | 'bolt' (scoped, wooden stock) for non-operators; hat 'flatcap'|'cloche'|'fedora'|'beret'
  *   outfit 'coat' adds a knee-length overcoat (coatColor)
+ *   clothes  wardrobe preset (worker smock labourer gentleman suit coat tunic uniform blouse_skirt dress) or a list of
+ *            [garment, opts] — real skinned clothes that bend with the body (lib/wardrobe.js). The outfits suit, coat,
+ *            civilian and uniform use them automatically. colours: { shirt, jacket, trousers, skirt, ... } overrides
+ *   facial   'moustache' | 'handlebar' | 'beard';  hairColor tints hair, brows and facial hair
  * Returns a THREE.Group facing +z, feet at y=0, ~1.75 m tall (man).
  * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
-  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c } = {}) {
+  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor } = {}) {
   const def = BODIES[body] || BODIES.man;
   const gltf = await load(def.file);
   const root = new THREE.Group();
@@ -290,7 +347,10 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
       if (/body/.test(m.name) && (skinTint ?? def.skin)) m.material.color.multiply(new THREE.Color(skinTint ?? def.skin));
     }
   });
-  dress(model, outfit);
+  const WARD = { suit: 'suit', coat: 'coat', civilian: 'tunic', uniform: 'uniform' };
+  const dressing = clothes ?? WARD[outfit];
+  if (!dressing) dress(model, outfit);
+  if (hairColor != null) model.traverse((m) => { if (m.isMesh && /hair|brows/.test(m.name)) m.material.color.set(hairColor); });
   const bones = {};
   model.traverse((b) => { if (b.isBone) bones[b.name] = b; });
   // normalise height (models range 1.6–2.3 m), gear is sized per body
@@ -301,9 +361,10 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   model.traverse((m) => { if (m.isMesh && /body/.test(m.name)) m.material.roughness = Math.max(m.material.roughness ?? 0.7, 0.72); });
   let rifle = null;
   if (outfit === 'operator') rifle = addOperatorKit(model, bones, s);
-  if (outfit === 'suit') addSuitDetails(model, bones, s, seed);
+  if (dressing) wear(model, dressing, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes });
+  if (outfit === 'suit' && !dressing) addSuitDetails(model, bones, s, seed);
   if (outfit === 'civilian') addCivilianDetails(model, bones, s);
-  if (outfit === 'coat') addCoat(model, bones, s, coatColor);
+  if (facial) addFacialHair(model, bones, s, facial, hairColor ?? 0x3a2a1e);
   if (hat) addHat(model, bones, s, hat, hatColor);
   if (rifleKind && !rifle) rifle = makeRifle(model, rifleKind);
 

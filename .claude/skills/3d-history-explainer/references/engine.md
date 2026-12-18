@@ -76,8 +76,21 @@ About 60 people render fine at 1080p; vary `body`, `hat`, `coatColor` and `seed`
 Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a real walk cycle.
 - `body`: `man` (1.77 m), `woman` (long hair, sports top: use with `casual`/`dark` only),
   `heavy` (older, heavy-set), `woman2` (ponytail, fully covered: use for suits/uniforms)
-- `outfit`: `operator` (fatigues + helmet, NVG, plate carrier, pack, rifle), `uniform`, `suit`
-  (dark suit, shirt, tie), `civilian` (light tunic over trousers, cap), `dark`, `casual`
+- `outfit`: `operator` (fatigues + helmet, NVG, plate carrier, pack, rifle), `uniform`, `suit`,
+  `coat`, `civilian` (knee-length tunic over trousers, skull cap), `dark`, `casual`.
+  **`casual` is the model's own modern clothes (sweatshirt with a logo, jeans, trainers): never use it before ~1980.**
+- **Clothes (`lib/wardrobe.js`)**: `clothes: '<preset>'` dresses anyone in real garments that are skinned to the
+  skeleton, so they bend at the elbows, knees and hips and coat tails swing with the stride instead of the legs
+  poking through. Presets: `worker` (collarless shirt, waistcoat, wool trousers), `smock` (knee-length work smock,
+  buttoned), `labourer` (shirt, work jacket, trousers), `gentleman` (three-piece suit, white stand collar), `suit`,
+  `coat` (overcoat over a suit), `tunic`, `uniform`, `blouse_skirt` (1900s woman: blouse, ankle-length skirt), `dress`.
+  `colours: { shirt, jacket, waistcoat, trousers, skirt, collar, buttons }` recolours parts; `shoes: 0x…`.
+  Or build your own list: `clothes: [['shirt', {color}], ['trousers', {}], ['jacket', {length:'hip', vneck:0.3}],
+  ['skirt', {length:'thigh'|'knee'|'shin'|'ankle', flare, open}], ['collar', {}], ['buttons', {count}]]`.
+  The outfits `suit`, `coat`, `civilian` and `uniform` use the wardrobe automatically. Avoid pure white/black
+  cloth: the cel shader clips them to flat white/black (use ~0xbcb5a5 for "white", ~0x26262a for "black").
+- Faces: `facial: 'moustache' | 'handlebar' | 'beard'`, `hairColor: 0x…` (hair, brows and facial hair) — most
+  men before ~1930 wore moustaches; vary them so a crowd is not one face repeated.
 - `pose`: `stand aim lowready sit point crossed think handsup fist` (in `humans.POSES`)
 - `walk: true` plays the walk cycle in place (~1.25 m/s at `speed: 1`; move the group at
   `1.25 × speed` m/s so feet don't slide). Operators walk at low ready, others with free arms;
@@ -85,7 +98,8 @@ Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a re
 - `seed` varies the idle breathing and tie colour; `skinTint: 0xRRGGBB` multiplies skin colour.
 - `p.userData.setPose(name)` switches pose mid-shot; `p.userData.bones` exposes the skeleton.
 - Seated: `pose: 'sit'` lowers the body; put a chair behind it.
-- Period dress: `outfit: 'coat'` (knee-length overcoat, `coatColor`), `hat: 'flatcap' | 'cloche' | 'fedora' | 'beret'`
+- Period dress: `outfit: 'coat'` (knee-length overcoat, `coatColor`), `hat: 'flatcap' | 'cloche' | 'fedora' | 'bowler' | 'beret'`
+  (hats are fitted to each model's hair, so they sit on the head from every angle)
   (`hatColor`). `rifle: 'bolt'` gives anyone a scoped wooden-stock rifle (`'carbine'` the modern one) held in the
   `aim` / `lowready` poses. Pose `push` (both hands forward at waist height) is for prams and carts:
   `walk: true, upper: 'push'`. Turn an aiming figure side-on to the camera, or the rifle points at the lens.

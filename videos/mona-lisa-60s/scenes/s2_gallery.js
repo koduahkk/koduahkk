@@ -27,7 +27,7 @@ export async function build({ THREE, world, humans, found }) {
   const brass = new THREE.MeshStandardMaterial({ color: 0xc9a84a, metalness: 0.8, roughness: 0.3 });
   for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.45, 0.7), new THREE.MeshStandardMaterial({ color: 0x4a1f1a })); b.position.set(0, 0.22, -4 - i * 6); scene.add(b);
     const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 10), brass); p.position.set(3.2, 0.45, -3 - i * 6); scene.add(p); }
-  const man = await humans.human({ body: 'man', outfit: 'civilian', walk: true, speed: 0.9, seed: 4 });
+  const man = await humans.human({ body: 'man', clothes: 'smock', facial: 'moustache', hairColor: 0x2a1e16, walk: true, speed: 0.9, seed: 4 });
   man.rotation.y = Math.PI; scene.add(man);
   return (t, u) => {
     man.position.set(0.9, 0, 1.5 - t * 1.25);
