@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Animated 2D graphics in the 3D-history-explainer house style.
+
+Each subcommand renders an MP4 (1920x1080, H.264) by piping PIL frames to ffmpeg.
+
+  map       dark satellite map + red outline drawing on + kicker/name label (+ marker)
+  hex       red hexagon callout (optionally around a photo) with a leader line
+  suspects  silhouettes in red-bordered boxes, appearing one by one; one can be lit
+  title     chapter card: grey kicker + huge white title on near-black
+  grid      hologram blueprint grid background (for compositing 3D renders on)
+
+Examples
+  make_graphic.py map --bg sat.jpg --kicker "CITY OF" --name ABBOTTABAD \
+      --poly "0.72,0.30 0.80,0.28 0.92,0.45 0.86,0.60 0.74,0.72 0.70,0.55" --marker 0.83,0.50 -o map.mp4
+  make_graphic.py hex --img face.jpg --side left -o hex.mp4
+  make_graphic.py suspects --n 3 --highlight 2 -o board.mp4
+  make_graphic.py title --kicker "CHAPTER 2" --name "THE COURIER" -o ch2.mp4
+"""
+import argparse, math, subprocess, random
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageEnhance
+
+W, H = 1920, 1080
+RED = (224, 0, 20)
+GLOW = (255, 42, 58)
+BG = (11, 12, 16)
+
+
+def font(size):
+    for f in ["Inter-Black.ttf", "BebasNeue-Regular.ttf", "Montserrat-ExtraBold.ttf"]:
+        try:
+            return ImageFont.truetype(f, size)
+        except OSError:
+            pass
+    try:
+        path = subprocess.run(["fc-match", "-f", "%{file}", "Inter:style=Black"],
+                              capture_output=True, text=True).stdout
+        return ImageFont.truetype(path, size)
+    except Exception:
+        return ImageFont.truetype("DejaVuSans-Bold.ttf", size)
+
+
+def ease(t):
+    t = max(0.0, min(1.0, t))
+    return 1 - (1 - t) ** 3
+
+
+def writer(out, fps):
+    return subprocess.Popen(
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+         "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", out],
+        stdin=subprocess.PIPE)
+
+
+def vignette():
+    m = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(m).ellipse([-W * .15, -H * .25, W * 1.15, H * 1.25], fill=255)
+    return m.filter(ImageFilter.GaussianBlur(220))
+
+
+def texture_bg(seed=1, base=BG, amp=14):
+    """Procedural dark 'terrain/concrete' texture when no background image is given."""
+    random.seed(seed)
+    small = Image.new("L", (W // 16, H // 16))
+    small.putdata([random.randint(0, 255) for _ in range(small.width * small.height)])
+    big = small.resize((W, H), Image.BICUBIC).filter(ImageFilter.GaussianBlur(6))
+    fine = Image.effect_noise((W, H), 40).filter(ImageFilter.GaussianBlur(1))
+    tex = Image.blend(big, fine, 0.35)
+    img = Image.new("RGB", (W, H), base)
+    lift = ImageOps.colorize(tex, (0, 0, 0), (amp * 3, amp * 3, amp * 3))
+    return Image.blend(img, lift, 0.5)
+
+
+def dark_map(path):
+    img = ImageOps.fit(Image.open(path).convert("RGB"), (int(W * 1.08), int(H * 1.08)))
+    img = ImageOps.grayscale(img).convert("RGB")
+    img = ImageEnhance.Contrast(img).enhance(1.25)
+    return ImageEnhance.Brightness(img).enhance(0.28)
+
+
+def push(img, t, amount=0.05):
+    """Slow push-in: crop shrinking around centre."""
+    s = 1 - amount * t
+    w, h = img.width * s, img.height * s
+    x, y = (img.width - w) / 2, (img.height - h) / 2
+    return img.crop((int(x), int(y), int(x + w), int(y + h))).resize((W, H), Image.BICUBIC)
+
+
+def finish(frame):
+    dark = Image.new("RGB", (W, H), (0, 0, 0))
+    return Image.composite(frame, dark, vignette_mask)
+
+
+def glow_layer(draw_fn):
+    """Draw shapes on a transparent layer, return (sharp, blurred) RGBA layers."""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_fn(ImageDraw.Draw(lay))
+    return lay, lay.filter(ImageFilter.GaussianBlur(14))
+
+
+def partial_path(pts, frac):
+    seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
+    total, out, acc = sum(seg), [pts[0]], 0
+    for i, d in enumerate(seg):
+        if acc + d <= frac * total:
+            out.append(pts[i + 1]); acc += d
+        else:
+            r = (frac * total - acc) / d if d else 0
+            out.append((pts[i][0] + (pts[i + 1][0] - pts[i][0]) * r,
+                        pts[i][1] + (pts[i + 1][1] - pts[i][1]) * r))
+            break
+    return out
+
+
+def smooth(pts, n=8):
+    """Closed Catmull-Rom so hand-typed polygons look like organic borders."""
+    out = []
+    for i in range(len(pts)):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % len(pts)], pts[(i + 2) % len(pts)]
+        for k in range(n):
+            t = k / n
+            out.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t +
+                                    (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t * t +
+                                    (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t ** 3) for j in (0, 1)))
+    return out + [out[0]]
+
+
+def label(d, x, y, kicker, name, alpha, size=96):
+    fk, fn = font(int(size * 0.28)), font(size)
+    a = int(255 * alpha)
+    half = d.textlength(name, font=fn) / 2
+    x = min(max(x, half + 80), W - half - 80)  # keep the label inside the frame
+    if kicker:
+        d.text((x, y - size * 0.42), kicker, font=fk, fill=(190, 190, 190, a), anchor="mb")
+    d.text((x + 3, y + 4), name, font=fn, fill=(0, 0, 0, int(a * .6)), anchor="mt")
+    d.text((x, y), name, font=fn, fill=(255, 255, 255, a), anchor="mt")
+
+
+def render(out, fps, dur, frame_fn):
+    p = writer(out, fps)
+    n = int(fps * dur)
+    for i in range(n):
+        p.stdin.write(finish(frame_fn(i / fps, i / max(1, n - 1))).tobytes())
+    p.stdin.close(); p.wait()
+    print("wrote", out)
+
+
+# ---------------------------------------------------------------- subcommands
+def cmd_map(a):
+    base = dark_map(a.bg) if a.bg else texture_bg(3).resize((int(W * 1.08), int(H * 1.08)))
+    poly = [tuple(map(float, p.split(","))) for p in a.poly.split()] if a.poly else \
+        [(.70, .32), (.80, .26), (.93, .44), (.86, .60), (.74, .72), (.68, .54)]
+    pts = smooth([(x * W, y * H) for x, y in poly])
+    lx = sum(p[0] for p in pts) / len(pts)
+    ly = min(p[1] for p in pts) - 150
+    mk = tuple(float(v) for v in a.marker.split(",")) if a.marker else None
+
+    def fr(t, u):
+        img = push(base, u).convert("RGBA")
+        frac = ease((t - 0.3) / 1.4)
+        def dr(d):
+            if frac > 0:
+                d.line(partial_path(pts, frac), fill=GLOW + (255,), width=7, joint="curve")
+        sharp, blur = glow_layer(dr)
+        img = Image.alpha_composite(Image.alpha_composite(img, blur), blur)
+        img = Image.alpha_composite(img, sharp)
+        txt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(txt)
+        al = ease((t - 1.2) / 0.6)
+        label(d, lx, ly + 20 * (1 - al), a.kicker, a.name, al)
+        if mk:
+            r = 22 * ease((t - 1.6) / 0.4)
+            if r > 0:
+                cx, cy = mk[0] * W, mk[1] * H
+                d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255, 255))
+                d.ellipse([cx - r * .45, cy - r * .45, cx + r * .45, cy + r * .45], fill=RED + (255,))
+        return Image.alpha_composite(img, txt).convert("RGB")
+    render(a.o, a.fps, a.dur, fr)
+
+
+def hexagon(cx, cy, r, rot=30):
+    return [(cx + r * math.cos(math.radians(rot + 60 * k)), cy + r * math.sin(math.radians(rot + 60 * k)))
+            for k in range(6)]
+
+
+def cmd_hex(a):
+    base = texture_bg(7, (20, 20, 22), 10)
+    cx, cy, R = W * (0.40 if a.side == "left" else 0.60), H / 2, 230
+    photo = None
+    if a.img:
+        photo = ImageOps.fit(Image.open(a.img).convert("RGB"), (2 * R, 2 * R))
+        photo = ImageEnhance.Color(photo).enhance(0.6)
+
+    def fr(t, u):
+        img = push(base, u, 0.03).convert("RGBA")
+        s = ease(t / 0.5)
+        r = R * (0.6 + 0.4 * s)
+        if photo is not None and s > 0:
+            m = Image.new("L", (W, H), 0)
+            ImageDraw.Draw(m).polygon(hexagon(cx, cy, r - 10), fill=int(255 * s))
+            ph = Image.new("RGBA", (W, H)); ph.paste(photo.resize((int(2 * r), int(2 * r))), (int(cx - r), int(cy - r)))
+            img = Image.composite(ph, img, m)
+        lead = ease((t - 0.3) / 0.6)
+        x0 = 0 if a.side == "left" else W
+        xe = cx - r if a.side == "left" else cx + r
+        def dr(d):
+            if s > 0:
+                d.line(hexagon(cx, cy, r) + [hexagon(cx, cy, r)[0]], fill=GLOW + (255,), width=26, joint="curve")
+            if lead > 0:
+                d.line([(x0, cy), (x0 + (xe - x0) * lead, cy)], fill=GLOW + (255,), width=6)
+        sharp, blur = glow_layer(dr)
+        img = Image.alpha_composite(Image.alpha_composite(img, blur), sharp)
+        if a.name:
+            d = ImageDraw.Draw(img); al = ease((t - 0.8) / 0.5)
+            tx = cx + r + 60 if a.side == "left" else cx - r - 60
+            d.text((tx, cy), a.name, font=font(70), fill=(255, 255, 255, int(255 * al)),
+                   anchor="lm" if a.side == "left" else "rm")
+        return img.convert("RGB")
+    render(a.o, a.fps, a.dur, fr)
+
+
+def silhouette(d, box, col):
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    cx = (x0 + x1) / 2
+    d.ellipse([cx - w * .17, y0 + h * .18, cx + w * .17, y0 + h * .52], fill=col)
+    d.rounded_rectangle([cx - w * .38, y0 + h * .58, cx + w * .38, y1 + 40], radius=int(w * .2), fill=col)
+    d.rectangle([cx - w * .09, y0 + h * .45, cx + w * .09, y0 + h * .62], fill=col)
+
+
+def cmd_suspects(a):
+    base = texture_bg(11, (8, 8, 10), 6)
+    n, bw, bh, gap = a.n, 360, 420, 70
+    x0 = (W - (n * bw + (n - 1) * gap)) / 2
+    y0 = (H - bh) / 2
+
+    def fr(t, u):
+        img = push(base, u, 0.03).convert("RGBA")
+        for i in range(n):
+            al = ease((t - 0.25 * i) / 0.4)
+            if al <= 0:
+                continue
+            bx = x0 + i * (bw + gap)
+            box = (bx, y0, bx + bw, y0 + bh)
+            card = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(card)
+            lit = a.highlight == i + 1 and t > 1.4
+            silhouette(d, box, (70, 70, 74, int(255 * al)) if not lit else (150, 150, 158, 255))
+            m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle(box, fill=255)
+            card = Image.composite(card, Image.new("RGBA", (W, H), (0, 0, 0, 0)), m)
+            img = Image.alpha_composite(img, card)
+            def dr(d, box=box, al=al, lit=lit):
+                d.rectangle(box, outline=(GLOW if lit else RED) + (int(255 * al),), width=6 if lit else 4)
+            sharp, blur = glow_layer(dr)
+            img = Image.alpha_composite(img, blur) if lit else img
+            img = Image.alpha_composite(img, sharp)
+        return img.convert("RGB")
+    render(a.o, a.fps, a.dur, fr)
+
+
+def cmd_title(a):
+    base = texture_bg(5, (10, 10, 12), 8)
+    def fr(t, u):
+        img = push(base, u, 0.04).convert("RGBA")
+        txt = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        al = ease((t - 0.2) / 0.7) * (1 - ease((t - (a.dur - 0.6)) / 0.6))
+        label(ImageDraw.Draw(txt), W / 2, H / 2 - 40 + 15 * (1 - al), a.kicker, a.name, al, 150)
+        return Image.alpha_composite(img, txt).convert("RGB")
+    render(a.o, a.fps, a.dur, fr)
+
+
+def cmd_grid(a):
+    def fr(t, u):
+        img = Image.new("RGB", (W, H), (6, 9, 24)); d = ImageDraw.Draw(img)
+        hz, vp = H * 0.35, W / 2
+        off = (t * 40) % 80
+        for k in range(-30, 31):
+            d.line([(vp + k * 30, hz), (vp + k * 260, H)], fill=(60, 100, 255), width=2)
+        y = hz
+        for k in range(40):
+            yy = hz + (k * 80 + off) ** 1.35 / 12
+            if yy > H: break
+            d.line([(0, yy), (W, yy)], fill=(60, 100, 255), width=2)
+        g = img.filter(ImageFilter.GaussianBlur(6))
+        return Image.blend(img, g, 0.5)
+    render(a.o, a.fps, a.dur, fr)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sp = ap.add_subparsers(dest="cmd", required=True)
+    def common(p, dur):
+        p.add_argument("-o", required=True); p.add_argument("--fps", type=int, default=30)
+        p.add_argument("--dur", type=float, default=dur)
+    p = sp.add_parser("map"); common(p, 5)
+    p.add_argument("--bg"); p.add_argument("--poly"); p.add_argument("--marker")
+    p.add_argument("--kicker", default=""); p.add_argument("--name", default="")
+    p = sp.add_parser("hex"); common(p, 4)
+    p.add_argument("--img"); p.add_argument("--side", choices=["left", "right"], default="left")
+    p.add_argument("--name", default="")
+    p = sp.add_parser("suspects"); common(p, 4)
+    p.add_argument("--n", type=int, default=3); p.add_argument("--highlight", type=int, default=0)
+    p = sp.add_parser("title"); common(p, 3.5)
+    p.add_argument("--kicker", default=""); p.add_argument("--name", required=True)
+    p = sp.add_parser("grid"); common(p, 5)
+    a = ap.parse_args()
+    vignette_mask = vignette()
+    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "grid": cmd_grid}[a.cmd](a)
