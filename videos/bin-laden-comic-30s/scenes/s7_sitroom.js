@@ -1,6 +1,6 @@
 // S7 (25.72–28.75): a government conference room: officials around a long table, two flags, a round emblem
 // on the wood-panelled wall; high corner angle, slow push. Generic people (no likenesses).
-export const meta = { dur: 3.03, style: 'interior', fov: 40, look: 'flat', shadowSize: 6,
+export const meta = { dur: 3.03, style: 'interior', fov: 36, look: 'flat', shadowSize: 6,
   override: { flat: { hemi: 3.6, point: 0.5, exposure: 1.2 } } };
 
 function tex(THREE, w, h, draw) {
@@ -72,6 +72,6 @@ export async function build({ THREE, world, props, fx, humans }) {
   const pap = props.papers(6, 3); pap.position.set(0.2, 0.77, 1.1); room.add(pap);
   for (const x of [-1.2, 1.2]) { const l = new THREE.PointLight(0xffc890, 5, 6); l.position.set(x, 2.8, 0); scene.add(l); }
   world.key.position.set(2, 8, 4); world.key.intensity = 0.8; world.aimKey(0, 0, 0);
-  const move = fx.moves.push(camera, { pos: [3.3, 2.55, 3.1], target: [-0.1, 0.9, -1.2], amount: 0.12 });
+  const move = fx.moves.push(camera, { pos: [2.5, 2.05, 2.3], target: [-0.3, 0.95, -1.1], amount: 0.1 });
   return (t, u) => move(u);
 }

@@ -42,7 +42,7 @@ export function build({ THREE, world, props, fx }) {
   scene.add(h1, h2);
   const fly = (h, x, z0, t, d) => {
     const k = fx.seg(t, 3.5 + d, 6.3 + d, fx.ease.out);
-    h.position.set(x, crest(x) - 9 + k * 15, z0 + k * 34);
+    h.position.set(x, crest(x) - 9 + k * 14.5, z0 + k * 40);
     h.rotation.set(0, -Math.PI / 2 + 0.15 * Math.sign(x), 0); h.rotateZ(-0.12 - 0.1 * (1 - k)); // nose toward camera
   };
   const look = new THREE.Vector3();
@@ -51,10 +51,10 @@ export function build({ THREE, world, props, fx }) {
     goat.position.set(gx, crest(gx) - 0.1, -42.5);
     legs.forEach((l, i) => (l.rotation.z = Math.sin(t * 5 + i * 1.6) * 0.25));
     goat.children[1].rotation.z = -0.6 - Math.max(0, Math.sin(t * 0.9)) * 0.5; // head down to graze
-    fly(h1, -4, -76, t, 0); fly(h2, 13, -82, t, 0.25);
+    fly(h1, -5, -74, t, 0); fly(h2, 10, -80, t, 0.2);
     const k = fx.ease.sine(u);
     camera.position.set(-10 + k * 6, 2.2, 6);
-    look.set(-8 + k * 12, 11 + k * 1.5, -42); camera.lookAt(look);
+    look.set(-8 + k * 12, 11 + k * 3, -42); camera.lookAt(look);
     world.aimKey(0, 10, -40);
     return 48;
   };

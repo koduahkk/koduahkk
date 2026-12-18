@@ -72,7 +72,9 @@ const InkShader = {
       e = max(e, smoothstep(0.16, 0.30, ce) * 0.6);
       // brightness posterise, hue preserved
       float l = lum(c), q = pow(floor(pow(l, 0.5) * levels + 0.6) / levels, 2.0);
-      c = mix(c, c * (q / max(l, 1e-4)), 0.8);
+      // full banding up close, none on the sky or in distant haze (else fogged hills and sky band apart)
+      float pw = 0.8 * (1.0 - bg) * (1.0 - smoothstep(60.0, 450.0, dc));
+      c = mix(c, c * (q / max(l, 1e-4)), pw);
       // halftone dots in the shadows (45 degree screen, ~7 px cells at 1080p)
       vec2 g = mat2(0.7071, -0.7071, 0.7071, 0.7071) * (vUv * res / (7.0 * width));
       float dark = clamp(1.0 - lum(c) * 3.2, 0.0, 1.0);
@@ -172,13 +174,20 @@ export function createWorld(opts = {}) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(style.bg);
-  if (style.sky) { // vertical gradient sky; fog takes the horizon colour so distance fades into it
-    const c = document.createElement('canvas'); c.width = 2; c.height = 256;
-    const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-    gr.addColorStop(0, style.sky[0]); gr.addColorStop(0.55, style.sky[1]); gr.addColorStop(1, style.sky[1]);
-    g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-    scene.background = tex;
+  // sky: a world-space dome (gradient by elevation) that follows the camera, so the horizon always meets the
+  // fog colour (a screen-space backdrop left a hard line wherever the horizon wasn't at the gradient stop)
+  let dome = null;
+  if (style.sky) {
+    const geo = new THREE.SphereGeometry(1, 48, 32), pos = geo.attributes.position, cols = [];
+    const top = new THREE.Color(style.sky[0]), hor = new THREE.Color(style.sky[1]), c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const y = pos.getY(i), k = THREE.MathUtils.smoothstep(y, 0.04, 0.55);
+      c.copy(hor).lerp(top, k); cols.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+    dome = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false, depthTest: false }));
+    dome.renderOrder = -1000; dome.frustumCulled = false; dome.scale.setScalar(1000);
+    scene.add(dome);
   }
   if (style.fog) scene.fog = new THREE.FogExp2(style.sky ? style.sky[1] : style.bg, style.fog);
 
@@ -268,6 +277,6 @@ export function createWorld(opts = {}) {
     },
     /** point the key light's shadow box at a target */
     aimKey(x, y, z) { key.target.position.set(x, y, z); key.position.set(x + kp[0], y + kp[1], z + kp[2]); },
-    render(t) { if (flat) { flatten(scene, grad); inkPass(); } grade.uniforms.time.value = t; composer.render(); },
+    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad); inkPass(); } grade.uniforms.time.value = t; composer.render(); },
   };
 }

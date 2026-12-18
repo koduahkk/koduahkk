@@ -1,10 +1,10 @@
 // S3 (10.40–16.48): high aerial over a misty mountain valley, two helicopters far below flying away.
 export const meta = { dur: 6.1, style: 'night', fov: 36, look: 'flat', shadowSize: 400,
-  override: { sky: ['#1c2438', '#3e4a62'], fog: 0.0009, flat: { hemi: 0.8 } } };
+  override: { sky: ['#1a2236', '#59667f'], fog: 0.0009, flat: { hemi: 0.8 } } };
 
 export function build({ THREE, world, props, fx }) {
   const { scene, camera } = world;
-  scene.add(props.terrain({ size: 6000, height: 260, seed: 23, scale: 700, color: '#33403a', flatRadius: 0 }));
+  scene.add(props.terrain({ size: 6000, height: 260, seed: 23, scale: 700, color: '#1f2924', flatRadius: 0 }));
   world.key.intensity = 1.2;
   const h1 = props.blackhawk(), h2 = props.blackhawk(); scene.add(h1, h2);
   const fly = (h, x, z0, y, t) => {

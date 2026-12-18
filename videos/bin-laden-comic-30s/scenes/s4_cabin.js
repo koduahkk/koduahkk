@@ -1,12 +1,12 @@
 // S4 (16.48–22.05): inside the helicopter. Team seated against the rear wall facing camera, crate on the floor,
 // one operator at the open door in the foreground; slow pan right reveals the other helicopter outside.
 export const meta = { dur: 5.57, style: 'night', fov: 50, look: 'flat', shadowSize: 6,
-  override: { sky: ['#2a3550', '#56637f'], fog: 0.0016, flat: { hemi: 3.0, point: 0.6 } } };
+  override: { sky: ['#2a3550', '#56637f'], fog: 0.0016, flat: { hemi: 1.9, point: 0.6, exposure: 1.0 } } };
 
 export async function build({ THREE, world, props, fx, humans }) {
   const { scene, camera } = world;
   const cab = new THREE.Group(); scene.add(cab);
-  const wallM = props.mat.flat(0x5d6458), floorM = props.mat.flat(0x34372f), ribM = props.mat.flat(0x4a5046);
+  const wallM = props.mat.flat(0x3f453b), floorM = props.mat.flat(0x23251f), ribM = props.mat.flat(0x30342c);
   const B = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; cab.add(b); return b; };
   // cabin: x from -1.7 (rear wall) to 2.2 (cockpit bulkhead); z ±1.2; floor 0, roof 1.45
   B(3.9, 0.06, 2.5, floorM, 0.25, -0.03, 0);
@@ -24,8 +24,8 @@ export async function build({ THREE, world, props, fx, humans }) {
   const crate = B(0.75, 0.42, 0.55, props.mat.flat(0x7a8068), 0.15, 0.21, -0.1);
   B(0.06, 0.43, 0.57, props.mat.flat(0x2d2f2a), 0.0, 0.21, -0.1); B(0.06, 0.43, 0.57, props.mat.flat(0x2d2f2a), 0.3, 0.21, -0.1);
   const red = new THREE.PointLight(0xff4030, 0.8, 3); red.position.set(1.6, 1.3, 0); cab.add(red);
-  const fill = new THREE.PointLight(0xa8b4ff, 2.4, 6); fill.position.set(0.8, 1.2, 0.6); cab.add(fill);
-  world.key.position.set(-10, 30, 40); world.key.intensity = 2.0;
+  const fill = new THREE.PointLight(0xa8b4ff, 1.8, 5); fill.position.set(0.8, 1.2, 0.6); cab.add(fill);
+  world.key.position.set(-10, 30, 40); world.key.intensity = 2.6;
   // team on the bench, facing +x (camera)
   const team = [];
   for (const [i, z, body] of [[0, -0.75, 'man'], [1, -0.05, 'heavy'], [2, 0.65, 'man']]) {

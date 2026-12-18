@@ -1,11 +1,11 @@
 // S6 (23.38–25.72): two helicopters come toward camera over hazy hills at dusk, camera low on a hillside.
 export const meta = { dur: 2.34, style: 'night', fov: 34, look: 'flat', shadowSize: 120,
-  override: { sky: ['#1c2438', '#3e4a62'], fog: 0.0018, flat: { hemi: 0.8 } } };
+  override: { sky: ['#1c2640', '#5a6884'], fog: 0.0013, flat: { hemi: 0.8 } } };
 
 export function build({ THREE, world, props, fx }) {
   const { scene, camera } = world;
   world.key.intensity = 1.2;
-  scene.add(props.terrain({ size: 3000, height: 75, seed: 41, scale: 380, color: '#34413a' }));
+  scene.add(props.terrain({ size: 3000, height: 75, seed: 41, scale: 380, color: '#1f2924' }));
   const h1 = props.blackhawk(), h2 = props.blackhawk(); scene.add(h1, h2);
   const fly = (h, x, y, z0, t) => { // toward camera (+z)
     h.position.set(x + Math.sin(t * 0.7) * 1.5, y, z0 + t * 22);
