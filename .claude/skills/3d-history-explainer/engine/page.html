@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head><body><script type="module">
+import * as kit from '/engine/lib/kit.js';
+const q = new URLSearchParams(location.search);
+const mod = await import(q.get('scene'));
+const meta = { dur: 5, style: 'night', ...(mod.meta || {}) };
+const w = +q.get('w'), h = +q.get('h');
+const world = kit.createWorld({ ...meta, w, h });
+const params = JSON.parse(q.get('params') || '{}');
+const update = await mod.build({ ...kit, world, meta, params, THREE: kit.THREE });
+window.meta = meta;
+window.renderFrame = (t) => {
+  const r = update(t, t / meta.dur);
+  if (typeof r === 'number') world.setFocus(r); // scenes may return focus distance
+  world.scene.traverse((o) => o.userData.update && o.userData.update(t));
+  world.render(t);
+  return world.renderer.domElement.toDataURL('image/jpeg', 0.93);
+};
+window.ready = true;
+</script></body></html>

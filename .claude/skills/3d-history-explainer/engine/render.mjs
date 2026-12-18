@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+// Render a scene module to MP4, frame by frame, in headless Chromium (software WebGL).
+// usage: node render.mjs <scene.js> -o out.mp4 [--dur 6] [--fps 30] [--size 1920x1080]
+//        [--params '{"key":1}']  (passed to the scene's build() as `params`)
+//        [--preview]  (960x540, 15 fps)   [--still 2.5 -o frame.jpg]  (one frame at t=2.5 s)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const ENGINE = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const scene = path.resolve(args.find((a, i) => !a.startsWith('-') && !args[i - 1]?.startsWith('-')) || '');
+if (!fs.existsSync(scene)) { console.error('scene not found:', scene); process.exit(1); }
+const preview = args.includes('--preview');
+let [W, H] = (opt('--size', preview ? '960x540' : '1920x1080')).split('x').map(Number);
+const fps = +opt('--fps', preview ? 15 : 30);
+const out = path.resolve(opt('-o', scene.replace(/\.m?js$/, '.mp4')));
+const still = opt('--still');
+const params = opt('--params', '{}');
+
+const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const server = http.createServer((req, res) => {
+  const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let f;
+  if (u.startsWith('/three/')) f = path.join(ENGINE, 'node_modules', u);
+  else if (u.startsWith('/engine/')) f = path.join(ENGINE, u.slice(8));
+  else if (u.startsWith('/fs/')) f = u.slice(3);               // absolute path of scene & its assets
+  else f = path.join(ENGINE, u);
+  fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); res.end(b); });
+}).listen(0);
+const port = server.address().port;
+
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: W, height: H } });
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
+page.on('pageerror', async (e) => { console.error('[scene error]', e.message); await browser.close(); process.exit(1); });
+await page.goto(`http://localhost:${port}/engine/page.html?scene=/fs${scene}&w=${W}&h=${H}&params=${encodeURIComponent(params)}`);
+await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
+const meta = await page.evaluate('window.meta');
+const dur = +opt('--dur', meta.dur);
+
+const grab = async (t) => Buffer.from((await page.evaluate((t) => window.renderFrame(t), t)).split(',')[1], 'base64');
+if (still !== undefined) {
+  fs.writeFileSync(out, await grab(+still)); console.log('wrote', out);
+} else {
+  const n = Math.round(dur * fps);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'medium', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const t0 = Date.now();
+  for (let i = 0; i < n; i++) {
+    const buf = await grab(i / fps);
+    if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
+    if (i % fps === 0) process.stderr.write(`\r${scene.split('/').pop()} ${i}/${n} frames  ${((Date.now() - t0) / 1000 / (i + 1)).toFixed(2)} s/frame `);
+  }
+  ff.stdin.end(); await new Promise((r) => ff.on('close', r));
+  console.log(`\nwrote ${out} (${n} frames, ${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+}
+await browser.close(); server.close();

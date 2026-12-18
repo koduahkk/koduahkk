@@ -3,11 +3,15 @@
 
 Each subcommand renders an MP4 (1920x1080, H.264) by piping PIL frames to ffmpeg.
 
-  map       dark satellite map + red outline drawing on + kicker/name label (+ marker)
+  map       dark terrain map (procedural, or --bg satellite image) + red outline drawing on
+            + kicker/name label (+ marker, --fill for a translucent red region)
   hex       red hexagon callout (optionally around a photo) with a leader line
   suspects  silhouettes in red-bordered boxes, appearing one by one; one can be lit
   title     chapter card: grey kicker + huge white title on near-black
   grid      hologram blueprint grid background (for compositing 3D renders on)
+  chain     clue chain: pink-red flat icons joined by arrows that draw on one by one
+            (--nodes "A NAME:person,PHONE:phone,CAR:car,HOUSE:house"; icons: person phone car
+             house laptop doc money pin plane)
 
 Examples
   make_graphic.py map --bg sat.jpg --kicker "CITY OF" --name ABBOTTABAD \
@@ -17,6 +21,7 @@ Examples
   make_graphic.py title --kicker "CHAPTER 2" --name "THE COURIER" -o ch2.mp4
 """
 import argparse, math, subprocess, random
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageEnhance
 
 W, H = 1920, 1080
@@ -68,6 +73,26 @@ def texture_bg(seed=1, base=BG, amp=14):
     img = Image.new("RGB", (W, H), base)
     lift = ImageOps.colorize(tex, (0, 0, 0), (amp * 3, amp * 3, amp * 3))
     return Image.blend(img, lift, 0.5)
+
+
+def hillshade(seed=1, size=(int(W * 1.08), int(H * 1.08))):
+    """Procedural mountain terrain, hill-shaded and dark: stands in for a satellite map."""
+    rs = np.random.RandomState(seed)
+    w, h = size
+    z = np.zeros((h, w))
+    for o in range(7):  # fractal noise: sum of upsampled random grids
+        n = 2 ** (o + 2)
+        g = Image.fromarray((rs.rand(n * h // w + 2, n + 2) * 255).astype(np.uint8))
+        z += np.asarray(g.resize((w, h), Image.BICUBIC), float) / 255 * 0.55 ** o
+    z = np.abs(z - z.mean()) ** 1.2  # ridged
+    gy, gx = np.gradient(z * 120)
+    az, alt = math.radians(315), math.radians(40)
+    slope = np.arctan(np.hypot(gx, gy)); aspect = np.arctan2(-gx, gy)
+    shade = np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect)
+    v = np.clip(shade, 0, 1) * 0.75 + (z / z.max()) * 0.25
+    v = (v * 70 + 8).astype(np.uint8)
+    img = Image.fromarray(v).convert("RGB")
+    return img.filter(ImageFilter.GaussianBlur(0.6))
 
 
 def dark_map(path):
@@ -146,7 +171,7 @@ def render(out, fps, dur, frame_fn):
 
 # ---------------------------------------------------------------- subcommands
 def cmd_map(a):
-    base = dark_map(a.bg) if a.bg else texture_bg(3).resize((int(W * 1.08), int(H * 1.08)))
+    base = dark_map(a.bg) if a.bg else hillshade(a.seed)
     poly = [tuple(map(float, p.split(","))) for p in a.poly.split()] if a.poly else \
         [(.70, .32), (.80, .26), (.93, .44), (.86, .60), (.74, .72), (.68, .54)]
     pts = smooth([(x * W, y * H) for x, y in poly])
@@ -161,6 +186,12 @@ def cmd_map(a):
             if frac > 0:
                 d.line(partial_path(pts, frac), fill=GLOW + (255,), width=7, joint="curve")
         sharp, blur = glow_layer(dr)
+        if a.fill:
+            fa = ease((t - 1.5) / 0.6)
+            if fa > 0:
+                fl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+                ImageDraw.Draw(fl).polygon(pts, fill=RED + (int(110 * fa),))
+                img = Image.alpha_composite(img, fl)
         img = Image.alpha_composite(Image.alpha_composite(img, blur), blur)
         img = Image.alpha_composite(img, sharp)
         txt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(txt)
@@ -283,6 +314,83 @@ def cmd_grid(a):
     render(a.o, a.fps, a.dur, fr)
 
 
+PINK = (232, 48, 90)
+
+
+def icon(d, kind, cx, cy, s, col):
+    """Flat white glyph centred at (cx,cy), size s, drawn in col."""
+    k = s / 100
+    R = lambda x0, y0, x1, y1, r=0, **kw: d.rounded_rectangle([cx + x0 * k, cy + y0 * k, cx + x1 * k, cy + y1 * k], radius=r * k, **kw)
+    E = lambda x0, y0, x1, y1, **kw: d.ellipse([cx + x0 * k, cy + y0 * k, cx + x1 * k, cy + y1 * k], **kw)
+    if kind == "person":
+        E(-17, -45, 17, -11, fill=col); d.pieslice([cx - 38 * k, cy - 2 * k, cx + 38 * k, cy + 74 * k], 180, 360, fill=col)
+    elif kind == "phone":
+        R(-22, -42, 22, 42, 8, fill=col); R(-16, -32, 16, 26, 3, fill=PINK); E(-4, 31, 4, 39, fill=PINK)
+    elif kind == "car":
+        R(-44, -4, 44, 20, 6, fill=col); d.polygon([(cx - 28 * k, cy - 4 * k), (cx - 16 * k, cy - 24 * k), (cx + 18 * k, cy - 24 * k), (cx + 30 * k, cy - 4 * k)], fill=col)
+        for x in (-26, 26): E(x - 11, 10, x + 11, 32, fill=col, outline=PINK, width=max(1, int(4 * k)))
+    elif kind == "house":
+        d.polygon([(cx - 42 * k, cy - 4 * k), (cx, cy - 40 * k), (cx + 42 * k, cy - 4 * k)], fill=col); R(-32, -6, 32, 38, 0, fill=col); R(-9, 12, 9, 38, 0, fill=PINK)
+    elif kind == "laptop":
+        R(-32, -32, 32, 12, 4, fill=col); R(-26, -26, 26, 6, 2, fill=PINK); R(-42, 14, 42, 22, 3, fill=col)
+    elif kind == "doc":
+        R(-26, -38, 26, 38, 3, fill=col)
+        for y in (-22, -10, 2, 14): R(-17, y, 17, y + 5, 2, fill=PINK)
+    elif kind == "money":
+        R(-42, -24, 42, 24, 4, fill=col); E(-14, -14, 14, 14, fill=PINK)
+    elif kind == "pin":
+        d.pieslice([cx - 26 * k, cy - 46 * k, cx + 26 * k, cy + 6 * k], 180, 360, fill=col)
+        d.polygon([(cx - 26 * k, cy - 20 * k), (cx + 26 * k, cy - 20 * k), (cx, cy + 40 * k)], fill=col); E(-10, -30, 10, -10, fill=PINK)
+    elif kind == "plane":
+        d.polygon([(cx - 44 * k, cy), (cx + 44 * k, cy - 6 * k), (cx + 44 * k, cy + 6 * k)], fill=col)
+        d.polygon([(cx - 4 * k, cy - 2 * k), (cx + 14 * k, cy - 40 * k), (cx + 22 * k, cy - 2 * k)], fill=col)
+        d.polygon([(cx - 4 * k, cy + 2 * k), (cx + 14 * k, cy + 40 * k), (cx + 22 * k, cy + 2 * k)], fill=col)
+    else:
+        d.text((cx, cy), kind[:1].upper(), font=font(int(60 * k)), fill=col, anchor="mm")
+
+
+def cmd_chain(a):
+    nodes = [n.split(":") for n in a.nodes.split(",")]
+    n = len(nodes)
+    dur = a.dur or 1.0 + 1.0 * n
+    base = texture_bg(17, (14, 14, 18), 7)
+    gap = min(380, (W - 300) / max(1, n - 1)) if n > 1 else 0
+    xs = [W / 2 + (i - (n - 1) / 2) * gap for i in range(n)]
+    cy, S = H / 2 - 30, 150
+
+    def fr(t, u):
+        img = push(base, u, 0.03).convert("RGBA")
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        for i, (label_, kind) in enumerate(nodes):
+            t0 = 0.3 + i * 0.9
+            al = ease((t - t0) / 0.35)
+            if i > 0:  # arrow from previous node
+                p = ease((t - t0 + 0.45) / 0.45)
+                if p > 0:
+                    x0, x1 = xs[i - 1] + S * 0.62, xs[i] - S * 0.62
+                    xe = x0 + (x1 - x0) * p
+                    d.line([(x0, cy), (xe, cy)], fill=PINK + (255,), width=4)
+                    if p > 0.95:
+                        d.polygon([(x1 + 4, cy), (x1 - 16, cy - 10), (x1 - 16, cy + 10)], fill=PINK + (255,))
+            if al <= 0:
+                continue
+            sc = 0.85 + 0.15 * al
+            last = i == n - 1 and a.highlight_last
+            s2 = S * sc
+            if last:
+                d.rounded_rectangle([xs[i] - s2 / 2, cy - s2 / 2, xs[i] + s2 / 2, cy + s2 / 2], radius=14, outline=(255, 255, 255, int(255 * al)), width=5)
+                icon(d, kind, xs[i], cy, s2 * 0.75, (90, 230, 200, int(255 * al)))
+            else:
+                d.rounded_rectangle([xs[i] - s2 / 2, cy - s2 / 2, xs[i] + s2 / 2, cy + s2 / 2], radius=14, fill=PINK + (int(255 * al),))
+                icon(d, kind, xs[i], cy, s2 * 0.75, (20, 12, 16, int(255 * al)))
+            d.text((xs[i], cy + S * 0.5 + 34), label_.upper(), font=font(34), fill=(255, 255, 255, int(255 * al)), anchor="mt")
+        img = Image.alpha_composite(img, lay)
+        # thin amber progress bar along the bottom, like a timeline
+        ImageDraw.Draw(img).rectangle([0, H - 8, W * u, H], fill=(240, 170, 40, 255))
+        return img.convert("RGB")
+    render(a.o, a.fps, dur, fr)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -292,6 +400,7 @@ if __name__ == "__main__":
     p = sp.add_parser("map"); common(p, 5)
     p.add_argument("--bg"); p.add_argument("--poly"); p.add_argument("--marker")
     p.add_argument("--kicker", default=""); p.add_argument("--name", default="")
+    p.add_argument("--fill", action="store_true"); p.add_argument("--seed", type=int, default=3)
     p = sp.add_parser("hex"); common(p, 4)
     p.add_argument("--img"); p.add_argument("--side", choices=["left", "right"], default="left")
     p.add_argument("--name", default="")
@@ -300,6 +409,8 @@ if __name__ == "__main__":
     p = sp.add_parser("title"); common(p, 3.5)
     p.add_argument("--kicker", default=""); p.add_argument("--name", required=True)
     p = sp.add_parser("grid"); common(p, 5)
+    p = sp.add_parser("chain"); common(p, 0)
+    p.add_argument("--nodes", required=True); p.add_argument("--highlight-last", action="store_true")
     a = ap.parse_args()
     vignette_mask = vignette()
-    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "grid": cmd_grid}[a.cmd](a)
+    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "grid": cmd_grid, "chain": cmd_chain}[a.cmd](a)

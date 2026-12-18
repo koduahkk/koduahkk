@@ -2,10 +2,19 @@
 """Assemble a 3D-history-explainer video from shots.json (see SKILL.md).
 
 Per shot: scale/crop to frame, optional Ken Burns move, house grade, trim to `dur`.
-Then: dissolves / dips to black, voiceover + ducked music, loudness to -14 LUFS.
+Then: dissolves / dips to black, voiceover + ducked music + sfx cues, loudness to -14 LUFS.
 Paths in shots.json are relative to the json's folder. Output: <folder>/out/final.mp4
+
+A shot whose src is a scene module (.js) is rendered by engine/render.mjs first (in parallel,
+cached until the scene file or shot length changes). Its "params" object is passed to the scene.
+
+usage: assemble.py shots.json [--preview] [--jobs N]
+  --preview  960x540 @ 15 fps, fast look at the whole cut (out/preview.mp4)
 """
-import json, os, subprocess, sys
+import json, os, subprocess, sys, hashlib
+from concurrent.futures import ThreadPoolExecutor
+
+ENGINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine")
 
 GRADES = {
     # cool blue-violet night, crushed blacks, low saturation
@@ -67,13 +76,39 @@ def render_shot(s, i, root, fps, W, H, tmp, length):
     return out
 
 
-def main(path):
+def render_scenes(shots, tr, root, fps, W, H, tmp, jobs):
+    """Render every .js shot to an mp4 and point the shot at it."""
+    todo = []
+    for i, s in enumerate(shots):
+        if not s["src"].endswith((".js", ".mjs")):
+            continue
+        scene = os.path.join(root, s["src"])
+        length = float(s["dur"]) + (tr[i + 1][1] if i + 1 < len(shots) else 0)
+        params = json.dumps(s.get("params", {}), sort_keys=True)
+        key = hashlib.sha1(f"{open(scene).read()}{length}{fps}{W}{H}{params}".encode()).hexdigest()[:10]
+        out = os.path.join(tmp, f"scene{i:03d}_{key}.mp4")
+        s["src"] = os.path.relpath(out, root)
+        s.setdefault("grade", "none")  # already graded in-engine
+        if not os.path.exists(out):
+            todo.append(["node", os.path.join(ENGINE, "render.mjs"), scene, "-o", out, "--dur", f"{length:.3f}",
+                         "--fps", str(fps), "--size", f"{W}x{H}", "--params", params])
+    def go(cmd):
+        print("render", os.path.basename(cmd[2]), "->", os.path.basename(cmd[4]))
+        subprocess.run(cmd, check=True, stderr=subprocess.DEVNULL)
+    with ThreadPoolExecutor(jobs) as ex:
+        list(ex.map(go, todo))
+
+
+def main(path, preview=False, jobs=2):
     cfg = json.load(open(path))
     root = os.path.dirname(os.path.abspath(path))
     fps, (W, H) = cfg.get("fps", 30), cfg.get("size", [1920, 1080])
-    tmp = os.path.join(root, "out", "tmp"); os.makedirs(tmp, exist_ok=True)
+    if preview:
+        fps, W, H = 15, 960, 540
+    tmp = os.path.join(root, "out", "tmp_preview" if preview else "tmp"); os.makedirs(tmp, exist_ok=True)
     shots = cfg["shots"]
     tr = [trans(s, fps) for s in shots]
+    render_scenes(shots, tr, root, fps, W, H, tmp, jobs)
     # clip i = its own duration + the overlap eaten by the transition into shot i+1
     clips = [render_shot(s, i, root, fps, W, H, tmp,
                          float(s["dur"]) + (tr[i + 1][1] if i + 1 < len(shots) else 0))
@@ -89,23 +124,33 @@ def main(path):
     t += float(shots[-1]["dur"])
     vlabel = prev
     n = len(clips)
-    audio_in, amix = [], []
+    # audio: voiceover (-16 LUFS) + music bed (-28 LUFS + music_db, ducked under the VO) + sfx track
+    stems, k = [], n
+    if any(sh.get("sfx") for sh in shots):
+        sfx = os.path.join(root, "out", "sfx.wav")
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound.py"),
+                        "sfx", path, "-o", sfx], check=True)
+    else:
+        sfx = None
     if cfg.get("voiceover"):
-        inputs += ["-i", os.path.join(root, cfg["voiceover"])]; vo = n; audio_in.append(vo)
+        inputs += ["-i", os.path.join(root, cfg["voiceover"])]; vo = k; k += 1
+        fc.append(f"[{vo}:a]loudnorm=I=-16:TP=-2,aresample=44100,asplit=2[vo][sc]"); stems.append("[vo]")
     if cfg.get("music"):
-        inputs += ["-stream_loop", "-1", "-i", os.path.join(root, cfg["music"])]; mu = n + len(audio_in)
-        db = cfg.get("music_db", -20)
+        inputs += ["-stream_loop", "-1", "-i", os.path.join(root, cfg["music"])]; mu = k; k += 1
+        fc.append(f"[{mu}:a]atrim=0:{t:.3f},loudnorm=I=-28,volume={cfg.get('music_db', 0)}dB,"
+                  f"afade=t=out:st={max(0, t - 3):.3f}:d=3,aresample=44100[m]")
         if cfg.get("voiceover"):
-            fc.append(f"[{vo}:a]asplit=2[vo][sc]")
-            fc.append(f"[{mu}:a]volume={db}dB,atrim=0:{t:.3f}[m]")
-            fc.append("[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md]")
-            fc.append("[vo][md]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+            fc.append("[m][sc]sidechaincompress=threshold=0.05:ratio=4:attack=30:release=500[md]"); stems.append("[md]")
         else:
-            fc.append(f"[{mu}:a]volume={db}dB,atrim=0:{t:.3f},loudnorm=I=-14:TP=-1.5[a]")
+            stems.append("[m]")
     elif cfg.get("voiceover"):
-        fc.append(f"[{vo}:a]loudnorm=I=-14:TP=-1.5[a]")
-    maps = ["-map", vlabel] + (["-map", "[a]"] if cfg.get("voiceover") or cfg.get("music") else [])
-    out = os.path.join(root, "out", "final.mp4")
+        fc.append("[sc]anullsink")
+    if sfx:
+        inputs += ["-i", sfx]; fc.append(f"[{k}:a]volume={cfg.get('sfx_db', 0)}dB,aresample=44100[fx]"); stems.append("[fx]"); k += 1
+    if stems:
+        fc.append("".join(stems) + f"amix=inputs={len(stems)}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+    maps = ["-map", vlabel] + (["-map", "[a]"] if stems else [])
+    out = os.path.join(root, "out", "preview.mp4" if preview else "final.mp4")
     if len(clips) == 1:
         fc.insert(0, "[0:v]null[v0]"); maps[1] = "[v0]"
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), *maps,
@@ -115,4 +160,7 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "shots.json")
+    a = sys.argv[1:]
+    jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2
+    files = [x for x in a if x.endswith(".json")]
+    main(files[0] if files else "shots.json", preview="--preview" in a, jobs=jobs)

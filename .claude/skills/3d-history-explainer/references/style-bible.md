@@ -62,17 +62,20 @@ Calm, measured, slightly low; neutral and factual, never hype. Pattern:
 - Specific numbers and details (wall heights, dates, distances) — they carry authority.
 - Chapter ends on a question or a turn. *"There was just one problem."*
 
-## PROMPT: (for AI image/video generators)
-```
-Stylised 3D miniature diorama of {SUBJECT}, {LOCATION}, at night. Low-poly realistic
-models with matte clay-like textures, tilt-shift shallow depth of field, cool blue-violet
-moonlight on white walls, deep navy shadows, subtle haze, one warm practical light.
-{CAMERA: slow orbit / slow push-in / follow from behind}. Cinematic documentary
-reconstruction, muted colours, no text, 16:9.
-```
-Hologram variant: `... translucent glowing blue holographic model on a dark wooden
-planning table, blueprint grid lines, the {HERO ASSET} rendered in bright green, planners'
-hands blurred at frame edge ...`
+## How each shot is made (all in code)
+| ID | Tool |
+|---|---|
+| S1, S2, S3, S4, S10, S11 | 3D scene module → `engine/` (templates in `engine/scenes/`, see `engine.md`) |
+| S5 map callout | `make_graphic.py map --kicker … --name … --poly … --marker …` |
+| S6 red region | `make_graphic.py map … --fill` |
+| S7 hex callout | `make_graphic.py hex --img <photo or a 3D still> --name …` |
+| S8 suspect board | `make_graphic.py suspects --n 3 --highlight 2` |
+| S9 clue chain | `make_graphic.py chain --nodes "NAME:person,PHONE:phone,CAR:car,HOUSE:house" --highlight-last` |
+| S12 archival | user-supplied photo in shots.json with `move` + `grade: archival` |
+| chapter cards | `make_graphic.py title --kicker "CHAPTER 2" --name "THE COURIER"` |
+
+For S7 without a photo, render a still of a generic `figure` close-up with the engine
+(`--still`) and put it in the hexagon.
 
 ## Voice match (ElevenLabs)
 Reference narrator measured: male, median pitch ~124 Hz, ~6.5-semitone range (measured, not
