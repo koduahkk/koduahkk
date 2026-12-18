@@ -66,3 +66,83 @@ export async function model(src, { height, length, width, size, yaw = 0, paint, 
   g.userData.parts = list;
   return g;
 }
+
+const texLoader = new THREE.TextureLoader();
+
+/**
+ * sky(world, path, { yaw, fog }) — a found panorama (equirectangular JPG from find_models.py --type hdris) as the
+ * scene's sky and far landscape. Replaces the gradient dome; the fog takes the panorama's horizon colour so
+ * near terrain melts into the photo. yaw (radians) turns the panorama to put the right mountains behind the action.
+ */
+export async function sky(world, path, { yaw = 0, fog, fogRow = 17 } = {}) {
+  const tex = await texLoader.loadAsync(url(path));
+  tex.mapping = THREE.EquirectangularReflectionMapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const { scene } = world;
+  scene.background = tex;
+  scene.backgroundRotation = new THREE.Euler(0, yaw, 0);
+  scene.children.filter((o) => o.isMesh && o.renderOrder === -1000).forEach((o) => (o.visible = false));
+  // fog colour: a thin band of the panorama (row 17 of 32 = the ground just below the horizon, so far terrain melts into it)
+  const c = document.createElement('canvas'); c.width = 64; c.height = 32;
+  const g = c.getContext('2d'); g.drawImage(tex.image, 0, 0, 64, 32);
+  const d = g.getImageData(0, fogRow, 64, 2).data; let r = 0, gg = 0, b = 0;
+  for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; }
+  const n = d.length / 4, col = new THREE.Color().setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace);
+  if (fog === 0) scene.fog = null;
+  else { scene.fog = new THREE.FogExp2(col, fog ?? (scene.fog?.density || 0.002)); }
+  return tex;
+}
+
+/** surface(dir|file, { repeat }) — a found texture (Poly Haven *_diff_1k.jpg) as a tiling colour map. */
+export async function surface(path, { repeat = 1 } = {}) {
+  let p = path;
+  if (!/\.(jpe?g|png)$/i.test(p)) {
+    const name = p.replace(/\/$/, '').split('/').pop();
+    p = `${p.replace(/\/$/, '')}/${name}_diff_1k.jpg`;
+  }
+  const t = await texLoader.loadAsync(url(p));
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(...(Array.isArray(repeat) ? repeat : [repeat, repeat]));
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
+
+/**
+ * cards(pngs, { count, area:[[x0,x1],[z0,z1]], h:[min,max], seed, avoid(x,z), ground(x,z) }) — many found/baked
+ * cut-outs (trees, bushes) as crossed vertical cards in ONE mesh: thousands of photoreal-looking trees for the
+ * cost of a few hundred triangles. Unlit (the sprite carries its own shading and ink), fogged.
+ */
+export async function cards(pngs, { count = 300, area = [[-100, 100], [-100, 100]], h = [6, 14], seed = 3, avoid = null, ground = () => 0, cross = true } = {}) {
+  const list = Array.isArray(pngs) ? pngs : [pngs];
+  const texs = await Promise.all(list.map((p) => texLoader.loadAsync(url(p))));
+  let s = seed >>> 0; const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const g = new THREE.Group();
+  texs.forEach((tex, ti) => {
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const aspect = tex.image.width / tex.image.height;
+    const pos = [], uv = [], idx = [];
+    const quad = (x, y, z, w, hh, ang) => {
+      const dx = Math.cos(ang) * w / 2, dz = Math.sin(ang) * w / 2, b = pos.length / 3;
+      pos.push(x - dx, y, z - dz, x + dx, y, z + dz, x + dx, y + hh, z + dz, x - dx, y + hh, z - dz);
+      uv.push(0, 0, 1, 0, 1, 1, 0, 1); idx.push(b, b + 1, b + 2, b, b + 2, b + 3);
+    };
+    let placed = 0, tries = 0;
+    while (placed < Math.round(count / texs.length) && tries++ < count * 20) {
+      const x = area[0][0] + rnd() * (area[0][1] - area[0][0]), z = area[1][0] + rnd() * (area[1][1] - area[1][0]);
+      if (avoid && avoid(x, z)) continue;
+      const hh = h[0] + rnd() * (h[1] - h[0]), y = ground(x, z) - 0.03 * hh, a = rnd() * Math.PI;  // sink 3 %: hides root discs
+      quad(x, y, z, hh * aspect, hh, a);
+      if (cross) quad(x, y, z, hh * aspect, hh, a + Math.PI / 2);
+      placed++;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    geo.setIndex(idx);
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide, fog: true }));
+    m.frustumCulled = false;
+    g.add(m);
+  });
+  return g;
+}

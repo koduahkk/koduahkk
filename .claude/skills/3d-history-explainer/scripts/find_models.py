@@ -12,6 +12,10 @@ usage
                  [--n 24] [--max-faces 150000] [--sheet sheet.jpg] [--allow-sa]
   find_models.py get polyhaven:Barrel_01 [--out assets/models] [--name barrel] [--res 1k]
   find_models.py get sketchfab:<uid>     [--out assets/models] [--name limo]
+  find_models.py cutout polyhaven:<id> [--out assets/2d] [--name fir] [--split] [--ink 4] [--tint '#hex']
+                 2D route, no download: Poly Haven's own transparent render of the model (~1200 px) becomes a
+                 comic cut-out; --split saves each separate object in it (most plant/tree/rock assets hold
+                 several variants) as <name>_00.png, <name>_01.png ... largest first.
   find_models.py info sketchfab:<uid>     licence, author, faces, animations, page URL
   find_models.py credits assets/models    credit lines for the video description
   find_models.py restore assets/models    re-download everything listed in credits.json (models are not committed)
@@ -71,7 +75,7 @@ def ph_search(q, kind="models"):
     return out
 
 
-def ph_get(aid, out, name, res="1k", kind="models"):
+def ph_get(aid, out, name, res="1k", kind="models", opt_w=4096):
     files = getj(f"https://api.polyhaven.com/files/{aid}")
     d = os.path.join(out, name)
     os.makedirs(d, exist_ok=True)
@@ -86,12 +90,13 @@ def ph_get(aid, out, name, res="1k", kind="models"):
             open(p, "wb").write(fetch(f["url"]))
         entry = os.path.join(d, os.path.basename(main["url"]))
     elif kind == "hdris":
-        f = files["hdri"].get(res, files["hdri"]["1k"])
-        f = f.get("hdr") or next(iter(f.values()))
-        entry = os.path.join(d, os.path.basename(f["url"]))
-        open(entry, "wb").write(fetch(f["url"]))
-        # also a plain JPG preview (tonemapped) for 2D backdrops
-        open(os.path.join(d, "preview.jpg"), "wb").write(fetch(f"https://cdn.polyhaven.com/asset_img/primary/{aid}.png?format=jpeg&width=2048"))
+        # the tonemapped equirectangular JPG (a real panorama) is what the comic look wants: sky.jpg, 4096x2048
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        im = Image.open(io.BytesIO(fetch(files["tonemapped"]["url"], timeout=600))).convert("RGB")
+        im.thumbnail((int(opt_w), int(opt_w) // 2), Image.LANCZOS)
+        entry = os.path.join(d, "sky.jpg")
+        im.save(entry, quality=92)
     else:  # textures: diffuse / normal / roughness JPGs
         for m in ("Diffuse", "nor_gl", "Rough", "AO", "arm", "diff"):
             if m in files:
@@ -102,6 +107,43 @@ def ph_get(aid, out, name, res="1k", kind="models"):
     log(out, name, f"polyhaven:{aid}", "CC0-1.0", f"{a['name']} by {', '.join(a.get('authors', {}))}, Poly Haven (CC0)",
         f"https://polyhaven.com/a/{aid}")
     return entry
+
+
+def cutout(aid, out, name=None, split=False, ink=4, tint=None):
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    from find_assets import comic
+    name = name or aid.lower()
+    im = Image.open(io.BytesIO(fetch(f"https://cdn.polyhaven.com/asset_img/primary/{aid}.png?width=2048"))).convert("RGBA")
+    a = np.asarray(im.getchannel("A")) > 40
+    pieces = []
+    if split:
+        lab, n = ndimage.label(ndimage.binary_dilation(a, iterations=6))  # bridge needles/leaf gaps
+        for k in range(1, n + 1):
+            ys, xs = np.where(lab == k)
+            if len(ys) > 0.01 * a.sum():
+                pieces.append((len(ys), (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1), lab == k))
+        pieces.sort(key=lambda p: -p[0])
+    else:
+        pieces = [(0, im.getchannel("A").getbbox(), None)]
+    os.makedirs(out, exist_ok=True)
+    a_full = im.getchannel("A")
+    paths = []
+    for i, (_, box, mask) in enumerate(pieces):
+        piece = im.copy()
+        if mask is not None:  # keep only this object
+            piece.putalpha(Image.fromarray((np.asarray(a_full) * mask).astype("uint8")))
+        piece = piece.crop(box)
+        piece = comic(piece, ink=ink, tint=tint)
+        p = os.path.join(out, f"{name}_{i:02d}.png" if split else f"{name}.png")
+        piece.save(p)
+        paths.append(p)
+        print("wrote", p, piece.size)
+    a_ = ph_assets("models").get(aid, {"name": aid, "authors": {}})
+    log(out, name, f"polyhaven:{aid}", "CC0-1.0", f"{a_['name']} by {', '.join(a_.get('authors', {}))}, Poly Haven (CC0)",
+        f"https://polyhaven.com/a/{aid}")
+    return paths
 
 
 # ---------------- Sketchfab ----------------
@@ -233,6 +275,9 @@ def main(a):
                              | {"license": i["license"]["label"], "author": i["user"]["displayName"]}, indent=1))
         else:
             print(json.dumps(ph_assets(opt("--type", "models"))[ident], indent=1)[:2000])
+    elif a[0] == "cutout":
+        cutout(a[1].split(":", 1)[1], opt("--out", "assets/2d"), opt("--name"), "--split" in a,
+               int(opt("--ink", 4)), opt("--tint"))
     elif a[0] == "restore":
         out = a[1] if len(a) > 1 else "assets/models"
         for name, c in json.load(open(os.path.join(out, "credits.json"))).items():

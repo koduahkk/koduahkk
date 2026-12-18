@@ -55,8 +55,18 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
       period colours (paint modern colours out, hide modern plates/logos), facing the engine's +x.
    2. a found 2D drawing: `find_assets.py` (below), recoloured with `--tint`.
    3. only if nothing found is close enough: an engine builder (`period.*`, `props.*`, `humans.human`).
-   Say in the shot notes what was found and what was changed. HDRIs (`--type hdris`) give real skies;
-   Poly Haven textures (`--type textures`) give real ground, road and wall surfaces.
+   Say in the shot notes what was found and what was changed. What works best (see `videos/hitler-found-30s`):
+   - **Real sky and far landscape**: `find_models.py search "alps" --type hdris`, `get … --type hdris` saves a
+     4096 px panorama; `await found.sky(world, path, {yaw, fog})` puts it behind the scene (turn `yaw` until
+     the right mountains are behind the action). Keep the engine terrain low (`peak` ≈ 40–60) so the photo's
+     mountains show.
+   - **Real ground**: `found.surface(dir, {repeat})` on the terrain/road/path material, and mark photo-textured
+     ground `userData.keepMaterial = true` (no ink line where it meets the photo sky). If no texture matches,
+     cut a ground patch from the panorama itself and mirror-tile it (the film's `alps_meadow`).
+   - **Real trees, shrubs, rocks without heavy downloads**: `find_models.py cutout polyhaven:<id> --split`
+     turns Poly Haven's own transparent render into comic cut-outs (one per variant); scatter them in 3D with
+     `found.cards(pngs, {count, area, h, ground, avoid})` (crossed cards, thousands for a few hundred
+     triangles; brighten ×1.3–1.5) or in `collage.py`.
 5. **Pick the cheapest way to draw each shot** (this decides render time):
    - Side-on / flat-staged shots (vehicles passing, someone walking, a skyline, objects on a table, crowds,
      establishing wides with layered depth): a **collage** shot. For every object the line mentions run

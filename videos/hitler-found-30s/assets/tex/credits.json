@@ -1,0 +1,32 @@
+{
+ "aerial_grass_rock": {
+  "source": "polyhaven:aerial_grass_rock",
+  "licence": "CC0-1.0",
+  "credit": "Aerial Grass Rock by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/aerial_grass_rock"
+ },
+ "asphalt_02": {
+  "source": "polyhaven:asphalt_02",
+  "licence": "CC0-1.0",
+  "credit": "Asphalt 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/asphalt_02"
+ },
+ "forest_ground_04": {
+  "source": "polyhaven:forest_ground_04",
+  "licence": "CC0-1.0",
+  "credit": "Forest Ground 04 by Rob Tuytel, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/forest_ground_04"
+ },
+ "bicolour_gravel": {
+  "source": "polyhaven:bicolour_gravel",
+  "licence": "CC0-1.0",
+  "credit": "Bicolour Gravel by Dimitrios Savva, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/bicolour_gravel"
+ },
+ "alps_meadow": {
+  "source": "polyhaven:alps_field",
+  "licence": "CC0-1.0",
+  "credit": "Alps Field by Andreas Mischok, Poly Haven (CC0) - ground patch cut from the panorama",
+  "url": "https://polyhaven.com/a/alps_field"
+ }
+}

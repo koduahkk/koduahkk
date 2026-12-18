@@ -1,0 +1,20 @@
+{
+ "forest": {
+  "source": "polyhaven:ahornsteig",
+  "licence": "CC0-1.0",
+  "credit": "Ahornsteig by Greg Zaal, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/ahornsteig"
+ },
+ "pizzo_pernice": {
+  "source": "polyhaven:pizzo_pernice",
+  "licence": "CC0-1.0",
+  "credit": "Pizzo Pernice by Andreas Mischok, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/pizzo_pernice"
+ },
+ "alps_field": {
+  "source": "polyhaven:alps_field",
+  "licence": "CC0-1.0",
+  "credit": "Alps Field by Andreas Mischok, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/alps_field"
+ }
+}

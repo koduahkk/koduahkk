@@ -179,3 +179,9 @@ fills), `anim` plays the model's own clip through `userData.update(t)`. `names: 
 (as `MODEL_PARTS` on stderr) so you know what to paint or hide. Orientation differs between sources: render a
 still and set `yaw` so vehicles face +x like the engine's own. Photoscans (Poly Haven) keep their textures and
 cel-shade into a gritty printed look; prefer models under ~150k faces.
+
+`found.sky(world, jpg, { yaw, fog, fogRow })` — panorama as background (dome hidden), fog coloured from the
+panorama's row `fogRow`/32 (17 = ground just below the horizon). `found.surface(dirOrJpg, { repeat })` — tiling
+colour map from a Poly Haven texture folder. `found.cards(pngs, { count, area, h, seed, avoid, ground, cross })`
+— cut-outs as crossed vertical cards in one mesh (MeshBasicMaterial, alphaTest; excluded from the ink pass, so
+the sprite's own ink is what shows); sunk 3 % into the ground to hide root discs.
