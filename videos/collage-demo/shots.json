@@ -1,0 +1,7 @@
+{
+ "fps": 30,
+ "shots": [
+  {"src": "convoy.collage.json", "dur": 4.6},
+  {"src": "pram.collage.json", "dur": 2.8, "xfade": 0.4}
+ ]
+}

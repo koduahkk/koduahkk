@@ -1,0 +1,269 @@
+{
+ "dur": 4.6,
+ "fps": 30,
+ "camera": [
+  [
+   0,
+   0,
+   0,
+   1.0
+  ],
+  [
+   4.6,
+   900,
+   -10,
+   1.06
+  ]
+ ],
+ "layers": [
+  {
+   "type": "sky",
+   "colors": [
+    "#7f98b8",
+    "#e3e6e8"
+   ]
+  },
+  {
+   "type": "ridge",
+   "depth": 0.06,
+   "y": 640,
+   "amp": 420,
+   "color": "#8792a3",
+   "snow": "#eef2f5",
+   "seed": 3,
+   "rough": 0.62,
+   "snow_frac": 0.32
+  },
+  {
+   "type": "birds",
+   "depth": 0.2,
+   "keys": [
+    [
+     0,
+     560,
+     250
+    ],
+    [
+     4.6,
+     900,
+     215
+    ]
+   ],
+   "count": 4,
+   "size": 13,
+   "flap": 10
+  },
+  {
+   "type": "ridge",
+   "depth": 0.18,
+   "y": 650,
+   "amp": 200,
+   "color": "#5d6e55",
+   "seed": 8,
+   "rough": 0.55,
+   "peaks": false
+  },
+  {
+   "type": "scatter",
+   "src": "assets/2d/pine.png",
+   "depth": 0.3,
+   "count": 140,
+   "x": [
+    -800,
+    3400
+   ],
+   "y": [
+    600,
+    650
+   ],
+   "h": [
+    50,
+    90
+   ],
+   "seed": 1
+  },
+  {
+   "type": "ground",
+   "depth": 0.5,
+   "y": 650,
+   "color": "#5d6b45"
+  },
+  {
+   "type": "scatter",
+   "src": "assets/2d/pine.png",
+   "depth": 0.6,
+   "count": 70,
+   "x": [
+    -800,
+    3800
+   ],
+   "y": [
+    690,
+    730
+   ],
+   "h": [
+    130,
+    240
+   ],
+   "seed": 2
+  },
+  {
+   "type": "ground",
+   "depth": 1,
+   "y": 760,
+   "color": "#55613f"
+  },
+  {
+   "type": "band",
+   "depth": 1,
+   "y": 800,
+   "h": 110,
+   "color": "#6d7176",
+   "dash": "#d9d6c8",
+   "span": [
+    -1500,
+    6000
+   ]
+  },
+  {
+   "type": "sprite",
+   "src": "assets/2d/open.png",
+   "depth": 1,
+   "h": 165,
+   "keys": [
+    [
+     0,
+     300,
+     880
+    ],
+    [
+     4.6,
+     3600,
+     880
+    ]
+   ],
+   "bob": 2.5,
+   "bob_hz": 11,
+   "shadow": true
+  },
+  {
+   "type": "sprite",
+   "src": "assets/2d/limo.png",
+   "depth": 1,
+   "h": 175,
+   "keys": [
+    [
+     0,
+     -400,
+     880
+    ],
+    [
+     4.6,
+     2900,
+     880
+    ]
+   ],
+   "bob": 2.5,
+   "bob_hz": 12,
+   "shadow": true
+  },
+  {
+   "type": "sprite",
+   "src": "assets/2d/open.png",
+   "depth": 1,
+   "h": 165,
+   "keys": [
+    [
+     0,
+     -1050,
+     880
+    ],
+    [
+     4.6,
+     2250,
+     880
+    ]
+   ],
+   "bob": 2.5,
+   "bob_hz": 13,
+   "shadow": true
+  },
+  {
+   "type": "sprite",
+   "src": "assets/2d/truck.png",
+   "depth": 1,
+   "h": 205,
+   "keys": [
+    [
+     0,
+     -1750,
+     880
+    ],
+    [
+     4.6,
+     1550,
+     880
+    ]
+   ],
+   "bob": 2.5,
+   "bob_hz": 14,
+   "shadow": true
+  },
+  {
+   "type": "sprite",
+   "src": "assets/2d/jeep.png",
+   "depth": 1,
+   "h": 160,
+   "keys": [
+    [
+     0,
+     -2400,
+     880
+    ],
+    [
+     4.6,
+     900,
+     880
+    ]
+   ],
+   "bob": 2.5,
+   "bob_hz": 15,
+   "shadow": true
+  },
+  {
+   "type": "scatter",
+   "srcs": [
+    "assets/2d/bush.png",
+    "assets/2d/bush2.png"
+   ],
+   "depth": 1.7,
+   "count": 9,
+   "x": [
+    -400,
+    3600
+   ],
+   "y": [
+    1110,
+    1150
+   ],
+   "h": [
+    230,
+    360
+   ],
+   "seed": 5
+  },
+  {
+   "type": "text",
+   "text": "BAVARIAN ALPS, 1944",
+   "x": 80,
+   "y": 70,
+   "size": 50,
+   "t0": 0.4,
+   "fadein": 0.4
+  }
+ ],
+ "look": {
+  "paper": 0.12,
+  "vignette": 0.35
+ }
+}

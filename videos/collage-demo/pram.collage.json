@@ -1,0 +1,211 @@
+{
+ "dur": 2.8,
+ "fps": 30,
+ "camera": [
+  [
+   0,
+   0,
+   0,
+   1.0
+  ],
+  [
+   2.8,
+   260,
+   0,
+   1.03
+  ]
+ ],
+ "layers": [
+  {
+   "type": "sky",
+   "colors": [
+    "#86a0bf",
+    "#e6e8e8"
+   ]
+  },
+  {
+   "type": "ridge",
+   "depth": 0.05,
+   "y": 560,
+   "amp": 420,
+   "color": "#8a95a6",
+   "snow": "#eef2f5",
+   "snow_frac": 0.35,
+   "seed": 11
+  },
+  {
+   "type": "ridge",
+   "depth": 0.15,
+   "y": 560,
+   "amp": 120,
+   "color": "#5f7158",
+   "seed": 4,
+   "peaks": false
+  },
+  {
+   "type": "scatter",
+   "src": "assets/2d/pine.png",
+   "depth": 0.2,
+   "count": 120,
+   "x": [
+    -600,
+    2800
+   ],
+   "y": [
+    520,
+    560
+   ],
+   "h": [
+    40,
+    70
+   ],
+   "seed": 8
+  },
+  {
+   "type": "ground",
+   "depth": 0.35,
+   "y": 560,
+   "color": "#62744a"
+  },
+  {
+   "type": "scatter",
+   "src": "assets/2d/chalet.png",
+   "depth": 0.35,
+   "count": 7,
+   "x": [
+    -200,
+    2600
+   ],
+   "y": [
+    585,
+    600
+   ],
+   "h": [
+    55,
+    75
+   ],
+   "seed": 3,
+   "flip_random": false
+  },
+  {
+   "type": "scatter",
+   "src": "assets/2d/pine.png",
+   "depth": 0.55,
+   "count": 40,
+   "x": [
+    -600,
+    3000
+   ],
+   "y": [
+    600,
+    640
+   ],
+   "h": [
+    150,
+    280
+   ],
+   "seed": 9
+  },
+  {
+   "type": "ground",
+   "depth": 1,
+   "y": 700,
+   "color": "#5b6b40"
+  },
+  {
+   "type": "band",
+   "depth": 1,
+   "y": 860,
+   "h": 70,
+   "color": "#a3967a",
+   "span": [
+    -1500,
+    5000
+   ]
+  },
+  {
+   "type": "sprite",
+   "frames": [
+    "assets/2d/woman_00.png",
+    "assets/2d/woman_01.png",
+    "assets/2d/woman_02.png",
+    "assets/2d/woman_03.png",
+    "assets/2d/woman_04.png",
+    "assets/2d/woman_05.png",
+    "assets/2d/woman_06.png",
+    "assets/2d/woman_07.png"
+   ],
+   "frame_fps": 3.84,
+   "flip": true,
+   "depth": 1,
+   "h": 360,
+   "keys": [
+    [
+     0,
+     560,
+     905
+    ],
+    [
+     2.8,
+     960,
+     905
+    ]
+   ],
+   "shadow": true
+  },
+  {
+   "type": "sprite",
+   "src": "assets/2d/pram.png",
+   "depth": 1,
+   "h": 205,
+   "keys": [
+    [
+     0,
+     780,
+     905
+    ],
+    [
+     2.8,
+     1180,
+     905
+    ]
+   ],
+   "bob": 2,
+   "bob_hz": 16,
+   "shadow": true
+  },
+  {
+   "type": "scatter",
+   "srcs": [
+    "assets/2d/bush.png",
+    "assets/2d/bush2.png"
+   ],
+   "depth": 1.6,
+   "count": 5,
+   "x": [
+    -600,
+    3000
+   ],
+   "y": [
+    1210,
+    1250
+   ],
+   "h": [
+    240,
+    330
+   ],
+   "seed": 12
+  },
+  {
+   "type": "text",
+   "text": "OBSTACLE 1",
+   "x": 60,
+   "y": 40,
+   "size": 46
+  }
+ ],
+ "look": {
+  "paper": 0.12,
+  "vignette": 0.35
+ }
+}

@@ -274,7 +274,7 @@ async function getWalk() {
  *   rifle   'carbine' | 'bolt' (scoped, wooden stock) for non-operators; hat 'flatcap'|'cloche'|'fedora'|'beret'
  *   outfit 'coat' adds a knee-length overcoat (coatColor)
  * Returns a THREE.Group facing +z, feet at y=0, ~1.75 m tall (man).
- * group.userData: { update(t), bones, setPose(name), rifle }
+ * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
   rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c } = {}) {
@@ -359,7 +359,8 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   };
   if (pose === 'sit') model.position.y = -0.46 * def.height / 1.77;
   update(0);
-  root.userData = { update, bones, rifle, setPose: (p) => { current = POSES[p] || current; } };
+  root.userData = { update, bones, rifle, setPose: (p) => { current = POSES[p] || current; },
+    cycle: action ? action.getClip().duration / speed : 0 };  // one full walk cycle, seconds
   return root;
 }
 

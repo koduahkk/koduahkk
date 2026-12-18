@@ -159,3 +159,12 @@ Keep one look for the whole video: don't mix comic and 3D shots, except that 2D 
 
 Worked example: `videos/bin-laden-comic-30s/` remakes the first 30 s of the reference in the comic look
 (8 shots, narration timed to the original's speech slots, ambience built from `sound.py rotor` + brown-noise wind).
+
+## Baking sprites for 2D shots
+
+`engine/scenes/sprite.js` frames one object (`params.make` = `period.vintageCar`, `period.pram`, `humans.human`,
+`props.helicopter`…) on a flat background with a fill light from the camera side. `scripts/bake_sprite.py`
+renders it on magenta and on green and recovers an exact alpha matte from the difference, so the PNG has no
+key fringes. `--frames N` bakes an animation (humans' `userData.cycle` gives the walk-cycle length) with one
+shared crop box, for `collage.py` sprites with `"frames"` and `"frame_fps"` = N / cycle.
+Orientation: period vehicles face right at yaw 0; humans face left at yaw 90 (flip in the collage).

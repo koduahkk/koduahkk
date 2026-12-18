@@ -1,0 +1,38 @@
+{
+ "pine": {
+  "source": "fluent-emoji-flat:evergreen-tree",
+  "licence": "MIT",
+  "credit": "Fluent Emoji by Microsoft",
+  "url": ""
+ },
+ "bush": {
+  "source": "temaki:shrub-low",
+  "licence": "CC0-1.0",
+  "credit": "Temaki by Bryan Housel (CC0)",
+  "url": ""
+ },
+ "bush2": {
+  "source": "temaki:shrub",
+  "licence": "CC0-1.0",
+  "credit": "Temaki by Bryan Housel (CC0)",
+  "url": ""
+ },
+ "woman": {
+  "source": "engine:humans.human",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "pram": {
+  "source": "engine:period.pram",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "chalet": {
+  "source": "noto:house",
+  "licence": "Apache-2.0",
+  "credit": "Noto Emoji by Google",
+  "url": ""
+ }
+}

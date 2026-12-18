@@ -9,6 +9,7 @@ A shot whose src is a scene module (.js) is rendered by engine/render.mjs first 
 cached until the scene file or shot length changes). Its "params" object is passed to the scene.
 A top-level "look": "flat" (or per shot) renders the 3D scenes in the comic look.
 
+A shot whose src ends in .collage.json is a 2D cut-out shot, rendered by scripts/collage.py (cached the same way).
 A shot's "hud" object draws an overlay with scripts/hud.py (obstacle tag, progress HUD, note, portrait, scope,
 readout). Grades include "newsreel" and "colorised" for period flashbacks rendered in the engine.
 
@@ -107,8 +108,24 @@ def render_shot(s, i, root, fps, W, H, tmp, length):
 
 def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
     """Render every .js shot to an mp4 and point the shot at it."""
-    todo = []
+    todo, flat2d = [], []
     for i, s in enumerate(shots):
+        if s["src"].endswith(".collage.json"):  # 2D cut-out shot: scripts/collage.py (fast, uses every core)
+            spec = os.path.join(root, s["src"])
+            length = float(s["dur"]) + (tr[i + 1][1] if i + 1 < len(shots) else 0)
+            sp = json.load(open(spec))
+            files = sorted({os.path.join(os.path.dirname(spec), f) for L in sp["layers"]
+                            for f in ([L["src"]] if "src" in L else []) + L.get("srcs", []) + L.get("frames", [])})
+            stamp = "".join(f"{f}{os.path.getmtime(f)}" for f in files if os.path.exists(f))
+            code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "collage.py")).read()
+            key = hashlib.sha1(f"{open(spec).read()}{stamp}{code}{length}{fps}{W}{H}".encode()).hexdigest()[:10]
+            out = os.path.join(tmp, f"collage{i:03d}_{key}.mp4")
+            s["src"] = os.path.relpath(out, root)
+            s.setdefault("grade", "none")
+            if not os.path.exists(out):
+                flat2d.append([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "collage.py"),
+                               spec, "-o", out, "--dur", f"{length:.3f}", "--fps", str(fps), "--size", f"{W}x{H}"])
+            continue
         if not s["src"].endswith((".js", ".mjs")):
             continue
         scene = os.path.join(root, s["src"])
@@ -129,6 +146,9 @@ def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
         subprocess.run(cmd, check=True, stderr=subprocess.DEVNULL)
     with ThreadPoolExecutor(jobs) as ex:
         list(ex.map(go, todo))
+    for cmd in flat2d:
+        print("collage", os.path.basename(cmd[2]), "->", os.path.basename(cmd[4]))
+        subprocess.run(cmd, check=True)
 
 
 def main(path, preview=False, jobs=2):

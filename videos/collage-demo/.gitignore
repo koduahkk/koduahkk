@@ -1,0 +1,5 @@
+out/
+assets/*.wav
+assets/*.mp4
+assets/vo/
+*.mp4
