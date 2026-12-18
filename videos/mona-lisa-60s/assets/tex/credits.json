@@ -1,0 +1,20 @@
+{
+ "herringbone_parquet": {
+  "source": "polyhaven:herringbone_parquet",
+  "licence": "CC0-1.0",
+  "credit": "Herringbone Parquet by Jenelle van Heerden, Sergej Majboroda, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/herringbone_parquet"
+ },
+ "beige_wall_001": {
+  "source": "polyhaven:beige_wall_001",
+  "licence": "CC0-1.0",
+  "credit": "Beige Wall 001 by Dimitrios Savva, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/beige_wall_001"
+ },
+ "rough_pine_door": {
+  "source": "polyhaven:rough_pine_door",
+  "licence": "CC0-1.0",
+  "credit": "Rough Pine Door by Dimitrios Savva, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/rough_pine_door"
+ }
+}

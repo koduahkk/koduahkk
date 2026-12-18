@@ -1,0 +1,95 @@
+{
+ "title": "The Day the Mona Lisa Vanished: 1-minute test",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "voiceover": "assets/voiceover.wav",
+ "music": "assets/music.wav",
+ "music_db": 3,
+ "sfx_db": 0,
+ "shots": [
+  {
+   "src": "assets/2d/street_opener.png",
+   "dur": 3.4,
+   "move": "push",
+   "grade": "dusk",
+   "hud": {
+    "label": "PARIS, 21 AUGUST 1911",
+    "label_size": 56
+   },
+   "sfx": [
+    [
+     "assets/fx.wav",
+     0
+    ]
+   ]
+  },
+  {
+   "src": "assets/map1.mp4",
+   "dur": 3.3,
+   "grade": "none"
+  },
+  {
+   "src": "scenes/s2_gallery.js",
+   "dur": 6.6,
+   "hud": {
+    "label": "THE LOUVRE",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s3_lift.js",
+   "dur": 5.6
+  },
+  {
+   "src": "scenes/s4_stairs.js",
+   "dur": 6.2
+  },
+  {
+   "src": "scenes/s5_door.js",
+   "dur": 5.2
+  },
+  {
+   "src": "scenes/s6_street.js",
+   "dur": 5.6
+  },
+  {
+   "src": "assets/2d/empty_wall.png",
+   "dur": 3.8,
+   "move": "push",
+   "grade": "archival",
+   "hud": {
+    "label": "TUESDAY, 22 AUGUST",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "assets/2d/domenica_1911.png",
+   "dur": 5.6,
+   "move": "rise",
+   "grade": "archival"
+  },
+  {
+   "src": "assets/2d/empty_wall.png",
+   "dur": 3.6,
+   "move": "pull",
+   "grade": "archival",
+   "hud": {
+    "readout": {
+     "value": "28",
+     "unit": "MONTHS"
+    }
+   }
+  },
+  {
+   "src": "assets/2d/monalisa_end.png",
+   "dur": 7.0,
+   "move": "push",
+   "grade": "archival",
+   "xfade": 0.6
+  }
+ ]
+}

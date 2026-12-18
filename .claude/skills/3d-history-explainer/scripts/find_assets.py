@@ -18,6 +18,9 @@ usage:
   find_assets.py search "pram" --source openclipart,pdvectors,commons,openverse,kenney,quaternius --sheet s.png
   find_assets.py get openclipart:322132 --name car [--tint ..] [--ink 6] [--paper none|'#hex']
                        (any online ref from earlier searches; line art gets a paper backing automatically)
+  find_assets.py get "commons:Mona Lisa stolen-1911.jpg" --name empty_wall   (exact Commons file, no search)
+  find_assets.py search "Category:Theft of Mona Lisa" --source commons     (browse a category: works when
+                       Commons search answers "too busy")
   find_assets.py import ~/Downloads/kenney_car-kit.zip --source kenney:car-kit [--out assets/packs]
   find_assets.py get noto:automobile [--out assets/2d] [--name limo] [--size 1024] [--tint '#434a57']
                        [--ink 6] [--flip] [--poster 6]     -> <out>/<name>.png (+ .svg), credit logged
@@ -383,6 +386,10 @@ def main(a):
         if ref.split(":")[0] not in SETS:
             last = json.load(open(os.path.join(CACHE, "last_online.json")))
             hit = next((h for h in last if h[1] == ref), None)
+            if not hit and ref.startswith("commons:"):  # exact file name: fetch it directly
+                import online_sources as on
+                h = on.commons_file(ref.split(":", 1)[1], "--allow-sa" in a)
+                hit = [0, h["ref"], h["licence"], h["preview"], h["credit"], h]
             if not hit:
                 sys.exit(f"{ref}: search for it first (search ... --online or --source)")
             if hit[5]["kind"] == "pack":

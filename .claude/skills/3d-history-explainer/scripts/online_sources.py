@@ -108,10 +108,29 @@ def _pdv_full(h):
 
 # ---------------- Wikimedia Commons ----------------
 def commons(q, n=12, sa=False):
+    if q.startswith("Category:"):  # browse a category: no search backend involved, works when search is busy
+        return _commons_pages({"generator": "categorymembers", "gcmtitle": q, "gcmlimit": max(n * 2, 20), "gcmtype": "file"}, n, sa)
+    return _commons_search(q, n, sa)
+
+
+def commons_file(title, sa=False):
+    """one file by its exact name (no search backend): 'Mona Lisa stolen-1911.jpg'"""
+    t = title if title.startswith("File:") else "File:" + title
+    got = _commons_pages({"titles": t}, 1, sa)
+    if not got:
+        raise RuntimeError(f"{t}: not found, or its licence is not allowed")
+    return got[0]
+
+
+def _commons_search(q, n=12, sa=False):
+    return _commons_pages({"generator": "search", "gsrnamespace": 6, "gsrsearch": f"{q} filetype:bitmap|drawing",
+                           "gsrlimit": n * 2}, n, sa)
+
+
+def _commons_pages(gen, n=12, sa=False):
     u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(
-        {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-         "gsrsearch": f"{q} filetype:bitmap|drawing", "gsrlimit": n * 2, "prop": "imageinfo",
-         "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 400})
+        {"action": "query", "format": "json", **gen, "prop": "imageinfo",
+         "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1280 if "titles" in gen else 330})  # standard thumb sizes (Wikimedia asks for these)
     for attempt in range(2):
         d = json.loads(_get(u))
         if "error" not in d:
@@ -133,7 +152,9 @@ def commons(q, n=12, sa=False):
         artist = re.sub("<[^>]+>", "", md.get("Artist", {}).get("value", "unknown")).strip()
         # thumbnails live on thumb.wikimedia.org; originals on upload.wikimedia.org. Previews try the thumb,
         # downloads use the original (resized here) so only upload.wikimedia.org is strictly required.
-        out.append(hit(f"commons:{p['title'][5:]}", lic, ii.get("thumburl") or ii["url"], ii["url"],
+        # download a standard 1280 px thumbnail, not the original (Wikimedia rate-limits original fetches)
+        big = re.sub(r"/\d+px-", "/1280px-", ii["thumburl"]) if ii.get("thumburl") and ii.get("width", 0) > 1280 else ii["url"]
+        out.append(hit(f"commons:{p['title'][5:]}", lic, ii.get("thumburl") or ii["url"], big,
                        f"{p['title'][5:]} by {artist[:60]}, Wikimedia Commons ({lic})", ii["descriptionurl"]))
         if len(out) >= n:
             break

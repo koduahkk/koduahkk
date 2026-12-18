@@ -1,0 +1,44 @@
+{
+ "empty_wall": {
+  "source": "commons:Mona Lisa stolen-1911.jpg",
+  "licence": "Public domain",
+  "credit": "Mona Lisa stolen-1911.jpg by Unknown authorUnknown author, Wikimedia Commons (Public domain)",
+  "url": "https://commons.wikimedia.org/wiki/File:Mona_Lisa_stolen-1911.jpg"
+ },
+ "monalisa": {
+  "source": "commons:Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+  "licence": "Public domain",
+  "credit": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg by Leonardo da Vinci, Wikimedia Commons (Public domain)",
+  "url": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+ },
+ "domenica_1911": {
+  "source": "commons:Stealing Mona Lisa.jpg",
+  "licence": "Public domain",
+  "credit": "Stealing Mona Lisa.jpg by La Domenica del Corriere, Wikimedia Commons (Public domain)",
+  "url": "https://commons.wikimedia.org/wiki/File:Stealing_Mona_Lisa.jpg"
+ },
+ "p_titian_monk": {
+  "source": "commons:Titian - A monk with a book - Google Art Project.jpg",
+  "licence": "Public domain",
+  "credit": "Titian - A monk with a book - Google Art Project.jpg by Titian, Wikimedia Commons (Public domain)",
+  "url": "https://commons.wikimedia.org/wiki/File:Titian_-_A_monk_with_a_book_-_Google_Art_Project.jpg"
+ },
+ "p_titian_bacchus": {
+  "source": "commons:Titian - Bacchus and Ariadne - Google Art Project.jpg",
+  "licence": "Public domain",
+  "credit": "Titian - Bacchus and Ariadne - Google Art Project.jpg by Titian, Wikimedia Commons (Public domain)",
+  "url": "https://commons.wikimedia.org/wiki/File:Titian_-_Bacchus_and_Ariadne_-_Google_Art_Project.jpg"
+ },
+ "p_veronese_magi": {
+  "source": "commons:Paolo Veronese - Adoration of the Magi - National Gallery.jpg",
+  "licence": "Public domain",
+  "credit": "Paolo Veronese - Adoration of the Magi - National Gallery.jpg by Paolo Veronese, Wikimedia Commons (Public domain)",
+  "url": "https://commons.wikimedia.org/wiki/File:Paolo_Veronese_-_Adoration_of_the_Magi_-_National_Gallery.jpg"
+ },
+ "p_titian_magi": {
+  "source": "commons:Titian - Adoration of the Magi, 1559.jpg",
+  "licence": "Public domain",
+  "credit": "Titian - Adoration of the Magi, 1559.jpg by Titian, Wikimedia Commons (Public domain)",
+  "url": "https://commons.wikimedia.org/wiki/File:Titian_-_Adoration_of_the_Magi,_1559.jpg"
+ }
+}
