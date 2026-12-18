@@ -54,6 +54,8 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
       Adapt it with `found.model(path, {length|height, yaw, paint, hide, tint, flatColours})`: real-world size,
       period colours (paint modern colours out, hide modern plates/logos), facing the engine's +x.
    2. a found 2D drawing: `find_assets.py` (below), recoloured with `--tint`.
+   For anything the two tools don't cover, look through `references/asset-sources.md` (curated free 2D/3D/
+   archival sources with licences); a site needs its host allowed before it can be fetched.
    3. only if nothing found is close enough: an engine builder (`period.*`, `props.*`, `humans.human`).
    Say in the shot notes what was found and what was changed. What works best (see `videos/hitler-found-30s`):
    - **Real sky and far landscape**: `find_models.py search "alps" --type hdris`, `get … --type hdris` saves a
