@@ -7,6 +7,7 @@ Paths in shots.json are relative to the json's folder. Output: <folder>/out/fina
 
 A shot whose src is a scene module (.js) is rendered by engine/render.mjs first (in parallel,
 cached until the scene file or shot length changes). Its "params" object is passed to the scene.
+A top-level "look": "flat" (or per shot) renders the 3D scenes in the comic look.
 
 usage: assemble.py shots.json [--preview] [--jobs N]
   --preview  960x540 @ 15 fps, fast look at the whole cut (out/preview.mp4)
@@ -81,7 +82,7 @@ def render_shot(s, i, root, fps, W, H, tmp, length):
     return out
 
 
-def render_scenes(shots, tr, root, fps, W, H, tmp, jobs):
+def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
     """Render every .js shot to an mp4 and point the shot at it."""
     todo = []
     for i, s in enumerate(shots):
@@ -90,13 +91,15 @@ def render_scenes(shots, tr, root, fps, W, H, tmp, jobs):
         scene = os.path.join(root, s["src"])
         length = float(s["dur"]) + (tr[i + 1][1] if i + 1 < len(shots) else 0)
         params = json.dumps(s.get("params", {}), sort_keys=True)
-        key = hashlib.sha1(f"{open(scene).read()}{length}{fps}{W}{H}{params}".encode()).hexdigest()[:10]
+        shot_look = s.get("look", look)  # "" = 3D (default), "flat" = comic look
+        key = hashlib.sha1(f"{open(scene).read()}{length}{fps}{W}{H}{params}{shot_look}".encode()).hexdigest()[:10]
         out = os.path.join(tmp, f"scene{i:03d}_{key}.mp4")
         s["src"] = os.path.relpath(out, root)
         s.setdefault("grade", "none")  # already graded in-engine
         if not os.path.exists(out):
             todo.append(["node", os.path.join(ENGINE, "render.mjs"), scene, "-o", out, "--dur", f"{length:.3f}",
-                         "--fps", str(fps), "--size", f"{W}x{H}", "--params", params])
+                         "--fps", str(fps), "--size", f"{W}x{H}", "--params", params]
+                        + (["--look", shot_look] if shot_look else []))
     def go(cmd):
         print("render", os.path.basename(cmd[2]), "->", os.path.basename(cmd[4]))
         subprocess.run(cmd, check=True, stderr=subprocess.DEVNULL)
@@ -113,7 +116,7 @@ def main(path, preview=False, jobs=2):
     tmp = os.path.join(root, "out", "tmp_preview" if preview else "tmp"); os.makedirs(tmp, exist_ok=True)
     shots = cfg["shots"]
     tr = [trans(s, fps) for s in shots]
-    render_scenes(shots, tr, root, fps, W, H, tmp, jobs)
+    render_scenes(shots, tr, root, fps, W, H, tmp, jobs, cfg.get("look", ""))
     # clip i = its own duration + the overlap eaten by the transition into shot i+1
     clips = [render_shot(s, i, root, fps, W, H, tmp,
                          float(s["dur"]) + (tr[i + 1][1] if i + 1 < len(shots) else 0))

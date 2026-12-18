@@ -115,9 +115,19 @@ The same layout turned into `fx.hologram(...)` gives the planning-table shot for
 - Subject in focus, foreground/background soft. No floating or intersecting objects.
 - Camera always moving, slowly.
 
-## 2D look (`--look flat`)
+## Comic look (`--look flat`)
 
-Any scene can render as a 2D illustration (cel shading in 3 tone bands, ink outlines, posterised colour, no depth of field or grain):
-`node render.mjs scenes/compound_night.js --look flat --still 3 -o f.jpg`. A scene can also set `meta.look = 'flat'`.
-Procedural noise textures are replaced by their average colour; model textures (skin, hair, labels) stay.
-Best on exteriors and dioramas. Rooms lit by one near lamp can blow out walls, and dark interiors go very dark: raise `hemi` or lower the lamp.
+Any scene renders as a 2D comic-book illustration with no scene changes:
+`node render.mjs scenes/compound_night.js --look flat --still 3 -o f.jpg` (or `meta.look = 'flat'` in the scene,
+or `"look": "flat"` on a shot in shots.json).
+
+How it works (all in `lib/world.js`):
+- Lit materials become cel-shaded (`MeshToonMaterial`, 3 tone bands). Basic/emissive materials (screens, holograms, city lights) are kept.
+- Procedural noise textures are replaced by their average colour, so walls and ground read as flat fills. Model textures (skin, hair, labels) stay.
+- Ink lines come from a second geometry pass (normals + depth): silhouettes where depth jumps, creases where the surface turns, plus strong colour edges. Line width scales with output size (about 1.6 px at 1080p).
+- Brightness is posterised (hue kept), with halftone dots in the shadows and a light paper texture. No depth of field or film grain.
+- Lighting is rebalanced per style through `style.flat = { hemi, point, exposure }`: ambient ×hemi, point and spot lamps ×point (hard rings on cel-shaded walls otherwise), exposure ×exposure. Defaults: night {hemi 2.4}, interior {hemi 4.2, point 0.4, exposure 1.15}, others {hemi 1.5, point 0.45, exposure 0.95}. A scene can override it: `createWorld({ override: { flat: {...} } })` or set `meta.override`.
+- Costs about 1.7 s a frame at 1080p on the software renderer, from the extra geometry pass.
+- Debug: `--inkdebug 1` shows the normal buffer, `--inkdebug 2` the depth bands.
+
+Keep one look for the whole video: don't mix comic and 3D shots, except that 2D graphics (maps, chains, titles) sit fine with either.

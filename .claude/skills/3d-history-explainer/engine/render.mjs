@@ -43,7 +43,7 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
 page.on('pageerror', async (e) => { console.error('[scene error]', e.message); await browser.close(); process.exit(1); });
-await page.goto(`http://localhost:${port}/engine/page.html?scene=/fs${scene}&w=${W}&h=${H}&params=${encodeURIComponent(params)}&look=${look}`);
+await page.goto(`http://localhost:${port}/engine/page.html?scene=/fs${scene}&w=${W}&h=${H}&params=${encodeURIComponent(params)}&look=${look}&inkdebug=${opt('--inkdebug', '0')}`);
 await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
 const meta = await page.evaluate('window.meta');
 const dur = +opt('--dur', meta.dur);
