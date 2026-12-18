@@ -1,0 +1,126 @@
+{
+ "title": "Why Hitler Was Impossible To Kill: first 60 s, found-asset remake",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "voiceover": "assets/voiceover.wav",
+ "music": "assets/music.wav",
+ "music_db": 3,
+ "sfx_db": 0,
+ "shots": [
+  {
+   "src": "scenes/h1_convoy.js",
+   "dur": 9.2,
+   "sfx": [
+    [
+     "assets/fx.wav",
+     0
+    ]
+   ]
+  },
+  {
+   "src": "scenes/h2_roadside.js",
+   "dur": 4.67
+  },
+  {
+   "src": "assets/map1.mp4",
+   "dur": 5.58,
+   "grade": "none"
+  },
+  {
+   "src": "scenes/h4_pram.js",
+   "dur": 2.8,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "scenes/h5_fly.js",
+   "dur": 1.45,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "scenes/h6_sniper.js",
+   "dur": 2.8,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "assets/map2.mp4",
+   "dur": 4.9,
+   "grade": "none"
+  },
+  {
+   "src": "scenes/h8_watcher.js",
+   "dur": 3.8,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "assets/map3.mp4",
+   "dur": 1.8,
+   "grade": "none"
+  },
+  {
+   "src": "scenes/h10_mine.js",
+   "dur": 3.4,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "scenes/h11_parade.js",
+   "dur": 2.6,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "assets/map4.mp4",
+   "dur": 2.6,
+   "grade": "none"
+  },
+  {
+   "src": "scenes/h13_van.js",
+   "dur": 4.2,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "scenes/h14_armour.js",
+   "dur": 2.4,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "scenes/h15_garage.js",
+   "dur": 4.6,
+   "hud": {
+    "label": "OBSTACLE 1",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "assets/range.mp4",
+   "dur": 5.4,
+   "grade": "none"
+  }
+ ]
+}

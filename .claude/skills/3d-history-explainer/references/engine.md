@@ -70,6 +70,9 @@ const op = await humans.human({ body: 'man', outfit: 'operator', walk: true, spe
 const boss = await humans.human({ body: 'man', outfit: 'suit', pose: 'think' });
 scene.add(op, boss);          // build() must be async; movement: set op.position each frame
 ```
+Crowds: call `humans.human()` once per person (the model loads once; each call is cheap). Never `.clone()` a
+human: the copy stays bound to the original's skeleton, so every clone collapses onto the first one's spot.
+About 60 people render fine at 1080p; vary `body`, `hat`, `coatColor` and `seed`.
 Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a real walk cycle.
 - `body`: `man` (1.77 m), `woman` (long hair, sports top: use with `casual`/`dark` only),
   `heavy` (older, heavy-set), `woman2` (ponytail, fully covered: use for suits/uniforms)

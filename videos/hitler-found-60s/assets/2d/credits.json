@@ -1,0 +1,50 @@
+{
+ "fern": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "fir_b": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "fir_a": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "nettle": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "boulder": {
+  "source": "engine:found.model",
+  "licence": "own",
+  "credit": "made in the engine (no attribution)",
+  "url": ""
+ },
+ "fir_tree_01": {
+  "source": "polyhaven:fir_tree_01",
+  "licence": "CC0-1.0",
+  "credit": "Fir Tree 01 by Rob Tuytel, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/fir_tree_01"
+ },
+ "pine_tree_01": {
+  "source": "polyhaven:pine_tree_01",
+  "licence": "CC0-1.0",
+  "credit": "Pine Tree 01 by Rob Tuytel, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/pine_tree_01"
+ },
+ "fir_sapling_medium": {
+  "source": "polyhaven:fir_sapling_medium",
+  "licence": "CC0-1.0",
+  "credit": "Fir Sapling Medium by Rob Tuytel, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/fir_sapling_medium"
+ }
+}

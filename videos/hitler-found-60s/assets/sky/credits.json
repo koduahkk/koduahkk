@@ -1,0 +1,32 @@
+{
+ "forest": {
+  "source": "polyhaven:ahornsteig",
+  "licence": "CC0-1.0",
+  "credit": "Ahornsteig by Greg Zaal, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/ahornsteig"
+ },
+ "pizzo_pernice": {
+  "source": "polyhaven:pizzo_pernice",
+  "licence": "CC0-1.0",
+  "credit": "Pizzo Pernice by Andreas Mischok, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/pizzo_pernice"
+ },
+ "alps_field": {
+  "source": "polyhaven:alps_field",
+  "licence": "CC0-1.0",
+  "credit": "Alps Field by Andreas Mischok, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/alps_field"
+ },
+ "palermo_square": {
+  "source": "polyhaven:palermo_square",
+  "licence": "CC0-1.0",
+  "credit": "Palermo Square by Andreas Mischok, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/palermo_square"
+ },
+ "cobblestone_parish_road": {
+  "source": "polyhaven:cobblestone_parish_road",
+  "licence": "CC0-1.0",
+  "credit": "Cobblestone Parish Road by Elvis Posa, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/cobblestone_parish_road"
+ }
+}
