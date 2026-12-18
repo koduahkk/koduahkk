@@ -13,8 +13,8 @@ network must allow that host first.
 | Iconify sets (Fluent Emoji, Noto, Twemoji, game-icons, Maki/Temaki…) | https://icon-sets.iconify.design | MIT / Apache / CC0 / CC BY per set | **Tool:** `find_assets.py` (offline, via npm) |
 | game-icons.net | https://game-icons.net | CC BY 3.0 | 4 000+ silhouettes (weapons, vehicles, buildings); in the tool |
 | SVG Repo | https://www.svgrepo.com | per icon (many CC0/MIT) | 500k vectors; host www.svgrepo.com |
-| Openclipart | https://openclipart.org | public domain | clip art of everything, often old-fashioned in style |
-| Public Domain Vectors | https://publicdomainvectors.org | public domain | vectors, many period/vintage objects |
+| Openclipart | https://openclipart.org | public domain | **Tool:** `--source openclipart` (RGBA PNG); old-fashioned clip art and engravings |
+| Public Domain Vectors | https://publicdomainvectors.org | CC0 | **Tool:** `--source pdvectors` (PNG); many period/vintage objects. Its search page also shows paid stock results: the tool keeps only the site's own CC0 files |
 | Noun Project | https://thenounproject.com | CC BY (free tier) | huge icon library; account + API key |
 | Open Peeps | https://www.openpeeps.com | CC0 | hand-drawn mix-and-match people |
 | Open Doodles | https://www.opendoodles.com | CC0 | sketchy people illustrations |
@@ -34,7 +34,7 @@ network must allow that host first.
 
 | Source | Link | Licence | Notes |
 |---|---|---|---|
-| Kenney | https://kenney.nl/assets | CC0 | 40 000+ sprites, vehicles, UI, also 3D |
+| Kenney | https://kenney.nl/assets | CC0 | **Tool:** `--source kenney` (pack search + preview). Downloads are protected: download the zip by hand, then `find_assets.py import <zip> --source kenney:<slug>` |
 | OpenGameArt | https://opengameart.org | per asset (filter CC0 / CC BY) | sprites, backgrounds, people |
 | itch.io free assets | https://itch.io/game-assets/free | per pack | lots of CC0 packs; check each |
 | CraftPix freebies | https://craftpix.net/freebies/ | CraftPix free licence | characters, backgrounds, tilesets |
@@ -57,8 +57,8 @@ Anime/VTuber style does not fit a history documentary; use only if a user asks f
 
 | Source | Link | Licence | Notes |
 |---|---|---|---|
-| Wikimedia Commons | https://commons.wikimedia.org | per file (PD / CC) | **Tool:** `find_assets.py --online` (host) |
-| Openverse | https://openverse.org | CC / PD search across museums | **Tool:** `find_assets.py --online` (host api.openverse.org) |
+| Wikimedia Commons | https://commons.wikimedia.org | per file (PD / CC) | **Tool:** `--source commons`; licence read per file, NC/ND dropped, BY-SA only with `--allow-sa`. Search sometimes answers "too busy": retry in a minute |
+| Openverse | https://openverse.org | CC / PD search across museums | **Tool:** `--source openverse`. The anonymous quota runs out fast: register a free key at api.openverse.org and set `OPENVERSE_TOKEN` (or save it as a network secret) |
 | Library of Congress "Free to use" | https://www.loc.gov/free-to-use/ | public domain sets | period photos, posters, maps |
 | US National Archives catalog | https://catalog.archives.gov | US government works: public domain | WWII photos, documents |
 | Smithsonian Open Access | https://www.si.edu/openaccess | CC0 | objects, aircraft, vehicles |
@@ -75,7 +75,7 @@ graded `archival`, never re-drawn as a character.
 |---|---|---|---|
 | Poly Haven | https://polyhaven.com | CC0 | **Tool:** `find_models.py` (models, textures, HDRIs, `cutout`) |
 | ambientCG | https://ambientcg.com | CC0 | textures, HDRIs; host ambientcg.com |
-| Quaternius | https://quaternius.com | CC0 | low-poly packs (people, vehicles, nature) |
+| Quaternius | https://quaternius.com | CC0 | **Tool:** `--source quaternius` (pack search + preview). Downloads are on Google Drive: download by hand, then `import` |
 | Poly Pizza | https://poly.pizza | CC0 / CC BY | low-poly models with an API |
 | Kenney 3D | https://kenney.nl/assets?q=3d | CC0 | |
 

@@ -6,12 +6,19 @@ Local library (no web access needed): open icon / emoji sets published on npm by
 into ~/.cache/hx-assets. ~45 000 drawings. Only permissive licences are searched by default
 (CC0, MIT, Apache-2.0, CC BY); share-alike sets need --allow-sa. Brand-logo sets are never installed.
 
-Online sources, used only when this environment allows their hosts: Openverse (CC0 / public-domain /
-CC BY images from many museums and archives) and Wikimedia Commons. If a host is blocked they are skipped.
+Online sources (online_sources.py), used only when this environment allows their hosts; a blocked or busy
+source is skipped with a note: Openclipart (public domain), Public Domain Vectors (CC0), Wikimedia Commons
+(per-file licence; BY-SA only with --allow-sa), Openverse (needs OPENVERSE_TOKEN once its anonymous quota is
+spent), and the CC0 pack sites Kenney and Quaternius (search + preview only: download the zip by hand, then
+`import` it).
 
 usage:
   find_assets.py setup                                  install / update the local library
   find_assets.py search "vintage car" [--style color|mono|any] [--n 24] [--sheet sheet.png] [--online]
+  find_assets.py search "pram" --source openclipart,pdvectors,commons,openverse,kenney,quaternius --sheet s.png
+  find_assets.py get openclipart:322132 --name car [--tint ..] [--ink 6] [--paper none|'#hex']
+                       (any online ref from earlier searches; line art gets a paper backing automatically)
+  find_assets.py import ~/Downloads/kenney_car-kit.zip --source kenney:car-kit [--out assets/packs]
   find_assets.py get noto:automobile [--out assets/2d] [--name limo] [--size 1024] [--tint '#434a57']
                        [--ink 6] [--flip] [--poster 6]     -> <out>/<name>.png (+ .svg), credit logged
   find_assets.py credits assets/2d                      print the credit lines for the video description
@@ -202,6 +209,36 @@ def comic(im, ink=6, poster=0, tint=None):
     return im
 
 
+def is_line_art(im):
+    """thin dark strokes on transparency (engravings, clip-art line drawings): ink would fill every gap."""
+    a = im.getchannel("A").point(lambda v: 255 if v > 40 else 0)
+    bb = a.getbbox()
+    if not bb:
+        return False
+    sub = a.crop(bb)
+    cover = sum(sub.histogram()[255:]) / (sub.width * sub.height)
+    from PIL import ImageStat
+    dark = ImageStat.Stat(im.convert("L"), mask=a).mean[0] < 90
+    grey = ImageStat.Stat(im.convert("HSV").getchannel("S"), mask=a).mean[0] < 40  # ink, not colour art
+    return cover < 0.45 and dark and grey
+
+
+def backing(im, colour="#efe6d2", close=None):
+    """paper fill inside the closed silhouette, behind the art: line art reads as a solid printed object."""
+    from PIL import Image, ImageDraw, ImageFilter
+    k = close or max(5, (max(im.size) // 60) | 1)
+    pad = k + 4
+    a = Image.new("L", (im.width + 2 * pad, im.height + 2 * pad))
+    a.paste(im.getchannel("A").point(lambda v: 255 if v > 40 else 0), (pad, pad))
+    solid = a.filter(ImageFilter.MaxFilter(k)).filter(ImageFilter.MinFilter(k))
+    ImageDraw.floodfill(solid, (0, 0), 128)  # outside -> 128; holes stay 0 and are filled below
+    solid = solid.point(lambda v: 0 if v == 128 else 255).crop((pad, pad, pad + im.width, pad + im.height))
+    out = Image.new("RGBA", im.size, colour)
+    out.putalpha(solid)
+    out.alpha_composite(im)
+    return out
+
+
 def get(ref, out="assets/2d", name=None, size=1024, tint=None, ink=6, flip=False, poster=0):
     ensure()
     s = ref.split(":")[0]
@@ -233,45 +270,22 @@ def credits(out):
         by.setdefault((v["credit"], v["licence"]), []).append(k)
     for (cr, lic), names in by.items():
         need = ("attribution required" if lic.upper().startswith("CC-BY") else
-                "no attribution required" if lic.upper() in ("CC0-1.0", "OWN") else "credit recommended")
+                "no attribution required" if lic.upper() in ("CC0-1.0", "OWN") or lic.upper().startswith(("PD", "PUBLIC DOMAIN", "CC0")) else "credit recommended")
         print(f"{cr}, {lic} ({need}): {', '.join(sorted(names))}")
 
 
-# ---- online sources (only when the environment allows their hosts) ----
-def _json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "history-explainer-asset-finder/1.0"})
-    return json.load(urllib.request.urlopen(req, timeout=20))
-
-
-def search_online(q, n=12):
-    hits = []
-    try:  # Openverse: commercial-use licences only
-        u = "https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(
-            {"q": q, "license": "cc0,pdm,by", "page_size": n, "mature": "false"})
-        for r in _json(u).get("results", []):
-            hits.append((0, f"openverse:{r['id']}", f"{r['license']} {r.get('license_version') or ''}".strip(),
-                         r["url"], f"{r.get('title')} by {r.get('creator')} ({r.get('foreign_landing_url')})"))
-    except Exception as e:
-        print("openverse unavailable:", str(e)[:80], file=sys.stderr)
-    try:  # Wikimedia Commons: files only; licence read from the file's metadata
-        u = "https://commons.wikimedia.org/w/api.php?" + urllib.parse.urlencode(
-            {"action": "query", "format": "json", "generator": "search", "gsrnamespace": 6,
-             "gsrsearch": f"{q} filetype:bitmap|drawing", "gsrlimit": n, "prop": "imageinfo",
-             "iiprop": "url|extmetadata", "iiurlwidth": 1024})
-        for p in _json(u).get("query", {}).get("pages", {}).values():
-            ii = p["imageinfo"][0]; md = ii.get("extmetadata", {})
-            lic = md.get("LicenseShortName", {}).get("value", "?")
-            if re.search(r"NC|ND|fair use", lic, re.I):
-                continue
-            hits.append((0, f"commons:{p['title']}", lic, ii.get("thumburl") or ii["url"],
-                         f"{p['title']} by {re.sub('<[^>]+>', '', md.get('Artist', {}).get('value', '?'))} ({ii['descriptionurl']})"))
-    except Exception as e:
-        print("commons unavailable:", str(e)[:80], file=sys.stderr)
-    return hits
+# ---- online sources (see online_sources.py; each skipped with a note if its host is blocked) ----
+def search_online(q, n=8, sources=None, sa=False):
+    """online hits as (0, ref, licence, preview_url, credit, hit_dict)"""
+    import online_sources as on
+    return [(0, h["ref"], h["licence"], h["preview"], h["credit"] + ("  [PACK: download by hand]" if h["kind"] == "pack" else ""), h)
+            for h in on.search(q, sources, n, sa)]
 
 
 def sheet(hits, path, online=False):
     from PIL import Image, ImageDraw, ImageFont
+    if not hits:
+        print("no hits: no contact sheet"); return
     cols, cell = 6, 220
     rows = (len(hits) + cols - 1) // cols
     img = Image.new("RGB", (cols * cell, rows * (cell + 34)), (236, 232, 222))
@@ -286,8 +300,8 @@ def sheet(hits, path, online=False):
             if h[1].split(":")[0] in SETS:
                 im = comic(rasterise(svg_of(h[1]), cell - 40), ink=3)
             else:
-                req = urllib.request.Request(h[3], headers={"User-Agent": "history-explainer-asset-finder/1.0"})
-                im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=20).read())).convert("RGBA")
+                import online_sources as on
+                im = Image.open(io.BytesIO(on.image_bytes(h[5], preview=True))).convert("RGBA")
                 im.thumbnail((cell - 30, cell - 30))
             img.paste(im, (x + (cell - im.width) // 2, y + (cell - im.height) // 2), im)
         except Exception as e:
@@ -298,16 +312,47 @@ def sheet(hits, path, online=False):
     print("contact sheet:", path)
 
 
-def fetch_online(hit, out, name, size=1024, ink=6):
+def fetch_online(hit, out, name, size=1024, ink=6, tint=None, poster=0, paper=None):
     from PIL import Image
-    req = urllib.request.Request(hit[3], headers={"User-Agent": "history-explainer-asset-finder/1.0"})
-    im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGBA")
-    im.thumbnail((size, size))
+    import online_sources as on
+    h = hit[5]
+    im = Image.open(io.BytesIO(on.image_bytes(h))).convert("RGBA")
+    im.thumbnail((size, size), Image.LANCZOS)  # originals (Commons) can be huge: resized here
+    if paper != "none" and (paper or is_line_art(im)):
+        im = backing(im, paper or "#efe6d2")
+        print("line art: paper backing added (--paper none to skip, --paper '#hex' to recolour)")
     os.makedirs(out, exist_ok=True)
     p = os.path.join(out, name + ".png")
-    comic(im, ink=ink).save(p)
-    log(out, name, hit[1], hit[2], hit[4], hit[3])
-    print("wrote", p)
+    im = comic(im, ink=ink, poster=poster, tint=tint)
+    bb = im.getchannel("A").getbbox()
+    (im.crop(bb) if bb else im).save(p)
+    log(out, name, h["ref"], h["licence"], h["credit"], h["page"])
+    print("wrote", p, "| check the licence on", h["page"])
+
+
+def import_pack(zp, src, out="assets/packs"):
+    """unpack a pack the user downloaded by hand (Kenney, Quaternius) and log its credit for every file."""
+    import zipfile
+    import online_sources as on
+    slug = src.split(":", 1)[1]
+    dest = os.path.join(out, slug)
+    os.makedirs(dest, exist_ok=True)
+    keep = re.compile(r"\.(png|svg|glb|gltf|bin|obj|mtl|fbx|jpg|jpeg|webp|txt)$", re.I)
+    with zipfile.ZipFile(zp) as z:
+        n = 0
+        for m in z.infolist():
+            fn = os.path.normpath(m.filename)
+            if m.is_dir() or fn.startswith("..") or os.path.isabs(fn) or not keep.search(fn):
+                continue  # no path tricks, no executables
+            os.makedirs(os.path.join(dest, os.path.dirname(fn)), exist_ok=True)
+            open(os.path.join(dest, fn), "wb").write(z.read(m))
+            n += 1
+    lic = [f for f in os.listdir(dest) if re.search(r"licen[cs]e", f, re.I)]
+    page = {"kenney": f"https://kenney.nl/assets/{slug}", "quaternius": f"https://quaternius.com/packs/{slug}.html"}.get(src.split(":")[0], "")
+    who = {"kenney": "Kenney", "quaternius": "Quaternius"}.get(src.split(":")[0], src.split(":")[0])
+    log(out, slug, src, "CC0-1.0", f"{slug} by {who} (CC0)", page)
+    print(f"imported {n} files into {dest}" + (f"; licence file: {lic[0]}" if lic else "; no licence file in the zip: check the pack page"))
+    print(f"  2D sprites: use the PNGs in {dest} directly (collage sprite layers); 3D: found.model('{dest}/<file>.glb')")
 
 
 def main(a):
@@ -318,24 +363,38 @@ def main(a):
         setup()
     elif a[0] == "search":
         hits = search_local(a[1], opt("--style", "any"), int(opt("--n", 24)), "--allow-sa" in a)
-        if "--online" in a:
-            hits += search_online(a[1])
+        src = opt("--source")
+        if src:  # e.g. --source openclipart,pdvectors   (implies online, skips the local library)
+            hits = search_online(a[1], int(opt("--n", 8)), src.split(","), "--allow-sa" in a)
+        elif "--online" in a:
+            hits += search_online(a[1], 6, None, "--allow-sa" in a)
         for i, h in enumerate(hits):
             print(f"{i + 1:3d}. {h[1]:45s} {h[2]}" + (f"  {h[4][:70]}" if len(h) > 4 else ""))
         if opt("--sheet"):
             sheet(hits, opt("--sheet"))
-        if "--online" in a:  # remember online hits so `get openverse:<id>` can fetch them
-            json.dump([h for h in hits if len(h) > 4], open(os.path.join(CACHE, "last_online.json"), "w"))
+        if "--online" in a or src:  # remember online hits so `get openclipart:<id>` can fetch them
+            os.makedirs(CACHE, exist_ok=True)
+            old = json.load(open(os.path.join(CACHE, "last_online.json"))) if os.path.exists(os.path.join(CACHE, "last_online.json")) else []
+            new = {h[1]: list(h) for h in old}
+            new.update({h[1]: list(h) for h in hits if len(h) > 5})
+            json.dump(list(new.values())[-400:], open(os.path.join(CACHE, "last_online.json"), "w"))
     elif a[0] == "get":
         ref = a[1]
-        if ref.split(":")[0] in ("openverse", "commons"):
+        if ref.split(":")[0] not in SETS:
             last = json.load(open(os.path.join(CACHE, "last_online.json")))
-            hit = next(h for h in last if h[1] == ref)
+            hit = next((h for h in last if h[1] == ref), None)
+            if not hit:
+                sys.exit(f"{ref}: search for it first (search ... --online or --source)")
+            if hit[5]["kind"] == "pack":
+                sys.exit(f"{ref} is a pack: download it by hand from {hit[5]['page']}, then "
+                         f"find_assets.py import <zip> --source {ref}")
             fetch_online(hit, opt("--out", "assets/2d"), opt("--name", re.sub(r"\W+", "_", ref.split(":", 1)[1])[:40]),
-                         int(opt("--size", 1024)), int(opt("--ink", 6)))
+                         int(opt("--size", 1024)), int(opt("--ink", 6)), opt("--tint"), int(opt("--poster", 0)), opt("--paper"))
         else:
             get(ref, opt("--out", "assets/2d"), opt("--name"), int(opt("--size", 1024)), opt("--tint"),
                 int(opt("--ink", 6)), "--flip" in a, int(opt("--poster", 0)))
+    elif a[0] == "import":
+        import_pack(a[1], opt("--source"), opt("--out", "assets/packs"))
     elif a[0] == "credits":
         credits(a[1] if len(a) > 1 else "assets/2d")
     else:
