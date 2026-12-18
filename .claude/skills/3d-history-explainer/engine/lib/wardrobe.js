@@ -177,10 +177,28 @@ export function jacket(R, { color = 0x2d2b2c, length = 'hip', vneck = 0.3, cuff 
 
 export const waistcoat = (R, o = {}) => jacket(R, { color: 0x3a3530, length: 'waist', sleeves: false, vneck: 0.5, off: 0.009, ...o });
 
-export function trousers(R, { color = 0x34322f, cuff = 0.93, off = 0.008 } = {}) {
-  const M = marks(R), u = R.unit, ankle = lerp(R.P.calf_l.y, R.P.foot_l.y, cuff);
+export function trousers(R, { color = 0x34322f, cuff = 0.93, off = 0.008, hem } = {}) {
+  const M = marks(R), u = R.unit;
+  const ankle = hem === 'shorts' ? M.knee + 0.1 * u : hem === 'knee' ? M.knee - 0.03 * u : lerp(R.P.calf_l.y, R.P.foot_l.y, cuff);
   // y < waist also leaves out the T-posed arms and hands (they sit at shoulder height in bind space)
   return shell(R, (p) => Math.min(M.waist - p.y, p.y - ankle), off, color, { shade: (p) => 1 - 0.1 * sstep(0.02 * u, 0.0, Math.abs(p.x)) });
+}
+
+/** shoes: a shell over the feet up to just above the ankle bone (for bare-footed base bodies) */
+export function shoes(R, { color = 0x2a2420, top = 0.07, off = 0.01 } = {}) {
+  const u = R.unit, y = Math.max(R.P.foot_l.y, R.P.foot_r.y) + top * u;
+  return shell(R, (p) => y - p.y, off, color, { rough: 0.5, shade: (p) => 1 - 0.15 * sstep(y - 0.04 * u, y, p.y) });
+}
+
+/** hair: a cap over the skull, the hairline high at the forehead and low at the nape (style 'short' | 'cropped') */
+export function hair(R, { color = 0x2e2620, style = 'short', off = 0.006 } = {}) {
+  const u = R.unit, H = R.P.Head, top = R.section(H.y + 0.12 * u, 0.03 * u, /^(Head|neck_01)$/);
+  const front = style === 'cropped' ? 0.135 : 0.115, back = style === 'cropped' ? 0.03 : -0.01;
+  return shell(R, (p) => {
+    const f = Math.max(-1, Math.min(1, (p.z - top.zc) / (top.zr || 0.1 * u)));    // -1 nape … +1 forehead
+    const line = H.y + u * (lerp(back, front, sstep(-0.6, 0.85, f)));
+    return p.y - line;
+  }, off, color, { rough: 0.8 });
 }
 
 /** a stand-up collar band round the base of the neck */
@@ -273,6 +291,10 @@ export const PRESETS = {
   tunic: [['trousers', { color: 0xbdb6a4 }], ['shirt', { color: 0xb8b1a0, hem: null, off: 0.01 }], ['skirt', { color: 0xb8b1a0, length: 'knee', flare: 0.05, off: 0.016 }]],
   // military-style uniform: tunic jacket to the hip, trousers
   uniform: [['shirt', { color: 0x4f5a3e }], ['trousers', { color: 0x4a5439 }], ['jacket', { color: 0x4f5a3e, vneck: 0.15 }], ['buttons', { count: 4, color: 0x8a7a4a }]],
+  // present-day casual: T-shirt and shorts, or T-shirt and trousers; open-neck shirt and trousers
+  tee_shorts: [['shirt', { color: 0x9c9c9c, sleeves: 'short', hem: null }], ['trousers', { color: 0x2a2a2c, hem: 'shorts', off: 0.012 }]],
+  tee: [['shirt', { color: 0x8a8f96, sleeves: 'short' }], ['trousers', { color: 0x3a3f4a }]],
+  casual: [['shirt', { color: 0x7d8b9a }], ['trousers', { color: 0x3a3a3c }]],
   // women: long-sleeved blouse and an ankle-length skirt (1900s), or a knee-length dress
   blouse_skirt: [['shirt', { color: 0xd8d0c4 }], ['collar', { color: 0xe0d8cc, height: 0.05 }], ['skirt', { color: 0x2f2b30, top: null, length: 'ankle', flare: 0.12, off: 0.025 }]],
   dress: [['shirt', { color: 0x5a3a3a, sleeves: 'long' }], ['skirt', { color: 0x5a3a3a, length: 'shin', flare: 0.12, off: 0.02 }]],
@@ -293,7 +315,7 @@ function uncovered(B, G, r) {
   return out;
 }
 
-const MAKERS = { shirt, jacket, waistcoat, trousers, collar, skirt, buttons };
+const MAKERS = { shirt, jacket, waistcoat, trousers, collar, skirt, buttons, shoes, hair };
 
 /**
  * dress a loaded human. clothes = preset name or [[garment, opts], ...]; colours = { garmentName: colour } overrides.

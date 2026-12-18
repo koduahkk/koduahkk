@@ -110,5 +110,14 @@
   "look": "cream blouse, red belt, white trousers, heels, short hair",
   "era": "modern; suits, skirts and blouses also pass for 1960s-80s",
   "pack": "citizen"
+ },
+ "mannequin_m": {
+  "file": "mannequin/male.glb",
+  "sex": "m",
+  "height": 1.78,
+  "look": "plain bald mannequin man, no clothes of his own: the base body every male figure is dressed on",
+  "era": "any",
+  "pack": "mannequin",
+  "base": true
  }
 }

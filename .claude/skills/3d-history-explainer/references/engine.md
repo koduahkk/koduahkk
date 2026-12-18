@@ -100,6 +100,29 @@ Add a pack (FBX/GLB/OBJ, A- or T-pose, facing the camera):
 `scripts/import_people.py pack.zip --pack NAME --credit "..."`. Then look at its sheet and fill in `sex`, `height`
 and `look` in `index.json`.
 
+### Men: one mannequin body, dressed by the wardrobe
+Every man (`body: 'man'`, alias `'male'`) is the same plain mannequin: blank face, bare skin, rigged onto the MakeHuman
+man's skeleton. Only his clothes, hair, hat and facial hair change:
+```js
+const a = await humans.human({ body: 'man', clothes: 'tee_shorts' });                     // grey tee, shorts
+const b = await humans.human({ body: 'man', clothes: 'suit', hat: 'fedora', walk: true });
+const c = await humans.human({ body: 'man', outfit: 'uniform', hat: 'beret' });
+const d = await humans.human({ body: 'man', clothes: [['shirt', {color: 0x6a7f99}], ['trousers', {hem: 'shorts'}]],
+                               hair: 'cropped', hairColor: 0x5a3a20, facial: 'beard' });
+```
+- No `clothes`/`outfit` → `casual` (shirt + trousers). `outfit` `dark` → dark shirt + trousers; `suit`, `coat`,
+  `civilian`, `uniform`, `operator` work as for the MakeHuman bodies.
+- Shoes are always added (`shoes: 0x…`); hair is added as a short cap (`hair: 'short'|'cropped'|'none'`, cropped
+  under a hat by default).
+- New presets for him: `tee_shorts`, `tee` (tee + trousers), `casual`. New garments: `['shoes', {color}]`,
+  `['hair', {style, color}]`, `['trousers', {hem: 'shorts'|'knee'}]`.
+- The first call takes about 2 s (the body is fitted and cached); later calls reuse it.
+- The old MakeHuman man (own baked clothes and face) is `body: 'mh_man'`; library people use it as their rig donor.
+- Credit "Male Tshirt and Shorts - Plain Texture" by kanesk06 (Sketchfab), CC BY 4.0, in every video that shows him.
+- Base bodies go in `assets/people/index.json` with `"base": true` (one closed skin, welded with
+  `convert.mjs --weld --keep <mesh>`), then a `BODIES` entry with `base: '<id>'` in `lib/humans.js`.
+  Their arms are separated from the torso by mesh connectivity, so hands resting on thighs don't drag them.
+
 ### MakeHuman bodies (period clothes, uniforms, kit)
 ```js
 const op = await humans.human({ body: 'man', outfit: 'operator', walk: true, speed: 0.8, seed: 1 });
@@ -110,7 +133,7 @@ Crowds: call `humans.human()` once per person (the model loads once; each call i
 human: the copy stays bound to the original's skeleton, so every clone collapses onto the first one's spot.
 About 60 people render fine at 1080p; vary `body`, `hat`, `coatColor` and `seed`.
 Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a real walk cycle.
-- `body`: `man` (1.77 m), `woman` (long hair, sports top: use with `casual`/`dark` only),
+- `body`: `man` (the mannequin above), `mh_man` (1.77 m, own baked clothes), `woman` (long hair, sports top: use with `casual`/`dark` only),
   `heavy` (older, heavy-set), `woman2` (ponytail, fully covered: use for suits/uniforms)
 - `outfit`: `operator` (fatigues + helmet, NVG, plate carrier, pack, rifle), `uniform`, `suit`,
   `coat`, `civilian` (knee-length tunic over trousers, skull cap), `dark`, `casual`.

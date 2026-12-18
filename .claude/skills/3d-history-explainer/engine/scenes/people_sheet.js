@@ -4,7 +4,7 @@
 export const meta = { dur: 2, style: 'day', fov: 24, look: 'flat' };
 export async function build({ THREE, world, humans, fx, params }) {
   const lib = await humans.peopleLibrary();
-  const ids = Object.keys(lib).filter((k) => !params.pack || lib[k].pack === params.pack);
+  const ids = Object.keys(lib).filter((k) => !lib[k].base && (!params.pack || lib[k].pack === params.pack));
   const perRow = Math.min(7, ids.length), rows = Math.ceil(ids.length / perRow);
   for (let i = 0; i < ids.length; i++) {
     const row = Math.floor(i / perRow), col = i % perRow, x = (col - (perRow - 1) / 2) * 0.95, z = -row * 2.2;

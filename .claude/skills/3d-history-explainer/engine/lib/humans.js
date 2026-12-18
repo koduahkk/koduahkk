@@ -18,11 +18,16 @@ export { CLOTHES };
 
 const BASE = '/engine/assets/humans/';
 export const BODIES = {
-  man: { file: 'clothed-casual', height: 1.77, gear: 1 },     // average man, short hair
+  // every man is one plain mannequin body (scanned base body, CC BY — see engine/assets/people/packs.json) rigged on the
+  // MakeHuman man's skeleton, told apart only by clothes, hair, hats and facial hair (wardrobe presets)
+  man: { file: 'clothed-casual', height: 1.78, gear: 1, base: 'mannequin_m' },
+  mh_man: { file: 'clothed-casual', height: 1.77, gear: 1 },  // the old MakeHuman man (own baked clothes and face); rig donor
   woman: { file: 'long-hair', height: 1.66, gear: 0.93 },        // woman, long hair, darker skin (sports top: casual/dark only)
   heavy: { file: 'extreme-heavy', height: 1.80, gear: 1.08, skin: 0xd8b49a },    // older, heavy-set man
   woman2: { file: 'with-clips', height: 1.64, gear: 0.93 },      // woman, ponytail, fully covered clothes
+  male: null,   // alias of man (set below)
 };
+BODIES.male = BODIES.man;
 const cache = {};
 const loader = new GLTFLoader();
 const load = (f) => (cache[f] ??= loader.loadAsync(BASE + f + '.glb'));
@@ -299,6 +304,7 @@ function addFacialHair(root, bones, s, kind, color) {
   if (kind === 'beard') {
     const b = new THREE.Mesh(new THREE.SphereGeometry(0.075 * s, 18, 12, 0, Math.PI * 2, Math.PI * 0.45, Math.PI * 0.55), m);
     b.scale.set(1.05, 1.0, 0.9); b.position.set(0, -0.045 * s, -0.04 * s); g.add(b);
+    if (root.userData.face) { b.position.y -= 0.02 * s; b.position.z += 0.006 * s; b.scale.y *= 1.12; }   // the mannequin's longer chin
   }
   const w = kind === 'handlebar' ? 0.03 : 0.024;
   for (const sx of [-1, 1]) {
@@ -306,7 +312,7 @@ function addFacialHair(root, bones, s, kind, color) {
     t.rotation.z = sx * (Math.PI / 2 - (kind === 'handlebar' ? -0.25 : 0.35)); t.position.set(sx * 0.017 * s, -0.058 * s, 0.03 * s); g.add(t);
   }
   g.traverse((o) => { o.castShadow = true; });
-  attach(root, bones.Head, g, eyes.clone());
+  attach(root, bones.Head, g, eyes.clone().add(root.userData.face || V(0, 0, 0)));
 }
 
 function addSuitDetails(root, bones, s, seed) {
@@ -334,7 +340,7 @@ async function getWalk() {
 
 /**
  * human({ body, outfit, pose, walk, speed, seed, aimWhileWalking, skinTint })
- *   body    man | woman | heavy | woman2
+ *   body    man (= male: the plain mannequin, dressed by the wardrobe) | woman | heavy | woman2 | mh_man (old baked man)
  *   outfit  operator | uniform | suit | civilian | dark | casual
  *   pose    stand | aim | lowready | sit | point | crossed | think | handsup   (any key of POSES)
  *   walk    true → plays the walk cycle (in place; move the group yourself, ~1.3 m/s at speed 1)
@@ -349,10 +355,10 @@ async function getWalk() {
  * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
-  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch } = {}) {
+  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair } = {}) {
   let def = BODIES[body] || BODIES.man;
   const pdef = person ? await personDef(person) : null;
-  if (pdef) { def = { ...BODIES[pdef.sex === 'f' ? 'woman2' : 'man'], height: height ?? pdef.height }; outfit = 'casual'; clothes = null; facial = null; }
+  if (pdef) { def = { ...BODIES[pdef.sex === 'f' ? 'woman2' : 'mh_man'], height: height ?? pdef.height }; outfit = 'casual'; clothes = null; facial = null; }
   else if (height) def = { ...def, height };
   const gltf = await load(def.file);
   const root = new THREE.Group();
@@ -366,7 +372,7 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
     }
   });
   const WARD = { suit: 'suit', coat: 'coat', civilian: 'tunic', uniform: 'uniform' };
-  const dressing = pdef ? null : clothes ?? WARD[outfit];
+  const dressing = pdef ? null : clothes ?? WARD[outfit] ?? (def.base ? (outfit === 'dark' ? [['shirt', { color: 0x2b2a28 }], ['trousers', { color: 0x1f1e1d }]] : 'casual') : undefined);
   if (!dressing) dress(model, outfit);
   if (hairColor != null) model.traverse((m) => { if (m.isMesh && /hair|brows/.test(m.name)) m.material.color.set(hairColor); });
   const bones = {};
@@ -376,6 +382,30 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   model.scale.setScalar(def.height / h0);
   model.updateWorldMatrix(true, true);
   const s = def.gear;
+  if (def.base) {   // base body: becomes the 'body' mesh, then is dressed by the wardrobe like any MakeHuman body
+    const q0 = Object.fromEntries(Object.entries(bones).map(([k, b]) => [k, b.quaternion.clone()]));
+    const res = await wearPerson(model, bones, def.base, point, debugMatch, { asBody: true });
+    if (res.debug) { root.userData = { update: () => {}, bones, setPose: () => {} }; return root; }
+    for (const [k, q] of Object.entries(q0)) bones[k].quaternion.copy(q);
+    model.updateWorldMatrix(true, true);
+    if (skinTint != null) res.body.material.color.set(skinTint);
+    // facial hair is placed for the MakeHuman face: move it under this body's nose. The face is low-poly, so its
+    // profile is read with rays down the middle of the face (nose = the front-most point below the eyes)
+    const { eyes } = headInfo(model), ray = new THREE.Raycaster(), prof = [];
+    res.body.geometry.computeBoundingSphere(); res.body.geometry.boundingSphere.radius = 10;
+    for (let dy = 0.01; dy > -0.12; dy -= 0.004) {
+      ray.set(V(eyes.x, eyes.y + dy, eyes.z + 1), V(0, 0, -1));
+      const hit = ray.intersectObject(res.body, false)[0];
+      if (hit) prof.push([dy, hit.point.z]);
+    }
+    // the chin is where the profile falls away toward the neck; the upper lip sits ~2 cm above it (this face has no mouth)
+    let chin = null;
+    for (let k = 1; k < prof.length; k++) if (prof[k][0] < -0.04 && prof[k][1] - prof[k - 1][1] < -0.006) { chin = prof[k - 1]; break; }
+    if (chin) {
+      const lipY = chin[0] + 0.02, at = prof.reduce((a, p) => (Math.abs(p[0] - lipY) < Math.abs(a[0] - lipY) ? p : a));
+      model.userData.face = V(0, lipY + 0.058 * s, at[1] - (eyes.z + 0.03 * s) + 0.004);
+    }
+  }
   if (pdef) {   // a ready-dressed person from the people library, auto-rigged onto these bones
     const q0 = Object.fromEntries(Object.entries(bones).map(([k, b]) => [k, b.quaternion.clone()]));
     const res = await wearPerson(model, bones, person, point, debugMatch);
@@ -386,7 +416,10 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   model.traverse((m) => { if (m.isMesh && /body/.test(m.name)) m.material.roughness = Math.max(m.material.roughness ?? 0.7, 0.72); });
   let rifle = null;
   if (outfit === 'operator') rifle = addOperatorKit(model, bones, s);
-  if (dressing) wear(model, dressing, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes });
+  // base bodies are bare: add shoes and (unless hair: 'none' or a hat covers it all) short hair
+  const dressList = dressing && def.base ? [...(typeof dressing === 'string' ? CLOTHES[dressing] : dressing), ['shoes', { color: shoes ?? 0x2a2420 }],
+    ...(hair === 'none' ? [] : [['hair', { color: hairColor ?? 0x2e2620, style: hair || (hat ? 'cropped' : 'short') }]])] : dressing;
+  if (dressList) wear(model, dressList, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes });
   if (outfit === 'suit' && !dressing) addSuitDetails(model, bones, s, seed);
   if (outfit === 'civilian') addCivilianDetails(model, bones, s);
   if (facial) addFacialHair(model, bones, s, facial, hairColor ?? 0x3a2a1e);

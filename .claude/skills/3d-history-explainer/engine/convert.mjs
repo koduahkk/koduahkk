@@ -3,6 +3,8 @@
 // metres, feet on y=0, centred on x/z, facing +z, textures capped at --max px. Used by scripts/import_people.py;
 // the GLBs are then auto-rigged at load time by lib/people.js (no rig needed in the source).
 // usage: node convert.mjs <pack.fbx> --out <dir> [--textures <dir>] [--max 1024] [--yaw 0] [--prefix p]
+//        [--keep regex]  only objects whose name matches   [--weld]  geometry only (no uv/texture), vertices welded
+//        into one indexed surface — for a plain base body the wardrobe will dress
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,13 +29,14 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
-window.convert = async (src, texDir, max, yaw) => {
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+window.convert = async (src, texDir, max, yaw, keep, weld) => {
   const ext = src.split('.').pop().toLowerCase();
   const L = ext === 'fbx' ? new FBXLoader() : ext === 'obj' ? new OBJLoader() : new GLTFLoader();
   if (texDir) L.setResourcePath(texDir);
   let root = await L.loadAsync(src); root = root.scene || root;
   root.updateWorldMatrix(true, true);
-  const meshes = []; root.traverse((m) => { if (m.isMesh) meshes.push(m); });
+  const meshes = []; root.traverse((m) => { if (m.isMesh && (!keep || new RegExp(keep).test(m.name))) meshes.push(m); });
   // loaders hand textures back before their images arrive: wait for every image (missing files are dropped)
   const maps = meshes.flatMap((m) => [].concat(m.material)).filter((x) => x.map);
   for (let i = 0; i < 600 && maps.some((x) => !(x.map.image?.width > 0) && !x.map.image?.failed); i++) await new Promise((r) => setTimeout(r, 100));
@@ -45,11 +48,12 @@ window.convert = async (src, texDir, max, yaw) => {
   for (const [top, ms] of [...groups].sort((a, b) => a[0].name.localeCompare(b[0].name))) {
     const g = new THREE.Group();
     for (const m of ms) {
-      const geo = m.geometry.clone(); geo.applyMatrix4(m.matrixWorld);
-      for (const k of Object.keys(geo.attributes)) if (!['position', 'normal', 'uv'].includes(k)) geo.deleteAttribute(k);
+      let geo = m.geometry.clone(); geo.applyMatrix4(m.matrixWorld);
+      for (const k of Object.keys(geo.attributes)) if (!(weld ? ['position'] : ['position', 'normal', 'uv']).includes(k)) geo.deleteAttribute(k);
+      if (weld) { geo.clearGroups(); geo = mergeVertices(geo, 1e-4 * (geo.boundingBox ? 1 : 1)); geo.computeVertexNormals(); }
       const mats = [].concat(m.material).map((x) => new THREE.MeshStandardMaterial({ name: x.name, map: x.map || null,
         color: x.map ? 0xffffff : x.color, roughness: 0.9, transparent: false, alphaTest: x.map && x.transparent ? 0.5 : 0, side: THREE.DoubleSide }));
-      const mesh = new THREE.Mesh(geo, Array.isArray(m.material) ? mats : mats[0]); mesh.name = m.name; g.add(mesh);
+      const mesh = new THREE.Mesh(geo, weld ? new THREE.MeshStandardMaterial({ name: 'skin', color: 0xd2a58a, roughness: 0.9 }) : Array.isArray(m.material) ? mats : mats[0]); mesh.name = m.name; g.add(mesh);
     }
     g.rotation.y = yaw; g.updateWorldMatrix(true, true);
     const b = new THREE.Box3().setFromObject(g), size = b.getSize(new THREE.Vector3());
@@ -83,8 +87,8 @@ page.on('pageerror', (e) => console.error('[page]', e.message));
 page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
 await page.goto(`http://localhost:${server.address().port}/convert.html`);
 await page.waitForFunction('window.ready === true');
-const list = await page.evaluate(([s, t, m, y]) => window.convert(s, t, m, y),
-  ['/fs' + src, texDir ? '/fs' + texDir : '', +opt('--max', 1024), +opt('--yaw', 0) * Math.PI / 180]);
+const list = await page.evaluate(([s, t, m, y, k, w]) => window.convert(s, t, m, y, k, w),
+  ['/fs' + src, texDir ? '/fs' + texDir : '', +opt('--max', 1024), +opt('--yaw', 0) * Math.PI / 180, opt('--keep', ''), args.includes('--weld')]);
 const prefix = opt('--prefix', '');
 const index = [];
 list.forEach((p, i) => {
