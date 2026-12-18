@@ -4,6 +4,8 @@
 </head><body><script type="module">
 import * as kit from '/engine/lib/kit.js';
 const q = new URLSearchParams(location.search);
+for (const [fam, file, wt] of [['Oswald', 'oswald-latin-700-normal.woff', '700'], ['Oswald', 'oswald-latin-500-normal.woff', '500']])
+  try { document.fonts.add(await new FontFace(fam, `url(/fonts/${file})`, { weight: wt }).load()); } catch (e) { console.warn('font', e); }
 const mod = await import(q.get('scene'));
 const meta = { dur: 5, style: 'night', ...(mod.meta || {}) };
 const w = +q.get('w'), h = +q.get('h');

@@ -20,7 +20,8 @@ Grade: cool, low saturation (≈0.7), crushed blacks, highlights rolled off, hea
 fine grain. Day-time flashbacks get a warm, hazy, slightly blown "memory" grade (`dusk`).
 
 ## Typography
-Heavy grotesk, all caps (Inter Black / Bebas Neue / Montserrat ExtraBold). Two-line label:
+Condensed bold caps: bundled **Oswald 700** (`assets/fonts/`, SIL OFL; Bebas Neue also bundled),
+used by `make_graphic.py`, `hud.py` and the engine's `fx.textPlane` / `fx.measure`. Two-line label:
 small grey kicker (`CITY OF`) over a big white name (`ABBOTTABAD`), tight tracking,
 soft dark drop shadow. Numbers and dates the same way. No lower-thirds, no subtitles burned in.
 
@@ -41,9 +42,28 @@ soft dark drop shadow. Numbers and dates the same way. No lower-thirds, no subti
 | S11 | **Face reveal** | stylised 3D face close-up or scan grid (RGB-split / bounding box) | 2–4 s |
 | S12 | **Archival insert** | real photo/footage, warm, soft, slow push — used as punctuation, max ~5 % of runtime | 2–4 s |
 
+| S13 | **Route map HUD** | near-black grunge terrain, dashed white route draws on with a yellow dot + 2 grey trail dots, big `319FT` counter over a small `(98M)` on a leader line, glowing red hexes (target, bomb, camera, radar) pop as the dot reaches them, dashed borders with RGB fringes, fine-print top right | 4–9 s |
+| S14 | **Obstacle frame** | any 3D shot + `OBSTACLE 3` tag top left, bottom progress HUD (stage icons, current yellow, red hex `THREAT 2` at the end) | 3–7 s |
+| S15 | **Studio hero / turntable** | object alone on a round platform in a black studio, spotlights, slow turn; red measurement lines with end ticks (`19.6 feet`), green outlined parts, X-ray blueprint version, isolated part in red, white clay mannequin for scale | 3–6 s each |
+| S16 | **Stat row** | row of person icons over a dimmed top-down city, N turn red one by one, big number above | 3–5 s |
+| S17 | **Portrait card** | square B&W photo, white border, big condensed name overlapping its bottom edge | 2–4 s |
+| S18 | **Newsreel / colourised** | period material: hard B&W or low-sat tinted, flicker, gate weave, heavy grain. We never use real archive without rights: grade our own render `newsreel` / `colorised` and say it is an illustration | 2–5 s |
+| S19 | **POV devices** | scope (black mask, circle, crosshair), in-car behind the driver, speed readout `45` with arrows | 2–4 s |
+| S20 | **White clay crowd** | crowds as untextured white figures, red flags/accents the only colour | 3–5 s |
+
 Transitions: mostly hard cuts on the narration beat; dissolves for time jumps; cut to
 black (0.5–1 s) between chapters and right before the reveal. The opening is a cold open
 of the climax (S2 → S7 → S2 → S6 → S4 → S1 → S3) before rewinding.
+
+## Structure and pacing (measured on both references)
+- **Cold open** of the most dramatic moment, then the title, then rewind.
+- **Obstacle / chapter framing**: the story is a course of numbered obstacles or threats
+  (`OBSTACLE 1…n`, `THREAT 2`); each gets a tag, a progress HUD and a route-map beat, so the viewer always
+  knows where they are. Use it for any mission, escape, heist or plot story.
+- 2nd reference (17 min): 152 shots, **median 3.7 s, mean 6.8 s**, about 9 cuts a minute; 13 shots under
+  1 s (flash cuts on hits); longest about 60 s (a graphic that keeps evolving). About 86 % of shots are static
+  or slow drift; about 13 % fast moves, saved for action.
+- Mean brightness is low (luma about 64/255): dark frames, small bright accents.
 
 ## Camera
 Always moving, always slow: 2–5 % push per shot, gentle orbits, no snap zooms. Lens feels
@@ -52,6 +72,10 @@ like a 50–85 mm on a miniature — strong foreground/background blur. Handheld
 ## Sound
 Low drone/pulse music bed at −20 to −24 dB under VO, swells into chapter breaks.
 Sub-hits on reveals, soft whooshes on graphic draw-ons, distant rotor/room tones under 3D shots.
+Both references measure about **−14 LUFS integrated with only ~2.8 LU loudness range**: heavily glued.
+Narration is near-continuous (about one pause over 0.4 s per minute), so lines follow each other with only
+0.2–0.4 s gaps. `assemble.py` gently compresses the mix bus (2:1) before loudnorm to land there; check with
+`ffmpeg -i out/final.mp4 -af ebur128 -f null -` (aim for I ≈ −14, LRA 2.5–4).
 
 ## Narration voice
 Calm, measured, slightly low; neutral and factual, never hype. Pattern:

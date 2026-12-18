@@ -9,10 +9,15 @@ A shot whose src is a scene module (.js) is rendered by engine/render.mjs first 
 cached until the scene file or shot length changes). Its "params" object is passed to the scene.
 A top-level "look": "flat" (or per shot) renders the 3D scenes in the comic look.
 
+A shot's "hud" object draws an overlay with scripts/hud.py (obstacle tag, progress HUD, note, portrait, scope,
+readout). Grades include "newsreel" and "colorised" for period flashbacks rendered in the engine.
+
 usage: assemble.py shots.json [--preview] [--jobs N]
   --preview  960x540 @ 15 fps, fast look at the whole cut (out/preview.mp4)
 """
 import json, os, subprocess, sys, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hud import overlay_png  # noqa: E402
 from concurrent.futures import ThreadPoolExecutor
 
 ENGINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine")
@@ -26,6 +31,15 @@ GRADES = {
             "curves=all='0/0.06 1/1'",
     "hologram": "eq=contrast=1.2:saturation=1.15,colorbalance=bs=0.15:bm=0.12:rm=-0.08",
     "archival": "eq=contrast=1.05:saturation=0.8,colorbalance=rm=0.04:bh=-0.04",
+    # fake 1940s newsreel on our own renders (we never use real archive footage without rights):
+    # black & white, hard contrast, exposure flicker, gate weave, heavy grain, deep vignette
+    "newsreel": "hue=s=0,eq=contrast=1.32:gamma=0.92:brightness='-0.03+0.03*sin(n*2.3)*sin(n*0.77)':eval=frame,"
+                "crop=w=iw-16:h=ih-16:x='8+3*sin(n*1.3)+1.5*sin(n*4.7)':y='8+2.5*sin(n*1.9)+1*sin(n*6.1)',"
+                "scale=iw+16:ih+16,noise=alls=26:allf=t+u,vignette=angle=PI/3.3",
+    # hand-tinted colourised archive: low saturation, warm, same weave and grain
+    "colorised": "eq=contrast=1.18:saturation=0.42:gamma=0.95:brightness='-0.02+0.02*sin(n*2.3)*sin(n*0.77)':eval=frame,"
+                 "colorbalance=rs=0.06:rm=0.07:bh=-0.08,"
+                 "crop=w=iw-12:h=ih-12:x='6+2*sin(n*1.3)':y='6+2*sin(n*1.9)',scale=iw+12:ih+12,noise=alls=18:allf=t+u,vignette=angle=PI/3.6",
     "none": "null",
 }
 FINISH = "vignette=angle=PI/4.2,noise=alls=5:allf=t"
@@ -73,7 +87,16 @@ def render_shot(s, i, root, fps, W, H, tmp, length):
     out = os.path.join(tmp, f"shot{i:03d}.mp4")
     inp = ["-loop", "1", "-framerate", str(fps), "-t", f"{length:.3f}", "-i", src] if is_img \
         else ["-stream_loop", "-1", "-t", f"{length:.3f}", "-i", src]
-    run(["ffmpeg", "-v", "error", "-y", *inp, "-vf", vf, "-an", "-r", str(fps),
+    if s.get("hud"):  # HUD overlay (label / progress / note / portrait / scope / readout), fades in after 0.15 s
+        png = overlay_png(s["hud"], os.path.join(tmp, f"hud{i:03d}.png"), (W, H), root)
+        inp += ["-loop", "1", "-framerate", str(fps), "-t", f"{length:.3f}", "-i", png]
+        fin = 0 if s["hud"].get("scope") else 0.15
+        fc = (f"[0:v]{vf}[b];[1:v]format=rgba,fade=in:st={fin}:d=0.25:alpha=1[h];"
+              f"[b][h]overlay=format=auto:shortest=1,format=yuv420p[o]")
+        vargs = ["-filter_complex", fc, "-map", "[o]"]
+    else:
+        vargs = ["-vf", vf]
+    run(["ffmpeg", "-v", "error", "-y", *inp, *vargs, "-an", "-r", str(fps),
          "-c:v", "libx264", "-crf", "17", "-preset", "fast", out])
     got = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out],
                                capture_output=True, text=True).stdout or 0)
@@ -163,7 +186,10 @@ def main(path, preview=False, jobs=2):
     if sfx:
         inputs += ["-i", sfx]; fc.append(f"[{k}:a]volume={cfg.get('sfx_db', 0)}dB,aresample=44100[fx]"); stems.append("[fx]"); k += 1
     if stems:
-        fc.append("".join(stems) + f"amix=inputs={len(stems)}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[a]")
+        fc.append("".join(stems) + f"amix=inputs={len(stems)}:duration=longest:normalize=0,"
+                  # bus glue: the references sit at ~-14 LUFS with only ~3 LU of loudness range
+                  "acompressor=threshold=-20dB:ratio=2:attack=20:release=300:makeup=1dB,"
+                  "loudnorm=I=-14:LRA=7:TP=-1.5,aresample=48000[a]")
     maps = ["-map", vlabel] + (["-map", "[a]"] if stems else [])
     out = os.path.join(root, "out", "preview.mp4" if preview else "final.mp4")
     if len(clips) == 1:

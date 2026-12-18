@@ -118,3 +118,96 @@ export function lightCone({ length = 8, radius = 2, color = 0xbfd0ff, opacity = 
   const geo = new THREE.ConeGeometry(radius, length, 32, 1, true); geo.translate(0, -length / 2, 0);
   return new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
 }
+
+// ---------------------------------------------------------------- explainer callouts (2nd reference)
+const Vn = (a) => new THREE.Vector3(...(a.isVector3 ? a.toArray() : a));
+
+/** flat text plane (bundled Oswald 700). Height in world units; returns a Mesh, origin at centre. */
+export function textPlane(text, { color = '#ff2a2a', height = 0.5, weight = 700, stroke = 0, strokeColor = '#000', opacity = 1 } = {}) {
+  const px = 160, c = document.createElement('canvas'), g = c.getContext('2d');
+  const font = `${weight} ${px}px Oswald, Impact, "Arial Narrow", sans-serif`;
+  g.font = font; const w = Math.ceil(g.measureText(text).width) + px * 0.3;
+  c.width = w; c.height = px * 1.35;
+  g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
+  if (stroke) { g.lineWidth = stroke * px; g.strokeStyle = strokeColor; g.lineJoin = 'round'; g.strokeText(text, w / 2, c.height / 2); }
+  g.fillStyle = color; g.fillText(text, w / 2, c.height / 2);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(height * w / c.height, height),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }));
+  m.renderOrder = 10; return m;
+}
+
+/**
+ * Measurement callout: a red line from a to b with end ticks and a label lying along it ("19.6 feet").
+ * up = direction the ticks and label sit toward (world). g.setProgress(k) draws it on (0..1).
+ * onTop: ignore depth so the callout is never hidden by the object it measures.
+ */
+export function measure(a, b, { label = '', color = 0xff2424, up = [0, 1, 0], tick = 0.35, width = 0.035, textH = 0.42,
+  offset = 0.08, onTop = false, flip = false } = {}) {
+  const A = Vn(a), B = Vn(b), dir = B.clone().sub(A), L = dir.length(); dir.normalize();
+  let U = Vn(up); U.sub(dir.clone().multiplyScalar(U.dot(dir))).normalize();
+  const Z = new THREE.Vector3().crossVectors(dir, U);
+  if (flip) { dir.negate(); Z.negate(); }
+  const g = new THREE.Group(); g.position.copy(A);
+  const basis = new THREE.Matrix4().makeBasis(dir, U, Z), q = new THREE.Quaternion().setFromRotationMatrix(basis);
+  const inner = new THREE.Group(); inner.quaternion.copy(q); g.add(inner);
+  const mat = new THREE.MeshBasicMaterial({ color, toneMapped: false, depthTest: !onTop, transparent: true });
+  const line = new THREE.Mesh(new THREE.BoxGeometry(1, width, width), mat); line.geometry.translate(0.5, 0, 0);
+  const sgn = flip ? -1 : 1;
+  line.scale.x = L * sgn; inner.add(line);
+  const ticks = [0, L].map((x) => { const t = new THREE.Mesh(new THREE.BoxGeometry(width, tick, width), mat); t.position.set(x * sgn, tick / 2 - width, 0); inner.add(t); return t; });
+  let text = null;
+  if (label) {
+    text = textPlane(label, { color: '#' + new THREE.Color(color).getHexString(), height: textH });
+    text.material.depthTest = !onTop; text.position.set(L / 2 * sgn, offset + textH / 2, 0); inner.add(text);
+    // never show mirrored text: turn the label to whichever side of its plane faces the camera
+    // and keep it upright on screen (rotate 180 deg in its own plane if its top points down)
+    const n = new THREE.Vector3(), wp = new THREE.Vector3(), up = new THREE.Vector3();
+    text.onBeforeRender = (r, s, cam) => {
+      text.rotation.set(0, 0, 0); text.updateMatrixWorld();
+      n.set(0, 0, 1).transformDirection(text.matrixWorld); text.getWorldPosition(wp);
+      const ry = n.dot(cam.position.clone().sub(wp)) < 0 ? Math.PI : 0;
+      text.rotation.set(0, ry, 0); text.updateMatrixWorld();
+      up.set(0, 1, 0).transformDirection(text.matrixWorld).transformDirection(cam.matrixWorldInverse);
+      if (up.y < 0) { text.rotation.set(0, ry, Math.PI); text.updateMatrixWorld(); }
+      text.modelViewMatrix.multiplyMatrices(cam.matrixWorldInverse, text.matrixWorld);
+      text.normalMatrix.getNormalMatrix(text.modelViewMatrix);
+    };
+  }
+  if (onTop) g.traverse((o) => { o.renderOrder = 20; });
+  g.setProgress = (k) => {
+    k = clamp01(k); line.scale.x = Math.max(1e-4, L * k) * sgn;
+    ticks[0].scale.y = clamp01(k * 4); ticks[1].scale.y = clamp01(k * 4 - 3);
+    if (text) text.material.opacity = clamp01(k * 2 - 1);
+  };
+  g.length = L;
+  return g;
+}
+
+/** X-ray / blueprint: translucent blue fresnel body + bright edges + faint full wireframe grid. */
+export function xray(obj, { color = 0x2f7dff, edge = 0xcfe6ff, wire = 0.1, strength = 1 } = {}) {
+  hologram(obj, { color, edge, strength });
+  if (wire > 0) {
+    const wm = new THREE.LineBasicMaterial({ color: edge, transparent: true, opacity: wire, blending: THREE.AdditiveBlending, depthWrite: false });
+    const add = [];
+    obj.traverse((o) => { if (o.isMesh && o.visible && !o.isSkinnedMesh) add.push(o); });
+    add.forEach((o) => o.add(new THREE.LineSegments(new THREE.WireframeGeometry(o.geometry), wm)));
+  }
+  return obj;
+}
+
+/** outline a part's hard edges in a signal colour (the reference's green armour edges) */
+export function highlight(obj, { color = 0x39ff4f, angle = 30, opacity = 1 } = {}) {
+  const m = new THREE.LineBasicMaterial({ color, transparent: opacity < 1, opacity, toneMapped: false });
+  const add = [];
+  obj.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh) add.push(o); });
+  add.forEach((o) => { const l = new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, angle), m); l.renderOrder = 5; o.add(l); });
+  return obj;
+}
+
+/** paint a whole object one flat colour: isolate a part in red, or "white clay" crowds / scale figures */
+export function clay(obj, color = 0xe9e6e0, { roughness = 0.85, emissive = 0x000000 } = {}) {
+  const m = new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, emissive });
+  obj.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial && !(o.material && o.material.transparent && o.material.isMeshBasicMaterial)) o.material = m; });
+  return obj;
+}

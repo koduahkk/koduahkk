@@ -486,3 +486,30 @@ export function lamp({ color = 0xffb066, intensity = 6, distance = 12 } = {}) {
 }
 
 export const geometry = { mergeGeometries };
+
+/**
+ * Studio "hero" stage (2nd reference): dark seamless floor, a round turntable platform with a thin
+ * glowing rim, and spotlights from above. Put the subject on g.userData.platform and rotate that.
+ * opts: radius (platform), rim (rim colour), lights (count), intensity.
+ */
+export function studio({ radius = 6, rim = 0xdfe6ff, floor = 0x101115, platform = 0x3a3d45, lights = 3, intensity = 900, height = 14 } = {}) {
+  const g = new THREE.Group();
+  const fl = new THREE.Mesh(new THREE.CircleGeometry(radius * 8, 64), new THREE.MeshStandardMaterial({ color: floor, roughness: 0.55, metalness: 0.1 }));
+  fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; g.add(fl);
+  const plat = new THREE.Group(); g.add(plat);
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.02, 0.3, 96), new THREE.MeshStandardMaterial({ color: platform, roughness: 0.35, metalness: 0.4 }));
+  disc.position.y = 0.15; disc.receiveShadow = true; disc.castShadow = true; plat.add(disc);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.01, 0.025, 6, 128), mat.glow(rim, 2.5));
+  ring.rotation.x = Math.PI / 2; ring.position.y = 0.3; plat.add(ring);
+  const top = new THREE.Group(); top.position.y = 0.3; plat.add(top);
+  for (let i = 0; i < lights; i++) {
+    const a = (i / lights) * Math.PI * 2 + 0.6, r = radius * 1.3;
+    const s = new THREE.SpotLight(0xffffff, intensity, height * 3, 0.42, 0.55, 2);
+    s.position.set(Math.cos(a) * r, height, Math.sin(a) * r); s.target.position.set(0, 0.5, 0);
+    s.castShadow = i === 0; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0004;
+    g.add(s, s.target);
+  }
+  g.userData.platform = top;  // add the subject here
+  g.userData.turntable = plat; // rotate this (plat.rotation.y = t * speed)
+  return g;
+}

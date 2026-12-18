@@ -1,0 +1,17 @@
+{
+ "title": "Bin Laden raid: obstacle-course demo (2nd-reference devices)",
+ "fps": 30, "size": [1920, 1080], "look": "flat",
+ "voiceover": "assets/voiceover.wav", "music": "assets/music.wav", "music_db": 4, "sfx_db": 0,
+ "shots": [
+  {"src": "assets/route.mp4", "dur": 8.8, "grade": "none", "sfx": [["assets/fx.wav", 0]]},
+  {"src": "scenes/d2_obstacle.js", "dur": 6.6,
+   "hud": {"kicker": "Pakistan's air defences", "label": "OBSTACLE 1",
+           "progress": {"stages": 4, "at": 0, "icon": "heli", "threat": "THREAT 1", "threat_icon": "radar"}}},
+  {"src": "scenes/d3_studio.js", "dur": 4.0, "hud": {"label": "THE AIRCRAFT", "note": "*Modified Black Hawk, details still classified"}},
+  {"src": "scenes/d3_studio.js", "params": {"xray": true}, "dur": 3.6, "xfade": 0.4},
+  {"src": "scenes/d4_desert.js", "dur": 6.4, "grade": "newsreel", "black": 0.3,
+   "hud": {"note": "Iran, April 1980 (illustration)"}},
+  {"src": "assets/stat.mp4", "dur": 3.6, "grade": "none"},
+  {"src": "scenes/d6_scope.js", "dur": 5.0, "hud": {"scope": true, "note": "Abbottabad, Pakistan"}}
+ ]
+}

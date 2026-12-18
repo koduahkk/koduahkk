@@ -20,7 +20,7 @@ Examples
   make_graphic.py suspects --n 3 --highlight 2 -o board.mp4
   make_graphic.py title --kicker "CHAPTER 2" --name "THE COURIER" -o ch2.mp4
 """
-import argparse, math, subprocess, random
+import argparse, math, os, subprocess, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps, ImageEnhance
 
@@ -30,8 +30,12 @@ GLOW = (255, 42, 58)
 BG = (11, 12, 16)
 
 
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts")
+
+
 def font(size):
-    for f in ["Inter-Black.ttf", "BebasNeue-Regular.ttf", "Montserrat-ExtraBold.ttf"]:
+    """House display face: bundled Oswald 700 (condensed bold caps, SIL OFL), then system fallbacks."""
+    for f in [os.path.join(FONTS, "oswald-latin-700-normal.woff"), "Inter-Black.ttf", "BebasNeue-Regular.ttf"]:
         try:
             return ImageFont.truetype(f, size)
         except OSError:

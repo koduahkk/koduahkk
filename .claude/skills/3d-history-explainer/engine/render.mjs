@@ -26,12 +26,13 @@ const still = opt('--still');
 const params = opt('--params', '{}');
 const look = opt('--look', '');
 
-const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff': 'font/woff' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   let f;
   if (u.startsWith('/three/')) f = path.join(ENGINE, 'node_modules', u);
   else if (u.startsWith('/engine/')) f = path.join(ENGINE, u.slice(8));
+  else if (u.startsWith('/fonts/')) f = path.join(ENGINE, '..', 'assets', u);  // bundled OFL fonts
   else if (u.startsWith('/fs/')) f = u.slice(3);               // absolute path of scene & its assets
   else f = path.join(ENGINE, u);
   fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); res.end(); return; }

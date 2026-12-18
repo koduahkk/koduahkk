@@ -60,6 +60,10 @@ the origin), `style`. Adjust a preset per scene with e.g. `scene.fog.density = 0
 | `rng(seed)`, `noise2`, `fbm` | deterministic randomness |
 | `mat.clay / concrete / dark / metal / flat / glow` | house materials |
 
+- `studio({radius, intensity, lights})` — black studio, round turntable with glowing rim, spotlights.
+  Add the subject to `g.userData.platform`, rotate `g.userData.turntable`. Override the style to neutral
+  greys (see `videos/bin-laden-obstacles-demo/scenes/d3_studio.js`).
+
 ## humans (realistic people — use these for anyone the camera can see)
 ```js
 const op = await humans.human({ body: 'man', outfit: 'operator', walk: true, speed: 0.8, seed: 1 });
@@ -92,6 +96,12 @@ Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a re
 - `hologram(group, {color, edge, strength})` — turn any model into the blue (or green) hologram
 - `holoGrid(size, div)`, `marker(radius)` (pulsing red ring), `lightCone({length, radius})`
 - `ease.linear / inOut / out / in / sine`
+- `textPlane(text, {color, height})` — flat Oswald text in the world
+- `measure(a, b, {label, up, tick, textH, onTop})` — red measurement line with end ticks and a label lying
+  along it; `g.setProgress(k)` draws it on. The label turns itself to stay readable from any camera.
+- `xray(obj, {color, wire})` — blueprint: translucent blue body, bright edges, faint full wireframe
+- `highlight(obj, {color})` — outline a part's edges (green armour edges in the reference)
+- `clay(obj, color)` — one flat material: white clay crowds / mannequins, or a part isolated in red
 
 ## Templates (engine/scenes/)
 | File | Catalogue | What |
