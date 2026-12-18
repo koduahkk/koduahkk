@@ -1,0 +1,315 @@
+// Realistic rigged humans: MakeHuman bodies (CC0) on the Quaternius UAL skeleton (CC0),
+// exported by Dramatis (github.com/tonioloewald/dramatis3d). Skin tones use the Monk Skin
+// Tone Scale (CC BY 4.0, Dr. Ellis Monk and Google) — see engine/assets/humans/CREDITS.md.
+//
+//   const p = await humans.human({ body: 'man', outfit: 'operator', pose: 'aim', walk: true })
+//   scene.add(p)            // p.userData.update(t) animates it (called automatically each frame)
+//
+// Poses are set by pointing bones along directions in the character's own frame
+// (+z forward, +x the character's left, +y up), so they don't depend on the rig's bone axes.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const BASE = '/engine/assets/humans/';
+export const BODIES = {
+  man: { file: 'clothed-casual', height: 1.77, gear: 1 },     // average man, short hair
+  woman: { file: 'long-hair', height: 1.66, gear: 0.93 },        // woman, long hair, darker skin (sports top: casual/dark only)
+  heavy: { file: 'extreme-heavy', height: 1.80, gear: 1.08, skin: 0xd8b49a },    // older, heavy-set man
+  woman2: { file: 'with-clips', height: 1.64, gear: 0.93 },      // woman, ponytail, fully covered clothes
+};
+const cache = {};
+const loader = new GLTFLoader();
+const load = (f) => (cache[f] ??= loader.loadAsync(BASE + f + '.glb'));
+
+// ---------- outfits ----------
+const fabric = (color, rough = 0.95) => new THREE.MeshStandardMaterial({ color, roughness: rough });
+export const OUTFITS = {
+  casual: null,                                        // keep the model's own clothes
+  operator: { garment: 0x5a5f4c, shoes: 0x1d1c1a },    // olive/ranger-green fatigues
+  uniform: { garment: 0x4f5a3e, shoes: 0x1d1c1a },     // army uniform, no kit
+  suit: { garment: 0x2a2d34, shoes: 0x111111 },       // dark suit (shirt + tie added)
+  civilian: { garment: 0xbdb6a4, shoes: 0x3a2e24 },   // light kameez-like tunic over trousers, cap
+  dark: { garment: 0x2b2a28, shoes: 0x1a1a1a },       // plain dark clothes
+};
+
+function dress(obj, outfit) {
+  const o = OUTFITS[outfit];
+  if (!o) return;
+  obj.traverse((m) => {
+    if (!m.isMesh) return;
+    const n = m.name || m.material?.name || '';
+    if (/garment_shoes/.test(n)) m.material = fabric(o.shoes, 0.6);
+    else if (/garment_/.test(n)) m.material = fabric(o.garment);
+  });
+}
+
+// ---------- bone helpers ----------
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quaternion(), _w = new THREE.Quaternion(), _p = new THREE.Quaternion();
+
+/** rotate `bone` so the direction bone→child points along `dir` (character frame), blended by w */
+function point(root, bone, child, dir, w = 1) {
+  if (!bone || !child || w <= 0) return;
+  bone.updateWorldMatrix(true, true);
+  bone.getWorldPosition(_a); child.getWorldPosition(_b);
+  const cur = _b.sub(_a).normalize();
+  root.getWorldQuaternion(_w);
+  const target = dir.clone().normalize().applyQuaternion(_w);
+  _q.setFromUnitVectors(cur, target);
+  if (w < 1) _q.slerp(new THREE.Quaternion(), 1 - w);
+  bone.getWorldQuaternion(_w);
+  const nw = _q.multiply(_w);
+  bone.parent.getWorldQuaternion(_p);
+  bone.quaternion.copy(_p.invert().multiply(nw));
+  bone.updateWorldMatrix(false, true);
+}
+
+// limb chains: [bone, child-used-for-direction]
+const CHAIN = {
+  spine: ['spine_01', 'neck_01'], neck: ['neck_01', 'Head'],
+  upperarm_l: ['upperarm_l', 'lowerarm_l'], lowerarm_l: ['lowerarm_l', 'hand_l'], hand_l: ['hand_l', 'middle_01_l'],
+  upperarm_r: ['upperarm_r', 'lowerarm_r'], lowerarm_r: ['lowerarm_r', 'hand_r'], hand_r: ['hand_r', 'middle_01_r'],
+  thigh_l: ['thigh_l', 'calf_l'], calf_l: ['calf_l', 'foot_l'], foot_l: ['foot_l', 'ball_l'],
+  thigh_r: ['thigh_r', 'calf_r'], calf_r: ['calf_r', 'foot_r'], foot_r: ['foot_r', 'ball_r'],
+};
+const ORDER = Object.keys(CHAIN);
+
+/** Pose library: direction per chain in the character frame. Mirror l→r by negating x. */
+const arms = (ul, ll, hl, ur = [-ul[0], ul[1], ul[2]], lr = [-ll[0], ll[1], ll[2]], hr = [-hl[0], hl[1], hl[2]]) =>
+  ({ upperarm_l: ul, lowerarm_l: ll, hand_l: hl, upperarm_r: ur, lowerarm_r: lr, hand_r: hr });
+const legsStand = { thigh_l: [0.03, -1, 0.0], calf_l: [0.0, -1, -0.03], foot_l: [0.05, -0.5, 1], thigh_r: [-0.03, -1, 0.0], calf_r: [0.0, -1, -0.03], foot_r: [-0.05, -0.5, 1] };
+export const POSES = {
+  stand: { spine: [0, 1, 0.02], neck: [0, 1, 0.08], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0.0, -1, 0.12]), ...legsStand },
+  // rifle at the shoulder, right-handed
+  aim: { spine: [0, 1, 0.1], neck: [0, 1, 0.35], ...arms([-0.3, -0.32, 0.9], [-0.42, 0.12, 0.9], [-0.3, 0, 1], [-0.6, -0.3, 0.45], [0.8, 0.3, 0.5], [0.3, 0.1, 1]), ...legsStand, rifle: { lead: 0.85 }, grip: 0.8 },
+  // (grip: finger curl 0..1 for each pose; default 0.25 relaxed)
+  // rifle held low, muzzle down (patrol / low ready)
+  lowready: { spine: [0, 1, 0.08], neck: [0, 1, 0.15], ...arms([-0.15, -0.75, 0.65], [-0.55, -0.45, 0.7], [-0.3, -0.5, 1], [-0.2, -0.95, 0.25], [0.45, 0.05, 0.9], [0.1, -0.3, 1]), ...legsStand, rifle: { lead: 0.85 }, grip: 0.8 },
+  // seated on a chair, hands forward on a desk
+  sit: { spine: [0, 1, 0.05], neck: [0, 1, 0.12], ...arms([0.2, -0.85, 0.45], [-0.15, -0.05, 1], [-0.05, -0.1, 1]),
+    thigh_l: [0.08, -0.02, 1], calf_l: [0, -1, 0.02], foot_l: [0.05, -0.3, 1], thigh_r: [-0.08, -0.02, 1], calf_r: [0, -1, 0.02], foot_r: [-0.05, -0.3, 1] },
+  // pointing at something ahead and below (a map, a table)
+  point: { spine: [0, 1, 0.1], neck: [0, 1, 0.3], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.2, -0.3, 1], [-0.05, -0.25, 1], [0, -0.3, 1]), ...legsStand },
+  // arms crossed, standing and listening
+  fist: { grip: 1 },
+  crossed: { spine: [0, 1, 0.0], neck: [0, 1, 0.05], ...arms([0.25, -0.9, 0.3], [-0.95, 0.25, 0.2], [-1, 0.1, 0], [-0.25, -0.9, 0.35], [0.95, 0.3, 0.15], [1, 0.1, 0]), ...legsStand },
+  // hand to chin, thinking (right hand)
+  think: { spine: [0, 1, 0.06], neck: [0, 1, 0.1], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.15, -0.9, 0.4], [0.25, 0.95, 0.35], [0.1, 1, 0.2]), ...legsStand },
+  // hands up / surrender
+  handsup: { spine: [0, 1, -0.02], neck: [0, 1, 0.05], ...arms([0.75, 0.6, 0.1], [0.05, 1, 0.05], [0, 1, 0]), ...legsStand },
+};
+const UPPER = ['spine', 'neck', 'upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
+
+function applyPose(root, bones, pose, { upperOnly = false, w = 1 } = {}) {
+  for (const k of ORDER) {
+    if (!pose[k] || (upperOnly && !UPPER.includes(k))) continue;
+    const [b, c] = CHAIN[k];
+    point(root, bones[b], bones[c], V(...pose[k]), w);
+  }
+}
+
+// ---------- hands ----------
+const FINGERS = ['index', 'middle', 'ring', 'pinky'];
+/** curl the four fingers (0 open … 1 fist) and tuck the thumb; works in world space, rig-agnostic */
+function curl(root, bones, side, amt) {
+  if (amt <= 0) return;
+  const P = (n) => bones[`${n}_${side}`].getWorldPosition(new THREE.Vector3());
+  root.updateWorldMatrix(true, true);
+  const wrist = bones[`hand_${side}`].getWorldPosition(new THREE.Vector3());
+  const along = P('middle_01').sub(wrist).normalize();
+  const across = P('index_01').sub(P('pinky_01')).normalize();
+  let palm = new THREE.Vector3().crossVectors(across, along).normalize();
+  // the palm is the side the thumb sits on
+  if (P('thumb_02').sub(wrist).dot(palm) < 0) palm.negate();
+  const inv = root.getWorldQuaternion(new THREE.Quaternion()).invert();
+  for (const f of FINGERS) {
+    for (let j = 1; j <= 3; j++) {
+      const a = amt * (0.55 + j * 0.3); // later joints bend more
+      const d = along.clone().multiplyScalar(Math.cos(a * 1.2)).add(palm.clone().multiplyScalar(Math.sin(a * 1.2)));
+      point(root, bones[`${f}_0${j}_${side}`], bones[`${f}_0${j + 1}_${side}`] || bones[`${f}_04_leaf_${side}`], d.applyQuaternion(inv));
+      // next segment bends relative to the new direction
+    }
+  }
+  const tdir = along.clone().multiplyScalar(0.6).add(palm.clone().multiplyScalar(0.5)).add(across.clone().multiplyScalar(-0.2 * amt));
+  point(root, bones[`thumb_02_${side}`], bones[`thumb_03_${side}`], tdir.applyQuaternion(inv));
+}
+
+// ---------- gear (attached once, in rest pose, so it follows the bones) ----------
+function attach(root, bone, mesh, worldPos, worldQuat = null) {
+  root.updateWorldMatrix(true, true);
+  const m = new THREE.Matrix4().compose(worldPos, worldQuat ?? root.getWorldQuaternion(new THREE.Quaternion()), new THREE.Vector3(1, 1, 1));
+  m.premultiply(bone.matrixWorld.clone().invert());
+  m.decompose(mesh.position, mesh.quaternion, mesh.scale);
+  bone.add(mesh);
+  mesh.castShadow = mesh.receiveShadow = true;
+  return mesh;
+}
+const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+const rbox = (w, h, d, m, r = 0.02) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2.2, h / 2.2, d / 2.2)), m);
+
+function headInfo(root) {
+  let eyes = null;
+  root.traverse((m) => { if (m.isMesh && /eyes/.test(m.name)) eyes = m; });
+  const c = new THREE.Box3().setFromObject(eyes).getCenter(new THREE.Vector3());
+  return { eyes: c, centre: c.clone().add(V(0, 0.03, -0.075)) };
+}
+
+function addOperatorKit(root, bones, s) {
+  const kit = fabric(0x3f4337, 0.85), dark = fabric(0x15161a, 0.6);
+  const { centre } = headInfo(root);
+  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.128 * s, 24, 14, 0, Math.PI * 2, 0, Math.PI / 1.75), kit);
+  helmet.scale.set(1, 0.92, 1.08);
+  attach(root, bones.Head, helmet, centre.clone().add(V(0, 0.01 * s, -0.01)));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.125 * s, 0.008, 6, 32), kit); rim.rotation.x = Math.PI / 2; rim.scale.set(1, 1.08, 1);
+  attach(root, bones.Head, rim, centre.clone().add(V(0, 0.005 * s, -0.01)), new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)));
+  const nvg = new THREE.Group();
+  for (const x of [-0.032, 0.032]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.09, 10), dark); t.rotation.x = Math.PI / 2; t.position.set(x * s, 0, 0.03); nvg.add(t); }
+  nvg.add(box(0.1 * s, 0.035, 0.05, dark));
+  nvg.traverse((m) => { m.castShadow = true; });
+  attach(root, bones.Head, nvg, centre.clone().add(V(0, 0.075 * s, 0.125 * s)));
+  // plate carrier + pouches + backpack on the chest bone
+  const chest = bones.spine_03.getWorldPosition(new THREE.Vector3());
+  const vest = new THREE.Group();
+  vest.add(rbox(0.33 * s, 0.32 * s, 0.06 * s, kit).translateZ(0.115 * s));            // front plate
+  vest.add(rbox(0.33 * s, 0.32 * s, 0.06 * s, kit).translateZ(-0.115 * s));           // back plate
+  for (const x of [-0.1, 0, 0.1]) vest.add(rbox(0.085 * s, 0.1 * s, 0.05 * s, kit, 0.012).translateX(x * s).translateY(-0.09 * s).translateZ(0.165 * s)); // mag pouches
+  vest.add(rbox(0.24 * s, 0.26 * s, 0.09 * s, fabric(0x34382e, 0.9), 0.03).translateZ(-0.19 * s).translateY(0.01)); // assault pack
+  vest.add(new THREE.Mesh(new THREE.CylinderGeometry(0.025 * s, 0.025 * s, 0.16 * s, 8), dark).translateX(0.13 * s).translateY(0.12 * s).translateZ(0.13 * s)); // radio antenna base
+  vest.traverse((m) => { m.castShadow = m.receiveShadow = true; });
+  attach(root, bones.spine_03, vest, chest.clone().add(V(0, -0.04 * s, 0.0)));
+  // rifle: positioned every frame between the hands
+  const rifle = new THREE.Group();
+  rifle.add(box(0.045, 0.065, 0.5, dark).translateZ(0.17), box(0.035, 0.11, 0.045, dark).translateY(-0.075).translateZ(0.04),
+    box(0.04, 0.045, 0.13, dark).translateY(0.055).translateZ(0.1), box(0.045, 0.1, 0.17, dark).translateY(-0.015).translateZ(-0.15),
+    box(0.03, 0.1, 0.05, dark).translateY(-0.07).translateZ(0.2), // magazine
+    new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.2, 8), dark).rotateX(Math.PI / 2).translateY(0.5));
+  rifle.traverse((m) => { m.castShadow = true; });
+  root.add(rifle);
+  return rifle;
+}
+
+function addSuitDetails(root, bones, s, seed) {
+  const chest = bones.spine_03.getWorldPosition(new THREE.Vector3());
+  const g = new THREE.Group();
+  const shirt = new THREE.Mesh(new THREE.CircleGeometry(0.06 * s, 3), fabric(0xe6e6ea, 0.7)); shirt.rotation.z = -Math.PI / 2; shirt.scale.set(1.6, 1, 1);
+  shirt.position.set(0, 0.11 * s, 0); g.add(shirt);
+  const tie = box(0.035 * s, 0.24 * s, 0.006, fabric([0x7a1a22, 0x1e2a50, 0x2d2d2d, 0x4a3a20][seed % 4], 0.5)); tie.position.set(0, 0.0, 0.004); g.add(tie);
+  attach(root, bones.spine_03, g, chest.clone().add(V(0, 0.02 * s, 0.125 * s)));
+}
+
+function addCivilianDetails(root, bones, s) {
+  const { centre } = headInfo(root);
+  // knee-length tunic over the trousers: a flared lathe hung from the lower spine
+  const prof = [[0.15, 0.05], [0.165, -0.1], [0.18, -0.3], [0.2, -0.5], [0.215, -0.6]].map(([r, y]) => new THREE.Vector2(r * s, y * s));
+  const tunic = new THREE.Mesh(new THREE.LatheGeometry(prof, 24), fabric(0xa8a292, 1)); tunic.material.side = THREE.DoubleSide; tunic.scale.set(1, 1, 0.66);
+  const waist = bones.spine_02.getWorldPosition(new THREE.Vector3());
+  attach(root, bones.pelvis, tunic, waist.clone().add(V(0, 0.0, 0.0)));
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.118 * s, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2.6), fabric(0xf0eee8, 0.9));
+  attach(root, bones.Head, cap, centre.clone().add(V(0, 0.045 * s, -0.005)));
+}
+
+// ---------- the builder ----------
+let walkClip = null;
+async function getWalk() {
+  if (walkClip) return walkClip;
+  const g = await load('ual-walk');
+  return (walkClip = g.animations.find((a) => /walk/i.test(a.name)) || g.animations[0]);
+}
+
+/**
+ * human({ body, outfit, pose, walk, speed, seed, aimWhileWalking, skinTint })
+ *   body    man | woman | heavy | woman2
+ *   outfit  operator | uniform | suit | civilian | dark | casual
+ *   pose    stand | aim | lowready | sit | point | crossed | think | handsup   (any key of POSES)
+ *   walk    true → plays the walk cycle (in place; move the group yourself, ~1.3 m/s at speed 1)
+ *   upper   pose for the upper body while walking (default: 'lowready' for operators)
+ * Returns a THREE.Group facing +z, feet at y=0, ~1.75 m tall (man).
+ * group.userData: { update(t), bones, setPose(name), rifle }
+ */
+export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint } = {}) {
+  const def = BODIES[body] || BODIES.man;
+  const gltf = await load(def.file);
+  const root = new THREE.Group();
+  const model = SkeletonUtils.clone(gltf.scene);
+  root.add(model);
+  model.traverse((m) => {
+    if (m.isMesh) {
+      m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+      m.material = m.material.clone();
+      if (/body/.test(m.name) && (skinTint ?? def.skin)) m.material.color.multiply(new THREE.Color(skinTint ?? def.skin));
+    }
+  });
+  dress(model, outfit);
+  const bones = {};
+  model.traverse((b) => { if (b.isBone) bones[b.name] = b; });
+  // normalise height (models range 1.6–2.3 m), gear is sized per body
+  const h0 = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).y;
+  model.scale.setScalar(def.height / h0);
+  model.updateWorldMatrix(true, true);
+  const s = def.gear;
+  model.traverse((m) => { if (m.isMesh && /body/.test(m.name)) m.material.roughness = Math.max(m.material.roughness ?? 0.7, 0.72); });
+  let rifle = null;
+  if (outfit === 'operator') rifle = addOperatorKit(model, bones, s);
+  if (outfit === 'suit') addSuitDetails(model, bones, s, seed);
+  if (outfit === 'civilian') addCivilianDetails(model, bones, s);
+
+  // remember the rest pose so every frame starts clean
+  const rest = Object.fromEntries(Object.entries(bones).map(([k, b]) => [k, b.quaternion.clone()]));
+  const restPelvis = bones.pelvis.position.clone();
+  let mixer = null, action = null;
+  if (walk) {
+    mixer = new THREE.AnimationMixer(model);
+    action = mixer.clipAction(await getWalk()); action.play();
+  }
+  let current = POSES[pose] || POSES.stand;
+  const upperPose = POSES[upper ?? (outfit === 'operator' ? 'lowready' : '')] || null;
+  const phase = (seed * 0.37) % 1;
+
+  const update = (t) => {
+    for (const [k, q] of Object.entries(rest)) bones[k].quaternion.copy(q);
+    bones.pelvis.position.copy(restPelvis);
+    if (mixer) {
+      action.time = ((t * speed + phase * 2) % action.getClip().duration + action.getClip().duration) % action.getClip().duration;
+      mixer.update(0);
+      bones.pelvis.position.x = restPelvis.x; bones.pelvis.position.z = restPelvis.z; // keep it in place
+      if (upperPose) applyPose(model, bones, upperPose, { upperOnly: true });
+      const g = upperPose?.grip ?? 0.3; curl(model, bones, 'l', g); curl(model, bones, 'r', g);
+    } else {
+      applyPose(model, bones, current);
+      const g = current.grip ?? (current === POSES.point ? 0 : 0.3);
+      curl(model, bones, 'l', g); curl(model, bones, 'r', current === POSES.point ? 0.75 : g);
+      // breathing + tiny weight shift so held poses never freeze
+      const br = Math.sin(t * 1.6 + phase * 6) * 0.012;
+      bones.spine_02.rotateX(br); bones.neck_01.rotateX(-br * 0.5);
+    }
+    if (rifle) { // pistol grip in the right palm, barrel laid along the line to the left palm
+      model.updateWorldMatrix(true, true);
+      const palm = (side) => {
+        const w = bones[`hand_${side}`].getWorldPosition(new THREE.Vector3());
+        return w.lerp(bones[`middle_01_${side}`].getWorldPosition(new THREE.Vector3()), 0.85);
+      };
+      const pr = palm('r'), pl = palm('l');
+      const wq = root.getWorldQuaternion(new THREE.Quaternion());
+      const fwd = V(0, 0, 1).applyQuaternion(wq);
+      const lead = ((mixer ? upperPose : current)?.rifle?.lead) ?? 0.85;
+      const dir = pl.clone().add(V(0, 0.04, 0)).sub(pr).normalize().lerp(fwd, 1 - lead).normalize();
+      const q = new THREE.Quaternion().setFromUnitVectors(V(0, 0, 1), dir);
+      const gripOff = V(0, -0.08, 0.04).applyQuaternion(q);   // grip sits below and behind the bore
+      const pos = pr.sub(gripOff);
+      const par = rifle.parent;
+      par.worldToLocal(pos);
+      rifle.position.copy(pos);
+      rifle.quaternion.copy(par.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q));
+      rifle.scale.setScalar(1 / par.getWorldScale(new THREE.Vector3()).x);
+    }
+  };
+  if (pose === 'sit') model.position.y = -0.46 * def.height / 1.77;
+  update(0);
+  root.userData = { update, bones, rifle, setPose: (p) => { current = POSES[p] || current; } };
+  return root;
+}
+
+/** Preload bodies so later human() calls are instant. */
+export async function preload(...bodies) { await Promise.all(bodies.map((b) => load(BODIES[b].file))); await getWalk(); }

@@ -1,13 +1,14 @@
 // S3 — Ground action: operators moving down a narrow corridor toward a door, over-the-shoulder, handheld.
 export const meta = { dur: 5, style: 'interior', fov: 42, dof: { aperture: 0.006, maxblur: 0.01 }, shadowSize: 8 };
 
-export function build({ THREE, world, props, fx }) {
+export async function build({ THREE, world, props, fx, humans }) {
   const { scene, camera } = world;
   scene.add(props.corridor({ len: 16, w: 2.0 }));
-  const team = [0, 1, 2, 3].map((i) => {
-    const f = props.figure({ kind: 'operator', pose: 'walk', seed: i, speed: 0.55 });
-    scene.add(f); return f;
-  });
+  const team = [];
+  for (let i = 0; i < 4; i++) { // realistic operators, walking at low ready (walk cycle ≈ 1.25 m/s at speed 1)
+    const f = await humans.human({ body: i === 2 ? 'heavy' : 'man', outfit: 'operator', walk: true, speed: 0.72, seed: i });
+    scene.add(f); team.push(f);
+  }
   const lights = [-4, -10].map((z) => { const l = props.lamp({ color: 0xbfc8ff, intensity: 9, distance: 9 }); l.position.set(0, 2.55, z); scene.add(l); return l; });
   const door = props.lamp({ color: 0xffa050, intensity: 2, distance: 5 }); door.position.set(0, 1.9, -15.4); scene.add(door);
   world.key.intensity = 0.4;

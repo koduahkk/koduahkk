@@ -51,13 +51,35 @@ the origin), `style`. Adjust a preset per scene with e.g. `scene.fog.density = 0
 | `tree({h, seed, color})` | low-poly tree |
 | `helicopter({color, scale})` | nose = +x; rotors spin via update |
 | `car({color})` | nose = +x, headlights on |
-| `figure({kind, pose, nvg, color, seed, speed})` | `kind`: operator, civilian, suit · `pose`: stand, walk, aim, sit · faces +z |
+| `figure({kind, pose, nvg, color, seed, speed})` | cheap low-poly stand-in for crowds/distant figures only; use `humans.human` for visible people |
 | `room({w, d, h, base, floor, door})` | interior box open toward +z |
 | `corridor({len, w, h})` | runs toward −z with a door at the end |
 | `table`, `monitor({on})`, `laptop`, `hardDrive`, `papers(n)` | evidence/office props |
 | `lamp({color, intensity, distance})` | warm practical light with a bulb |
 | `rng(seed)`, `noise2`, `fbm` | deterministic randomness |
 | `mat.clay / concrete / dark / metal / flat / glow` | house materials |
+
+## humans (realistic people — use these for anyone the camera can see)
+```js
+const op = await humans.human({ body: 'man', outfit: 'operator', walk: true, speed: 0.8, seed: 1 });
+const boss = await humans.human({ body: 'man', outfit: 'suit', pose: 'think' });
+scene.add(op, boss);          // build() must be async; movement: set op.position each frame
+```
+Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a real walk cycle.
+- `body`: `man` (1.77 m), `woman` (long hair, sports top: use with `casual`/`dark` only),
+  `heavy` (older, heavy-set), `woman2` (ponytail, fully covered: use for suits/uniforms)
+- `outfit`: `operator` (fatigues + helmet, NVG, plate carrier, pack, rifle), `uniform`, `suit`
+  (dark suit, shirt, tie), `civilian` (light tunic over trousers, cap), `dark`, `casual`
+- `pose`: `stand aim lowready sit point crossed think handsup fist` (in `humans.POSES`)
+- `walk: true` plays the walk cycle in place (~1.25 m/s at `speed: 1`; move the group at
+  `1.25 × speed` m/s so feet don't slide). Operators walk at low ready, others with free arms;
+  `upper: '<pose>'` overrides the upper body while walking.
+- `seed` varies the idle breathing and tie colour; `skinTint: 0xRRGGBB` multiplies skin colour.
+- `p.userData.setPose(name)` switches pose mid-shot; `p.userData.bones` exposes the skeleton.
+- Seated: `pose: 'sit'` lowers the body; put a chair behind it.
+- Each person is ~12k vertices; 10–15 per scene renders fine. For crowds or tiny distant
+  figures use the cheap `props.figure` instead.
+- Credits: see `engine/assets/humans/CREDITS.md` (one CC BY line to put in the description).
 
 ## fx
 - `moves.orbit(cam, {target, radius, height, from, to, rise})` — degrees; slow by default

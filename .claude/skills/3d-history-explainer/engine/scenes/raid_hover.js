@@ -2,7 +2,7 @@
 // params: { seed, camFrom, camTo }  (orbit angles in degrees)
 export const meta = { dur: 6, style: 'night', fov: 32, dof: { aperture: 0.0015, maxblur: 0.008 } };
 
-export function build({ THREE, world, props, fx, params }) {
+export async function build({ THREE, world, props, fx, params, humans }) {
   const { scene, camera } = world;
   scene.add(props.ground({ size: 300, color: '#3d4838' }));
   scene.add(props.compound({ seed: params.seed ?? 7 }));
@@ -12,7 +12,7 @@ export function build({ THREE, world, props, fx, params }) {
   scene.add(h1, h2);
   const beam = fx.lightCone({ length: 14, radius: 3.5, opacity: 0.08 }); h1.add(beam); beam.position.set(1.5, 1, 0);
   const team = [];
-  for (let i = 0; i < 6; i++) { const f = props.figure({ kind: 'operator', pose: 'walk', seed: i, speed: 0.7 }); f.scale.setScalar(1.1); scene.add(f); team.push(f); }
+  for (let i = 0; i < 6; i++) { const f = await humans.human({ body: 'man', outfit: 'operator', walk: true, speed: 1, seed: i }); scene.add(f); team.push(f); }
   world.aimKey(0, 0, 0);
   const cam = fx.moves.orbit(camera, { target: [0, 4, -2], radius: 70, height: 38, from: params.camFrom ?? 110, to: params.camTo ?? 135 });
   return (t, u) => {

@@ -1,7 +1,7 @@
 // S4 — War-room hologram: translucent blue model of the target on a dark table, green hero asset.
 export const meta = { dur: 6, style: 'hologram', fov: 32, dof: { aperture: 0.004, maxblur: 0.01 }, shadowSize: 6 };
 
-export function build({ THREE, world, props, fx }) {
+export async function build({ THREE, world, props, fx, humans }) {
   const { scene, camera } = world;
   const tbl = props.table({ w: 4.2, d: 2.6, h: 0.9, color: 0x2a1c14 }); scene.add(tbl);
   const model = props.compound({ seed: 7 }); fx.hologram(model, { color: 0x2f55ff, edge: 0x9db4ff });
@@ -12,9 +12,13 @@ export function build({ THREE, world, props, fx }) {
   const glow = new THREE.PointLight(0x4a70ff, 2, 4); glow.position.set(0, 1.3, 0); scene.add(glow);
   const lamp = props.lamp({ intensity: 3, distance: 6 }); lamp.position.set(0, 2.6, 0.6); scene.add(lamp);
   // planners standing round the table, dark and out of focus
-  [[-1.4, -1.8, 0.3], [1.6, -1.7, -0.4], [2.6, 0.4, -1.5]].forEach(([x, z, ry], i) => {
-    const p = props.figure({ kind: 'suit', seed: i }); p.position.set(x, 0, z); p.rotation.y = ry; scene.add(p);
-  });
+  const poses = ['point', 'crossed', 'think'];
+  const spots = [[-1.2, -1.75], [1.4, -1.7], [2.5, 0.3]];
+  for (let i = 0; i < 3; i++) {
+    const [x, z] = spots[i];
+    const p = await humans.human({ body: i === 1 ? 'woman2' : 'man', outfit: i === 2 ? 'uniform' : 'suit', pose: poses[i], seed: i });
+    p.position.set(x, 0, z); p.rotation.y = Math.atan2(-x, -z); scene.add(p); // facing the table
+  }
   const cam = fx.moves.orbit(camera, { target: [0, 1.05, 0], radius: 3.6, height: 1.5, from: 60, to: 85 });
   return (t, u) => {
     const a = t * 0.5; // helicopter circles the model and descends
