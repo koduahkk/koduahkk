@@ -150,6 +150,8 @@ def smooth(pts, n=8):
 
 
 def label(d, x, y, kicker, name, alpha, size=96):
+    while size > 40 and ImageDraw.Draw(Image.new("L", (1, 1))).textlength(name, font=font(size)) > W - 200:
+        size = int(size * 0.94)  # long names shrink to fit instead of running off the frame
     fk, fn = font(int(size * 0.28)), font(size)
     a = int(255 * alpha)
     half = d.textlength(name, font=fn) / 2

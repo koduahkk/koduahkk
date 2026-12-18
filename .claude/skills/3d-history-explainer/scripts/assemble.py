@@ -115,11 +115,17 @@ def main(path, preview=False, jobs=2):
         fps, W, H = 15, 960, 540
     tmp = os.path.join(root, "out", "tmp_preview" if preview else "tmp"); os.makedirs(tmp, exist_ok=True)
     shots = cfg["shots"]
+    for s in shots:  # snap to whole frames: xfade ends the cut early if a clip is a fraction of a frame short
+        s["dur"] = round(float(s["dur"]) * fps) / fps
+        for k in ("black", "xfade"):
+            if s.get(k):
+                s[k] = max(1, round(float(s[k]) * fps)) / fps
     tr = [trans(s, fps) for s in shots]
     render_scenes(shots, tr, root, fps, W, H, tmp, jobs, cfg.get("look", ""))
     # clip i = its own duration + the overlap eaten by the transition into shot i+1
+    # (+1 spare frame: xfade stops the whole chain if its first input ends even a hair before offset+duration)
     clips = [render_shot(s, i, root, fps, W, H, tmp,
-                         float(s["dur"]) + (tr[i + 1][1] if i + 1 < len(shots) else 0))
+                         float(s["dur"]) + (tr[i + 1][1] + 1.0 / fps if i + 1 < len(shots) else 0))
              for i, s in enumerate(shots)]
     inputs, fc, prev, t = [], [], "[0:v]", 0.0
     for c in clips:

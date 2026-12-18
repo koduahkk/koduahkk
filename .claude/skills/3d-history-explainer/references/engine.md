@@ -50,6 +50,7 @@ the origin), `style`. Adjust a preset per scene with e.g. `scene.fog.density = 0
 | `compound({seed})` | ready-made walled compound (main house, annex, shed, trees); `userData.poi` |
 | `tree({h, seed, color})` | low-poly tree |
 | `helicopter({color, scale})` | nose = +x; rotors spin via update |
+| `blackhawk({color, scale, doorOpen, light})` | Black Hawk-type utility helicopter (faceted panels, open cabin door, nav lights, optional nose light); nose = +x |
 | `car({color})` | nose = +x, headlights on |
 | `figure({kind, pose, nvg, color, seed, speed})` | cheap low-poly stand-in for crowds/distant figures only; use `humans.human` for visible people |
 | `room({w, d, h, base, floor, door})` | interior box open toward +z |
@@ -131,3 +132,6 @@ How it works (all in `lib/world.js`):
 - Debug: `--inkdebug 1` shows the normal buffer, `--inkdebug 2` the depth bands.
 
 Keep one look for the whole video: don't mix comic and 3D shots, except that 2D graphics (maps, chains, titles) sit fine with either.
+
+Worked example: `videos/bin-laden-comic-30s/` remakes the first 30 s of the reference in the comic look
+(8 shots, narration timed to the original's speech slots, ambience built from `sound.py rotor` + brown-noise wind).

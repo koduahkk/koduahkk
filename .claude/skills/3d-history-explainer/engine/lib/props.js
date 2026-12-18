@@ -264,6 +264,64 @@ export function helicopter({ color = 0x1c1f24, scale = 1 } = {}) {
   return shadowed(g);
 }
 
+/**
+ * Utility helicopter in the Black Hawk family (generic, faceted "stealth" panels). Nose +x, up +y, ~19 m rotor span.
+ * opts: doorOpen (dark open cabin door on the left/+z side), light (white searchlight under the nose), color.
+ * userData.update(t) spins the rotors.
+ */
+export function blackhawk({ color = 0x2b3036, scale = 1, doorOpen = true, light = false } = {}) {
+  const g = new THREE.Group();
+  const skin = new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0.3, flatShading: true });
+  const dk = mat.dark(0x0b0c10), glass = mat.metal(0x0b1018, 0.2);
+  // side profile, extruded across the width with a small faceted bevel
+  const pr = [[4.1, 0.95], [3.7, 1.75], [2.6, 2.45], [-1.7, 2.6], [-3.4, 2.3], [-3.6, 1.6], [-1.8, 0.55], [3.2, 0.5]];
+  const sh = new THREE.Shape(pr.map(([x, y]) => new THREE.Vector2(x, y)));
+  const fus = new THREE.ExtrudeGeometry(sh, { depth: 1.7, bevelEnabled: true, bevelSize: 0.28, bevelThickness: 0.3, bevelSegments: 1, curveSegments: 1 });
+  fus.translate(0, 0, -0.85);
+  const body = new THREE.Mesh(fus, skin); g.add(body);
+  // windscreen panes (front + sides)
+  const ws = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), glass); ws.position.set(3.25, 2.05, 0); ws.rotation.set(0, Math.PI / 2, 0); ws.rotateX(-0.75); ws.scale.set(1.25, 1, 1); g.add(ws);
+  for (const z of [-1, 1]) {
+    const sw = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.75), glass); sw.position.set(2.75, 1.95, z * 1.16); if (z < 0) sw.rotation.y = Math.PI; g.add(sw);
+    // cabin door: open (dark hole) or closed (window)
+    const d = new THREE.Mesh(new THREE.PlaneGeometry(doorOpen && z > 0 ? 2.2 : 0.7, doorOpen && z > 0 ? 1.45 : 0.55), doorOpen && z > 0 ? dk : glass);
+    d.position.set(0.4, 1.55, z * 1.16); if (z < 0) d.rotation.y = Math.PI; g.add(d);
+  }
+  // engine deck + exhausts
+  g.add(box(3.4, 0.55, 1.5, skin, 0.2, 2.95, 0), box(1.2, 0.45, 1.0, skin, -1.6, 2.85, 0));
+  for (const z of [-0.85, 0.85]) { const ex = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.9, 6), dk); ex.rotation.z = Math.PI / 2; ex.position.set(-1.8, 2.95, z); g.add(ex); }
+  // tail boom, fin, stabilator
+  const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.5, 6.6, 6), skin); boom.rotation.z = Math.PI / 2; boom.position.set(-6.6, 2.35, 0); g.add(boom);
+  const finS = new THREE.Shape([[0, 0], [1.2, 0], [0.3, 2.3], [-0.5, 2.3]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const fin = new THREE.Mesh(new THREE.ExtrudeGeometry(finS, { depth: 0.18, bevelEnabled: false }), skin); fin.position.set(-10.2, 2.2, -0.09); g.add(fin);
+  g.add(box(1.1, 0.08, 3.6, skin, -9.6, 2.45, 0));
+  // landing gear
+  for (const z of [-1, 1]) {
+    const st = box(0.12, 0.75, 0.12, dk, 2.3, 0.3, z * 1.25); st.rotation.x = -z * 0.35; g.add(st);
+    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.2, 10), dk); wh.rotation.x = Math.PI / 2; wh.position.set(2.3, 0.05, z * 1.45); g.add(wh);
+  }
+  const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.12, 8), dk); tw.rotation.x = Math.PI / 2; tw.position.set(-8.4, 1.6, 0); g.add(tw, box(0.08, 0.7, 0.08, dk, -8.4, 1.95, 0));
+  // rotors
+  const rotor = new THREE.Group(); rotor.position.set(0.2, 3.5, 0);
+  rotor.add(new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 0.4, 8), dk));
+  for (let i = 0; i < 4; i++) { const arm = new THREE.Group(); const b = box(8.2, 0.06, 0.5, dk, 4.1, 0, 0); b.rotation.x = 0.08; arm.add(b); arm.rotation.y = i * Math.PI / 2; rotor.add(arm); }
+  g.add(rotor);
+  const tail = new THREE.Group(); tail.position.set(-10.0, 3.6, 0.32);
+  for (let i = 0; i < 4; i++) { const a = new THREE.Group(); a.add(box(0.06, 1.5, 0.22, dk, 0, 0.75, 0)); a.rotation.z = i * Math.PI / 2; tail.add(a); }
+  g.add(tail);
+  // nav lights (red left/port = +z? port is the pilot's left: nose +x → port is -z... use red -z, green +z)
+  const red = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), mat.glow(0xff2a2a, 5)); red.position.set(0.4, 2.7, -1.2);
+  const green = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), mat.glow(0x40ff70, 5)); green.position.set(0.4, 2.7, 1.2);
+  const tl = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), mat.glow(0xffffff, 4)); tl.position.set(-10.3, 4.5, 0);
+  g.add(red, green, tl);
+  if (light) {
+    const lm = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), mat.glow(0xffffff, 12)); lm.position.set(3.4, 0.55, 0); g.add(lm);
+  }
+  g.scale.setScalar(scale);
+  g.userData.update = (t) => { rotor.rotation.y = -t * 27; tail.rotation.z = t * 70; };
+  return shadowed(g);
+}
+
 export function car({ color = 0xb8bcc6 } = {}) {
   const g = new THREE.Group(), m = mat.clay(color, 0.5), dk = mat.dark();
   g.add(box(4.2, 0.8, 1.8, m, 0, 0.7, 0), box(2.2, 0.7, 1.6, m, -0.2, 1.4, 0));

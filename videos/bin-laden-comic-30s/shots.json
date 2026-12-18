@@ -1,0 +1,16 @@
+{
+  "title": "How America Found Bin Laden: first 30 s, comic remake",
+  "fps": 30, "size": [1920, 1080], "look": "flat",
+  "voiceover": "assets/voiceover.wav",
+  "music": "assets/music.wav", "music_db": -2, "sfx_db": -4,
+  "shots": [
+    {"src": "assets/title.mp4", "dur": 4.4, "sfx": [["assets/ambience.wav", 0], ["hit", 0.15]]},
+    {"src": "scenes/s2_ridge.js", "dur": 5.98, "black": 0.5},
+    {"src": "scenes/s3_aerial.js", "dur": 6.1},
+    {"src": "scenes/s4_cabin.js", "dur": 5.57},
+    {"src": "scenes/s5_board.js", "dur": 1.33, "sfx": [["whoosh", 0]]},
+    {"src": "scenes/s6_approach.js", "dur": 2.34},
+    {"src": "scenes/s7_sitroom.js", "dur": 3.03},
+    {"src": "scenes/s8_bank.js", "dur": 4.05}
+  ]
+}
