@@ -1,0 +1,16 @@
+{
+  "name": "hx-remotion-assets",
+  "private": true,
+  "description": "2D comic-style objects drawn in code (SVG) and rendered with Remotion, for things no free asset covers",
+  "scripts": {
+    "studio": "remotion studio"
+  },
+  "dependencies": {
+    "@remotion/bundler": "^4.0.550",
+    "@remotion/cli": "^4.0.550",
+    "@remotion/renderer": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  }
+}

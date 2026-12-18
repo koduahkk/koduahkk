@@ -57,6 +57,14 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
    For anything the two tools don't cover, look through `references/asset-sources.md` (curated free 2D/3D/
    archival sources with licences); a site needs its host allowed before it can be fetched.
    3. only if nothing found is close enough: an engine builder (`period.*`, `props.*`, `humans.human`).
+      Or, for a 2D object: write its description in `remotion/descriptions.md` first (view, parts, colours,
+      animation, what to leave out), draw it as SVG in `remotion/src/objects/` with the shared comic helpers
+      (`style.tsx`: ink outline, halftone shadow, spoked wheels), register it in `src/Root.tsx`, check
+      `npx remotion still src/index.ts <id> /tmp/x.png --frame 5 --browser-executable=<local chrome>`, then
+      `node remotion/render.mjs <id> --out videos/<slug>/assets/remotion` writes a transparent PNG sequence for
+      collage sprite layers or 3D cards (`--reel x.mp4` renders the animated check sheet). One-off setup:
+      `cd remotion && npm i`. Remotion is free for individuals and companies of up to 3 people; bigger companies
+      need a Remotion company licence.
    Say in the shot notes what was found and what was changed. What works best (see `videos/hitler-found-30s`):
    - **Real sky and far landscape**: `find_models.py search "alps" --type hdris`, `get … --type hdris` saves a
      4096 px panorama; `await found.sky(world, path, {yaw, fog})` puts it behind the scene (turn `yaw` until
