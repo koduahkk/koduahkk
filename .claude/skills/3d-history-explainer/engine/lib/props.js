@@ -3,6 +3,7 @@
 // also get group.userData.update(t).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 // ---------- deterministic randomness & noise ----------
 export function rng(seed = 1) {
@@ -512,4 +513,76 @@ export function studio({ radius = 6, rim = 0xdfe6ff, floor = 0x101115, platform 
   g.userData.platform = top;  // add the subject here
   g.userData.turntable = plat; // rotate this (plat.rotation.y = t * speed)
   return g;
+}
+
+// ---------- interiors: museum / public-building furniture ----------
+
+/**
+ * stanchions(points, { height, rope, post, sag }) — brass rope posts (weighted round base, turned shaft, ball top)
+ * with a sagging velvet rope between consecutive points [[x, z], ...]. Museum queues, cordons, roped-off paintings.
+ */
+export function stanchions(points, { height = 0.95, rope = 0x6e1420, post = 0xb8913e, sag = 0.16 } = {}) {
+  const g = new THREE.Group();
+  const brass = new THREE.MeshStandardMaterial({ color: post, metalness: 0.6, roughness: 0.35 });
+  const velvet = new THREE.MeshStandardMaterial({ color: rope, roughness: 0.9 });
+  const prof = [[0, 0], [0.16, 0], [0.165, 0.02], [0.12, 0.05], [0.03, 0.08], [0.025, 0.12], [0.022, height - 0.08],
+    [0.035, height - 0.06], [0.03, height - 0.04]].map(([r, y]) => new THREE.Vector2(r, y));
+  const postGeo = new THREE.LatheGeometry(prof, 20);
+  for (const [x, z] of points) {
+    const p = new THREE.Mesh(postGeo, brass); p.position.set(x, 0, z); g.add(p);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), brass); ball.position.set(x, height, z); g.add(ball);
+  }
+  for (let i = 0; i + 1 < points.length; i++) {
+    const [x0, z0] = points[i], [x1, z1] = points[i + 1], y = height - 0.06;
+    const pts = [];
+    for (let k = 0; k <= 16; k++) { const t = k / 16; pts.push(new THREE.Vector3(x0 + (x1 - x0) * t, y - sag * 4 * t * (1 - t), z0 + (z1 - z0) * t)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.018, 8), velvet));
+  }
+  return shadowed(g);
+}
+
+/**
+ * staircase({ steps, rise, run, width, down, nosing, rail, material, railColor }) — a straight flight with proper
+ * treads (rounded nosing overhang), risers, a stringer each side and a handrail on balusters ('left' | 'right' |
+ * 'both' | 'wall' = a rail on brackets along the wall | 'none'). Origin at the top of the flight's first tread
+ * front edge; with down: true the flight descends away from the viewer along -z (a stairwell), else climbs along -z.
+ */
+export function staircase({ steps = 14, rise = 0.17, run = 0.3, width = 1.6, down = true, nosing = 0.03, rail = 'wall',
+  material, railColor = 0x3a2a1e } = {}) {
+  const g = new THREE.Group();
+  const stone = material ?? new THREE.MeshStandardMaterial({ color: 0xb0a794, roughness: 0.9 });
+  const edge = new THREE.MeshStandardMaterial({ color: stone.color.clone().multiplyScalar(0.82), roughness: 0.9, map: stone.map ?? null });
+  const dir = down ? -1 : 1;
+  for (let i = 0; i < steps; i++) {
+    // down: tread i sits at -i·rise and its riser drops from its back edge; up: tread i at (i+1)·rise, riser in front
+    const top = down ? -i * rise : (i + 1) * rise;
+    const tread = new THREE.Mesh(new RoundedBoxGeometry(width, 0.05, run + nosing, 2, 0.015), stone);
+    tread.position.set(0, top - 0.025, -i * run - run / 2 + nosing / 2); g.add(tread);
+    const riser = new THREE.Mesh(new THREE.BoxGeometry(width - 0.02, rise, 0.04), edge);
+    riser.position.set(0, down ? top - rise / 2 : top - rise / 2, down ? -(i + 1) * run + 0.02 : -i * run - 0.02); g.add(riser);
+  }
+  // stringers: a sloped slab each side
+  const len = Math.hypot(steps * run, steps * rise), ang = Math.atan2(rise, run) * (down ? 1 : -1);
+  for (const s of [-1, 1]) {
+    const st = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.32, len), edge);
+    st.position.set(s * (width / 2 + 0.04), dir * steps * rise / 2 - 0.05, -steps * run / 2); st.rotation.x = ang; g.add(st);
+  }
+  const wood = new THREE.MeshStandardMaterial({ color: railColor, roughness: 0.6 });
+  const iron = new THREE.MeshStandardMaterial({ color: 0x1e1c1b, roughness: 0.5, metalness: 0.4 });
+  const railAt = (x, wall) => {
+    const h = 0.9, y0 = h, y1 = dir * steps * rise + h;
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, len, 10), wood);
+    r.rotation.x = Math.PI / 2 + ang; r.position.set(x, (y0 + y1) / 2, -steps * run / 2); g.add(r);
+    for (let i = 0; i < steps; i += wall ? 4 : 1) {
+      const y = dir * i * rise + (down ? 0 : rise);
+      const b = new THREE.Mesh(wall ? new THREE.BoxGeometry(0.1, 0.03, 0.03) : new THREE.CylinderGeometry(0.012, 0.012, h, 6), iron);
+      if (wall) b.position.set(x + Math.sign(x) * 0.05, y + h - 0.04, -i * run - run / 2);
+      else b.position.set(x, y + h / 2, -i * run - run / 2);
+      g.add(b);
+    }
+  };
+  if (rail === 'left' || rail === 'both') railAt(-width / 2 + 0.06, false);
+  if (rail === 'right' || rail === 'both') railAt(width / 2 - 0.06, false);
+  if (rail === 'wall') railAt(width / 2 + 0.02, true);
+  return shadowed(g);
 }

@@ -1,7 +1,7 @@
 import { A, tex } from './_common.js';
 // E (5.2 s): the foot of the stairs: a plain wooden door, its knob missing. A plumber in work clothes and cap
 // comes in from the right and opens it; daylight floods in.
-export const meta = { dur: 5.2, style: 'interior', fov: 40, look: 'flat', shadowSize: 12, override: { fog: 0.02, hemi: [0xfff0dc, 0x3a3028, 2.4], key: [0xffe2b8, 1.2, [-4, 8, 6]] } };
+export const meta = { dur: 5.2, style: 'indoor', fov: 40, look: 'flat', shadowSize: 12, override: { fog: 0.02 } };
 export async function build({ THREE, world, humans, found }) {
   const { scene, camera } = world;
   const wallM = new THREE.MeshStandardMaterial({ color: 0xc9c0ae, roughness: 1, map: await tex(THREE, found, 'tex/beige_wall_001', 2) });

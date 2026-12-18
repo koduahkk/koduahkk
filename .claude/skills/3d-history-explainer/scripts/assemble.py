@@ -72,9 +72,35 @@ def trans(s, fps):
     return "fade", 1.0 / fps  # effectively a hard cut
 
 
+def fit_image(src, s, W, H, tmp, i):
+    """Portrait or square pictures (paintings, posters, covers, portraits) would lose their top and bottom to a
+    cover-crop: frame them whole, centred, over a blurred and darkened copy of themselves.
+    "fit": "auto" (default: when narrower than 1.3:1) | "contain" (always) | "fill" (always crop to the frame)."""
+    from PIL import Image, ImageFilter, ImageEnhance
+    mode = s.get("fit", "auto")
+    if mode == "fill":
+        return src
+    im = Image.open(src).convert("RGB")
+    if mode == "auto" and im.width / im.height >= 1.3:
+        return src
+    W2, H2 = W * 2, H * 2
+    k = max(W2 / im.width, H2 / im.height)
+    bg = im.resize((int(im.width * k) + 1, int(im.height * k) + 1)).crop((0, 0, W2, H2))
+    bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(60))).enhance(0.32)
+    h = int(H2 * s.get("fit_height", 0.92)); w = int(im.width * h / im.height)
+    if w > W2 * 0.94:
+        w = int(W2 * 0.94); h = int(im.height * w / im.width)
+    bg.paste(im.resize((w, h), Image.LANCZOS), ((W2 - w) // 2, (H2 - h) // 2))
+    out = os.path.join(tmp, f"fit{i:03d}.png")
+    bg.save(out)
+    return out
+
+
 def render_shot(s, i, root, fps, W, H, tmp, length):
     src = os.path.join(root, s["src"])
     is_img = src.lower().endswith(IMG)
+    if is_img:
+        src = fit_image(src, s, W, H, tmp, i)
     n = int(round(length * fps))
     p = f"(on/{max(n - 1, 1)})"
     z, x, y = (e.replace("P", p) for e in MOVES[s.get("move", "none")])

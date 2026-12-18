@@ -70,6 +70,14 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
      4096 px panorama; `await found.sky(world, path, {yaw, fog})` puts it behind the scene (turn `yaw` until
      the right mountains are behind the action). Keep the engine terrain low (`peak` ≈ 40–60) so the photo's
      mountains show.
+   - **Check every panorama before you build on it**: `scripts/sky_sheet.py sky.jpg` renders eight camera views
+     labelled with their yaw. Pick the yaw from it, and reject or turn away from anything that breaks the period:
+     cars, road signs, street lamps, scooters, satellite dishes, solar panels, posters, Christmas lights, modern
+     shop fronts. (A Christmas-decorated alley got into the first Mona Lisa cut this way.)
+   - **Streets, squares, courtyards, rooms at eye level**: `found.sky(world, path, {yaw, grounded: {height: 1.8}})`
+     projects the photo onto a dome with a flat floor, so its own cobbles/floor are the ground at the right
+     scale: no seam, no "giant wall right behind the actor". Add no ground plane of your own; keep the camera
+     within a few metres of the origin; people still cast shadows (a shadow catcher is added).
    - **Real ground**: `found.surface(dir, {repeat})` on the terrain/road/path material, and mark photo-textured
      ground `userData.keepMaterial = true` (no ink line where it meets the photo sky). If no texture matches,
      cut a ground patch from the panorama itself and mirror-tile it (the film's `alps_meadow`).
@@ -146,6 +154,9 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
 - `src`: a scene `.js` (rendered automatically; `params` go to the scene), a 2D cut-out shot `.collage.json`
   (rendered with `collage.py`, cached), an `.mp4`, or an image.
 - `move` (images/clips only): `none push pull pan_l pan_r orbit_l orbit_r rise`.
+- `fit` (images): portrait and square pictures (paintings, covers, posters, portraits) are framed whole over a
+  blurred, darkened copy of themselves instead of being cropped to 16:9 (`"auto"`, the default, for anything
+  narrower than 1.3:1; `"contain"` always; `"fill"` crop). `fit_height` (0.92) sets how much of the frame it fills.
 - `grade`: `night dusk hologram archival none` — 3D scenes and graphics default to `none`
   (already in style).
 - `grade` also takes `newsreel` (B&W, flicker, gate weave, grain) and `colorised` (tinted archive look), for

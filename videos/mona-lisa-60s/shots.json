@@ -85,7 +85,7 @@
    }
   },
   {
-   "src": "assets/2d/monalisa_end.png",
+   "src": "assets/2d/monalisa.png",
    "dur": 7.0,
    "move": "push",
    "grade": "archival",

@@ -34,7 +34,14 @@ export const STYLES = {
     grade: { tint: [0.99, 1.0, 1.02], sat: 0.9, lift: 0.02, gamma: 1.0, gain: 1.02, vig: 1.0, grain: 0.035 },
     flat: { hemi: 1.5, point: 0.5, exposure: 1.0 },
   },
-  interior: { // dim room, cool fill + warm practical
+  indoor: { // daytime interior (museum, office, house, stairwell): soft warm window light, neutral colour.
+    // Use this for any interior seen by day; 'interior' is the cool, dim night/ops-room look.
+    bg: 0x2a2520, fog: 0.012, exposure: 1.05,
+    hemi: [0xfff2e2, 0x3a3430, 2.4], key: [0xfff0dc, 1.2, [-5, 9, 6]],
+    grade: { tint: [0.99, 0.99, 1.02], sat: 0.72, lift: 0.02, gamma: 1.0, gain: 1.06, vig: 1.05, grain: 0.035 },
+    flat: { hemi: 4.0, point: 0.3, exposure: 1.1 },   // practicals dimmed: the cel shader turns light pools into hard discs
+  },
+  interior: { // dim room at night / ops room: cool fill + warm practical
     bg: 0x090a10, fog: 0.03, exposure: 1.05,
     hemi: [0x8a94d6, 0x1a1a22, 1.5], key: [0xaab4ff, 1.2, [-6, 10, 6]],
     grade: { tint: [0.94, 0.97, 1.07], sat: 0.65, lift: 0.015, gamma: 1.0, gain: 1.12, vig: 1.15, grain: 0.05 },

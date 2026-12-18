@@ -73,8 +73,14 @@ const texLoader = new THREE.TextureLoader();
  * sky(world, path, { yaw, fog }) — a found panorama (equirectangular JPG from find_models.py --type hdris) as the
  * scene's sky and far landscape. Replaces the gradient dome; the fog takes the panorama's horizon colour so
  * near terrain melts into the photo. yaw (radians) turns the panorama to put the right mountains behind the action.
+ *
+ * grounded: { height = 1.7, radius = 40 } projects the photo onto a dome with a flat floor instead (three's
+ * GroundedSkybox): the photo's own street/floor becomes the ground at the right scale, so there is no seam between
+ * a 3D ground and the photo, and buildings sit at a believable distance. height = how high the photographer's
+ * camera was (≈1.5–2 m; larger = the floor reads bigger). Keep the scene camera within a few metres of the origin
+ * (the photo position) and don't add your own ground plane; a shadow catcher at y = 0 keeps people's shadows.
  */
-export async function sky(world, path, { yaw = 0, fog, fogRow = 17 } = {}) {
+export async function sky(world, path, { yaw = 0, fog, fogRow = 17, grounded = null } = {}) {
   const tex = await texLoader.loadAsync(url(path));
   tex.mapping = THREE.EquirectangularReflectionMapping;
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -88,6 +94,20 @@ export async function sky(world, path, { yaw = 0, fog, fogRow = 17 } = {}) {
   const d = g.getImageData(0, fogRow, 64, 2).data; let r = 0, gg = 0, b = 0;
   for (let i = 0; i < d.length; i += 4) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; }
   const n = d.length / 4, col = new THREE.Color().setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace);
+  if (grounded) {
+    const { GroundedSkybox } = await import('three/addons/objects/GroundedSkybox.js');
+    const h = grounded.height ?? 1.7, r = grounded.radius ?? 40;
+    const map = tex.clone(); map.mapping = THREE.UVMapping; map.needsUpdate = true;
+    const dome = new GroundedSkybox(map, h, r, 96);
+    dome.position.y = h; dome.rotation.y = yaw; dome.userData.keepMaterial = true; dome.renderOrder = -900;
+    dome.material.fog = false; dome.material.toneMapped = false;
+    scene.add(dome);
+    const catcher = new THREE.Mesh(new THREE.PlaneGeometry(2 * r, 2 * r), new THREE.ShadowMaterial({ opacity: grounded.shadow ?? 0.35 }));
+    catcher.rotation.x = -Math.PI / 2; catcher.position.y = 0.002; catcher.receiveShadow = true; catcher.userData.keepMaterial = true;
+    scene.add(catcher);
+    scene.fog = null;
+    return tex;
+  }
   if (fog === 0) scene.fog = null;
   else { scene.fog = new THREE.FogExp2(col, fog ?? (scene.fog?.density || 0.002)); }
   return tex;

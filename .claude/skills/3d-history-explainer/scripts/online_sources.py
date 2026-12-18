@@ -25,18 +25,62 @@ IP = re.compile(r"\b(logo|trademark|disney|marvel|pokemon|nintendo|mario|star wa
                 r"coca|nike|adidas|ferrari|porsche|mercedes|bmw|swastika|nazi|hitler|ss flag)\b", re.I)
 
 
-def _get(url, timeout=25, headers=None, raw=False):
+# Wikimedia rate-limits bursts hard (429 for minutes). Requests to its hosts are spaced out across processes
+# (a timestamp file in the cache), retried with long back-off, and image downloads step down to the next
+# standard thumbnail size (https://w.wiki/GHai) when a size keeps failing.
+SLOW_HOSTS = {"upload.wikimedia.org": 2.5, "commons.wikimedia.org": 1.5, "thumb.wikimedia.org": 2.5}
+THUMB_STEPS = [1280, 960, 500, 330]
+
+
+def _space(url):
+    host = urllib.parse.urlparse(url).netloc
+    gap = SLOW_HOSTS.get(host)
+    if not gap:
+        return
+    p = os.path.join(CACHE, "web", f"last_{host}")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    last = os.path.getmtime(p) if os.path.exists(p) else 0
+    wait = last + gap - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    open(p, "w").close()
+
+
+def _get(url, timeout=25, headers=None, raw=False, tries=None):
     h = {"User-Agent": UA}
     h.update(headers or {})
-    for attempt in range(3):  # back off politely on 429 / 503
+    slow = urllib.parse.urlparse(url).netloc in SLOW_HOSTS
+    tries = tries or (6 if slow else 3)
+    for attempt in range(tries):  # back off politely on 429 / 503
         try:
+            _space(url)
             b = urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=timeout).read()
             break
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 503) or attempt == 2:
+            if e.code not in (429, 503) or attempt == tries - 1:
                 raise
-            time.sleep(min(int(e.headers.get("Retry-After") or 0) or 4 * (attempt + 1), 20))
+            ra = int(e.headers.get("Retry-After") or 0)
+            wait = ra or (min(90, 10 * 2 ** attempt) if slow else 4 * (attempt + 1))
+            print(f"  {e.code} from {urllib.parse.urlparse(url).netloc}; waiting {wait} s (try {attempt + 2}/{tries})", file=sys.stderr)
+            time.sleep(wait)
     return b if raw else b.decode("utf-8", "replace")
+
+
+def get_image(url, timeout=40):
+    """Download an image; for a Wikimedia thumbnail that keeps being refused, fall back to smaller standard sizes."""
+    m = re.search(r"/(\d+)px-", url)
+    if "wikimedia.org" not in url or not m:
+        return _get(url, timeout=timeout, raw=True)
+    last = None
+    for size in [s for s in THUMB_STEPS if s <= int(m.group(1))] or [int(m.group(1))]:
+        try:
+            return _get(re.sub(r"/\d+px-", f"/{size}px-", url), timeout=timeout, raw=True, tries=4)
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 503):
+                raise
+            last = e
+            print(f"  still refused at {size}px; trying a smaller standard size", file=sys.stderr)
+    raise last
 
 
 def _cached(key, url, days=7):
@@ -299,7 +343,7 @@ def image_bytes(h, preview=False):
     if not u:
         raise RuntimeError("no image url")
     try:
-        return _get(u, timeout=40, raw=True)
+        return get_image(u, timeout=40)
     except Exception:
         if preview and h.get("full") and h["full"] != u:  # e.g. thumb host blocked: use the original
             return _get(h["full"], timeout=60, raw=True)

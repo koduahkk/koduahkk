@@ -1,7 +1,7 @@
 import { A, PAINTINGS, tex, framed } from './_common.js';
 // C (5.6 s): the Mona Lisa in its frame on the red wall between two big canvases; slow push. At 2.6 s it is lifted
 // up off its hooks and pulled out of frame to the left, leaving four brass hooks and a paler patch on the wall.
-export const meta = { dur: 5.6, style: 'interior', fov: 30, look: 'flat', shadowSize: 10, override: { fog: 0.01, hemi: [0xfff4e0, 0x3a2a20, 3.0] } };
+export const meta = { dur: 5.6, style: 'indoor', fov: 30, look: 'flat', shadowSize: 10, override: { fog: 0.01 } };
 export async function build({ THREE, world, found }) {
   const { scene, camera } = world;
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(20, 10), new THREE.MeshStandardMaterial({ color: 0x4a1a16, roughness: 0.95 }));

@@ -18,7 +18,9 @@ A scene error fails immediately with `[scene error] …`.
 // videos/<slug>/scenes/my_shot.js
 export const meta = {
   dur: 6,                 // default length (shots.json dur overrides)
-  style: 'night',         // night | dusk | hologram | interior  (lighting + grade preset)
+  style: 'night',         // night | dusk | day | indoor | interior | hologram  (lighting + grade preset)
+                          // indoor = any interior by day (museum, house, office, stairwell): warm, neutral
+                          // interior = dim, cool night / ops room. Don't use interior for daytime rooms (goes purple)
   fov: 32,                // lens: 28–40 for dioramas, 40–45 for action
   dof: { aperture: 0.002, maxblur: 0.009 },  // false to disable; bigger aperture = shallower
   shadowSize: 40,         // half-size of the shadow box in metres; shrink for small sets (sharper shadows)
@@ -55,6 +57,8 @@ the origin), `style`. Adjust a preset per scene with e.g. `scene.fog.density = 0
 | `figure({kind, pose, nvg, color, seed, speed})` | cheap low-poly stand-in for crowds/distant figures only; use `humans.human` for visible people |
 | `room({w, d, h, base, floor, door})` | interior box open toward +z |
 | `corridor({len, w, h})` | runs toward −z with a door at the end |
+| `stanchions([[x,z],...], {height, rope, post, sag})` | brass rope posts with weighted bases and a sagging velvet rope (museums, cordons, queues) |
+| `staircase({steps, rise, run, width, down, rail, material})` | a straight flight: treads with nosing, risers, stringers, handrail on balusters (`left right both`) or a wall rail (`wall`) |
 | `table`, `monitor({on})`, `laptop`, `hardDrive`, `papers(n)` | evidence/office props |
 | `lamp({color, intensity, distance})` | warm practical light with a bulb |
 | `rng(seed)`, `noise2`, `fbm` | deterministic randomness |
@@ -210,7 +214,9 @@ still and set `yaw` so vehicles face +x like the engine's own. Photoscans (Poly 
 cel-shade into a gritty printed look; prefer models under ~150k faces.
 
 `found.sky(world, jpg, { yaw, fog, fogRow })` — panorama as background (dome hidden), fog coloured from the
-panorama's row `fogRow`/32 (17 = ground just below the horizon). `found.surface(dirOrJpg, { repeat })` — tiling
+panorama's row `fogRow`/32 (17 = ground just below the horizon). `grounded: { height = 1.7, radius = 40, shadow }`
+projects it onto a ground-flattened dome instead (three's GroundedSkybox): the photo's floor is the ground. Check
+the panorama first with `scripts/sky_sheet.py` (eight views labelled with the same yaw). `found.surface(dirOrJpg, { repeat })` — tiling
 colour map from a Poly Haven texture folder. `found.cards(pngs, { count, area, h, seed, avoid, ground, cross })`
 — cut-outs as crossed vertical cards in one mesh (MeshBasicMaterial, alphaTest; excluded from the ink pass, so
 the sprite's own ink is what shows); sunk 3 % into the ground to hide root discs.
