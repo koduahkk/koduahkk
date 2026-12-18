@@ -5,7 +5,7 @@
 # with a 0.35 s breath between paragraphs.
 # Needs ELEVENLABS_API_KEY, unless a proxy injects the key (as in Claude Code cloud sessions).
 set -euo pipefail
-src=$1; out=$2; voice=${3:-onwK4e9ZLuTAKqWW03F9}   # default: a deep, calm narrator voice
+src=$1; out=$2; voice=${3:-JBFqnCBsd6RMkjVDRZzb}   # default: George (best match to the reference narrator)
 key=${ELEVENLABS_API_KEY:-proxy-injected}
 tmp=$(mktemp -d); i=0
 grep -v '^#' "$src" | awk 'BEGIN{RS=""} {gsub(/\n/," "); print}' | while IFS= read -r para; do

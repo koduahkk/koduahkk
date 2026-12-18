@@ -73,3 +73,18 @@ reconstruction, muted colours, no text, 16:9.
 Hologram variant: `... translucent glowing blue holographic model on a dark wooden
 planning table, blueprint grid lines, the {HERO ASSET} rendered in bright green, planners'
 hands blurred at frame edge ...`
+
+## Voice match (ElevenLabs)
+Reference narrator measured: male, median pitch ~124 Hz, ~6.5-semitone range (measured, not
+monotone, not theatrical), dark/warm tone, steady ~5 syllable-peaks/s. Twelve stock voices were
+rendered on the same passage and scored on pitch, range, tone, warmth and pace:
+
+| Rank | Voice | ID | Note |
+|---|---|---|---|
+| 1 | George | `JBFqnCBsd6RMkjVDRZzb` | **default.** Same range, warmth and pace; ~2 semitones higher; British |
+| 2 | Adam | `pNInz6obpgDQGcFmaJgB` | exact pitch, a little brighter; American |
+| 3 | Daniel | `onwK4e9ZLuTAKqWW03F9` | steady newsreader feel; British, higher |
+| — | Josh `TxGEqnHWrfWFTfGW9XjX`, Roger `CwhRBWXzGAHq8TQ4Fs17` | | close pitch but brighter (Josh) / faster (Roger) |
+
+Settings: `eleven_multilingual_v2`, stability 0.55, similarity 0.75, style 0.15.
+Pick Adam instead if the channel should sound American.
