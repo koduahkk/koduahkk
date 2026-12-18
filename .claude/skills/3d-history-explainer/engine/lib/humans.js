@@ -32,6 +32,7 @@ export const OUTFITS = {
   suit: { garment: 0x2a2d34, shoes: 0x111111 },       // dark suit (shirt + tie added)
   civilian: { garment: 0xbdb6a4, shoes: 0x3a2e24 },   // light kameez-like tunic over trousers, cap
   dark: { garment: 0x2b2a28, shoes: 0x1a1a1a },       // plain dark clothes
+  coat: { garment: 0x2c2b2e, shoes: 0x1a1816 },       // 1930s-40s: dark clothes + knee-length overcoat (coatColor)
 };
 
 function dress(obj, outfit) {
@@ -98,6 +99,8 @@ export const POSES = {
   // hand to chin, thinking (right hand)
   think: { spine: [0, 1, 0.06], neck: [0, 1, 0.1], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.15, -0.9, 0.4], [0.25, 0.95, 0.35], [0.1, 1, 0.2]), ...legsStand },
   // hands up / surrender
+  // both hands forward at waist height: pushing a pram, cart or barrow (use as `upper` while walking)
+  push: { spine: [0, 1, 0.12], neck: [0, 1, 0.12], ...arms([0.12, -0.8, 0.55], [0.02, -0.3, 1], [0, -0.35, 1]), ...legsStand, grip: 0.7 },
   handsup: { spine: [0, 1, -0.02], neck: [0, 1, 0.05], ...arms([0.75, 0.6, 0.1], [0.05, 1, 0.05], [0, 1, 0]), ...legsStand },
 };
 const UPPER = ['spine', 'neck', 'upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
@@ -179,15 +182,58 @@ function addOperatorKit(root, bones, s) {
   vest.add(new THREE.Mesh(new THREE.CylinderGeometry(0.025 * s, 0.025 * s, 0.16 * s, 8), dark).translateX(0.13 * s).translateY(0.12 * s).translateZ(0.13 * s)); // radio antenna base
   vest.traverse((m) => { m.castShadow = m.receiveShadow = true; });
   attach(root, bones.spine_03, vest, chest.clone().add(V(0, -0.04 * s, 0.0)));
-  // rifle: positioned every frame between the hands
+  return makeRifle(root, 'carbine');
+}
+
+/** rifle positioned every frame between the hands. kind: carbine (modern, black) | bolt (wooden stock + scope, WWII era) */
+function makeRifle(root, kind = 'carbine') {
+  const dark = fabric(0x15161a, 0.6), wood = fabric(0x5a3a22, 0.7), steel = fabric(0x2a2c30, 0.45);
   const rifle = new THREE.Group();
-  rifle.add(box(0.045, 0.065, 0.5, dark).translateZ(0.17), box(0.035, 0.11, 0.045, dark).translateY(-0.075).translateZ(0.04),
-    box(0.04, 0.045, 0.13, dark).translateY(0.055).translateZ(0.1), box(0.045, 0.1, 0.17, dark).translateY(-0.015).translateZ(-0.15),
-    box(0.03, 0.1, 0.05, dark).translateY(-0.07).translateZ(0.2), // magazine
-    new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.2, 8), dark).rotateX(Math.PI / 2).translateY(0.5));
+  if (kind === 'bolt') {
+    const body = new THREE.Group(); body.position.y = -0.11; rifle.add(body); // bore line sits lower than the carbine's
+    body.add(box(0.04, 0.05, 0.62, wood).translateZ(0.2),                                    // fore-stock
+      box(0.042, 0.11, 0.26, wood).translateY(-0.035).translateZ(-0.2),                         // butt
+      box(0.035, 0.07, 0.08, wood).translateY(-0.06).translateZ(0.0),                           // wrist/grip
+      new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.42, 8), steel).rotateX(Math.PI / 2).translateY(0.62), // barrel
+      new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 10), steel).rotateX(Math.PI / 2).translateY(0.14).translateZ(-0.07), // scope tube
+      new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.06, 10), steel).rotateX(Math.PI / 2).translateY(0.3).translateZ(-0.07),
+      new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.02, 0.05, 10), steel).rotateX(Math.PI / 2).translateY(0.0).translateZ(-0.07),
+      box(0.012, 0.012, 0.05, steel).translateX(0.035).translateY(0.03).translateZ(0.05));      // bolt handle
+  } else {
+    rifle.add(box(0.045, 0.065, 0.5, dark).translateZ(0.17), box(0.035, 0.11, 0.045, dark).translateY(-0.075).translateZ(0.04),
+      box(0.04, 0.045, 0.13, dark).translateY(0.055).translateZ(0.1), box(0.045, 0.1, 0.17, dark).translateY(-0.015).translateZ(-0.15),
+      box(0.03, 0.1, 0.05, dark).translateY(-0.07).translateZ(0.2), // magazine
+      new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.2, 8), dark).rotateX(Math.PI / 2).translateY(0.5));
+  }
   rifle.traverse((m) => { m.castShadow = true; });
   root.add(rifle);
   return rifle;
+}
+
+/** period details: knee-length overcoat, and hats (flatcap | cloche | fedora | beret) */
+function addCoat(root, bones, s, color) {
+  const prof = [[0.13, 0.32], [0.17, 0.2], [0.16, 0.0], [0.17, -0.2], [0.19, -0.4], [0.215, -0.56]].map(([r, y]) => new THREE.Vector2(r * s, y * s));
+  const coat = new THREE.Mesh(new THREE.LatheGeometry(prof, 28), fabric(color, 0.95)); coat.material.side = THREE.DoubleSide; coat.scale.set(1.0, 1, 0.72);
+  const waist = bones.spine_02.getWorldPosition(new THREE.Vector3());
+  attach(root, bones.pelvis, coat, waist.clone().add(V(0, -0.02 * s, 0.0)));
+}
+function addHat(root, bones, s, kind, color) {
+  const { centre } = headInfo(root);
+  const m = fabric(color, 0.9), g = new THREE.Group();
+  if (kind === 'flatcap') {
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.135 * s, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2.2), m); top.scale.set(1.08, 0.62, 1.2); top.position.z = 0.01 * s; g.add(top);
+    const peak = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * s, 0.11 * s, 0.014, 16, 1, false, -Math.PI / 2, Math.PI), m); peak.position.set(0, 0.0, 0.085 * s); peak.scale.set(1, 1, 0.75); g.add(peak);
+  } else if (kind === 'cloche') {
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.128 * s, 18, 12, 0, Math.PI * 2, 0, Math.PI / 1.9), m); top.scale.set(1, 0.92, 1.06); g.add(top);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * s, 0.155 * s, 0.01, 24), m); brim.position.y = -0.01; g.add(brim);
+  } else if (kind === 'fedora') {
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * s, 0.118 * s, 0.11 * s, 18), m); top.position.y = 0.05 * s; g.add(top);
+    const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.19 * s, 0.19 * s, 0.01, 24), m); g.add(brim);
+  } else {
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.13 * s, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2.8), m); top.scale.set(1.05, 0.5, 1.05); g.add(top);
+  }
+  g.traverse((o) => { o.castShadow = true; });
+  attach(root, bones.Head, g, centre.clone().add(V(0, (kind === 'flatcap' ? 0.035 : 0.055) * s, -0.005)));
 }
 
 function addSuitDetails(root, bones, s, seed) {
@@ -224,11 +270,14 @@ async function getWalk() {
  *   outfit  operator | uniform | suit | civilian | dark | casual
  *   pose    stand | aim | lowready | sit | point | crossed | think | handsup   (any key of POSES)
  *   walk    true → plays the walk cycle (in place; move the group yourself, ~1.3 m/s at speed 1)
- *   upper   pose for the upper body while walking (default: 'lowready' for operators)
+ *   upper   pose for the upper body while walking (default: 'lowready' for operators; 'push' for a pram/cart)
+ *   rifle   'carbine' | 'bolt' (scoped, wooden stock) for non-operators; hat 'flatcap'|'cloche'|'fedora'|'beret'
+ *   outfit 'coat' adds a knee-length overcoat (coatColor)
  * Returns a THREE.Group facing +z, feet at y=0, ~1.75 m tall (man).
  * group.userData: { update(t), bones, setPose(name), rifle }
  */
-export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint } = {}) {
+export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
+  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c } = {}) {
   const def = BODIES[body] || BODIES.man;
   const gltf = await load(def.file);
   const root = new THREE.Group();
@@ -254,6 +303,9 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   if (outfit === 'operator') rifle = addOperatorKit(model, bones, s);
   if (outfit === 'suit') addSuitDetails(model, bones, s, seed);
   if (outfit === 'civilian') addCivilianDetails(model, bones, s);
+  if (outfit === 'coat') addCoat(model, bones, s, coatColor);
+  if (hat) addHat(model, bones, s, hat, hatColor);
+  if (rifleKind && !rifle) rifle = makeRifle(model, rifleKind);
 
   // remember the rest pose so every frame starts clean
   const rest = Object.fromEntries(Object.entries(bones).map(([k, b]) => [k, b.quaternion.clone()]));

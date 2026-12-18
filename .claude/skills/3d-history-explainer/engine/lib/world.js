@@ -28,6 +28,12 @@ export const STYLES = {
     bloom: [0.45, 0.4, 0.35],
     flat: { hemi: 2.5, exposure: 0.75 },
   },
+  day: { // overcast alpine/forest daylight: cool sky, soft sun, muted greens (2nd reference's exteriors)
+    bg: 0xc9d3dc, sky: ['#7f98b8', '#dfe4e8'], fog: 0.0016, exposure: 1.0,
+    hemi: [0xe2eaf5, 0x58603f, 1.6], key: [0xfff0d8, 2.6, [-40, 45, 25]],
+    grade: { tint: [0.99, 1.0, 1.02], sat: 0.9, lift: 0.02, gamma: 1.0, gain: 1.02, vig: 1.0, grain: 0.035 },
+    flat: { hemi: 1.5, point: 0.5, exposure: 1.0 },
+  },
   interior: { // dim room, cool fill + warm practical
     bg: 0x090a10, fog: 0.03, exposure: 1.05,
     hemi: [0x8a94d6, 0x1a1a22, 1.5], key: [0xaab4ff, 1.2, [-6, 10, 6]],

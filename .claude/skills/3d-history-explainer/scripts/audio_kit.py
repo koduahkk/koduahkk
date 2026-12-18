@@ -251,6 +251,87 @@ def room_tone(d):
     return norm(stereo(hum + air, 1.0), 0.3)
 
 
+
+def engine(d, near=((0, 1),), rpm=1500, cyl=6, seed=2, wet=0.0):
+    """period petrol car / truck heard from outside. near = [(t, 0..1)] distance curve (doppler-ish pitch rise on
+    approach, fall after the peak). Firing rate = rpm/60*cyl/2. wet > 0 adds tyre hiss on a wet road."""
+    r = np.random.default_rng(seed)
+    t = t_axis(d); k = env(d, list(near))
+    dk = np.gradient(k) * SR                        # approaching (dk>0) → higher pitch
+    f = rpm / 60 * cyl / 2 * (1 + np.clip(dk, -1.5, 1.5) * 0.05) * (1 + 0.02 * np.sin(2 * np.pi * 0.7 * t))
+    ph = np.cumsum(f) / SR
+    fire = (np.mod(ph, 1) < 0.18).astype(np.float32) * r.uniform(0.8, 1.0, len(t)).astype(np.float32)
+    body = filt(fire, "lowpass", 420, 4) * 1.4 + filt(fire, "bandpass", [500, 1800]) * 0.25
+    exhaust = filt(noise(d, "brown"), "lowpass", 160) * 0.4
+    tyres = filt(noise(d), "bandpass", [1500, 7000]) * 0.18 * wet
+    near_mix = body + exhaust + tyres
+    far_mix = filt(body * 0.8 + exhaust, "lowpass", 380) + tyres * 0.15
+    x = far_mix * (1 - k) + near_mix * k
+    x *= 0.05 + 0.95 * k ** 1.5
+    return norm(stereo(x, 0.5), 0.5) * float(np.max(0.05 + 0.95 * k ** 1.5))
+
+
+def birdsong(d, birds=3, seed=4, density=0.6):
+    """small songbirds: fast chirps and trills (frequency sweeps 2–6 kHz) at random, a little room on them."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(_n(d), np.float32)
+    for b in range(birds):
+        f0 = r.uniform(2400, 4800); tt = r.uniform(0, 1.0)
+        while tt < d - 0.4:
+            n = r.integers(2, 7)
+            for k in range(n):  # a phrase of n chirps
+                cd = r.uniform(0.04, 0.11); tc = t_axis(cd)
+                sweep = f0 * (1 + r.uniform(-0.35, 0.35) * tc / cd)
+                c = np.sin(2 * np.pi * np.cumsum(sweep) / SR) * np.sin(np.pi * tc / cd) ** 2
+                s0 = _n(tt); x[s0:s0 + len(c)] += c[: len(x) - s0] * r.uniform(0.4, 1.0)
+                tt += cd + r.uniform(0.02, 0.08)
+            tt += r.exponential(1.2 / density)
+    return norm(reverb(stereo(filt(x, "highpass", 1500), 0.8), 1.0, 0.2), 0.3)
+
+
+def footsteps(d, rate=1.8, surface="gravel", seed=6):
+    """walking: gravel crunches (noisy, 1–6 kHz) or soft earth thuds, at `rate` steps per second."""
+    r = np.random.default_rng(seed)
+    x = np.zeros(_n(d), np.float32); tt = 0.1
+    while tt < d - 0.2:
+        sd = 0.16; e = np.exp(-np.linspace(0, 7, _n(sd)))
+        if surface == "gravel":
+            st = filt(r.standard_normal(_n(sd)), "bandpass", [900, 6000]) * e * (r.random(_n(sd)) > 0.55) * 1.5
+            st += filt(r.standard_normal(_n(sd)), "lowpass", 300) * e * 0.4
+        else:
+            st = filt(r.standard_normal(_n(sd)), "lowpass", 400) * e
+        s0 = _n(tt); x[s0:s0 + len(st)] += st[: len(x) - s0] * r.uniform(0.7, 1.0)
+        tt += 1 / rate * r.uniform(0.94, 1.06)
+    return norm(stereo(x, 0.3), 0.35)
+
+
+def creak(d, rate=1.8, f=900, seed=8):
+    """small rhythmic squeaks (pram springs, cart axle, leather)"""
+    r = np.random.default_rng(seed)
+    x = np.zeros(_n(d), np.float32); tt = 0.3
+    while tt < d - 0.2:
+        cd = 0.12; tc = t_axis(cd)
+        c = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.3 * tc / cd) + 40 * r.standard_normal(len(tc))) / SR) * np.sin(np.pi * tc / cd)
+        s0 = _n(tt); x[s0:s0 + len(c)] += c[: len(x) - s0] * 0.5
+        tt += 1 / rate
+    return norm(stereo(filt(x, "bandpass", [500, 3000]), 0.2), 0.2)
+
+
+def bolt(d=0.6):
+    """rifle bolt worked: two metallic clacks (up-back, forward-down)"""
+    x = np.zeros(_n(d), np.float32)
+    for t0, f in ((0.05, 3200), (0.32, 2600)):
+        n = _n(0.05); e = np.exp(-np.linspace(0, 10, n))
+        c = (filt(rng.standard_normal(n), "bandpass", [f * 0.6, f * 1.6]) + np.sin(2 * np.pi * f * np.arange(n) / SR) * 0.4) * e
+        s0 = _n(t0); x[s0:s0 + n] += c
+    return norm(reverb(stereo(x, 0.2), 0.5, 0.2), 0.4)
+
+
+def tick(d=0.12, f=1800):
+    """UI tick / map pop"""
+    t = t_axis(d)
+    return norm(stereo(np.sin(2 * np.pi * f * t) * np.exp(-t * 60) + filt(noise(d), "highpass", 3000) * np.exp(-t * 90) * 0.3), 0.3)
+
 # ---------------------------------------------------------------- music
 NOTE = {n: i for i, n in enumerate("C C# D D# E F F# G G# A A# B".split())}
 

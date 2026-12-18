@@ -1,0 +1,14 @@
+{
+ "title": "Why Hitler Was Impossible To Kill: first 30 s, comic remake",
+ "fps": 30, "size": [1920, 1080], "look": "flat",
+ "voiceover": "assets/voiceover.wav", "music": "assets/music.wav", "music_db": 3, "sfx_db": 0,
+ "shots": [
+  {"src": "scenes/h1_convoy.js", "dur": 9.2, "sfx": [["assets/fx.wav", 0]]},
+  {"src": "scenes/h2_roadside.js", "dur": 4.67},
+  {"src": "assets/map1.mp4", "dur": 5.58, "grade": "none"},
+  {"src": "scenes/h4_pram.js", "dur": 2.8, "hud": {"label": "OBSTACLE 1", "label_size": 46}},
+  {"src": "scenes/h5_fly.js", "dur": 1.45, "hud": {"label": "OBSTACLE 1", "label_size": 46}},
+  {"src": "scenes/h6_sniper.js", "dur": 2.8, "hud": {"label": "OBSTACLE 1", "label_size": 46}},
+  {"src": "assets/map2.mp4", "dur": 4.9, "grade": "none"}
+ ]
+}

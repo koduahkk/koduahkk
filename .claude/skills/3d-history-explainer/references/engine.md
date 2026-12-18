@@ -82,9 +82,23 @@ Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a re
 - `seed` varies the idle breathing and tie colour; `skinTint: 0xRRGGBB` multiplies skin colour.
 - `p.userData.setPose(name)` switches pose mid-shot; `p.userData.bones` exposes the skeleton.
 - Seated: `pose: 'sit'` lowers the body; put a chair behind it.
+- Period dress: `outfit: 'coat'` (knee-length overcoat, `coatColor`), `hat: 'flatcap' | 'cloche' | 'fedora' | 'beret'`
+  (`hatColor`). `rifle: 'bolt'` gives anyone a scoped wooden-stock rifle (`'carbine'` the modern one) held in the
+  `aim` / `lowready` poses. Pose `push` (both hands forward at waist height) is for prams and carts:
+  `walk: true, upper: 'push'`. Turn an aiming figure side-on to the camera, or the rifle points at the lens.
 - Each person is ~12k vertices; 10–15 per scene renders fine. For crowds or tiny distant
   figures use the cheap `props.figure` instead.
 - Credits: see `engine/assets/humans/CREDITS.md` (one CC BY line to put in the description).
+
+## period (1930s–40s, `period.*`; generic: no badges, flags are plain colour)
+- `vintageCar({kind: 'limo'|'open'|'truck'|'jeep', flags, passengers, speed})` — nose +x; wheels turn at `speed` m/s
+  (move the car yourself). Very dark paint vanishes in the comic look, so "black" cars are painted blue-grey.
+- `convoy([...kinds], {speed})`, `pram()` (handle at +x, `userData.handle`), `birds({from, dir, speed})`
+- `pines({count, area, h, ground, avoid})` — hundreds of conifers as ONE merged mesh (fast); `ground(x,z)` sets heights
+- `bush({size, color, berries})` — merged leafy bush, optional red berries (foreground cover)
+- `alpine({peak, valley, road, snowLine})` — snowy peaks round a flat valley with an optional winding road ribbon
+  along x; `g.userData.h(x, z)` gives ground height (in the group's own frame: rotate the group, map coordinates)
+- style `day`: overcast alpine/forest daylight (use for exteriors in the 2nd reference's look)
 
 ## fx
 - `moves.orbit(cam, {target, radius, height, from, to, rise})` — degrees; slow by default

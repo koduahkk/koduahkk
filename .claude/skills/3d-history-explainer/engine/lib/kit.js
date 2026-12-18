@@ -4,3 +4,4 @@ export { createWorld, STYLES } from './world.js';
 export * as props from './props.js';
 export * as fx from './fx.js';
 export * as humans from './humans.js';
+export * as period from './period.js';

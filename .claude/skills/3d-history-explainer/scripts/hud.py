@@ -5,10 +5,12 @@ Animated clips (MP4, 1920x1080):
   route    dark grunge map; white dashed route that draws on with a yellow dot (grey trail dots),
            a big condensed distance counter on a leader line, glowing red hexagon icons that pop
            in as the dot reaches them, dashed borders with RGB fringing, fine-print caption.
+  geomap   map on real lon/lat (bundled Germany outline, or any polygon) with an eased camera (pan + zoom),
+           routes, labels, threat hexes, a huge faint country watermark and an optional red flash (JSON spec)
   stat     row of people icons over a dimmed top-down city; N of them turn red one by one.
 
 Per-shot overlays (transparent PNG; assemble.py draws these from a shot's "hud" object):
-  label     "OBSTACLE 3": chapter tag, top left (kicker optional)
+  label     "OBSTACLE 3": chapter tag, top left (kicker optional, label_size default 78; the reference uses ~46)
   progress  bottom HUD: thin line, stage icons (passed white, current yellow, next grey),
             red hex threat tag at the right end
   note      fine print, top right ("*Map simplified")
@@ -314,6 +316,155 @@ def cmd_route(a):
     p.stdin.close(); p.wait(); print("wrote", a.o)
 
 
+# ------------------------------------------------------------------ geomap (real coordinates, camera moves)
+GERMANY = [(7.2, 53.3), (8.0, 53.6), (8.6, 53.9), (8.6, 54.9), (9.9, 54.8), (10.0, 54.5), (10.9, 54.0), (11.5, 54.1), (12.3, 54.4),
+           (13.0, 54.5), (13.6, 54.6), (14.2, 53.9), (14.4, 53.3), (14.1, 52.85), (14.6, 52.6), (14.7, 52.1), (15.0, 51.1), (14.3, 50.9),
+           (13.5, 50.6), (12.5, 50.4), (12.1, 50.3), (12.5, 49.9), (13.0, 49.5), (13.8, 48.8), (13.45, 48.57), (13.0, 48.3),
+           (12.85, 48.12), (12.95, 47.95), (12.98, 47.83), (13.02, 47.78), (13.06, 47.70), (13.09, 47.63), (13.08, 47.55),
+           (13.02, 47.49), (12.93, 47.52), (12.84, 47.56), (12.80, 47.63), (12.72, 47.67), (12.5, 47.67), (12.2, 47.70),
+           (11.6, 47.58), (11.1, 47.40), (10.9, 47.5), (10.5, 47.55), (10.2, 47.3), (9.6, 47.55), (8.6, 47.65), (7.6, 47.6),
+           (7.5, 48.0), (7.8, 48.6), (8.2, 48.97), (7.4, 49.17), (6.4, 49.5), (6.4, 50.1), (6.1, 50.6), (5.9, 51.0), (6.2, 51.4),
+           (5.95, 51.8), (6.8, 52.0), (7.05, 52.4), (6.7, 52.6), (7.2, 53.2)]
+SHAPES = {"germany": GERMANY}
+
+
+def periodic_grunge(n=2048, seed=4):
+    """Tileable dark rocky texture (1/f noise made periodic in the FFT domain, then hill-shaded)."""
+    rs = np.random.RandomState(seed)
+    f = np.fft.fftfreq(n)[:, None] ** 2 + np.fft.fftfreq(n)[None, :] ** 2
+    f[0, 0] = 1
+    spec = (rs.randn(n, n) + 1j * rs.randn(n, n)) / f ** 0.95
+    z = np.real(np.fft.ifft2(spec)); z = (z - z.min()) / (z.max() - z.min())
+    z = np.abs(z - 0.5) * 2  # ridged
+    gx = (np.roll(z, -1, 1) - np.roll(z, 1, 1)) * 60; gy = (np.roll(z, -1, 0) - np.roll(z, 1, 0)) * 60
+    sh = np.clip(0.55 + (-gx * 0.7 - gy * 0.7) / np.sqrt(1 + gx ** 2 + gy ** 2), 0, 1)
+    v = sh * 0.8 + z * 0.2
+    return (v * 66 + 6).astype(np.float32)
+
+
+def _lerp_keys(keys, t):
+    """keys: [[t, a, b, c], ...] → eased interpolation of the values at time t."""
+    if t <= keys[0][0]:
+        return keys[0][1:]
+    for k0, k1 in zip(keys, keys[1:]):
+        if t <= k1[0]:
+            u = (t - k0[0]) / max(1e-6, k1[0] - k0[0]); u = 0.5 - 0.5 * math.cos(math.pi * u)
+            # zoom (last value) interpolates geometrically; the centre follows the zoom's progress in width,
+            # so a pull-back keeps its starting point in view instead of racing ahead of the zoom
+            z = k0[-1] * (k1[-1] / k0[-1]) ** u
+            uc = (z - k0[-1]) / (k1[-1] - k0[-1]) if abs(k1[-1] - k0[-1]) > 1e-6 else u
+            return [a + (b - a) * uc for a, b in zip(k0[1:-1], k1[1:-1])] + [z]
+    return keys[-1][1:]
+
+
+def cmd_geomap(a):
+    """Map on real coordinates (lon, lat) with an animated camera. Spec (JSON file):
+      dur, fps, note, seed,
+      camera:  [[t, lon, lat, width_km], ...]          eased; zoom is geometric
+      borders: ["germany" | [[lon,lat], ...]], inside lighter, outside darker, dashed white outline with RGB fringe
+      routes:  [{"pts": [[lon,lat],...], "t0", "t1", "dot": true, "trail": true}]   dashed route drawing on, yellow dot
+      labels:  [{"text", "at": [lon,lat], "t0", "t1" (fade out), "size", "anchor": "lm", "dx", "dy"}]
+      hexes:   [{"icon", "at": [lon,lat], "t", "r", "pin": true}]     glowing red badge pops at t
+      watermark: {"text", "at": [lon,lat], "size_km", "angle", "t0"} huge faint country name
+      flash:   {"t": 5.1, "d": 0.3}  red flash + target reticle at the end (cut into the next shot)
+    """
+    spec = json.load(open(a.spec)); fps = spec.get("fps", 30); dur = spec["dur"]; n = int(round(dur * fps))
+    tex = periodic_grunge(2048, spec.get("seed", 4)); TN = tex.shape[0]
+    lat0 = spec["camera"][0][2]; kx = 111.32 * math.cos(math.radians(lat0)); ky = 110.57
+    borders = [SHAPES[b] if isinstance(b, str) else [tuple(p) for p in b] for b in spec.get("borders", [])]
+    routes = spec.get("routes", []); labels = spec.get("labels", []); hexes = spec.get("hexes", [])
+    rpts = [curve([(x * kx, -y * ky) for x, y in r["pts"]], 10) for r in routes]  # km, y down
+    racc = [arclen(p) for p in rpts]
+    badges = {}
+    ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+    p = mg.writer(a.o, fps)
+    for i in range(n):
+        t = i / fps
+        lon, lat, wkm = _lerp_keys(spec["camera"], t)
+        sc = W / wkm  # px per km
+        cxk, cyk = lon * kx, -lat * ky
+        S = lambda q: ((q[0] - cxk) * sc + W / 2, (q[1] - cyk) * sc + H / 2)
+        G = lambda ll: S((ll[0] * kx, -ll[1] * ky))
+        # background: two octaves of the tiling texture, blended so the zoom never shows a seam
+        lv = math.log2(wkm / 2); f = lv - math.floor(lv); img = np.zeros((H, W), np.float32)
+        for j, wgt in ((0, 1 - f), (1, f)):
+            P_km = 2 ** (math.floor(lv) + j)          # texture period in km
+            tx = ((xs - W / 2) / sc + cxk) / P_km * TN; ty = ((ys - H / 2) / sc + cyk) / P_km * TN
+            img += wgt * tex[ty.astype(np.int64) % TN, tx.astype(np.int64) % TN]
+        base = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
+        if borders:
+            m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m)
+            for b in borders:
+                md.polygon([G(q) for q in b], fill=255)
+            base = Image.composite(base, base.point(lambda v: int(v * 0.42)), m.filter(ImageFilter.GaussianBlur(3)))
+        frame = Image.merge("RGB", [base] * 3).convert("RGBA")
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
+        wm = spec.get("watermark")
+        if wm and t >= wm.get("t0", 0):
+            al = ease_out((t - wm.get("t0", 0)) / 0.8)
+            fs = max(10, int(wm["size_km"] * sc))
+            if fs < 1400:
+                txt = Image.new("RGBA", (int(fs * len(wm["text"]) * 0.62), int(fs * 1.4)), (0, 0, 0, 0))
+                ImageDraw.Draw(txt).text((txt.width / 2, txt.height / 2), wm["text"], font=F(fs), fill=(0, 0, 0, int(120 * al)), anchor="mm")
+                txt = txt.rotate(wm.get("angle", 0), expand=True, resample=Image.BICUBIC)
+                X, Y = G(wm["at"]); ov.alpha_composite(txt, (int(X - txt.width / 2), int(Y - txt.height / 2)))
+        for b in borders:
+            pts = [G(q) for q in b] + [G(b[0])]
+            fringe_line(ov, dashes(curve(pts, 6), 16, 11), 3, (240, 240, 240), 2)
+        for r, pts, acc in zip(routes, rpts, racc):
+            k = (t - r.get("t0", 0)) / max(1e-6, r.get("t1", 1) - r.get("t0", 0))
+            k = 0.5 - 0.5 * math.cos(math.pi * min(1, max(0, k)))
+            sl = k * acc[-1]
+            if sl <= 0:
+                continue
+            q, idx = at_len(pts, acc, sl)
+            seg = [S(v) for v in pts[:idx]] + [S(q)]
+            fringe_line(ov, dashes(seg, 30, 22), 8, (255, 255, 255), 3)
+            if r.get("dot", True):
+                X, Y = S(q)
+                if r.get("trail", True):
+                    for back in (50, 25):
+                        if sl - back / sc > 0:
+                            q2, _ = at_len(pts, acc, sl - back / sc); dot(d, *S(q2), 13, GREY)
+                gl = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(gl).ellipse([X - 30, Y - 30, X + 30, Y + 30], fill=YEL + (140,))
+                ov = Image.alpha_composite(ov, gl.filter(ImageFilter.GaussianBlur(12))); d = ImageDraw.Draw(ov)
+                dot(d, X, Y, 20, YEL)
+        for lb in labels:
+            if t < lb.get("t0", 0):
+                continue
+            al = ease_out((t - lb.get("t0", 0)) / 0.3) * (1 - ease_out((t - lb["t1"]) / 0.4) if "t1" in lb else 1)
+            if al <= 0.01:
+                continue
+            X, Y = G(lb["at"])
+            text_shadow(d, (X + lb.get("dx", 40), Y + lb.get("dy", 0)), lb["text"], F(lb.get("size", 70)),
+                        (255, 255, 255, int(255 * al)), anchor=lb.get("anchor", "lm"))
+        for hx in hexes:
+            if t < hx["t"]:
+                continue
+            r0 = hx.get("r", 90) * (hx.get("zoom_ref", wkm) / wkm) ** hx.get("zoom_exp", 0.0)
+            sc_pop = ease_back((t - hx["t"]) / 0.35) * (1 + 0.02 * math.sin(t * 3))
+            key = (hx["icon"], int(r0 / 4))
+            if key not in badges:
+                badges[key] = hex_badge(max(8, key[1] * 4), hx["icon"])
+            bd = badges[key]; sz = max(2, int(bd.width * sc_pop))
+            X, Y = G(hx["at"]); bb = bd.resize((sz, sz), Image.LANCZOS)
+            if hx.get("pin", True):  # short white tick above the hex, like the reference's route stub
+                d.line([(X, Y - r0 * 1.05 * sc_pop), (X, Y - r0 * 1.35 * sc_pop)], fill=(255, 255, 255, 230), width=5)
+            ov.alpha_composite(bb, (int(X - sz / 2), int(Y - sz / 2)))
+        if spec.get("note"):
+            d.text((W - 60, 40), spec["note"], font=F(24, "oswald500"), fill=(225, 225, 225, 230), anchor="ra")
+        frame = Image.alpha_composite(frame, ov)
+        fl = spec.get("flash")
+        if fl and t >= fl["t"]:
+            k = (t - fl["t"]) / fl.get("d", 0.3)
+            red = Image.new("RGBA", (W, H), (150, 10, 20, int(255 * min(1, 0.4 + k))))
+            rd = ImageDraw.Draw(red); cx, cy = W / 2, H / 2
+            glyph(rd, "target", cx, cy, 150, (255, 255, 255, 230), (150, 10, 20, 255))
+            frame = Image.alpha_composite(frame, red)
+        p.stdin.write(mg.finish(frame.convert("RGB")).tobytes())
+    p.stdin.close(); p.wait(); print("wrote", a.o)
+
+
 # ------------------------------------------------------------------ stat row
 def person(d, cx, cy, h, col):
     k = h / 100
@@ -391,7 +542,7 @@ def overlay_png(spec, out, size=(W, H), root="."):
         y = S(60)
         if spec.get("kicker"):
             text_shadow(d, (S(70), y), spec["kicker"].upper(), F(S(30), "oswald500"), (215, 215, 215, 255), sh=S(2)); y += S(44)
-        text_shadow(d, (S(70), y), spec["label"].upper(), F(S(78)), sh=S(3))
+        text_shadow(d, (S(70), y), spec["label"].upper(), F(S(spec.get("label_size", 78))), sh=S(3))
     if spec.get("note"):
         d.text((S(W - 60), S(40)), spec["note"], font=F(S(24), "oswald500"), fill=(225, 225, 225, 235), anchor="ra")
     pr = spec.get("progress")
@@ -452,10 +603,14 @@ if __name__ == "__main__":
     p.add_argument("--dur", type=float, default=5); p.add_argument("--n", type=int, default=10); p.add_argument("--red", type=int, default=3)
     p.add_argument("--step", type=float, default=0.25); p.add_argument("--title", default=""); p.add_argument("--caption", default="")
     p.add_argument("--bg"); p.add_argument("--seed", type=int, default=2)
+    p = sp.add_parser("geomap", help="map on real coordinates with camera moves (JSON spec)")
+    p.add_argument("spec"); p.add_argument("-o", required=True)
     p = sp.add_parser("overlay"); p.add_argument("spec"); p.add_argument("-o", required=True)
     a = ap.parse_args()
     mg.vignette_mask = mg.vignette()
-    if a.cmd == "route":
+    if a.cmd == "geomap":
+        cmd_geomap(a)
+    elif a.cmd == "route":
         cmd_route(a)
     elif a.cmd == "stat":
         cmd_stat(a)
