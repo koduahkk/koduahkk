@@ -163,7 +163,7 @@ def main(path, preview=False, jobs=2):
     if sfx:
         inputs += ["-i", sfx]; fc.append(f"[{k}:a]volume={cfg.get('sfx_db', 0)}dB,aresample=44100[fx]"); stems.append("[fx]"); k += 1
     if stems:
-        fc.append("".join(stems) + f"amix=inputs={len(stems)}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5[a]")
+        fc.append("".join(stems) + f"amix=inputs={len(stems)}:duration=longest:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000[a]")
     maps = ["-map", vlabel] + (["-map", "[a]"] if stems else [])
     out = os.path.join(root, "out", "preview.mp4" if preview else "final.mp4")
     if len(clips) == 1:
