@@ -6,6 +6,19 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const loader = new GLTFLoader();
+// Older Sketchfab exports use KHR_materials_pbrSpecularGlossiness, which three.js dropped: without this their
+// diffuse texture (and its alpha, e.g. leaf cards on trees) never loads and the model renders blank.
+loader.register((parser) => ({
+  name: 'KHR_materials_pbrSpecularGlossiness',
+  extendMaterialParams(i, params) {
+    const ext = parser.json.materials[i].extensions?.KHR_materials_pbrSpecularGlossiness;
+    if (!ext) return Promise.resolve();
+    const f = ext.diffuseFactor || [1, 1, 1, 1];
+    params.color = new THREE.Color().setRGB(f[0], f[1], f[2], THREE.LinearSRGBColorSpace); params.opacity = f[3];
+    params.metalness = 0; params.roughness = 1 - (ext.glossinessFactor ?? 0.5);
+    return ext.diffuseTexture ? parser.assignTexture(params, 'map', ext.diffuseTexture, THREE.SRGBColorSpace) : Promise.resolve();
+  },
+}));
 const cache = {};
 const url = (src) => (src.startsWith('/') && !src.startsWith('/fs/') ? '/fs' + src : src);
 

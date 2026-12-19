@@ -5,6 +5,7 @@ Made entirely in code: 3D scenes (three.js), graphics, synthesised music and sou
 3D models (CC BY 4.0, from Sketchfab):
 - "Bank vault | Armored Door | Low poly" by tasha.kosaykina (https://sketchfab.com/3d-models/627c684249a848f99f84b6941caddc49)
 - "Riverside '88 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/3d-models/8509a7f82665442592627940b7a1cfab), plates and badges removed, repainted
+- "Pine Trees Pack | PS1 Low Poly" by Vova Truestory (https://sketchfab.com/3d-models/347d7f6122af4bf684f752df2dd0eb5a), darkened for night
 - "Low Poly | Plastic Garbage Bags" by Anna Denisova (https://sketchfab.com/3d-models/51cb07645ffa494e9bb67b292f4df86e)
 
 People:

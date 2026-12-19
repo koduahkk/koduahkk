@@ -367,6 +367,17 @@ fills), `anim` plays the model's own clip through `userData.update(t)`. `names: 
 still and set `yaw` so vehicles face +x like the engine's own. Photoscans (Poly Haven) keep their textures and
 cel-shade into a gritty printed look; prefer models under ~150k faces.
 
+Lessons from found Sketchfab models (Antwerp test, `videos/antwerp-heist-60s`):
+- Older exports use `KHR_materials_pbrSpecularGlossiness`; the loader maps it back (diffuse texture + alpha), else
+  they render blank or as white triangles.
+- Fully metallic materials go black (nothing to reflect): set `metalness ≈ 0.15`, `roughness 0.6` and lift
+  `color` (×1.5–2.5) after loading. `flatColours` on such a model also goes black.
+- Parts are often merged into one mesh (a vault door baked open with its frame): a door can't then be closed;
+  use it for the open shot only. To line a model up with scene geometry, raycast it on a grid to find holes.
+- Trees: alpha-card pines work as a forest when each mesh is scattered as a variant with a hard alpha cut
+  (`alphaTest 0.5`, not blended) and tinted for the light (night ≈ `0x5a8098`); see `forest()` in that video's
+  `scenes/_common.js`.
+
 `found.sky(world, jpg, { yaw, fog, fogRow })` — panorama as background (dome hidden), fog coloured from the
 panorama's row `fogRow`/32 (17 = ground just below the horizon). `grounded: { height = 1.7, radius = 40, shadow }`
 projects it onto a ground-flattened dome instead (three's GroundedSkybox): the photo's floor is the ground. Check
