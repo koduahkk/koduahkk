@@ -1,8 +1,9 @@
 // Open hands for the mannequin men (lib/arms.js shows them in place of the scanned fists in poses that ask for open
-// hands, e.g. point): a textured scanned hand (user-supplied, assets/people/hands/). Each hand is fitted to the skeleton: placed on the wrist, every finger bent onto its bone chain
+// hands, e.g. point): a scanned hand (user-supplied, assets/people/hands/), vertex-coloured. Each hand is fitted to the skeleton: placed on the wrist, every finger bent onto its bone chain
 // and sized to it, the bit of forearm it carries straightened along the arm and tapered into it (like the neck), and
 // skinned to the forearm, hand and finger bones, so grips and gestures work as before. The left scan is mirrored for
-// the right hand. Its skin is recoloured to the face's, and both take skinTint, so neck and hands read as one skin.
+// the right hand. Its skin is baked to the arm scan's colours (tools/hand_bake.py), and both take skinTint, so arm
+// and hand read as one skin.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
@@ -12,13 +13,16 @@ const FINGERS = ['thumb', 'index', 'middle', 'ring', 'pinky'];
 let cache = null;
 async function source() {
   if (cache) return cache;
-  const [g, LM, map] = await Promise.all([new GLTFLoader().loadAsync(BASE + 'male_hand.glb'),
-    fetch(BASE + 'male_hand.json').then((r) => r.json()), new THREE.TextureLoader().loadAsync(BASE + 'male_hand_skin.jpg')]);
-  map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+  const [g, LM] = await Promise.all([new GLTFLoader().loadAsync(BASE + 'male_hand.glb'), fetch(BASE + 'male_hand.json').then((r) => r.json())]);
   let mesh = null; g.scene.traverse((o) => { if (o.isMesh) mesh = o; });
   g.scene.updateWorldMatrix(true, true);
   const geo = mesh.geometry.clone(); geo.applyMatrix4(mesh.matrixWorld);
   if (!geo.index) geo.setIndex([...Array(geo.attributes.position.count).keys()]);
+  // skin: vertex colours baked and recoloured exactly like the arm scan (tools/hand_bake.py); sRGB bytes → linear
+  { const C = geo.attributes.color, c = new THREE.Color(), F = new Float32Array(C.count * 3);
+    for (let i = 0; i < C.count; i++) { c.setRGB(C.getX(i), C.getY(i), C.getZ(i), THREE.SRGBColorSpace); F.set([c.r, c.g, c.b], i * 3); }
+    geo.setAttribute('color', new THREE.BufferAttribute(F, 3)); }
+  for (const a of ['uv', 'uv1']) if (geo.attributes[a]) geo.deleteAttribute(a);
   // which finger each vertex belongs to (nearest centreline) and how far past the knuckle it is (model units)
   const P = geo.attributes.position, n = P.count, lab = new Int8Array(n), along = new Float32Array(n);
   const dist5 = new Float32Array(n * 5), along5 = new Float32Array(n * 5);
@@ -38,7 +42,7 @@ async function source() {
       }
     });
   }
-  cache = { geo, LM, map, lab, along, dist5, along5 };
+  cache = { geo, LM, lab, along, dist5, along5 };
   return cache;
 }
 
@@ -59,14 +63,14 @@ function cutHands(body) {
 }
 
 /** fit both hands. body: the skinned 'body' mesh (rest pose, world matrices up to date) */
-export async function fitHands(model, bones, body, { skinTint = 0xffffff, cutBody = true, cuffFit = 1.01 } = {}) {
+export async function fitHands(model, bones, body, { skinTint = 0xffffff, cutBody = true, cuffFit = 1.01, cuff = null, cuffLen = 0.075, cuffEdge = -0.03, cuffBlend = [-0.01, -0.06] } = {}) {
   const src = await source();
   model.updateWorldMatrix(true, true);
   if (cutBody) cutHands(body);
   const names = body.skeleton.bones.map((x) => x.name), bi = (nm) => names.indexOf(nm);
   const W = (nm) => bones[nm].getWorldPosition(new THREE.Vector3());
   // (the hand renders a little yellower than the arm and face for the same mean texel: balanced here)
-  const mat = new THREE.MeshStandardMaterial({ map: src.map, color: new THREE.Color(skinTint).multiplyScalar(0.92).multiply(new THREE.Color(0.94, 0.97, 1.32)), roughness: 0.8 });
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, color: new THREE.Color(skinTint).multiplyScalar(0.92), roughness: 0.85 });   // as the arm's
   const out = {}, trims = [];
   for (const side of ['l', 'r']) {
     const mx = side === 'r' ? -1 : 1;                         // the scan is a left hand: mirror it for the right
@@ -130,7 +134,8 @@ export async function fitHands(model, bones, body, { skinTint = 0xffffff, cutBod
       return m(lo).sub(m(hi)).normalize();
     })();
     const qf = new THREE.Quaternion().setFromUnitVectors(foreM, armAxis);
-    const sliceAt = (h) => {
+    const sliceAt = (h) => cuff ? cuff[side](h) : sliceAtBody(h);   // the arm to meet: given (arms.js), else the mannequin's
+    const sliceAtBody = (h) => {
       const t = THREE.MathUtils.clamp(-h / 0.01, 0, 13), j0 = Math.floor(t), j1 = Math.min(13, j0 + 1), f = t - j0;
       const A2 = slices[j0] || slices[j1], B2 = slices[j1] || slices[j0];
       if (!A2 || !B2) return null;
@@ -169,21 +174,29 @@ export async function fitHands(model, bones, body, { skinTint = 0xffffff, cutBod
       const fore = ss(0.012, -0.02, p.clone().sub(Wb).dot(Yb));
       add(iFore, fore);
       const rest = 1 - fore;
-      add(iHand, rest * (1 - wf));
-      if (wf > 0) {
+      // the fingers: each vertex rides its own, but where two are about as near (a web: within a few mm) it is
+      // shared between them, so the web stretches instead of tearing when they bend apart
+      const share = []; let stot = 0, dmin = 1e9;
+      for (let fi = 0; fi < 5; fi++) dmin = Math.min(dmin, src.dist5[i * 5 + fi]);
+      for (let fi = 0; fi < 5; fi++) { const wgt = Math.exp(-(((src.dist5[i * 5 + fi] - dmin) / 0.003) ** 2)); if (wgt > 0.02) { share.push([fi, wgt]); stot += wgt; } }
+      if (!stot) { share.push([f, 1]); stot = 1; }
+      for (const [fi, wgt] of share) {
+        const G = fit[fi], part = rest * wgt / stot, wfi = ss(fi === 0 ? -0.02 : -0.04, fi === 0 ? 0.07 : 0.06, src.along5[i * 5 + fi]);
+        add(iHand, part * (1 - wfi));
+        if (wfi <= 0) continue;
         // along the chain: which phalanx, blended ±5 mm round each joint
         let best = 1e9, bk = 0, bt = 0;
         for (let k = 0; k < 3; k++) {
-          seg.subVectors(F.J[k + 1], F.J[k]); const L2 = seg.lengthSq();
-          const t = THREE.MathUtils.clamp(p.clone().sub(F.J[k]).dot(seg) / L2, 0, 1);
-          const dd = p.distanceTo(F.J[k].clone().addScaledVector(seg, t));
+          seg.subVectors(G.J[k + 1], G.J[k]); const L2 = seg.lengthSq();
+          const t = THREE.MathUtils.clamp(p.clone().sub(G.J[k]).dot(seg) / L2, 0, 1);
+          const dd = p.distanceTo(G.J[k].clone().addScaledVector(seg, t));
           if (dd < best) { best = dd; bk = k; bt = t * Math.sqrt(L2); }
         }
-        const Lk = F.J[bk + 1].distanceTo(F.J[bk]);
+        const Lk = G.J[bk + 1].distanceTo(G.J[bk]);
         const toPrev = bk > 0 ? ss(0.005, -0.005, bt) * 0.5 : 0, toNext = bk < 2 ? ss(Lk - 0.005, Lk + 0.005, bt) * 0.5 : 0;
-        add(F.bones[bk], rest * wf * (1 - toPrev - toNext));
-        if (toPrev) add(F.bones[bk - 1], rest * wf * toPrev);
-        if (toNext) add(F.bones[bk + 1], rest * wf * toNext);
+        add(G.bones[bk], part * wfi * (1 - toPrev - toNext));
+        if (toPrev) add(G.bones[bk - 1], part * wfi * toPrev);
+        if (toNext) add(G.bones[bk + 1], part * wfi * toNext);
       }
       const top = [...wts.entries()].sort((x, y) => y[1] - x[1]).slice(0, 4), sum = top.reduce((s2, e) => s2 + e[1], 0) || 1;
       for (let k = 0; k < 4; k++) { si[i * 4 + k] = top[k] ? top[k][0] : 0; sw[i * 4 + k] = top[k] ? top[k][1] / sum : 0; }
@@ -207,18 +220,36 @@ export async function fitHands(model, bones, body, { skinTint = 0xffffff, cutBod
     for (let i = 0; i < n; i++) {
       v.fromArray(wpos, i * 3);
       const h = v.clone().sub(Wb).dot(foreB);
-      keepV[i] = h > -0.075 ? 1 : 0;
-      const k = ss(-0.01, -0.06, h);
+      keepV[i] = h > -cuffLen ? 1 : 0;
+      const k = ss(cuffBlend[0], cuffBlend[1], h);
       if (k > 0) {
         const o = ownAt(h), m2 = sliceAt(h);
         if (o && m2) {
           const rad = v.clone().sub(o.c); rad.addScaledVector(foreB, -rad.dot(foreB));
           const along = v.clone().sub(o.c).dot(foreB);
-          const scl = THREE.MathUtils.lerp(1, (m2.r * cuffFit) / Math.max(o.r, 1e-3), k);
-          v.copy(o.c.clone().lerp(m2.c, k)).addScaledVector(foreB, along).addScaledVector(rad, scl);
+          let scl = THREE.MathUtils.lerp(1, (m2.r * cuffFit) / Math.max(o.r, 1e-3), k);
+          const cen = o.c.clone().lerp(m2.c, k);
+          // given the arm's own outline (arms.js): onto it at this angle, just over it where the arm's edge is
+          // (cuffEdge) and tucking just under it by the cuff's end, so neither open edge shows
+          const m3 = cuff && cuff[side](h, cen.clone().add(rad));
+          if (m3 && m3.rA && rad.length() > 1e-6) {
+            const over = THREE.MathUtils.lerp(cuffFit, 0.985, ss(cuffEdge, -cuffLen, h));
+            scl = THREE.MathUtils.lerp(1, (m3.rA * over) / rad.length(), k);
+            // and the arm's weights, so the two bend alike where they lap
+            const kw = ss(cuffBlend[0], cuffEdge + 0.004, h);
+            if (kw > 0) {
+              const w = new Map();
+              for (let c2 = 0; c2 < 4; c2++) if (sw[i * 4 + c2] > 0) w.set(si[i * 4 + c2], sw[i * 4 + c2] * (1 - kw));
+              let t2 = 0; for (const x of m3.w.values()) t2 += x;
+              for (const [bb, x] of m3.w) w.set(bb, (w.get(bb) || 0) + (x / (t2 || 1)) * kw);
+              const top = [...w.entries()].sort((x, y) => y[1] - x[1]).slice(0, 4), sum = top.reduce((s2, e) => s2 + e[1], 0) || 1;
+              for (let c2 = 0; c2 < 4; c2++) { si[i * 4 + c2] = top[c2] ? top[c2][0] : 0; sw[i * 4 + c2] = top[c2] ? top[c2][1] / sum : 0; }
+            }
+          }
+          v.copy(cen).addScaledVector(foreB, along).addScaledVector(rad, scl);
         }
       }
-      v.applyMatrix4(toLocal); P.setXYZ(i, v.x, v.y, v.z);
+      v.applyMatrix4(toLocal); unskin(body, v, si, sw, i); P.setXYZ(i, v.x, v.y, v.z);
     }
     { const ix = g.index.array, keep = []; for (let t = 0; t < ix.length; t += 3) if (keepV[ix[t]] || keepV[ix[t + 1]] || keepV[ix[t + 2]]) keep.push(ix[t], ix[t + 1], ix[t + 2]); g.setIndex(keep); }
     trims.push({ Wb, foreB });
@@ -251,4 +282,19 @@ function trimForearms(body, trims) {
   const ix = g.index.array, keep = [];
   for (let t = 0; t < ix.length; t += 3) if (!(cut[ix[t]] && cut[ix[t + 1]] && cut[ix[t + 2]])) keep.push(ix[t], ix[t + 1], ix[t + 2]);
   const c = g.clone(); c.setIndex(keep); trimCache.set(g, c); trimCache.set(c, c); body.geometry = c;
+}
+
+/** a point fitted on the body as it stands now (body-local) → the body's bind space, for its skin weights (vertex k of
+ *  si / sw), so that once skinned it lands where it was fitted. The men are fitted in a pose a few cm off their bind
+ *  pose, so without this anything fitted drifts off the body when it moves. */
+const _S = new THREE.Matrix4(), _M = new THREE.Matrix4();
+export function unskin(body, p, si, sw, k) {
+  const sk = body.skeleton; _S.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+  for (let j = 0; j < 4; j++) {
+    const w = sw[k * 4 + j]; if (!w) continue;
+    const b = si[k * 4 + j]; _M.multiplyMatrices(sk.bones[b].matrixWorld, sk.boneInverses[b]);
+    for (let e = 0; e < 16; e++) _S.elements[e] += _M.elements[e] * w;
+  }
+  p.applyMatrix4(body.bindMatrix).applyMatrix4(_S.invert()).applyMatrix4(body.bindMatrixInverse);
+  return p;
 }

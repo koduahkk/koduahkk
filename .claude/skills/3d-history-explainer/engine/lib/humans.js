@@ -210,7 +210,10 @@ function curl(root, bones, side, amt, straight = []) {
       // next segment bends relative to the new direction
     }
   }
-  const tdir = along.clone().multiplyScalar(0.6).add(palm.clone().multiplyScalar(0.5)).add(across.clone().multiplyScalar(-0.2 * amt));
+  // (the scanned open hand's thumb is splayed: tucked hard across the palm its root folds through the palm, so it
+  // only closes in toward the index)
+  const T = root.userData.arms ? [0.7, 0.2, -0.2] : [0.6, 0.5, 0.2];
+  const tdir = along.clone().multiplyScalar(T[0]).add(palm.clone().multiplyScalar(T[1])).add(across.clone().multiplyScalar(-T[2] * amt));
   point(root, bones[`thumb_02_${side}`], bones[`thumb_03_${side}`], tdir.applyQuaternion(inv));
 }
 

@@ -140,13 +140,20 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
   mannequin arm and kept inside its outline, so sleeves still cover it, and it takes the skin weights of the arm it
   replaces: it bends at shoulder, elbow and wrist exactly as his sleeves do. The hands are **fists**, except in
   poses that ask for open hands: then a scanned open hand (`lib/hands.js`, `assets/people/hands/`) with rigged
-  fingers takes the fist's place, its cuff over the end of the forearm. `point` shows them (right index out, the
+  fingers takes the fist's place: its cuff follows the scanned forearm's own cross-section angle by angle, laps
+  1 cm over its end and carries the arm's skin weights there, so wrist and forearm read as one piece. `point` shows them (right index out, the
   other fingers curled), and any pose object can set `open: true | 'l' | 'r' | ['l','r']` plus `grip` (finger
   curl 0..1), e.g. `{...humans.POSES.stand, open: 'r', grip: 0.2}`; `model.userData.arms.setOpen()` does it by
-  hand. Its colour is the neck's skin tone and takes `skinTint`. `arms: 'mannequin'` keeps the old arms and
+  hand. Arm and hand share one skin: both are vertex-coloured to the neck's skin tone and take `skinTint`.
+  The join to the body is half-way down the upper arm (under any sleeve), not at the shoulder: the mannequin's
+  arm is clipped off there on a plane, the scan's top is pressed onto that plane at the stump's own outline and
+  takes the stump's skin weights, so the two meet within millimetres in every pose (the scan is fitted in the
+  posed body, then un-skinned to the bind pose, `unskin()` in `lib/hands.js`). `arms: 'mannequin'` keeps the old arms and
   open hands (for a shot that must show fingers). Tuning: `ARMS` in `lib/arms.js` (roll of the fist, fist size,
   fit). The asset was prepared offline: `tools/arm_prep.py` (decimate, bake colours, straighten along the
-  centreline) and `tools/arm_write.py` (recolour, smooth, landmarks) → `assets/people/arms/male_arm.{glb,json}`.
+  centreline) and `tools/arm_write.py` (recolour, smooth, landmarks) → `assets/people/arms/male_arm.{glb,json}`;
+  `tools/hand_bake.py` bakes the hand's texture to vertex colours recoloured like the arm (seams welded, colour
+  smoothed) → `assets/people/hands/male_hand.glb`.
 - The first call takes about 2 s (the body is fitted and cached); the head adds ~0.3 s a man.
 - New presets for him: `tee_shorts`, `tee` (tee + trousers), `casual`. New garments: `['shoes', {color}]`,
   `['hair', {style, color}]`, `['trousers', {hem: 'shorts'|'knee'}]`.
