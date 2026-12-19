@@ -1,0 +1,136 @@
+{
+ "title": "The Antwerp Diamond Heist: 1-minute test 4",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "voiceover": "assets/voiceover.wav",
+ "music": "assets/music.wav",
+ "music_db": 3,
+ "sfx_db": 0,
+ "shots": [
+  {
+   "src": "assets/map_a.mp4",
+   "dur": 5.0,
+   "grade": "none",
+   "hud": {
+    "label": "17 FEBRUARY 2003",
+    "label_size": 56
+   }
+  },
+  {
+   "src": "scenes/s2_vault.js",
+   "dur": 4.5,
+   "hud": {
+    "kicker": "Antwerp, Belgium",
+    "label": "ANTWERP DIAMOND CENTRE",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "scenes/s3_boxes.js",
+   "dur": 7.0,
+   "hud": {
+    "readout": {
+     "value": "$100 MILLION+",
+     "unit": "STOLEN"
+    }
+   }
+  },
+  {
+   "src": "scenes/s4_layers.js",
+   "dur": 4.2,
+   "hud": {
+    "label": "10 LAYERS OF SECURITY",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s5_office.js",
+   "dur": 5.5,
+   "hud": {
+    "kicker": "2000",
+    "label": "LEONARDO NOTARBARTOLO",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "scenes/s6_pass.js",
+   "dur": 4.5,
+   "hud": {
+    "kicker": "Office tenant",
+    "label": "A BOX IN THE VAULT",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s7_pen.js",
+   "dur": 4.5,
+   "hud": {
+    "label": "PEN CAMERA",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s8_plate.js",
+   "dur": 6.0,
+   "hud": {
+    "kicker": "15-16 February",
+    "label": "ALUMINIUM PLATE",
+    "label_size": 46
+   }
+  },
+  {
+   "src": "assets/map_b.mp4",
+   "dur": 3.0,
+   "grade": "none"
+  },
+  {
+   "src": "scenes/s10_dump.js",
+   "dur": 4.5,
+   "hud": {
+    "kicker": "Near Brussels",
+    "label": "E19 MOTORWAY",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s11_bags.js",
+   "dur": 4.5,
+   "hud": {
+    "kicker": "The rubbish",
+    "label": "DIAMOND CENTRE ENVELOPES",
+    "label_size": 44
+   }
+  },
+  {
+   "src": "assets/suspects.mp4",
+   "dur": 3.2,
+   "grade": "none",
+   "hud": {
+    "kicker": "Leonardo Notarbartolo",
+    "label": "10 YEARS",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s3_boxes.js",
+   "dur": 3.5,
+   "params": {
+    "end": 1
+   },
+   "hud": {
+    "label": "NEVER FOUND",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "assets/2d/black.png",
+   "dur": 1.0,
+   "black": 0.8,
+   "grade": "none"
+  }
+ ]
+}
