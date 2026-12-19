@@ -1,8 +1,8 @@
 // H (~4.5 s): on the way out, at night. A car stopped on the verge of a motorway beside a wood; a man in a leather
 // jacket carries a rubbish bag from the car into the trees, where more bags already lie. Traffic passes behind.
-import { binBag } from './_common.js';
+import { A, binBag } from './_common.js';
 export const meta = { dur: 4.5, style: 'night', fov: 30, look: 'flat', shadowSize: 10 };
-export async function build({ THREE, world, props, period, humans }) {
+export async function build({ THREE, world, props, period, humans, found }) {
   const { scene, camera } = world;
   const M = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
   const grass = new THREE.Mesh(new THREE.PlaneGeometry(160, 80), M(0x2c3a2c)); grass.rotation.x = -Math.PI / 2; grass.position.z = -20; scene.add(grass);
@@ -14,21 +14,30 @@ export async function build({ THREE, world, props, period, humans }) {
   // the wood behind the verge
   const trees = period.pines({ count: 170, area: [[-40, 40], [-34, -4.2]], h: [8, 14], ground: () => 0 }); scene.add(trees);
   // a dark saloon on the hard shoulder, lights on (shaped body: bonnet, cabin with sloped screens, boot)
-  const car = new THREE.Group(), body = M(0x4a5160, 0.5), glass = new THREE.MeshStandardMaterial({ color: 0x1a1e26, roughness: 0.2, metalness: 0.3 });
-  const low = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.62, 1.78), body); low.position.y = 0.55; car.add(low);
-  const cab = new THREE.Shape(); cab.moveTo(-1.35, 0); cab.lineTo(1.05, 0); cab.lineTo(0.45, 0.52); cab.lineTo(-0.95, 0.52); cab.lineTo(-1.35, 0);
-  const cabin = new THREE.Mesh(new THREE.ExtrudeGeometry(cab, { depth: 1.6, bevelEnabled: false }), glass); cabin.position.set(-0.1, 0.86, -0.8); car.add(cabin);
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.05, 1.62), body); roof.position.set(-0.35, 1.4, 0); car.add(roof);
-  for (const x of [-1.45, 1.45]) for (const z of [-0.82, 0.82]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 16), M(0x151515)); w.rotation.x = Math.PI / 2; w.position.set(x, 0.33, z); car.add(w); }
-  for (const z of [-0.6, 0.6]) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.3), new THREE.MeshBasicMaterial({ color: 0xfff4d8 })); h.userData.keepMaterial = true; h.position.set(2.26, 0.62, z); car.add(h);
-    const r = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.12, 0.3), new THREE.MeshBasicMaterial({ color: 0xff2a1a })); r.userData.keepMaterial = true; r.position.set(-2.26, 0.66, z); car.add(r); }
+  // found model: a plain late-80s saloon (Sketchfab, CC BY 4.0), plates and badges hidden, repainted dark blue-grey.
+  // Turned so its headlights face +x; glowing lamp caps added on top of its own lights for the night.
+  const car = new THREE.Group();
+  const sedan = await found.model(A('models/sedan/scene.gltf'), { length: 4.6, hide: 'Numberplate|Badges|bd002', paint: { Bodymat: 0x3e4658 } });
+  sedan.updateMatrixWorld(true); let hx = 0; sedan.traverse((o) => { if (o.isMesh && /Headlights_UCB/.test(o.name)) hx = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()).x; });
+  if (hx < 0) sedan.rotation.y += Math.PI;
+  car.add(sedan);
+  // glowing caps over the model's own head and brake lamps (unlit so they read as lights at night)
+  car.updateMatrixWorld(true);
+  sedan.traverse((o) => { if (!o.isMesh || !/Headlights_UCB|Brakelights/.test(o.name)) return;
+    const bb = new THREE.Box3().setFromObject(o), sz = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3());
+    const head = /Headlights/.test(o.name);
+    const g = new THREE.Mesh(new THREE.BoxGeometry(sz.x + 0.03, sz.y + 0.02, sz.z + 0.02), new THREE.MeshBasicMaterial({ color: head ? 0xfff4d8 : 0xff2a1a }));
+    g.userData.keepMaterial = true; g.position.copy(c); car.add(g); });
   car.position.set(-3.2, 0, 1.6); scene.add(car);
   const head = new THREE.SpotLight(0xfff2d0, 40, 30, 0.45, 0.5, 1.4); head.position.set(-0.9, 0.7, 1.6); head.target.position.set(10, 0, 1.0); scene.add(head, head.target);
   // tall motorway lamps
   for (const x of [-16, 4]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 11, 8), M(0x6a6e74)); pole.position.set(x, 5.5, 3.0); scene.add(pole);
     const L = new THREE.SpotLight(0xffc98a, 160, 40, 0.8, 0.6, 1.5); L.position.set(x, 11, 4); L.target.position.set(x, 0, 2); scene.add(L, L.target); }
   // bags already dumped at the tree line
-  [[1.2, -3.6, 1], [2.0, -3.9, 2], [0.6, -4.3, 3]].forEach(([x, z, s]) => { const b = binBag(THREE, { s: 0.9, seed: s }); b.position.set(x, 0, z); b.rotation.y = s; scene.add(b); });
+  // bags already dumped at the tree line: found model of tied plastic sacks (Sketchfab, CC BY 4.0), the clean three
+  const dumped = await found.model(A('models/bags/scene.gltf'), { length: 2.4, hide: 'Dirt' });
+  dumped.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { m.metalness = 0; m.color && m.color.multiplyScalar(1.6); } });
+  dumped.position.set(0.7, 0, -3.9); dumped.rotation.y = 0.3; scene.add(dumped);
   // the man with a bag
   const man = await humans.human({ body: 'man', clothes: 'leather', hair: 'short', hairColor: 0x2a2018, walk: true, speed: 0.9, seed: 52 });
   scene.add(man);

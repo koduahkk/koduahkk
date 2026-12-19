@@ -2,12 +2,17 @@
 
 Made entirely in code: 3D scenes (three.js), graphics, synthesised music and sound effects. Narration voice: ElevenLabs.
 
-3D models:
+3D models (CC BY 4.0, from Sketchfab):
+- "Bank vault | Armored Door | Low poly" by tasha.kosaykina (https://sketchfab.com/3d-models/627c684249a848f99f84b6941caddc49)
+- "Riverside '88 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/3d-models/8509a7f82665442592627940b7a1cfab), plates and badges removed, repainted
+- "Low Poly | Plastic Garbage Bags" by Anna Denisova (https://sketchfab.com/3d-models/51cb07645ffa494e9bb67b292f4df86e)
+
+People:
 - "Male Tshirt and Shorts - Plain Texture" by kanesk06 (Sketchfab, CC BY 4.0), used as the base body for every man
 - Character rig: MakeHuman (CC0)
 - Face, arms, hands and garments: supplied by the channel owner (two garments made with an AI 3D generator)
 
-Map borders are approximate. The vault, the deposit boxes, the access card, the cars and the envelopes are generic
+Map borders are approximate. The vault door, the deposit boxes, the access card, the car and the envelopes are generic
 stand-ins, not the real designs. No real person's likeness is shown; names appear as text only.
 
 Sources: Wikipedia, "Antwerp diamond heist"; National Geographic (2013); Wired via Schneier on Security (2009);

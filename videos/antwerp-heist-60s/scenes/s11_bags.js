@@ -1,9 +1,9 @@
 // I (~4.5 s): the next morning, woods by the motorway. Torn rubbish bags on the leaf litter spill plain
 // envelopes, a video cassette and gloves. A detective in a navy jacket crouches over them; the camera sinks
 // toward one envelope in the foreground.
-import { envelope, binBag } from './_common.js';
+import { A, envelope, binBag } from './_common.js';
 export const meta = { dur: 4.5, style: 'day', fov: 32, look: 'flat', shadowSize: 6, override: { fog: 0.004 } };
-export async function build({ THREE, world, period, humans }) {
+export async function build({ THREE, world, period, humans, found }) {
   const { scene, camera } = world;
   const M = (c, r = 0.85, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), M(0x3a3226)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
@@ -14,7 +14,11 @@ export async function build({ THREE, world, period, humans }) {
   scene.add(period.pines({ count: 120, area: [[-30, 30], [-30, -3]], h: [9, 15], seed: 12 }));
   for (const [x, z] of [[-2.6, -1.6], [2.8, -2.2], [-1.2, -3.0]]) { const tr = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 7, 10), M(0x4a3626)); tr.position.set(x, 3.5, z); scene.add(tr); }
   // the bags: two whole, one slit open on its side
-  const bags = [[-0.9, -0.9, 1.0, 3], [-0.35, -1.25, 0.9, 5], [0.35, -0.55, 0.85, 8]];
+  // found model: six tied plastic sacks, some muddy (Sketchfab, CC BY 4.0); plus one code-built bag slit open
+  const sacks = await found.model(A('models/bags/scene.gltf'), { length: 2.6 });
+  sacks.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { m.metalness = 0; m.color && m.color.multiplyScalar(1.6); } });
+  sacks.position.set(-0.3, 0, -0.95); sacks.rotation.y = 0.25; scene.add(sacks);
+  const bags = [];
   for (const [x, z, s, seed] of bags) { const b = binBag(THREE, { s, seed }); b.position.set(x, 0, z); b.rotation.set(0, seed, seed === 8 ? 1.25 : 0); if (seed === 8) b.position.y = 0.18; scene.add(b); }
   // spill: envelopes fanned out of the open bag toward the camera
   const env = [];
