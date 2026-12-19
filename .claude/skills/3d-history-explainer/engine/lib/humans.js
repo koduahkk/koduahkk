@@ -14,6 +14,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { wear, PRESETS as CLOTHES } from './wardrobe.js';
 import { wearPerson, personDef, library as peopleLibrary } from './people.js';
 import { fitHead, randomLook } from './heads.js';
+import { fitArms } from './arms.js';
 export { randomLook };
 export { peopleLibrary };
 export { CLOTHES };
@@ -404,7 +405,7 @@ function addCivilianDetails(root, bones, s) {
  * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s), groundSpeed (m/s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
-  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair, beard, beardColor, face } = {}) {
+  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair, beard, beardColor, face, arms } = {}) {
   let def = BODIES[body] || BODIES.man;
   const pdef = person ? await personDef(person) : null;
   if (pdef) { def = { ...BODIES[pdef.sex === 'f' ? 'woman2' : 'mh_man'], height: height ?? pdef.height }; outfit = 'casual'; clothes = null; facial = null; }
@@ -442,7 +443,7 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
       const FAC = { beard: 'full', moustache: 'moustache', handlebar: 'handlebar' };
       const look = { hair: hair || (hat ? 'cropped' : 'short'), beard: beard ?? FAC[facial] ?? facial ?? 'none', hairColor: hairColor ?? 0x2e2620, skinTint: skinTint ?? 0xffffff, seed, hat: !!hat, beardColor };
       model.userData.head = await fitHead(model, bones, res.body, headInfo(model).eyes, look);
-      model.userData.newFace = true;
+      model.userData.newFace = true; model.userData.bodyMesh = res.body;
     } else {
       if (skinTint != null) res.body.material.color.set(skinTint);
       // facial hair is placed for the MakeHuman face: move it under this body's nose. The face is low-poly, so its
@@ -484,6 +485,9 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
     const c = pick('collar') ?? pick('shirt') ?? pick('jacket');
     if (c != null) model.userData.head.neckband(c, pick('collar') != null ? 'collar' : 'crew');
   }
+  // the scanned arms (lib/arms.js) replace the mannequin's arms and hands; after wear(), whose sleeves are built
+  // from the mannequin arm, so they still fit over the new one
+  if (model.userData.newFace && arms !== 'mannequin') model.userData.arms = await fitArms(model, bones, model.userData.bodyMesh, { skinTint: skinTint ?? 0xffffff });
   if (outfit === 'suit' && !dressing) addSuitDetails(model, bones, s, seed);
   if (outfit === 'civilian') addCivilianDetails(model, bones, s);
   if (facial && !model.userData.newFace) addFacialHair(model, bones, s, facial, hairColor ?? 0x3a2a1e);
