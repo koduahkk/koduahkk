@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   // the one write the page may make: a garment's fit, cached next to it (lib/garments.js)
   if (req.method === 'PUT') {
-    const m = /^\/engine\/assets\/people\/garments\/([a-z0-9_]+)\.fit\.bin$/.exec(u);
+    const m = /^\/engine\/assets\/people\/garments\/([a-z0-9_]+(?:@[a-z0-9_]+)?)\.fit\.bin$/.exec(u);
     if (!m) { res.writeHead(403); res.end(); return; }
     const chunks = []; req.on('data', (c) => chunks.push(c));
     req.on('end', () => { fs.writeFileSync(path.join(ENGINE, 'assets/people/garments', m[1] + '.fit.bin'), Buffer.concat(chunks)); res.writeHead(200); res.end(); });

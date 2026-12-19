@@ -94,6 +94,8 @@ const ORDER = Object.keys(CHAIN);
 const arms = (ul, ll, hl, ur = [-ul[0], ul[1], ul[2]], lr = [-ll[0], ll[1], ll[2]], hr = [-hl[0], hl[1], hl[2]]) =>
   ({ upperarm_l: ul, lowerarm_l: ll, hand_l: hl, upperarm_r: ur, lowerarm_r: lr, hand_r: hr });
 const legsStand = { thigh_l: [0.03, -1, 0.0], calf_l: [0.0, -1, -0.03], foot_l: [0.05, -0.5, 1], thigh_r: [-0.03, -1, 0.0], calf_r: [0.0, -1, -0.03], foot_r: [-0.05, -0.5, 1] };
+/** poses a real garment is fitted in on its own (the arms far from hanging down) */
+const GARMENT_POSES = ['aim', 'lowready', 'point', 'crossed', 'think', 'push', 'handsup'];
 export const POSES = {
   stand: { spine: [0, 1, 0.02], neck: [0, 1, 0.08], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0.0, -1, 0.12]), ...legsStand },
   // rifle at the shoulder, right-handed
@@ -556,7 +558,9 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   if (dressList) for (const m of wear(model, dressList, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes })) m.userData.shell = true;
   let bodyMesh = model.userData.bodyMesh; if (!bodyMesh) model.traverse((m) => { if (m.isSkinnedMesh && m.name === 'body') bodyMesh = m; });
   const realMeshes = [];
-  for (const [, o] of real) realMeshes.push(await wearGarment(model, bones, bodyMesh, o.id, { color: o.color ?? colours[o.id], point }));
+  // a pose that lifts or folds the arms (aim, point, crossed…) gets its own fit, bent into it (garments.js), unless he walks
+  const poseFit = !walk && typeof pose === 'string' && GARMENT_POSES.includes(pose) ? { pose: POSES[pose], poseName: pose, posed: () => applyPose(model, bones, POSES[pose]) } : {};
+  for (const [, o] of real) realMeshes.push(await wearGarment(model, bones, bodyMesh, o.id, { color: o.color ?? colours[o.id], point, ...poseFit }));
   // the new face's neck: a neckline in the colour of the collar (or shirt, or jacket, or the real garment's collar)
   // covers the join to the body
   if (model.userData.newFace && dressList) {

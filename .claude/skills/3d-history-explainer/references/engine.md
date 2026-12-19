@@ -173,11 +173,14 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
   colour). A `top` covers the shell `shirt` (and `jacket`), so give it `trousers`; an `outfit` replaces shirt,
   trousers (and shoes or jacket) — the `covers` list in `index.json`. Prefer them to the shell `suit`/`casual`
   for modern men close to camera; the shells stay for period dress (worker, gentleman, uniform, coat…).
-  - Poses: sweater, leather and suit hold up in stand, walk, sit, crossed arms, point, aim and think (the leather
-    shows a dark under-arm web when the arm is raised to aim). The open jacket
-    (`open_jacket`, `jacket_*`) is for arms-low shots (stand, walk, sit, crossed, think): a raised, pointing or aiming arm
-    tears its baggy armpit; its double cuff is ragged in an extreme wrist close-up.
-  - How it fits (once per garment, ~8–15 s, then cached in `<id>.fit.bin` next to the GLB — delete that file after
+  - Poses: all four hold up in stand, walk, sit, crossed arms, point, aim and think. A figure made with
+    `pose: 'aim' | 'lowready' | 'point' | 'crossed' | 'think' | 'push' | 'handsup'` (and not walking) wears a fit made
+    for that pose (`<id>@<pose>.fit.bin`, ~20–40 s the first time): bent into the pose from the garment's modelled
+    arms in 15° steps, then settled (sleeves stay on the arms, the rest may fold but not stretch or sink into the
+    skin), so no web hangs between a lifted arm and the ribs. Switching such a figure to another pose with `setPose`
+    mid-shot keeps the first pose's fit: make a second figure instead. The open jacket's double cuff is ragged in an
+    extreme wrist close-up.
+  - How it fits (once per garment, ~8–15 s, then cached in `<id>.fit.bin` next to the GLB — delete it and the `<id>@*.fit.bin` after
     changing the GLB, the body or `garments.js`): the garment is scaled and placed by a grid search so its outer
     surface lies just outside the skin; its sleeves and legs are swung onto his arms and legs; a garment modelled with
     its arms out more than 25° is draped down in 15° steps; sleeves are found along the cloth (grown from the forearm, nearer the arm's
@@ -185,13 +188,14 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
     cloth); each piece is pushed out of all skin but the hands, inner pieces (a shirt under a jacket) 3 mm under
     outer ones; trunk cloth below the armpits standing more than `loose` off the body is drawn in (so a side panel
     left outside a lowered arm does not flap); bridge triangles (sleeve to trunk) and cloth buried inside the arm
-    below the armpit are dropped; then it is un-skinned to the bind pose. At run time `cover()` hides body skin, shell clothes and inner pieces where
+    below the armpit are dropped; sleeve cloth hanging more than `sleeve` (3 cm) off the arm's skin is drawn in;
+    then it is un-skinned to the bind pose. At run time `cover()` hides body skin, shell clothes and inner pieces where
     a garment covers them.
   - Adding one: `python3 -I tools/garment_prep.py IN OUT.glb [--texture IMG] [--zup] [--flipv] [--subdivide 1]`
     (IN: .glb/.gltf/.obj/.dae/.blend; one mesh out, y up, facing +z, texture embedded; `--subdivide` for low-poly
     models), then an `index.json` entry: `file`, `kind` (`top` | `outfit`), `covers`, `look`, `era`, optional
     `off` (skin clearance, default 0.008 m), `pull` (loose cloth over an arm is drawn in to this distance),
-    `loose` (trunk cloth further than this off the body is drawn in, default 0.05 m) and `smooth` (Taubin passes
+    `loose` (trunk cloth further than this off the body is drawn in, default 0.05 m), `sleeve` (default 0.03 m) and `smooth` (Taubin passes
     that iron anatomy sculpted into the back panel flat — the open jacket uses 20; check the back view).
     Check it with a pose sheet (stand, sit, crossed, point, walk, aim, think) front and back. Debug:
     `globalThis.GARMENT_DEBUG = 1` logs the fit; `GARMENT_RANKS = 1` colours pieces by layer, `'sleeve'` by sleeve

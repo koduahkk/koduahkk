@@ -95,12 +95,12 @@ function weld(pos, index) {
  * Fit garment `id` to this body (see the header). Returns the cached fit: rest-pose positions in the body's local
  * space, skin indices into body.skeleton.bones, weights.
  */
-async function fitGarment(model, bones, body, id, point, def, src) {
-  const key = `${id}|${body.geometry.uuid}`;
+async function fitGarment(model, bones, body, id, point, def, src, pose = null, poseName = '', posed = null) {
+  const fid = poseName ? `${id}@${poseName}` : id, key = `${fid}|${body.geometry.uuid}`;
   if (fitCache.has(key)) return fitCache.get(key);
   // fitted before (by any render): <id>.fit.bin next to the garment, valid while garment and body are unchanged
   const nG = src.geometry.attributes.position.count, nB = body.geometry.attributes.position.count;
-  const saved = await loadFit(id, nG, nB);
+  const saved = await loadFit(fid, nG, nB);
   if (saved) { fitCache.set(key, saved); return saved; }
   const rest = Object.fromEntries(Object.entries(bones).map(([n, b]) => [n, b.quaternion.clone()]));
   model.updateWorldMatrix(true, true);
@@ -438,25 +438,81 @@ async function fitGarment(model, bones, body, id, point, def, src) {
     }
     return { cur, caps, armness, sleeveF, sleeveSd, foreArm };
   };
-  let st = stage();
+  let st = stage(), sleeveLock = null; const st0 = st;
+  // bend the arms (set: poses the bones), carrying the cloth along with its current weights
+  const bend = (set) => {
+    model.updateMatrixWorld(true);
+    const B0 = bl.map((b) => b.matrixWorld.clone());
+    set(); model.updateMatrixWorld(true);
+    const M = bl.map((b, i) => b.matrixWorld.clone().multiply(B0[i].clone().invert())), q = V(), acc = V();
+    for (let n = 0; n < nN; n++) { acc.set(0, 0, 0); for (const [b, w] of st.cur[n]) acc.addScaledVector(q.copy(GW[n]).applyMatrix4(M[b]), w); GW[n].copy(acc); }
+  };
   // drape: a garment modelled with its arms held out (a T- or A-pose, over 25°) is bent, with these weights, to arms 15° out, then
   // weighed and pushed out again there, so the usual poses (arms down) stay close to the pose it was fitted in
-  if (Math.max(limbDir.l?.a ?? 0, limbDir.r?.a ?? 0) > 25) {
+  // (a pose fit starts instead from the arms as modelled, nearer a lifted arm)
+  if (!pose && Math.max(limbDir.l?.a ?? 0, limbDir.r?.a ?? 0) > 25) {
     // in steps of at most 15°, the sleeves found and the weights taken again at each: the cloth under a T-posed arm
     // joins the sleeve as the arm comes down instead of being left standing out from the ribs
     const a0 = Math.max(limbDir.l?.a ?? 0, limbDir.r?.a ?? 0), DR = 15, nStep = Math.max(1, Math.ceil((a0 - DR) / 15));
     let lock = st;
     for (let k = 1; k <= nStep; k++) {
-      model.updateMatrixWorld(true);
-      const B0 = bl.map((b) => b.matrixWorld.clone()), deg = a0 + (DR - a0) * k / nStep;
-      for (const [tag, chain, side] of LIMBS.slice(0, 2)) { const ra = deg * Math.PI / 180; aim(chain, V(side * Math.sin(ra), -Math.cos(ra), 0.05).normalize()); }
-      model.updateMatrixWorld(true);
-      const M = bl.map((b, i) => b.matrixWorld.clone().multiply(B0[i].clone().invert())), q = V(), acc = V();
-      for (let n = 0; n < nN; n++) { acc.set(0, 0, 0); for (const [b, w] of st.cur[n]) acc.addScaledVector(q.copy(GW[n]).applyMatrix4(M[b]), w); GW[n].copy(acc); }
+      const deg = a0 + (DR - a0) * k / nStep;
+      bend(() => { for (const [, chain, side] of LIMBS.slice(0, 2)) { const ra = deg * Math.PI / 180; aim(chain, V(side * Math.sin(ra), -Math.cos(ra), 0.05).normalize()); } });
       // which cloth is sleeve is settled while the arms still stand clear of the trunk (below ~40° a loose side panel
       // and the sleeve beside it touch, and would be taken for one)
       st = stage(deg < 40 ? lock : null); if (deg >= 40 || !lock) lock = st;
     }
+    sleeveLock = lock;
+  }
+  // a pose fit (aim, point, crossed…): from there the arms are bent on into the pose itself, in steps of at most 15°,
+  // the cloth weighed and pushed out again at each (its sleeves kept), so in that pose nothing is left stretched
+  // between arm and ribs (bending a fit for arms-down that far leaves the cloth under the arm as a web)
+  let GWd = null;
+  if (pose) {
+    GWd = GW.map((p) => p.clone());
+    // how far each node lies off the arm's skin before the bend (only cloth lying on the arm stays pinned to it below)
+    const onArm = new Float32Array(nN);
+    { const { P, reg } = bodyNow(body), an = grid(P.filter((_, j) => reg[j] === 'l' || reg[j] === 'r'), 0.03);
+      for (let i = 0; i < nN; i++) { const h = an(GW[i], 1, null, 3); onArm[i] = h.length ? 1 - ss(0.03, 0.05, Math.sqrt(h[0][0])) : 0; } }
+    const segs = [['upperarm_l', 'lowerarm_l'], ['lowerarm_l', 'hand_l'], ['upperarm_r', 'lowerarm_r'], ['lowerarm_r', 'hand_r']].filter(([b]) => pose[b]);
+    const from = segs.map(([b, c]) => Pb(c).sub(Pb(b)).normalize()), to = segs.map(([b]) => V(...pose[b]).normalize());
+    const ang = Math.max(0, ...from.map((f, i) => f.angleTo(to[i]))) * 180 / Math.PI, nStep = Math.max(1, Math.ceil(ang / 15));
+    const qs = from.map((f, i) => new THREE.Quaternion().setFromUnitVectors(f, to[i])), I = new THREE.Quaternion();
+    for (let k = 1; k <= nStep; k++) {
+      // the last step poses the bones exactly as the figure will be (from rest, spine and all: `posed`), so the arms'
+      // twist matches too (cloth blended across a bent elbow follows it)
+      bend(() => { if (k === nStep && posed) { for (const [n, q] of Object.entries(rest)) bones[n].quaternion.copy(q); model.updateWorldMatrix(true, true); posed(); model.updateWorldMatrix(true, true); return; }
+        segs.forEach(([b, c], i) => { const q = I.clone().slerp(qs[i], k / nStep); point(model, bones[b], bones[c], from[i].clone().applyQuaternion(q)); model.updateWorldMatrix(true, true); }); });
+      st = stage(sleeveLock || st0);
+    }
+    // then the cloth settles: the sleeves stay on the arms, the rest is free to fold but not to stretch (no edge
+    // longer than before the bend) nor to sink into the skin, so cloth spanning arm and ribs is drawn up under the
+    // arm, as a real jacket rides up when the arms lift, instead of hanging as a web
+    { const armB = new Set(); bl.forEach((b, i) => { if (/^(upperarm|lowerarm|hand)(_\w+)?_[lr]$/.test(b.name)) armB.add(i); });
+      const inv = new Float32Array(nN); for (let i = 0; i < nN; i++) { let w = 0; for (const [b, x] of st.cur[i]) if (armB.has(b)) w += x; inv[i] = 1 - ss(0.5, 0.9, w) * onArm[i]; }
+      const E = []; for (let i = 0; i < nN; i++) for (const j of W.adj[i]) if (j > i) E.push(i, j, GWd[i].distanceTo(GWd[j]) * 1.03);
+      const { P, N, reg } = bodyNow(body), near = grid(P, 0.03), cor = GW.map(() => V()), cnt = new Uint16Array(nN), d = V();
+      let worst = 0;
+      for (let it = 0; it < 500; it++) {
+        for (let i = 0; i < nN; i++) { cor[i].set(0, 0, 0); cnt[i] = 0; }
+        let over = 0;
+        for (let e = 0; e < E.length; e += 3) {
+          const a = E[e], b = E[e + 1], L0 = E[e + 2], wa = inv[a], wb = inv[b]; if (wa + wb === 0) continue;
+          d.subVectors(GW[b], GW[a]); const L = d.length(); if (L <= L0) continue;
+          over++; d.multiplyScalar((L - L0) / L / (wa + wb));
+          cor[a].addScaledVector(d, wa); cnt[a]++; cor[b].addScaledVector(d, -wb); cnt[b]++;
+        }
+        for (let i = 0; i < nN; i++) if (cnt[i]) GW[i].addScaledVector(cor[i], 1.5 / cnt[i]);
+        if (it % 5 === 4) for (let i = 0; i < nN; i++) {   // out of the skin
+          if (!inv[i]) continue; const r = near(GW[i], 3, (j) => reg[j] !== 'h', 4); if (!r.length) continue;
+          let dm = Infinity, n = null; for (const [, j] of r) { const dj = GW[i].clone().sub(P[j]).dot(N[j]); if (dj < dm) { dm = dj; n = N[j]; } }
+          if (dm < off) GW[i].addScaledVector(n, (off - dm) * inv[i]);
+        }
+        if (it === 499) worst = over;
+      }
+      if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id}: settled, ${worst / 1} edges still stretched`);
+      st = stage(sleeveLock || st0); }
+    if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id}: bent into pose ${poseName} in ${nStep} steps (${ang.toFixed(0)}°)`);
   }
   const { cur, caps } = st;
   // sleeves past the wrist: squeeze their forearm part so the cuff ends 1 cm past the wrist
@@ -475,6 +531,32 @@ async function fitGarment(model, bones, body, id, point, def, src) {
     const tEnd = L + 0.01;
     if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id} sleeve ${c.sd}: forearm ${L.toFixed(3)} cloth to ${tMax.toFixed(3)}`);
     if (tMax > tEnd) for (const i of idx) { const t = GW[i].clone().sub(c.E).dot(ax); GW[i].addScaledVector(ax, t * (tEnd / tMax) - t); }
+  }
+  // loose sleeves: cloth that moves with an arm but hangs well off it (a baggy sleeve's underside, the side panel the
+  // sleeve took in as the arm came down) swings out as a fin when the arm lifts; it is drawn in, by its arm weight, to
+  // within `sleeve` (3 cm) of the arm's skin. Not up at the armhole (the top 15 % of the upper arm), where it meets the trunk.
+  { const { P, reg } = bodyNow(body), gap = def.sleeve ?? 0.03, disp = GW.map(() => V());
+    const onSeg = (v, A, B) => { const ab = B.clone().sub(A), t = Math.max(0, Math.min(1, v.clone().sub(A).dot(ab) / ab.lengthSq())); return [t, A.clone().add(ab.multiplyScalar(t))]; };
+    for (const c of caps) {
+      const axis = (v) => { const u = onSeg(v, c.S, c.E), f = onSeg(v, c.E, c.T); return v.distanceTo(u[1]) <= v.distanceTo(f[1]) ? [u[0], u[1]] : [1 + f[0], f[1]]; };
+      const AJ = []; for (let j = 0; j < P.length; j++) if (reg[j] === c.sd) AJ.push(j);
+      const an = grid(AJ.map((j) => P[j]), 0.03);
+      const armB = new Set(); bl.forEach((b, i) => { if (new RegExp(`^(upperarm|lowerarm|hand)(_\\w+)?_${c.sd}$`).test(b.name)) armB.add(i); });
+      let n = 0;
+      for (let i = 0; i < nN; i++) {
+        let w = 0; for (const [b, x] of cur[i]) if (armB.has(b)) w += x;
+        if (w < 0.3) continue;
+        const [t, q] = axis(GW[i]); if (t < 0.15) continue;
+        const h = an(GW[i], 1, null, 4); if (!h.length) continue;
+        const sk = P[AJ[h[0][1]]], rs = sk.distanceTo(axis(sk)[1]), d = GW[i].distanceTo(q), lim = rs + gap;
+        if (d <= lim) continue;
+        disp[i].copy(q).sub(GW[i]).setLength((d - lim) * ss(0.3, 0.7, w) * ss(0.15, 0.3, t)); n++;
+      }
+      if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id} sleeve ${c.sd}: ${n} loose nodes drawn in`);
+    }
+    let dd = disp;
+    for (let pass = 0; pass < 3; pass++) dd = dd.map((d, i) => { const a = V(); for (const j of W.adj[i]) a.add(dd[j]); if (W.adj[i].length) a.divideScalar(W.adj[i].length); return a.length() > d.length() ? a : d; });
+    for (let i = 0; i < nN; i++) GW[i].add(dd[i]);
   }
 
   // ---- un-skin in this pose to the body's bind (rest) pose, in its local space (unskin: see lib/hands.js)
@@ -501,13 +583,13 @@ async function fitGarment(model, bones, body, id, point, def, src) {
     for (let n = 0; n < nN; n++) { if (st.sleeveSd[n] || GW[n].y > pitY) continue; const h = armNear(GW[n], 3, null, 3); if (!h.length) continue;
       let d = Infinity; for (const [, k] of h) d = Math.min(d, GW[n].clone().sub(P[AJ[k]]).dot(N[AJ[k]])); if (d < -0.004) buried[n] = 1; }
     const bur = (i) => buried[W.node[i]];
-    for (let t = 0; t + 2 < ix.length; t += 3) { const v = [ix[t], ix[t + 1], ix[t + 2]]; if ((v.some(fa) && v.some(tor)) || v.every(bur)) drop.push(t / 3); }
+    for (let t = 0; t + 2 < ix.length; t += 3) { const v = [ix[t], ix[t + 1], ix[t + 2]]; if (!pose && ((v.some(fa) && v.some(tor)) || v.every(bur))) drop.push(t / 3); }
     if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id}: ${drop.length} bridge / buried triangles dropped`); }
   const rk = new Uint8Array(nG); for (let i = 0; i < nG; i++) rk[i] = Math.max(0, rankOf ? rankOf[W.node[i]] : 0);
   if (globalThis.GARMENT_RANKS === 'sleeve') for (let i = 0; i < nG; i++) rk[i] = st.sleeveSd[W.node[i]] ? (st.sleeveF[W.node[i]] >= 1 ? 1 : 2) : 0;
   const fit = { drop: Uint32Array.from(drop), rank: rk, pos: restPos, si, sw, limbs: Object.fromEntries(Object.entries(limbDir).map(([k, b]) => [k, [b.a, b.b]])), T };
   fitCache.set(key, fit);
-  await saveFit(id, fit, nB);
+  await saveFit(fid, fit, nB);
   return fit;
 }
 
@@ -564,11 +646,11 @@ function recolour(tex, color) {
  * Put garment `id` on a man (model = the human's model group, body = its body mesh, in the rest pose).
  * opts: color (recolour the main cloth), point (humans.js bone aimer). Returns the SkinnedMesh.
  */
-export async function wearGarment(model, bones, body, id, { color, point } = {}) {
+export async function wearGarment(model, bones, body, id, { color, point, pose, poseName, posed } = {}) {
   const def = await garmentDef(id);
   const gltf = await (gltfCache[def.file] ??= loader.loadAsync(BASE + def.file));
   let src = null; gltf.scene.updateWorldMatrix(true, true); gltf.scene.traverse((m) => { if (m.isMesh && !src) src = m; });
-  const fit = await fitGarment(model, bones, body, id, point, def, src);
+  const fit = await fitGarment(model, bones, body, id, point, def, src, poseName ? pose : null, poseName ? poseName : '', poseName ? posed : null);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(fit.pos, 3));
   for (const a of ['uv']) if (src.geometry.attributes[a]) g.setAttribute(a, src.geometry.attributes[a]);
