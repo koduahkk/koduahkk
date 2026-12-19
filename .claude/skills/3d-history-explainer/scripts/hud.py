@@ -81,6 +81,13 @@ def glyph(d, kind, cx, cy, s, col, bg):
         E(8, fill=bg); d.rectangle([cx - 30 * k, cy + 22 * k, cx + 30 * k, cy + 30 * k], fill=col)
     elif kind == "plane":
         mg.icon(d, "plane", cx, cy, s, col)
+    elif kind == "train":   # front view of a locomotive: body, two windscreens, lamp, buffers on a rail
+        d.rounded_rectangle([cx - 34 * k, cy - 44 * k, cx + 34 * k, cy + 30 * k], radius=14 * k, fill=col)
+        d.rectangle([cx - 26 * k, cy - 32 * k, cx - 4 * k, cy - 12 * k], fill=bg); d.rectangle([cx + 4 * k, cy - 32 * k, cx + 26 * k, cy - 12 * k], fill=bg)
+        E(6, fill=bg)
+        for sx in (-1, 1):
+            d.rectangle([cx + sx * 22 * k - 6 * k, cy + 30 * k, cx + sx * 22 * k + 6 * k, cy + 40 * k], fill=col)
+        d.line([(cx - 48 * k, cy + 44 * k), (cx + 48 * k, cy + 44 * k)], fill=col, width=w)
     elif kind in ("car", "house", "person", "pin", "doc", "phone", "laptop", "money"):
         mg.PINK = bg; mg.icon(d, kind, cx, cy, s, col)
     elif kind == "heli":

@@ -258,7 +258,9 @@ def main(a):
         for i, h in enumerate(hits):
             print(f"{i + 1:3d}. {h['ref']:44s} {h['licence']:13s} {str(h.get('faces') or ''):>8s}  {h['name'][:40]}  ({h['author']})")
         json.dump(hits, open(os.path.join(CACHE, "last_models.json"), "w"))
-        if opt("--sheet"):
+        if not hits:
+            print("no matches: try another phrasing, a broader word, or --source all")
+        elif opt("--sheet"):
             sheet(hits, opt("--sheet"))
     elif a[0] == "get":
         src, ident = a[1].split(":", 1)
