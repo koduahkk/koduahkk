@@ -127,7 +127,7 @@ export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) 
     const hS = (S) => S < LM.wrist ? (LM.wrist - S) * kf * ARMS.fist : -(S - LM.wrist) * kf;
     const cWr = at(0);
     const radial = (S, h) => {
-      const fit = THREE.MathUtils.lerp(ARMS.fit, 1.0, ss(hSh + 0.09, hSh + 0.04, h));    // meets the shoulder cap's edge
+      const fit = THREE.MathUtils.lerp(ARMS.fit, 1.0, ss(hSh + 0.11, hSh + 0.05, h));    // meets the shoulder cap's edge
       const arm = THREE.MathUtils.clamp(at(Math.min(h, 0)).r * fit / Math.max(src.prof(S), 1e-3), 0.55, 1.4);
       const fistS = kf * ARMS.fist;
       return THREE.MathUtils.lerp(arm, fistS, ss(LM.wrist + 0.012, LM.wrist - 0.012, S));
@@ -140,7 +140,7 @@ export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) 
       let y = v.y, z = v.z; if (ARMS.mirror) z = -z;
       let yy = (y * cr - z * sr) * s, zz = (y * sr + z * cr) * s;
       if (h < 0.01) {                                   // soft limit: inside 90 % of the mannequin's outline
-        const rr = Math.hypot(yy, zz), L = outline(Math.min(h, 0), Math.atan2(zz, yy)) * 0.9, k0 = L * 0.85;
+        const rr = Math.hypot(yy, zz), L = outline(Math.min(h, 0), Math.atan2(zz, yy)) * THREE.MathUtils.lerp(0.9, 1.01, ss(hSh + 0.11, hSh + 0.05, h)), k0 = L * 0.85;
         if (rr > k0) { const r2 = k0 + (L - k0) * Math.tanh((rr - k0) / (L - k0)), q2 = THREE.MathUtils.lerp(r2 / rr, 1, ss(-0.005, 0.01, h)); yy *= q2; zz *= q2; }
       }
       const c = h <= 0 ? at(h).c : cWr.c.clone().addScaledVector(A, h);
