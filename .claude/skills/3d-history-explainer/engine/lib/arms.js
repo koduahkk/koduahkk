@@ -133,7 +133,7 @@ export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) 
       return THREE.MathUtils.lerp(arm, fistS, ss(LM.wrist + 0.012, LM.wrist - 0.012, S));
     };
     const g = src.geo.clone(), P = g.attributes.position, n = P.count;
-    const pos = new Float32Array(n * 3), keepV = new Uint8Array(n), v = new THREE.Vector3(), p = new THREE.Vector3();
+    const pos = new Float32Array(n * 3), keepV = new Uint8Array(n), hv = new Float32Array(n), v = new THREE.Vector3(), p = new THREE.Vector3();
     for (let i = 0; i < n; i++) {
       v.fromBufferAttribute(P, i);
       const S = v.x, h = hS(S), s = radial(S, h);
@@ -145,7 +145,7 @@ export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) 
       }
       const c = h <= 0 ? at(h).c : cWr.c.clone().addScaledVector(A, h);
       p.copy(c).addScaledVector(e1, yy).addScaledVector(e2, zz);
-      pos.set(p.toArray(), i * 3); keepV[i] = h > hSh - 0.035 ? 1 : 0;
+      pos.set(p.toArray(), i * 3); hv[i] = h; keepV[i] = h > hSh - 0.035 ? 1 : 0;
     }
     // weights: those of the nearest mannequin arm vertices (so scan and sleeves bend alike); the fist rides the hand
     const cand = [];
@@ -204,13 +204,36 @@ export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) 
       g.setIndex(keep); }
     g.deleteAttribute('normal'); g.computeVertexNormals();
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
-    const m = new THREE.SkinnedMesh(g, mat); m.name = 'arm_' + side;
-    m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale);
-    m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
-    body.parent.add(m); m.bind(body.skeleton, body.bindMatrix);
-    out[side] = m;
+    // two meshes on one geometry: the arm, and the fist past the wrist (swapped for the open hand when asked)
+    const all = g.index.array, armI = [], fistI = [];
+    for (let t = 0; t < all.length; t += 3) {
+      const a = all[t], b = all[t + 1], c = all[t + 2];
+      const hm = ((a < n ? hv[a] : -1) + (b < n ? hv[b] : -1) + (c < n ? hv[c] : -1)) / 3;
+      (hm > 0.012 ? fistI : armI).push(a, b, c);
+    }
+    const sub = (geo, index) => { const x = new THREE.BufferGeometry(); for (const k in geo.attributes) x.setAttribute(k, geo.attributes[k]); x.setIndex(index); return x; };
+    const mk = (geo, material, name) => {
+      const m = new THREE.SkinnedMesh(geo, material); m.name = name;
+      m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale);
+      m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
+      body.parent.add(m); m.bind(body.skeleton, body.bindMatrix);
+      return m;
+    };
+    const arm = mk(sub(g, armI), mat, 'arm_' + side), fist = mk(sub(g, fistI), mat, 'fist_' + side);
+    // the mannequin's own open hand (its triangles bound to hand / finger bones), hidden until a pose asks for it
+    const handRe = new RegExp(`^(hand|thumb|index|middle|ring|pinky)\\w*_${side}$`), handI = [];
+    for (let t = 0; t < ix.length; t += 3) if ([ix[t], ix[t + 1], ix[t + 2]].every((v) => handRe.test(names[dom[v]]))) handI.push(ix[t], ix[t + 1], ix[t + 2]);
+    const open = mk(sub(g0, handI), body.material, 'hand_' + side); open.visible = false;
+    out[side] = { arm, fist, open };
   }
   cutArms(body, cutV);
+  /** open hands instead of fists: true / false for both, or 'l' / 'r' / ['l', 'r'] */
+  out.setOpen = (which) => {
+    for (const side of ['l', 'r']) {
+      const o = which === true || which === side || (Array.isArray(which) && which.includes(side));
+      out[side].open.visible = o; out[side].fist.visible = !o;
+    }
+  };
   return out;
 }
 

@@ -191,7 +191,7 @@ function applyPose(root, bones, pose, { upperOnly = false, w = 1 } = {}) {
 // ---------- hands ----------
 const FINGERS = ['index', 'middle', 'ring', 'pinky'];
 /** curl the four fingers (0 open … 1 fist) and tuck the thumb; works in world space, rig-agnostic */
-function curl(root, bones, side, amt) {
+function curl(root, bones, side, amt, straight = []) {
   if (amt <= 0) return;
   const P = (n) => bones[`${n}_${side}`].getWorldPosition(new THREE.Vector3());
   root.updateWorldMatrix(true, true);
@@ -204,7 +204,7 @@ function curl(root, bones, side, amt) {
   const inv = root.getWorldQuaternion(new THREE.Quaternion()).invert();
   for (const f of FINGERS) {
     for (let j = 1; j <= 3; j++) {
-      const a = amt * (0.55 + j * 0.3); // later joints bend more
+      const a = (straight.includes(f) ? 0.05 : amt) * (0.55 + j * 0.3); // later joints bend more
       const d = along.clone().multiplyScalar(Math.cos(a * 1.2)).add(palm.clone().multiplyScalar(Math.sin(a * 1.2)));
       point(root, bones[`${f}_0${j}_${side}`], bones[`${f}_0${j + 1}_${side}`] || bones[`${f}_04_leaf_${side}`], d.applyQuaternion(inv));
       // next segment bends relative to the new direction
@@ -555,10 +555,13 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
       legIK('l', p); legIK('r', (p + 0.5) % 1);
       if (upperPose) applyPose(model, bones, upperPose, { upperOnly: true });
       const g = upperPose?.grip ?? 0.3; curl(model, bones, 'l', g); curl(model, bones, 'r', g);
+      model.userData.arms?.setOpen(upperPose?.open ?? false);
     } else {
+      // scanned arms end in fists: a pose with open: true | 'l' | 'r' | ['l','r'] shows open hands (point does)
+      model.userData.arms?.setOpen(current.open ?? (current === POSES.point ? true : false));
       applyPose(model, bones, current);
       const g = current.grip ?? (current === POSES.point ? 0 : 0.3);
-      curl(model, bones, 'l', g); curl(model, bones, 'r', current === POSES.point ? 0.75 : g);
+      curl(model, bones, 'l', g); curl(model, bones, 'r', current === POSES.point ? 0.75 : g, current === POSES.point ? ['index'] : []);
       // breathing + tiny weight shift so held poses never freeze
       const br = Math.sin(t * 1.6 + phase * 6) * 0.012;
       bones.spine_02.rotateX(br); bones.neck_01.rotateX(-br * 0.5);
