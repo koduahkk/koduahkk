@@ -561,7 +561,7 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
       model.userData.arms?.setOpen(current.open ?? (current === POSES.point ? true : false));
       applyPose(model, bones, current);
       const g = current.grip ?? (current === POSES.point ? 0 : 0.3);
-      curl(model, bones, 'l', g); curl(model, bones, 'r', current === POSES.point ? 0.75 : g, current === POSES.point ? ['index'] : []);
+      curl(model, bones, 'l', g); curl(model, bones, 'r', current === POSES.point ? 1.15 : g, current === POSES.point ? ['index'] : []);
       // breathing + tiny weight shift so held poses never freeze
       const br = Math.sin(t * 1.6 + phase * 6) * 0.012;
       bones.spine_02.rotateX(br); bones.neck_01.rotateX(-br * 0.5);

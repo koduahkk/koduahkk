@@ -139,10 +139,11 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
   man with the new face. It is laid along his arm bones (wrist, elbow, shoulder), sized slice by slice to the
   mannequin arm and kept inside its outline, so sleeves still cover it, and it takes the skin weights of the arm it
   replaces: it bends at shoulder, elbow and wrist exactly as his sleeves do. The hands are **fists**, except in
-  poses that ask for open hands: `point` shows the mannequin's open hands, and any pose object can set
-  `open: true | 'l' | 'r' | ['l','r']` (e.g. `{...humans.POSES.stand, open: 'r'}`); `model.userData.arms.setOpen()`
-  does it by hand. The open hand is a flat, fixed hand (its fingers don't curl), so pointing reads as a gesture
-  of the whole hand, not one finger. Its colour is the neck's skin tone and takes `skinTint`. `arms: 'mannequin'` keeps the old arms and
+  poses that ask for open hands: then a scanned open hand (`lib/hands.js`, `assets/people/hands/`) with rigged
+  fingers takes the fist's place, its cuff over the end of the forearm. `point` shows them (right index out, the
+  other fingers curled), and any pose object can set `open: true | 'l' | 'r' | ['l','r']` plus `grip` (finger
+  curl 0..1), e.g. `{...humans.POSES.stand, open: 'r', grip: 0.2}`; `model.userData.arms.setOpen()` does it by
+  hand. Its colour is the neck's skin tone and takes `skinTint`. `arms: 'mannequin'` keeps the old arms and
   open hands (for a shot that must show fingers). Tuning: `ARMS` in `lib/arms.js` (roll of the fist, fist size,
   fit). The asset was prepared offline: `tools/arm_prep.py` (decimate, bake colours, straighten along the
   centreline) and `tools/arm_write.py` (recolour, smooth, landmarks) → `assets/people/arms/male_arm.{glb,json}`.

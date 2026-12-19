@@ -7,6 +7,7 @@
 // the fist rides the hand bone. The scan is a left arm, mirrored for the right. Its colour is the face's skin tone.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { fitHands } from './hands.js';
 
 const BASE = '/engine/assets/people/arms/';
 const ss = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
@@ -205,11 +206,11 @@ export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) 
     g.deleteAttribute('normal'); g.computeVertexNormals();
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
     // two meshes on one geometry: the arm, and the fist past the wrist (swapped for the open hand when asked)
-    const all = g.index.array, armI = [], fistI = [];
+    const all = g.index.array, armI = [], fistI = [], wristI = [];
     for (let t = 0; t < all.length; t += 3) {
       const a = all[t], b = all[t + 1], c = all[t + 2];
       const hm = ((a < n ? hv[a] : -1) + (b < n ? hv[b] : -1) + (c < n ? hv[c] : -1)) / 3;
-      (hm > 0.012 ? fistI : armI).push(a, b, c);
+      (hm > 0.012 ? fistI : hm > -0.03 ? wristI : armI).push(a, b, c);
     }
     const sub = (geo, index) => { const x = new THREE.BufferGeometry(); for (const k in geo.attributes) x.setAttribute(k, geo.attributes[k]); x.setIndex(index); return x; };
     const mk = (geo, material, name) => {
@@ -219,19 +220,20 @@ export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) 
       body.parent.add(m); m.bind(body.skeleton, body.bindMatrix);
       return m;
     };
-    const arm = mk(sub(g, armI), mat, 'arm_' + side), fist = mk(sub(g, fistI), mat, 'fist_' + side);
-    // the mannequin's own open hand (its triangles bound to hand / finger bones), hidden until a pose asks for it
-    const handRe = new RegExp(`^(hand|thumb|index|middle|ring|pinky)\\w*_${side}$`), handI = [];
-    for (let t = 0; t < ix.length; t += 3) if ([ix[t], ix[t + 1], ix[t + 2]].every((v) => handRe.test(names[dom[v]]))) handI.push(ix[t], ix[t + 1], ix[t + 2]);
-    const open = mk(sub(g0, handI), body.material, 'hand_' + side); open.visible = false;
-    out[side] = { arm, fist, open };
+    const arm = mk(sub(g, armI), mat, 'arm_' + side), fist = mk(sub(g, fistI), mat, 'fist_' + side), wrist = mk(sub(g, wristI), mat, 'wrist_' + side);
+    out[side] = { arm, fist, wrist };
   }
+  // the open hands: the scanned hand (lib/hands.js), its fingers rigged, so point extends the index. Fitted while the
+  // mannequin arm is still there (it measures the forearm), its cuff sized just over the scanned forearm (which sits
+  // at ARMS.fit of the mannequin's; its last 3 cm, under the cuff, hide with the fist); hidden until a pose asks for open hands
+  const hands = await fitHands(model, bones, body, { skinTint, cutBody: false, cuffFit: ARMS.fit + 0.05 });
+  for (const side of ['l', 'r']) { out[side].open = hands[side]; hands[side].visible = false; }
   cutArms(body, cutV);
   /** open hands instead of fists: true / false for both, or 'l' / 'r' / ['l', 'r'] */
   out.setOpen = (which) => {
     for (const side of ['l', 'r']) {
       const o = which === true || which === side || (Array.isArray(which) && which.includes(side));
-      out[side].open.visible = o; out[side].fist.visible = !o;
+      out[side].open.visible = o; out[side].fist.visible = !o; out[side].wrist.visible = !o;   // the hand's cuff covers the last 3 cm
     }
   };
   return out;

@@ -6,6 +6,7 @@
 | mannequin | mannequin_m (the base body of every `body: 'man'`) | "Male Tshirt and Shorts - Plain Texture" by kanesk06, https://sketchfab.com/3d-models/male-tshirt-and-shorts-plain-texture-06b9009696a64e1f87b5400ddbab1cdd | CC BY 4.0 |
 | heads | male_head (the face of every `body: 'man'`; `male_skin.jpg` is its diffuse texture) | supplied by the user (face.zip: OBJ + textures, Dec 2026); original source not recorded | unknown: confirm before public release |
 | arms | male_arm (the arms and fists of every `body: 'man'` with the new face; straightened, recoloured scan) | supplied by the user (einscan-h-arm.zip: OBJ + texture, Dec 2026); original source not recorded | unknown: confirm before public release |
+| hands | male_hand (the open hands of `body: 'man'` in pointing / open-hand poses; `male_hand_skin.jpg` recoloured texture, `male_hand.json` landmarks) | supplied by the user (human-left-hand-3d-model-free.zip, Dec 2026); original source not recorded | unknown: confirm before public release |
 
 Any video that shows one of these people must credit the pack in its description (the line in `packs.json` → `credit`).
 The skeleton they are rigged onto comes from the MakeHuman donor bodies in `../humans/` (see its CREDITS.md).
