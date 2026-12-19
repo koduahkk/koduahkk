@@ -295,6 +295,22 @@ export const PRESETS = {
   tee_shorts: [['shirt', { color: 0x9c9c9c, sleeves: 'short', hem: null }], ['trousers', { color: 0x2a2a2c, hem: 'shorts', off: 0.012 }]],
   tee: [['shirt', { color: 0x8a8f96, sleeves: 'short' }], ['trousers', { color: 0x3a3f4a }]],
   casual: [['shirt', { color: 0x7d8b9a }], ['trousers', { color: 0x3a3a3c }]],
+  // real garments (textured clothing models, lib/garments.js; ['garment', {id, color}] recolours the main cloth)
+  sweater: [['trousers', { color: 0x34363c }], ['garment', { id: 'sweater_zip' }]],
+  leather: [['garment', { id: 'leather_jeans' }]],
+  open_jacket: [['trousers', { color: 0x3a3a3c }], ['garment', { id: 'jacket_shirt' }]],
+  suit2: [['garment', { id: 'suit_2pc' }]],
+  // the same garments recoloured (the main cloth only: the suit's shirt stays white, the jacket's shirt too)
+  sweater_navy: [['trousers', { color: 0x3a3a3c }], ['garment', { id: 'sweater_zip', color: 0x1d2538 }]],
+  sweater_green: [['trousers', { color: 0x34363c }], ['garment', { id: 'sweater_zip', color: 0x2e4433 }]],
+  sweater_grey: [['trousers', { color: 0x2a2a2e }], ['garment', { id: 'sweater_zip', color: 0x707274 }]],
+  sweater_cream: [['trousers', { color: 0x4a4038 }], ['garment', { id: 'sweater_zip', color: 0xd6ccb4 }]],
+  jacket_khaki: [['trousers', { color: 0x3a3a3c }], ['garment', { id: 'jacket_shirt', color: 0x8e7c5c }]],
+  jacket_navy: [['trousers', { color: 0x4a4a4e }], ['garment', { id: 'jacket_shirt', color: 0x232b3f }]],
+  jacket_olive: [['trousers', { color: 0x2e2e30 }], ['garment', { id: 'jacket_shirt', color: 0x4f5236 }]],
+  suit_grey: [['garment', { id: 'suit_2pc', color: 0x5a5d63 }]],
+  suit_navy: [['garment', { id: 'suit_2pc', color: 0x1b2234 }]],
+  suit_brown: [['garment', { id: 'suit_2pc', color: 0x4e3d2e }]],
   // women: long-sleeved blouse and an ankle-length skirt (1900s), or a knee-length dress
   blouse_skirt: [['shirt', { color: 0xd8d0c4 }], ['collar', { color: 0xe0d8cc, height: 0.05 }], ['skirt', { color: 0x2f2b30, top: null, length: 'ankle', flare: 0.12, off: 0.025 }]],
   dress: [['shirt', { color: 0x5a3a3a, sleeves: 'long' }], ['skirt', { color: 0x5a3a3a, length: 'shin', flare: 0.12, off: 0.02 }]],

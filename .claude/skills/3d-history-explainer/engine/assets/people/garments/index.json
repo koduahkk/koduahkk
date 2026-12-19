@@ -1,0 +1,6 @@
+{
+  "sweater_zip":   { "file": "sweater_zip.glb",   "kind": "top",    "covers": ["shirt"], "look": "cable-knit quarter-zip sweater, stand collar (red)", "era": "1950-" },
+  "jacket_shirt":  { "file": "jacket_shirt.glb",  "kind": "top", "pull": 0.05, "covers": ["shirt", "jacket"], "look": "open unlined jacket over a white shirt (pale pink)", "era": "1960-" },
+  "leather_jeans": { "file": "leather_jeans.glb", "kind": "outfit", "covers": ["shirt", "trousers", "shoes"], "look": "black leather biker jacket, dark jeans, boots", "era": "1955-" },
+  "suit_2pc":      { "file": "suit_2pc.glb",      "kind": "outfit", "covers": ["shirt", "trousers", "jacket"], "look": "dark two-piece suit, white shirt, no tie", "era": "1930-" }
+}

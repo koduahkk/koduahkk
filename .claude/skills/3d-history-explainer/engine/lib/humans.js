@@ -15,6 +15,7 @@ import { wear, PRESETS as CLOTHES } from './wardrobe.js';
 import { wearPerson, personDef, library as peopleLibrary } from './people.js';
 import { fitHead, randomLook } from './heads.js';
 import { fitArms } from './arms.js';
+import { wearGarment, garmentDef, cover } from './garments.js';
 export { randomLook };
 export { peopleLibrary };
 export { CLOTHES };
@@ -543,19 +544,42 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   let rifle = null;
   if (outfit === 'operator') rifle = addOperatorKit(model, bones, s);
   // base bodies are bare: add shoes and (unless hair: 'none' or a hat covers it all) short hair
-  const dressList = dressing && def.base ? [...(typeof dressing === 'string' ? CLOTHES[dressing] : dressing), ['shoes', { color: shoes ?? 0x2a2420 }],
+  let dressList = dressing && def.base ? [...(typeof dressing === 'string' ? CLOTHES[dressing] : dressing), ['shoes', { color: shoes ?? 0x2a2420 }],
     ...(hair === 'none' || model.userData.newFace ? [] : [['hair', { color: hairColor ?? 0x2e2620, style: hair || (hat ? 'cropped' : 'short') }]])] : dressing;
-  if (dressList) wear(model, dressList, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes });
-  // the new face's neck: a neckline in the colour of the collar (or shirt, or jacket) covers the join to the body
+  // real garments (lib/garments.js: textured clothing models) replace the shells they cover (their index `covers`)
+  const real = Array.isArray(dressList) ? dressList.filter(([g]) => g === 'garment') : [];
+  const realDefs = await Promise.all(real.map(([, o]) => garmentDef(o.id)));
+  if (real.length) {
+    const covered = new Set(realDefs.flatMap((d) => d.covers || []));
+    dressList = dressList.filter(([g]) => g !== 'garment' && !covered.has(g));
+  }
+  if (dressList) for (const m of wear(model, dressList, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes })) m.userData.shell = true;
+  let bodyMesh = model.userData.bodyMesh; if (!bodyMesh) model.traverse((m) => { if (m.isSkinnedMesh && m.name === 'body') bodyMesh = m; });
+  const realMeshes = [];
+  for (const [, o] of real) realMeshes.push(await wearGarment(model, bones, bodyMesh, o.id, { color: o.color ?? colours[o.id], point }));
+  // the new face's neck: a neckline in the colour of the collar (or shirt, or jacket, or the real garment's collar)
+  // covers the join to the body
   if (model.userData.newFace && dressList) {
     const cols = outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours;
     const pick = (n) => { const e = dressList.find(([g]) => g === n); return e && (cols[n] ?? e[1]?.color ?? { shirt: 0xd9d4c8, collar: 0xe2ded4, jacket: 0x2d2b2c }[n]); };
     const c = pick('collar') ?? pick('shirt') ?? pick('jacket');
-    if (c != null) model.userData.head.neckband(c, pick('collar') != null ? 'collar' : 'crew');
+    if (c != null && !realMeshes.length) model.userData.head.neckband(c, pick('collar') != null ? 'collar' : 'crew');
   }
   // the scanned arms (lib/arms.js) replace the mannequin's arms and hands; after wear(), whose sleeves are built
   // from the mannequin arm, so they still fit over the new one
   if (model.userData.newFace && arms !== 'mannequin') model.userData.arms = await fitArms(model, bones, model.userData.bodyMesh, { skinTint: skinTint ?? 0xffffff });
+  // the body's skin in the arms' tone (the face's), so skin at an open neckline or below shorts matches them
+  if (model.userData.arms) {
+    const a = model.userData.arms.l.arm, ca = a.geometry.attributes.color;
+    if (ca) { const c = [0, 0, 0]; let n = 0; for (let i = 0; i < ca.count; i += 7) { c[0] += ca.getX(i); c[1] += ca.getY(i); c[2] += ca.getZ(i); n++; }
+      const tone = new THREE.Color(c[0] / n, c[1] / n, c[2] / n).multiply(a.material.color);
+      model.userData.bodyMesh.material.color.copy(tone); model.userData.skinTone = tone.getHex(); }
+  }
+  // real garments: their own collars cover the neck; the join of head and body gets a band in the skin's tone
+  if (realMeshes.length) {
+    if (model.userData.newFace) model.userData.head.neckband(model.userData.skinTone ?? 0xc89a80, 'crew');
+    cover(model);   // skin (and inner layers) the garments hide is dropped, so nothing pokes through when he bends
+  }
   if (outfit === 'suit' && !dressing) addSuitDetails(model, bones, s, seed);
   if (outfit === 'civilian') addCivilianDetails(model, bones, s);
   if (facial && !model.userData.newFace) addFacialHair(model, bones, s, facial, hairColor ?? 0x3a2a1e);

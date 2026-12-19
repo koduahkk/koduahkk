@@ -29,6 +29,14 @@ const look = opt('--look', '');
 const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff': 'font/woff' };
 const server = http.createServer((req, res) => {
   const u = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  // the one write the page may make: a garment's fit, cached next to it (lib/garments.js)
+  if (req.method === 'PUT') {
+    const m = /^\/engine\/assets\/people\/garments\/([a-z0-9_]+)\.fit\.bin$/.exec(u);
+    if (!m) { res.writeHead(403); res.end(); return; }
+    const chunks = []; req.on('data', (c) => chunks.push(c));
+    req.on('end', () => { fs.writeFileSync(path.join(ENGINE, 'assets/people/garments', m[1] + '.fit.bin'), Buffer.concat(chunks)); res.writeHead(200); res.end(); });
+    return;
+  }
   let f;
   if (u.startsWith('/three/')) f = path.join(ENGINE, 'node_modules', u);
   else if (u.startsWith('/engine/')) f = path.join(ENGINE, u.slice(8));
@@ -45,7 +53,7 @@ const page = await browser.newPage({ viewport: { width: W, height: H } });
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') console.error('[page]', m.text()); });
 page.on('pageerror', async (e) => { console.error('[scene error]', e.message); await browser.close(); process.exit(1); });
 await page.goto(`http://localhost:${port}/engine/page.html?scene=/fs${scene}&w=${W}&h=${H}&params=${encodeURIComponent(params)}&look=${look}&inkdebug=${opt('--inkdebug', '0')}`);
-await page.waitForFunction('window.ready === true', null, { timeout: 120000 });
+await page.waitForFunction('window.ready === true', null, { timeout: 600000 });
 const meta = await page.evaluate('window.meta');
 const dur = +opt('--dur', meta.dur);
 

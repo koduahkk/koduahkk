@@ -122,7 +122,7 @@ function avgColour(t) {
   const col = new THREE.Color().setRGB(r / 255, gg / 255, b / 255, THREE.SRGBColorSpace);
   avgCache.set(t, col); return col;
 }
-const isNoise = (t) => t && t.isCanvasTexture && t.wrapS === THREE.RepeatWrapping;
+const isNoise = (t) => t && t.isCanvasTexture && t.wrapS === THREE.RepeatWrapping && !t.userData.keep;   // (keep: a real texture drawn on a canvas, e.g. a recoloured garment)
 
 /** swap lit materials for cel-shaded ones (once per material); emissive/basic (screens, holograms) are kept */
 function flatten(scene, grad) {

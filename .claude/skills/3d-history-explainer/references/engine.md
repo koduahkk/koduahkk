@@ -164,6 +164,35 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
 - The first call takes about 2 s (the body is fitted and cached); the head adds ~0.3 s a man.
 - New presets for him: `tee_shorts`, `tee` (tee + trousers), `casual`. New garments: `['shoes', {color}]`,
   `['hair', {style, color}]`, `['trousers', {hem: 'shorts'|'knee'}]`.
+- **Real garments** (`lib/garments.js`, `assets/people/garments/`): textured clothing models (a knitted sweater,
+  a leather jacket with jeans, an open jacket over a shirt, a two-piece suit) fitted onto him at run time. Presets:
+  `sweater` (red), `sweater_navy`, `sweater_green`, `sweater_grey`, `sweater_cream`; `open_jacket` (pale pink),
+  `jacket_khaki`, `jacket_navy`, `jacket_olive`; `leather`; `suit2` (black), `suit_grey`, `suit_navy`, `suit_brown`.
+  Or as a garment in a list: `['garment', {id: 'sweater_zip', color: 0x2e4433}]` — `color` recolours the main
+  cloth only (texels near the texture's median colour are shifted to it; a shirt, zip or stitching keeps its
+  colour). A `top` covers the shell `shirt` (and `jacket`), so give it `trousers`; an `outfit` replaces shirt,
+  trousers (and shoes or jacket) — the `covers` list in `index.json`. Prefer them to the shell `suit`/`casual`
+  for modern men close to camera; the shells stay for period dress (worker, gentleman, uniform, coat…).
+  - Poses: sweater, leather and suit hold up in stand, walk, sit, crossed arms, point, aim and think. The open jacket
+    (`open_jacket`, `jacket_*`) is for arms-low shots (stand, walk, sit, crossed, think): a raised, pointing or aiming arm
+    tears its baggy armpit; its double cuff is ragged in an extreme wrist close-up.
+  - How it fits (once per garment, ~8–15 s, then cached in `<id>.fit.bin` next to the GLB — delete that file after
+    changing the GLB, the body or `garments.js`): the garment is scaled and placed by a grid search so its outer
+    surface lies just outside the skin; its sleeves and legs are swung onto his arms and legs; a T- or A-posed
+    garment is draped down in 15° steps; sleeves are found along the cloth (grown from the forearm, nearer the arm's
+    skin than the trunk's) and take the arm's weights, the rest takes the nearest skin's (smoothed over ~10 cm of
+    cloth); each piece is pushed out of the skin, inner pieces (a shirt under a jacket) 3 mm under outer ones; then
+    it is un-skinned to the bind pose. At run time `cover()` hides body skin, shell clothes and inner pieces where
+    a garment covers them.
+  - Adding one: `python3 -I tools/garment_prep.py IN OUT.glb [--texture IMG] [--zup] [--flipv] [--subdivide 1]`
+    (IN: .glb/.gltf/.obj/.dae/.blend; one mesh out, y up, facing +z, texture embedded; `--subdivide` for low-poly
+    models), then an `index.json` entry: `file`, `kind` (`top` | `outfit`), `covers`, `look`, `era`, optional
+    `off` (skin clearance, default 0.008 m) and `pull` (loose cloth over an arm is drawn in to this distance).
+    Check it with a pose sheet (stand, sit, crossed, point, walk, aim, think) front and back. Debug:
+    `globalThis.GARMENT_DEBUG = 1` logs the fit; `GARMENT_RANKS = 1` colours pieces by layer, `'sleeve'` by sleeve
+    weight (delete the `.fit.bin` before and after, it stores those colours).
+  - Credit/licence: user-supplied, source not recorded; two were made with an AI 3D generator (see
+    `assets/people/CREDITS.md`). Confirm before a public release.
 - The old MakeHuman man (own baked clothes and face) is `body: 'mh_man'`; library people use it as their rig donor.
 - Credit "Male Tshirt and Shorts - Plain Texture" by kanesk06 (Sketchfab), CC BY 4.0, in every video that shows him.
 - Base bodies go in `assets/people/index.json` with `"base": true` (one closed skin, welded with
