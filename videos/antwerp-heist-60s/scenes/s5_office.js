@@ -1,8 +1,8 @@
 // E1 (~5 s): 2000. A small rented office in the diamond district. A man in a dark suit stands at the window, his
 // back to us; a desk with a jeweller's loupe, folded stone papers and a lamp. Slow push past the desk.
-import { diamond } from './_common.js';
+import { A, diamond } from './_common.js';
 export const meta = { dur: 5.5, style: 'indoor', fov: 34, look: 'flat', shadowSize: 4, override: { fog: 0.0, flat: { hemi: 1.2, point: 0.3, exposure: 0.85 } } };
-export async function build({ THREE, world, props, humans }) {
+export async function build({ THREE, world, props, humans, found, params }) {
   const { scene, camera } = world;
   const M = (c, r = 0.8, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), M(0x5a4a3c)); floor.rotation.x = -Math.PI / 2; scene.add(floor);
@@ -17,14 +17,19 @@ export async function build({ THREE, world, props, humans }) {
   for (let i = 0; i < 12; i++) for (let j = 0; j < 2; j++) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.9), M(0x3a4048, 0.3)); w.position.set(-6 + i * 1.1, 0.6 + j * 1.2, -8.49); scene.add(w); }
   for (const sx of [-1, 1]) { const s = new THREE.Mesh(new THREE.PlaneGeometry(6, H), M(wallC)); s.rotation.y = -sx * Math.PI / 2; s.position.set(sx * 3.2, H / 2, 0.8); scene.add(s); }
   // desk with the trade's tools
-  const desk = props.table({ w: 1.5, d: 0.75, h: 0.76, color: 0x4a3424 }); desk.position.set(0.9, 0, -0.2); scene.add(desk);
+  // found models (Sketchfab, CC BY 4.0): pedestal desk, leather office chair, banker's lamp, metal filing cabinets
+  const soften = (g, k = 1.3) => g.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { m.metalness = Math.min(m.metalness, 0.2); if (m.color) m.color.multiplyScalar(k); } });
+  const desk = await found.model(A('models/desk/scene.gltf'), { length: 1.6, yaw: params.dy ?? 0 }); soften(desk); desk.position.set(0.9, 0, -0.2); scene.add(desk);
+  { const b = new THREE.Box3().setFromObject(desk); desk.scale.multiplyScalar(0.78 / (b.max.y - b.min.y)); }
   const top = 0.78;
   const pad = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.005, 0.32), M(0x1e2a24)); pad.position.set(0.8, top, -0.15); scene.add(pad);
   for (let i = 0; i < 4; i++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.006, 0.06), M(0xf2f0ea)); p.position.set(0.62 + i * 0.1, top + 0.004, -0.05 + (i % 2) * 0.05); p.rotation.y = i * 0.3; scene.add(p); }
   for (let i = 0; i < 5; i++) { const d = diamond(THREE, 0.006); d.position.set(0.78 + i * 0.03, top + 0.008, -0.2); scene.add(d); }
   const loupe = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.025, 16), M(0x2a2a2a, 0.4, 0.5)); loupe.position.set(0.98, top + 0.013, -0.25); scene.add(loupe);
-  const lamp = props.lamp({ intensity: 0.5, distance: 2 }); lamp.position.set(1.4, top, -0.4); scene.add(lamp);
-  const chair = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.06, 0.5), M(0x2a2a2e)); chair.position.set(0.9, 0.46, 0.45); scene.add(chair);
+  const lamp = await found.model(A('models/lamp/scene.gltf'), { height: 0.42, yaw: params.ly ?? 0 }); soften(lamp, 1.2); lamp.position.set(1.4, top, -0.42); scene.add(lamp);
+  const bulb = new THREE.PointLight(0xffd9a0, 0.6, 2.2); bulb.position.set(1.4, top + 0.3, -0.3); scene.add(bulb);
+  const cab = await found.model(A('models/cabinet/scene.gltf'), { height: 1.3, yaw: params.cy ?? -Math.PI / 2, hide: '^(Cube__0|box__0) ' }); soften(cab); cab.position.set(-2.75, 0, -1.2); scene.add(cab);
+  const chair = await found.model(A('models/chair/scene.gltf'), { height: 1.15, yaw: params.chy ?? 0 }); soften(chair, 2.2); chair.position.set(1.75, 0, 0.35); chair.rotation.y = 0.9; scene.add(chair);
   // the tenant at the window (seen from behind)
   const man = await humans.human({ body: 'man', clothes: 'suit2', pose: 'stand', hair: 'receding', hairColor: 0x3a2e24, seed: 41 });
   man.position.set(-0.6, 0, -1.65); man.rotation.y = Math.PI + 0.25; scene.add(man);
