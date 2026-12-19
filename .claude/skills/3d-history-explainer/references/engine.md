@@ -101,22 +101,37 @@ Add a pack (FBX/GLB/OBJ, A- or T-pose, facing the camera):
 and `look` in `index.json`.
 
 ### Men: one mannequin body, dressed by the wardrobe
-Every man (`body: 'man'`, alias `'male'`) is the same plain mannequin: blank face, bare skin, rigged onto the MakeHuman
-man's skeleton. Only his clothes, hair, hat and facial hair change:
+Every man (`body: 'man'`, alias `'male'`) is the same plain mannequin body rigged onto the MakeHuman man's skeleton,
+wearing ONE textured face (`lib/heads.js`, `assets/people/heads/male_head.glb` + `male_skin.jpg`, user-supplied).
+Men are told apart by clothes, hair, facial hair, hair colour, skin tone and hats:
 ```js
 const a = await humans.human({ body: 'man', clothes: 'tee_shorts' });                     // grey tee, shorts
 const b = await humans.human({ body: 'man', clothes: 'suit', hat: 'fedora', walk: true });
 const c = await humans.human({ body: 'man', outfit: 'uniform', hat: 'beret' });
 const d = await humans.human({ body: 'man', clothes: [['shirt', {color: 0x6a7f99}], ['trousers', {hem: 'shorts'}]],
-                               hair: 'cropped', hairColor: 0x5a3a20, facial: 'beard' });
+                               hair: 'cropped', hairColor: 0x5a3a20, beard: 'full' });
+const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomLook(12) });   // random face look
 ```
 - No `clothes`/`outfit` → `casual` (shirt + trousers). `outfit` `dark` → dark shirt + trousers; `suit`, `coat`,
   `civilian`, `uniform`, `operator` work as for the MakeHuman bodies.
-- Shoes are always added (`shoes: 0x…`); hair is added as a short cap (`hair: 'short'|'cropped'|'none'`, cropped
-  under a hat by default).
+- Shoes are always added (`shoes: 0x…`).
+- The face: the textured head replaces the mannequin's blank one (cut off at the neck, skinned to `neck_01`/`Head`,
+  so it turns and bends with the pose). Hair, brows and facial hair are shells grown from the head mesh itself, so
+  they always fit the face; outside their shape they sink just under the skin, which keeps the edges clean.
+  - `hair`: `none buzz cropped short side slick quiff curly long receding balding` (default `short`; under a hat
+    the longer styles flatten to `cropped`)
+  - `beard`: `none stubble moustache handlebar goatee chinstrap short full long muttonchops` (old `facial:`
+    values still work: `moustache`, `handlebar`, `beard` → `full`); `beardColor` (default: `hairColor`)
+  - `hairColor` (hair, brows, beard): `heads.HAIR_COLORS` has black darkbrown brown lightbrown auburn ginger blond
+    sandy grey saltpepper white
+  - `skinTint` multiplies the face texture and the body together (`heads.SKIN`: 7 tones, light → dark; keep the
+    tint low in red, or dark skin turns orange in the comic grade)
+  - `humans.randomLook(seed)` → `{hair, beard, hairColor, skinTint, colorName}`: a varied, plausible man per seed.
+    Spread it into `human({...randomLook(7), clothes})` for crowds, juries, gangs, crews.
+  - `face: 'blank'` keeps the old featureless head (and the old cap hair / facial hair).
+- The first call takes about 2 s (the body is fitted and cached); the head adds ~0.3 s a man.
 - New presets for him: `tee_shorts`, `tee` (tee + trousers), `casual`. New garments: `['shoes', {color}]`,
   `['hair', {style, color}]`, `['trousers', {hem: 'shorts'|'knee'}]`.
-- The first call takes about 2 s (the body is fitted and cached); later calls reuse it.
 - The old MakeHuman man (own baked clothes and face) is `body: 'mh_man'`; library people use it as their rig donor.
 - Credit "Male Tshirt and Shorts - Plain Texture" by kanesk06 (Sketchfab), CC BY 4.0, in every video that shows him.
 - Base bodies go in `assets/people/index.json` with `"base": true` (one closed skin, welded with
@@ -148,8 +163,9 @@ Rigged MakeHuman bodies (CC0) with fingers and 51 face expression controls.
   ['skirt', {length:'thigh'|'knee'|'shin'|'ankle', flare, open}], ['collar', {}], ['buttons', {count}]]`.
   The outfits `suit`, `coat`, `civilian` and `uniform` use the wardrobe automatically. Avoid pure white/black
   cloth: the cel shader clips them to flat white/black (use ~0xbcb5a5 for "white", ~0x26262a for "black").
-- Faces: `facial: 'moustache' | 'handlebar' | 'beard'`, `hairColor: 0x…` (hair, brows and facial hair) — most
-  men before ~1930 wore moustaches; vary them so a crowd is not one face repeated.
+- Faces: for `body: 'man'` see "Men" above (`hair`, `beard`, `hairColor`, `skinTint`, `randomLook`). For the other
+  bodies: `facial: 'moustache' | 'handlebar' | 'beard'`, `hairColor`. Most men before ~1930 wore moustaches; vary
+  hair, beard and colour so a crowd is not one man repeated.
 - `pose`: `stand aim lowready sit point crossed think handsup fist` (in `humans.POSES`)
 - `walk: true` walks in place with a code-driven gait (heel strike, roll, toe push-off, swing; planted feet
   held still by leg IK, pelvis dips in double support, upright trunk, arms swinging opposite the legs). Move the

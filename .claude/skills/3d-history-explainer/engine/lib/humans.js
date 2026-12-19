@@ -13,6 +13,8 @@ import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { wear, PRESETS as CLOTHES } from './wardrobe.js';
 import { wearPerson, personDef, library as peopleLibrary } from './people.js';
+import { fitHead, randomLook } from './heads.js';
+export { randomLook };
 export { peopleLibrary };
 export { CLOTHES };
 
@@ -323,7 +325,7 @@ function addHat(root, bones, s, kind, color) {
   };
   const brow = F.eyes.y + 0.045;
   if (kind === 'flatcap') {
-    dome(brow, 0.008).scale.x *= 1.04;
+    { const d = dome(brow, 0.02); d.scale.x *= 1.06; d.scale.z *= 1.05; }
     const peak = new THREE.Mesh(new THREE.CylinderGeometry(rx * 0.95, rx * 0.95, 0.012, 20, 1, false, -Math.PI / 2, Math.PI), m);
     peak.scale.set(1, 1, 0.62); peak.position.set(0, brow + 0.006, rz * 0.62); peak.rotation.x = 0.12; g.add(peak);
   } else if (kind === 'cloche') {
@@ -394,11 +396,15 @@ function addCivilianDetails(root, bones, s) {
  *            [garment, opts] — real skinned clothes that bend with the body (lib/wardrobe.js). The outfits suit, coat,
  *            civilian and uniform use them automatically. colours: { shirt, jacket, trousers, skirt, ... } overrides
  *   facial   'moustache' | 'handlebar' | 'beard';  hairColor tints hair, brows and facial hair
+ *   man faces (body 'man'): a textured head (lib/heads.js). hair: none buzz cropped short side slick quiff curly long
+ *            receding balding; beard: none stubble moustache handlebar goatee chinstrap short full long muttonchops;
+ *            beardColor; skinTint multiplies the skin. heads.randomLook(seed) gives a varied, plausible combination.
+ *            face: 'blank' keeps the old featureless mannequin head
  * Returns a THREE.Group facing +z, feet at y=0, ~1.75 m tall (man).
  * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s), groundSpeed (m/s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
-  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair } = {}) {
+  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair, beard, beardColor, face } = {}) {
   let def = BODIES[body] || BODIES.man;
   const pdef = person ? await personDef(person) : null;
   if (pdef) { def = { ...BODIES[pdef.sex === 'f' ? 'woman2' : 'mh_man'], height: height ?? pdef.height }; outfit = 'casual'; clothes = null; facial = null; }
@@ -431,22 +437,30 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
     if (res.debug) { root.userData = { update: () => {}, bones, setPose: () => {} }; return root; }
     for (const [k, q] of Object.entries(q0)) bones[k].quaternion.copy(q);
     model.updateWorldMatrix(true, true);
-    if (skinTint != null) res.body.material.color.set(skinTint);
-    // facial hair is placed for the MakeHuman face: move it under this body's nose. The face is low-poly, so its
-    // profile is read with rays down the middle of the face (nose = the front-most point below the eyes)
-    const { eyes } = headInfo(model), ray = new THREE.Raycaster(), prof = [];
-    res.body.geometry.computeBoundingSphere(); res.body.geometry.boundingSphere.radius = 10;
-    for (let dy = 0.01; dy > -0.12; dy -= 0.004) {
-      ray.set(V(eyes.x, eyes.y + dy, eyes.z + 1), V(0, 0, -1));
-      const hit = ray.intersectObject(res.body, false)[0];
-      if (hit) prof.push([dy, hit.point.z]);
-    }
-    // the chin is where the profile falls away toward the neck; the upper lip sits ~2 cm above it (this face has no mouth)
-    let chin = null;
-    for (let k = 1; k < prof.length; k++) if (prof[k][0] < -0.04 && prof[k][1] - prof[k - 1][1] < -0.006) { chin = prof[k - 1]; break; }
-    if (chin) {
-      const lipY = chin[0] + 0.02, at = prof.reduce((a, p) => (Math.abs(p[0] - lipY) < Math.abs(a[0] - lipY) ? p : a));
-      model.userData.face = V(0, lipY + 0.058 * s, at[1] - (eyes.z + 0.03 * s) + 0.004);
+    // the face: the textured head (lib/heads.js) replaces the blank one, with hair, brows and facial hair grown on it
+    if (face !== 'blank') {
+      const FAC = { beard: 'full', moustache: 'moustache', handlebar: 'handlebar' };
+      const look = { hair: hair || (hat ? 'cropped' : 'short'), beard: beard ?? FAC[facial] ?? facial ?? 'none', hairColor: hairColor ?? 0x2e2620, skinTint: skinTint ?? 0xffffff, seed, hat: !!hat, beardColor };
+      model.userData.head = await fitHead(model, bones, res.body, headInfo(model).eyes, look);
+      model.userData.newFace = true;
+    } else {
+      if (skinTint != null) res.body.material.color.set(skinTint);
+      // facial hair is placed for the MakeHuman face: move it under this body's nose. The face is low-poly, so its
+      // profile is read with rays down the middle of the face (nose = the front-most point below the eyes)
+      const { eyes } = headInfo(model), ray = new THREE.Raycaster(), prof = [];
+      res.body.geometry.computeBoundingSphere(); res.body.geometry.boundingSphere.radius = 10;
+      for (let dy = 0.01; dy > -0.12; dy -= 0.004) {
+        ray.set(V(eyes.x, eyes.y + dy, eyes.z + 1), V(0, 0, -1));
+        const hit = ray.intersectObject(res.body, false)[0];
+        if (hit) prof.push([dy, hit.point.z]);
+      }
+      // the chin is where the profile falls away toward the neck; the upper lip sits ~2 cm above it (this face has no mouth)
+      let chin = null;
+      for (let k = 1; k < prof.length; k++) if (prof[k][0] < -0.04 && prof[k][1] - prof[k - 1][1] < -0.006) { chin = prof[k - 1]; break; }
+      if (chin) {
+        const lipY = chin[0] + 0.02, at = prof.reduce((a, p) => (Math.abs(p[0] - lipY) < Math.abs(a[0] - lipY) ? p : a));
+        model.userData.face = V(0, lipY + 0.058 * s, at[1] - (eyes.z + 0.03 * s) + 0.004);
+      }
     }
   }
   if (pdef) {   // a ready-dressed person from the people library, auto-rigged onto these bones
@@ -461,11 +475,11 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   if (outfit === 'operator') rifle = addOperatorKit(model, bones, s);
   // base bodies are bare: add shoes and (unless hair: 'none' or a hat covers it all) short hair
   const dressList = dressing && def.base ? [...(typeof dressing === 'string' ? CLOTHES[dressing] : dressing), ['shoes', { color: shoes ?? 0x2a2420 }],
-    ...(hair === 'none' ? [] : [['hair', { color: hairColor ?? 0x2e2620, style: hair || (hat ? 'cropped' : 'short') }]])] : dressing;
+    ...(hair === 'none' || model.userData.newFace ? [] : [['hair', { color: hairColor ?? 0x2e2620, style: hair || (hat ? 'cropped' : 'short') }]])] : dressing;
   if (dressList) wear(model, dressList, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes });
   if (outfit === 'suit' && !dressing) addSuitDetails(model, bones, s, seed);
   if (outfit === 'civilian') addCivilianDetails(model, bones, s);
-  if (facial) addFacialHair(model, bones, s, facial, hairColor ?? 0x3a2a1e);
+  if (facial && !model.userData.newFace) addFacialHair(model, bones, s, facial, hairColor ?? 0x3a2a1e);
   if (hat) addHat(model, bones, s, hat, hatColor);
   if (rifleKind && !rifle) rifle = makeRifle(model, rifleKind);
 
