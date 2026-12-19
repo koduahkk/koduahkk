@@ -253,7 +253,9 @@ def main(a):
             hits += ph_search(a[1], kind)
         if src in ("all", "sketchfab") and kind == "models":
             hits += sf_search(a[1], 24, "--allow-sa" in a, mf)
-        hits.sort(key=lambda h: -h["score"])
+        # Sketchfab is the main source for models (largest choice, most real); Poly Haven fills in after it.
+        # Poly Haven stays first for textures and HDRI skies, which Sketchfab doesn't offer as such.
+        hits.sort(key=lambda h: (not h["ref"].startswith("sketchfab:"), -h["score"]))
         hits = hits[:int(opt("--n", 24))]
         for i, h in enumerate(hits):
             print(f"{i + 1:3d}. {h['ref']:44s} {h['licence']:13s} {str(h.get('faces') or ''):>8s}  {h['name'][:40]}  ({h['author']})")

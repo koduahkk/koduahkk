@@ -54,12 +54,29 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
    Put it first in `shots.json` with `"grade": "none"`; start the voiceover after it (shift every VO cue by its
    length) and give it only a low drone and a soft hit in the sound.
 4. **Find before you make.** The job is to find assets that match each line and adapt them; build only what
-   cannot be found. For every object, place and person the shot needs, in this order:
-   1. a found 3D model: `python3 scripts/find_models.py search "<description>" --sheet /tmp/m.jpg` (try 2–3
-      phrasings: "1930s sedan", "vintage limousine", "old car"), *look at the sheet*, pick the closest, then
-      `find_models.py get polyhaven:<id> | sketchfab:<uid> --out videos/<slug>/assets/models --name <x>`.
+   cannot be found. **Sketchfab is the main source** (largest choice, most real), Poly Haven second, code-built
+   objects the last resort. For every object, place and person the shot needs, in this order:
+   1. a found 3D model: `python3 scripts/find_models.py search "<description>" --sheet /tmp/m.jpg` (Sketchfab
+      hits are listed first; try 2–3 phrasings: "1930s sedan", "vintage limousine", "old car"), *look at the
+      sheet*, pick the closest, then
+      `find_models.py get sketchfab:<uid> | polyhaven:<id> --out videos/<slug>/assets/models --name <x>`.
       Adapt it with `found.model(path, {length|height, yaw, paint, hide, tint, flatColours})`: real-world size,
-      period colours (paint modern colours out, hide modern plates/logos), facing the engine's +x.
+      period colours (paint modern colours out, hide modern plates/logos), facing the engine's +x. Then run the
+      found-model checklist in `references/engine.md` (black metal, old material formats, merged parts).
+   **When a place has to be code-built, furnish it from its description.** A whole room, street or site is
+   rarely a model of its own (there was no "1990s diamond-district office" on Sketchfab). Build only the
+   shell in code (walls, floor, window, the view outside), then break the place's description into every real
+   thing in it and find each one on Sketchfab / Poly Haven: the Antwerp office became a code-built room with a
+   found pedestal desk, leather office chair, banker's lamp and metal filing cabinets. Write that list in the
+   shot notes before searching (an office: desk, chair, lamp, cabinets, phone, papers, blinds, rug; a vault:
+   door, deposit boxes, strip lights, trolley).
+   **The environment must be found too, as real as possible:** trees and bushes, rocks, roads and kerbs,
+   street lamps, fences, vehicles in the background, ground cover (sand, grass, gravel, leaves, mud),
+   buildings seen through windows. Search Sketchfab for each ("pine tree", "asphalt road", "sand dunes",
+   "gravel ground", "street lamp"). Ground and sky that are not objects come from Poly Haven: CC0 ground
+   textures (`--type textures`, applied with `found.surface`) and HDRI skies for the atmosphere
+   (`--type hdris`, `found.sky`). Code-built trees, plain coloured ground planes and gradient skies are the
+   last resort, and the shot notes must say why nothing found would do.
    2. a found 2D drawing: `find_assets.py` (below), recoloured with `--tint`.
    For anything the two tools don't cover, look through `references/asset-sources.md` (curated free 2D/3D/
    archival sources with licences); a site needs its host allowed before it can be fetched.
@@ -88,6 +105,8 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
    - **Real ground**: `found.surface(dir, {repeat})` on the terrain/road/path material, and mark photo-textured
      ground `userData.keepMaterial = true` (no ink line where it meets the photo sky). If no texture matches,
      cut a ground patch from the panorama itself and mirror-tile it (the film's `alps_meadow`).
+   - **Real trees**: a Sketchfab tree model scattered as a wood with `found.forest(path, {count, area, h, tint})`
+     (each mesh of the model is one variant; tint the leaves for the light). Fallback when no model fits:
    - **Real trees, shrubs, rocks without heavy downloads**: `find_models.py cutout polyhaven:<id> --split`
      turns Poly Haven's own transparent render into comic cut-outs (one per variant); scatter them in 3D with
      `found.cards(pngs, {count, area, h, ground, avoid})` (crossed cards, thousands for a few hundred

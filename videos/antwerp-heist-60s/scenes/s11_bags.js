@@ -1,7 +1,7 @@
 // I (~4.5 s): the next morning, woods by the motorway. Torn rubbish bags on the leaf litter spill plain
 // envelopes, a video cassette and gloves. A detective in a navy jacket crouches over them; the camera sinks
 // toward one envelope in the foreground.
-import { A, envelope, binBag, forest } from './_common.js';
+import { A, envelope, binBag } from './_common.js';
 export const meta = { dur: 4.5, style: 'day', fov: 32, look: 'flat', shadowSize: 6, override: { fog: 0.004 } };
 export async function build({ THREE, world, period, humans, found }) {
   const { scene, camera } = world;
@@ -12,7 +12,7 @@ export async function build({ THREE, world, period, humans, found }) {
   const leafG = new THREE.CircleGeometry(0.035, 5); const leafC = [0x5e4a30, 0x6a5232, 0x4a3c2a, 0x585030];
   for (let i = 0; i < 700; i++) { const l = new THREE.Mesh(leafG, M(leafC[i % 4])); l.rotation.set(-Math.PI / 2, 0, R() * 6); l.position.set((R() - 0.5) * 6, 0.002 + R() * 0.002, (R() - 0.5) * 6 - 0.5); scene.add(l); }
   // found pines (Sketchfab, CC BY 4.0)
-  scene.add(await forest(THREE, found, A('models/pines3/scene.gltf'), { count: 120, area: [[-30, 30], [-30, -3.5]], h: [9, 15], seed: 12, tint: 0x8a9a80 }));
+  scene.add(await found.forest(A('models/pines3/scene.gltf'), { count: 120, area: [[-30, 30], [-30, -3.5]], h: [9, 15], seed: 12, tint: 0x8a9a80 }));
   // the bags: two whole, one slit open on its side
   // found model: six tied plastic sacks, some muddy (Sketchfab, CC BY 4.0); plus one code-built bag slit open
   const sacks = await found.model(A('models/bags/scene.gltf'), { length: 2.6 });

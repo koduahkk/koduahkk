@@ -375,8 +375,7 @@ Lessons from found Sketchfab models (Antwerp test, `videos/antwerp-heist-60s`):
 - Parts are often merged into one mesh (a vault door baked open with its frame): a door can't then be closed;
   use it for the open shot only. To line a model up with scene geometry, raycast it on a grid to find holes.
 - Trees: alpha-card pines work as a forest when each mesh is scattered as a variant with a hard alpha cut
-  (`alphaTest 0.5`, not blended) and tinted for the light (night ≈ `0x5a8098`); see `forest()` in that video's
-  `scenes/_common.js`.
+  (`alphaTest 0.5`, not blended) and tinted for the light (night ≈ `0x5a8098`); see `found.forest()`.
 
 `found.sky(world, jpg, { yaw, fog, fogRow })` — panorama as background (dome hidden), fog coloured from the
 panorama's row `fogRow`/32 (17 = ground just below the horizon). `grounded: { height = 1.7, radius = 40, shadow }`

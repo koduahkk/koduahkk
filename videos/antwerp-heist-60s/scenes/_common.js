@@ -117,24 +117,3 @@ export function strip(THREE, x, y, z, { len = 1.2, intensity = 2.2, color = 0xe8
   g.position.set(x, y, z); return g;
 }
 
-/** Forest from a found tree model (Sketchfab pines are alpha-textured leaf cards): each mesh of the model is one
- *  tree variant; `count` copies are scattered over area [[x0,x1],[z0,z1]] with random variant, height h[min,max]
- *  and turn. avoid(x,z) -> true skips a spot. Leaf cards get a hard alpha cut so they sort and ink cleanly. */
-export async function forest(THREE, found, path, { count = 80, area = [[-20, 20], [-30, -4]], h = [8, 14], seed = 5, avoid = null, tint = null } = {}) {
-  const src = await found.model(path, { height: 1 });
-  src.updateMatrixWorld(true);
-  const variants = [];
-  src.traverse((o) => { if (!o.isMesh) return;
-    for (const m of [].concat(o.material)) { m.transparent = false; m.alphaTest = 0.5; m.depthWrite = true; m.side = THREE.DoubleSide; m.metalness = 0; if (tint && m.color) m.color.multiply(new THREE.Color(tint)); }
-    const g = o.geometry.clone().applyMatrix4(o.matrixWorld); g.computeBoundingBox();
-    const bb = g.boundingBox, c = bb.getCenter(new THREE.Vector3()); g.translate(-c.x, -bb.min.y, -c.z);
-    const hh = bb.max.y - bb.min.y; variants.push({ g, m: o.material, hh }); });
-  const out = new THREE.Group(); let k = seed * 7919 + 1; const R = () => ((k = (k * 16807) % 2147483647) / 2147483647);
-  for (let i = 0, tries = 0; i < count && tries < count * 20; tries++) {
-    const x = area[0][0] + R() * (area[0][1] - area[0][0]), z = area[1][0] + R() * (area[1][1] - area[1][0]);
-    if (avoid && avoid(x, z)) continue;
-    const v = variants[Math.floor(R() * variants.length)], H = h[0] + R() * (h[1] - h[0]);
-    const t = new THREE.Mesh(v.g, v.m); t.scale.setScalar(H / v.hh); t.position.set(x, 0, z); t.rotation.y = R() * 6.28; t.castShadow = true; out.add(t); i++;
-  }
-  return out;
-}

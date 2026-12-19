@@ -93,6 +93,33 @@ const texLoader = new THREE.TextureLoader();
  * camera was (≈1.5–2 m; larger = the floor reads bigger). Keep the scene camera within a few metres of the origin
  * (the photo position) and don't add your own ground plane; a shadow catcher at y = 0 keeps people's shadows.
  */
+/**
+ * forest(path, { count, area: [[x0,x1],[z0,z1]], h: [min,max], seed, avoid(x,z), ground(x,z), tint }) — a wood
+ * from a found tree model (Sketchfab pines etc.): each mesh of the model is one tree variant, scattered `count`
+ * times with random variant, height and turn. Leaf cards get a hard alpha cut (alphaTest 0.5, not blended) so
+ * they sort and ink cleanly. tint darkens/colours the leaves for the light (night ≈ 0x5a8098, day ≈ 0x8a9a80).
+ */
+export async function forest(path, { count = 80, area = [[-20, 20], [-30, -4]], h = [8, 14], seed = 5, avoid = null, ground = () => 0, tint = null } = {}) {
+  const src = await model(path, { height: 1 });
+  src.updateMatrixWorld(true);
+  const variants = [];
+  src.traverse((o) => {
+    if (!o.isMesh || !o.visible) return;
+    for (const m of [].concat(o.material)) { m.transparent = false; m.alphaTest = 0.5; m.depthWrite = true; m.side = THREE.DoubleSide; m.metalness = 0; if (tint && m.color) m.color.multiply(new THREE.Color(tint)); }
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld); g.computeBoundingBox();
+    const bb = g.boundingBox, c = bb.getCenter(new THREE.Vector3()); g.translate(-c.x, -bb.min.y, -c.z);
+    variants.push({ g, m: o.material, hh: bb.max.y - bb.min.y });
+  });
+  const out = new THREE.Group(); let k = seed * 7919 + 1; const R = () => ((k = (k * 16807) % 2147483647) / 2147483647);
+  for (let i = 0, tries = 0; i < count && tries < count * 20; tries++) {
+    const x = area[0][0] + R() * (area[0][1] - area[0][0]), z = area[1][0] + R() * (area[1][1] - area[1][0]);
+    if (avoid && avoid(x, z)) continue;
+    const v = variants[Math.floor(R() * variants.length)], H = h[0] + R() * (h[1] - h[0]);
+    const t = new THREE.Mesh(v.g, v.m); t.scale.setScalar(H / v.hh); t.position.set(x, ground(x, z), z); t.rotation.y = R() * 6.28; t.castShadow = true; out.add(t); i++;
+  }
+  return out;
+}
+
 export async function sky(world, path, { yaw = 0, fog, fogRow = 17, grounded = null } = {}) {
   const tex = await texLoader.loadAsync(url(path));
   tex.mapping = THREE.EquirectangularReflectionMapping;

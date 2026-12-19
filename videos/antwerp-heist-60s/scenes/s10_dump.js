@@ -1,6 +1,6 @@
 // H (~4.5 s): on the way out, at night. A car stopped on the verge of a motorway beside a wood; a man in a leather
 // jacket carries a rubbish bag from the car into the trees, where more bags already lie. Traffic passes behind.
-import { A, binBag, forest } from './_common.js';
+import { A, binBag } from './_common.js';
 export const meta = { dur: 4.5, style: 'night', fov: 30, look: 'flat', shadowSize: 10 };
 export async function build({ THREE, world, props, period, humans, found, params }) {
   const { scene, camera } = world;
@@ -13,7 +13,7 @@ export async function build({ THREE, world, props, period, humans, found, params
   const shoulder = new THREE.Mesh(new THREE.PlaneGeometry(160, 3), M(0x4e5052, 0.85)); shoulder.rotation.x = -Math.PI / 2; shoulder.position.set(0, 0.012, 1.8); scene.add(shoulder);
   // the wood behind the verge
   // found pines (Sketchfab, CC BY 4.0) scattered along the verge
-  const trees = await forest(THREE, found, A(`models/${params.tree || 'pines3'}/scene.gltf`), { count: 170, area: [[-40, 40], [-34, -4.2]], h: [8, 14], seed: 4, tint: 0x5a8098 }); scene.add(trees);
+  const trees = await found.forest(A(`models/${params.tree || 'pines3'}/scene.gltf`), { count: 170, area: [[-40, 40], [-34, -4.2]], h: [8, 14], seed: 4, tint: 0x5a8098 }); scene.add(trees);
   // a dark saloon on the hard shoulder, lights on (shaped body: bonnet, cabin with sloped screens, boot)
   // found model: a plain late-80s saloon (Sketchfab, CC BY 4.0), plates and badges hidden, repainted dark blue-grey.
   // Turned so its headlights face +x; glowing lamp caps added on top of its own lights for the night.
