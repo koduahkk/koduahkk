@@ -11,7 +11,8 @@ Import it from a video's build_audio.py:
 
 Every generator returns a float32 array (n, 2) at SR = 44100. Levels are rough (peak ~0.5); set them with gain.
 
-Effects: wind, rain (steady downpour, optional on glass/metal), jet (airliner: cabin hum or outside roar), crickets, bleat (goat/sheep call), heli_ext (helicopter outside, distance curve),
+Effects: wind, rain (steady downpour, optional on glass/metal), jet (airliner: cabin hum or outside roar),
+         train (rolling stock: rumble + rail-joint clatter, speed curve), brakes (squeal), diesel (idling loco), crickets, bleat (goat/sheep call), heli_ext (helicopter outside, distance curve),
          heli_int (inside the cabin), whoosh, riser, boom, paper, clicks (typing), room_tone
 Music:   pad (sustained chord), pulse (bass ostinato), strings (high sustained line), swell
 Bus:     Track.add / Track.write, reverb(), fade()
@@ -156,6 +157,56 @@ def jet(d, inside=True, near=((0, 1),), seed=9):
         x = filt(x, "lowpass", 900) * (1 - k) + x * k
         x *= 0.1 + 0.9 * k
     return norm(stereo(x, 0.8), 0.5) * (1.0 if inside else float(np.max(0.1 + 0.9 * k)))
+
+def train(d, speed=((0, 1),), near=((0, 1),), car=20.0, v=16.0, seed=3):
+    """rolling train: low rumble plus the double clack of each bogie over a rail joint. speed = [(t, 0..1)] fraction of
+    v m/s (the clatter slows with it); near = [(t, 0..1)] distance curve. car = coach length (m)."""
+    r = np.random.default_rng(seed)
+    t = t_axis(d); k = env(d, list(speed)); nr = env(d, list(near))
+    rumble = filt(noise(d, "brown"), "lowpass", 140) * (0.3 + 0.7 * k)
+    body = filt(noise(d, "pink"), "bandpass", [150, 900]) * 0.25 * k
+    x = np.zeros(len(t), np.float32)
+    pos = np.cumsum(k * v) / SR                         # metres travelled
+    joint = 18.3                                        # one rail length
+    # each bogie wheelset (2 per bogie, 2 bogies per car) crosses joints: clacks at offsets within a car
+    offs = [0.0, 2.6, car - 5.2, car - 2.6]
+    hit = _n(0.03); shape = np.exp(-np.linspace(0, 8, hit)).astype(np.float32)
+    for o in offs:
+        ph = np.floor((pos + o) / joint)
+        idx = np.nonzero(np.diff(ph) > 0)[0]
+        for i in idx:
+            if i + hit < len(x): x[i:i + hit] += shape * r.uniform(0.6, 1.0) * k[i]
+    clack = filt(x, "bandpass", [300, 2500]) * 1.4 + filt(x, "lowpass", 200) * 1.2
+    near_mix = rumble + body + clack
+    far = filt(near_mix, "lowpass", 400) * 0.8
+    out = far * (1 - nr) + near_mix * nr
+    out *= 0.15 + 0.85 * nr
+    return norm(stereo(out, 0.6, seed), 0.5)
+
+
+def brakes(d=3.0, seed=4):
+    """long metallic brake squeal with grinding underneath, fading as the train stops."""
+    r = np.random.default_rng(seed)
+    t = t_axis(d)
+    f = 2600 + 200 * np.sin(2 * np.pi * 0.7 * t) + 60 * np.sin(2 * np.pi * 5.3 * t)
+    sq = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.4 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)
+    sq *= env(d, [(0, 0), (0.3, 0.8), (d * 0.6, 1.0), (d - 0.3, 0.4), (d, 0)]) * (0.7 + 0.3 * r.random(len(t)))
+    grind = filt(noise(d), "bandpass", [400, 2000]) * env(d, [(0, 0.2), (d * 0.8, 0.6), (d, 0)]) * 0.8
+    hiss = filt(noise(d), "highpass", 3000) * env(d, [(0, 0), (d - 0.6, 0), (d - 0.4, 0.6), (d, 0)]) * 0.6   # air release
+    return norm(reverb(stereo(sq * 0.4 + grind + hiss, 0.5), 1.2, 0.25), 0.45)
+
+
+def diesel(d, rpm=450, near=((0, 1),), seed=6):
+    """big diesel locomotive idling or ticking over: slow, deep throb with turbo whine."""
+    t = t_axis(d); nr = env(d, list(near))
+    ph = np.cumsum(np.full(len(t), rpm / 60 * 8, np.float32)) / SR
+    fire = (np.mod(ph, 1) < 0.25).astype(np.float32)
+    throb = filt(fire, "lowpass", 160, 4) * 1.5
+    whine = np.sin(2 * np.pi * 1800 * t) * 0.02 + filt(noise(d), "bandpass", [1500, 2500]) * 0.03
+    rumble = filt(noise(d, "brown"), "lowpass", 90) * 0.5
+    x = (throb + whine + rumble) * (0.2 + 0.8 * nr)
+    return norm(stereo(x, 0.5, seed), 0.45)
+
 
 def crickets(d, voices=4, seed=3):
     """night insects: short trains of ~4–5 kHz pulses, a few voices panned apart."""

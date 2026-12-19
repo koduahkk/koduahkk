@@ -25,7 +25,7 @@ export async function loco(THREE, found, { length = 20 } = {}) {
   const disc = new THREE.Mesh(new THREE.CircleGeometry(0.12, 16), new THREE.MeshBasicMaterial({ color: 0xfff2c8 }));
   disc.userData.keepMaterial = true; disc.rotation.y = Math.PI / 2; disc.position.set(length / 2 + 0.02, 1.15, 0); g.add(disc);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ color: 0xffe8b0, map: glowTex(THREE), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-  glow.userData.keepMaterial = true; glow.scale.set(2.2, 2.2, 1); glow.position.set(length / 2 + 0.3, 1.15, 0); g.add(glow);
+  glow.userData.keepMaterial = true; glow.scale.set(0.9, 0.9, 1); glow.position.set(length / 2 + 0.3, 1.15, 0); g.add(glow);
   g.userData.lamp = lamp; g.userData.len = length;
   return g;
 }

@@ -1,0 +1,130 @@
+{
+ "title": "The Great Train Robbery: 1-minute test 3",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "voiceover": "assets/voiceover.wav",
+ "music": "assets/music.wav",
+ "music_db": 3,
+ "sfx_db": 0,
+ "shots": [
+  {
+   "src": "assets/map1.mp4",
+   "dur": 5.4,
+   "grade": "none",
+   "hud": {
+    "label": "8 AUGUST 1963",
+    "label_size": 56
+   },
+   "sfx": [
+    [
+     "assets/fx.wav",
+     0
+    ]
+   ]
+  },
+  {
+   "src": "scenes/s2_train.js",
+   "dur": 5.5,
+   "hud": {
+    "kicker": "Glasgow to London",
+    "label": "ROYAL MAIL TRAIN",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s3_signal.js",
+   "dur": 5.1,
+   "hud": {
+    "kicker": "Buckinghamshire",
+    "label": "SEARS CROSSING",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s4_glove.js",
+   "dur": 7.2
+  },
+  {
+   "src": "scenes/s5_waiting.js",
+   "dur": 3.0
+  },
+  {
+   "src": "scenes/s6_split.js",
+   "dur": 6.8,
+   "hud": {
+    "label": "HALF A MILE ON",
+    "label_size": 44
+   }
+  },
+  {
+   "src": "scenes/s7_chain.js",
+   "dur": 6.7,
+   "hud": {
+    "label": "BRIDEGO BRIDGE",
+    "label_size": 50,
+    "readout": {
+     "value": "120",
+     "unit": "MAILBAGS"
+    }
+   }
+  },
+  {
+   "src": "scenes/s8_money.js",
+   "dur": 6.7,
+   "hud": {
+    "readout": {
+     "value": "£2.6 MILLION",
+     "unit": "STOLEN"
+    }
+   }
+  },
+  {
+   "src": "scenes/s9_farm.js",
+   "dur": 3.0,
+   "hud": {
+    "label": "LEATHERSLADE FARM",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s10_game.js",
+   "dur": 3.2
+  },
+  {
+   "src": "scenes/s11_print.js",
+   "dur": 4.7,
+   "hud": {
+    "label": "FINGERPRINTS",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "assets/suspects.mp4",
+   "dur": 3.0,
+   "grade": "none",
+   "hud": {
+    "kicker": "Within a year",
+    "label": "IN PRISON",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "scenes/s12_field.js",
+   "dur": 3.7,
+   "hud": {
+    "label": "NEVER FOUND",
+    "label_size": 50
+   }
+  },
+  {
+   "src": "assets/2d/black.png",
+   "dur": 1.0,
+   "black": 0.8,
+   "grade": "none"
+  }
+ ]
+}

@@ -23,7 +23,7 @@ export async function build({ THREE, world }) {
       const src = new THREE.Vector3(-0.45, 0.2, -0.2);
       b.position.copy(src).lerp(b.userData.home, k); b.position.y += Math.sin(Math.PI * k) * 0.12; b.rotation.y = b.userData.rot + (1 - k) * 2; }
     camera.position.set(0.9 - u * 0.25, 0.95 - u * 0.2, 1.3 - u * 0.25);
-    camera.lookAt(-0.05, 0.05, -0.25);
+    camera.lookAt(0.0, -0.05, -0.2);
     world.aimKey(0, 0, 0);
     return 1.5;
   };
