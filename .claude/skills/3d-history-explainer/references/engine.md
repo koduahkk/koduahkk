@@ -132,7 +132,7 @@ scene.add(op, boss);          // build() must be async; movement: set op.positio
 Crowds: call `humans.human()` once per person (the model loads once; each call is cheap). Never `.clone()` a
 human: the copy stays bound to the original's skeleton, so every clone collapses onto the first one's spot.
 About 60 people render fine at 1080p; vary `body`, `hat`, `coatColor` and `seed`.
-Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a real walk cycle.
+Rigged MakeHuman bodies (CC0) with fingers and 51 face expression controls.
 - `body`: `man` (the mannequin above), `mh_man` (1.77 m, own baked clothes), `woman` (long hair, sports top: use with `casual`/`dark` only),
   `heavy` (older, heavy-set), `woman2` (ponytail, fully covered: use for suits/uniforms)
 - `outfit`: `operator` (fatigues + helmet, NVG, plate carrier, pack, rifle), `uniform`, `suit`,
@@ -151,8 +151,10 @@ Rigged MakeHuman bodies (CC0) with fingers, 51 face expression controls and a re
 - Faces: `facial: 'moustache' | 'handlebar' | 'beard'`, `hairColor: 0x…` (hair, brows and facial hair) — most
   men before ~1930 wore moustaches; vary them so a crowd is not one face repeated.
 - `pose`: `stand aim lowready sit point crossed think handsup fist` (in `humans.POSES`)
-- `walk: true` plays the walk cycle in place (~1.25 m/s at `speed: 1`; move the group at
-  `1.25 × speed` m/s so feet don't slide). Operators walk at low ready, others with free arms;
+- `walk: true` walks in place with a code-driven gait (heel strike, roll, toe push-off, swing; planted feet
+  held still by leg IK, pelvis dips in double support, upright trunk, arms swinging opposite the legs). Move the
+  group at `p.userData.groundSpeed` m/s (1.15 × `speed`) and the planted foot stays fixed on the ground;
+  `p.userData.cycle` is one full stride in seconds (~1 s for a man). Operators walk at low ready, others with free arms;
   `upper: '<pose>'` overrides the upper body while walking.
 - `seed` varies the idle breathing and tie colour; `skinTint: 0xRRGGBB` multiplies skin colour.
 - `p.userData.setPose(name | poseObject)` switches pose mid-shot; `p.userData.bones` exposes the skeleton.

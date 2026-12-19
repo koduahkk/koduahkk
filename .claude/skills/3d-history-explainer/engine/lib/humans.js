@@ -125,6 +125,56 @@ export function mixPose(a, b, k) {
   }
   return out;
 }
+/** Walking, written from gait data instead of a stock clip. Phase p in 0..1, left heel strike at 0, right at 0.5.
+ *  Each foot is planted for 60% of the cycle: it lands heel first with the toes up, rolls flat, then the heel lifts
+ *  and it pushes off from the ball; it stays fixed to the ground the whole time (two-bone IK on each leg), so feet
+ *  never slide. The swing foot lifts on an arc to the next heel strike. The pelvis is lowest with both feet down and
+ *  highest over the planted leg. Stride length follows the leg length; ground speed is WALK.speed x speed. Arms
+ *  swing from the shoulder opposite the legs, elbows slightly bent; trunk upright, a touch forward. */
+export const WALK = { speed: 1.15, stance: 0.6, lift: 0.075, reach: 0.99 };   // reach: planted leg length / full leg (~15° knee)
+const ease = (u) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)));
+function walkArm(p, sx) {
+  const sw = -0.3 * Math.cos(2 * Math.PI * (p - 0.04));            // forward while the other leg is forward
+  const el = sw + 0.2 + 0.25 * Math.max(0, sw / 0.3);               // elbow bends more on the forward swing
+  return [[sx * 0.12, -Math.cos(sw), Math.sin(sw)], [sx * 0.04, -Math.cos(el), Math.sin(el)], [0, -Math.cos(el + 0.05), Math.sin(el + 0.05)]];
+}
+/** upper body of the walk at phase p (pose object for applyPose) */
+export function walkPose(p) {
+  const al = walkArm(p, 1), ar = walkArm((p + 0.5) % 1, -1);
+  return { spine: [0, 1, 0.04], neck: [0, 1, 0.04], ...arms(al[0], al[1], al[2], ar[0], ar[1], ar[2]) };
+}
+/** measure a body in its standing pose and plan its gait: stride from the leg's reach, cycle time from the speed */
+function planGait(G) {
+  const { l1, l2, H0, a0, b0, fl, beta0 } = G, r = 0.985 * (l1 + l2), st = WALK.stance;
+  const hip = (p) => H0 - (p % 0.5 < 0.1 ? 0.04 : 0.015);            // planning only: low in double support
+  const betaE = beta0 + 0.55;                                          // foot pitch at toe-off
+  const front = Math.sqrt(Math.max(0, r * r - (hip(0) - a0) ** 2));
+  const yb = b0 + fl * Math.sin(betaE);
+  const back = Math.sqrt(Math.max(0, r * r - (hip(st) - yb) ** 2)) + fl * (Math.cos(beta0) - Math.cos(betaE));
+  // the foot lands `front` ahead of the hip and leaves `back` behind it (further: the heel is up by then)
+  const F = Math.min(front, 0.36), B = Math.min(back, 0.44), S = F + B;
+  return { ...G, hip, betaE, F, S, T: S / (WALK.speed * st) };
+}
+/** ankle target (relative to the hip joint: z forward, y up from the ground) and foot pitch for one leg at phase q */
+function footAt(G, q) {
+  const { S, F, a0, b0, fl, beta0, betaE } = G, st = WALK.stance;
+  const stanceAt = (u) => {
+    const zf = F - S * u;                                                // flat-foot ankle position, moving back
+    let beta = beta0;
+    if (u < 0.15) beta = beta0 - 0.28 * (1 - u / 0.15);                  // heel strike, toes coming down
+    if (u > 0.68) beta = beta0 + (betaE - beta0) * ((u - 0.68) / 0.32) ** 1.4;   // heel rise, push-off
+    if (beta <= beta0) return { z: zf, y: a0, beta };                    // rocking on the heel
+    const ball = zf + fl * Math.cos(beta0);                              // rocking on the ball
+    return { z: ball - fl * Math.cos(beta), y: b0 + fl * Math.sin(beta), beta };
+  };
+  if (q < st) return stanceAt(q / st);
+  const v = (q - st) / (1 - st), A = stanceAt(1), B = stanceAt(0);
+  const z = A.z + (B.z - A.z) * (0.15 * v + 0.85 * ease(v));
+  const y = A.y + (B.y - A.y) * ease(v) + WALK.lift * Math.sin(Math.PI * Math.pow(v, 0.75));
+  const beta = A.beta + (B.beta - A.beta) * ease(Math.min(1, v * 1.4));
+  return { z, y, beta };
+}
+
 const UPPER = ['spine', 'neck', 'upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
 
 function applyPose(root, bones, pose, { upperOnly = false, w = 1 } = {}) {
@@ -331,19 +381,12 @@ function addCivilianDetails(root, bones, s) {
 }
 
 // ---------- the builder ----------
-let walkClip = null;
-async function getWalk() {
-  if (walkClip) return walkClip;
-  const g = await load('ual-walk');
-  return (walkClip = g.animations.find((a) => /walk/i.test(a.name)) || g.animations[0]);
-}
-
 /**
  * human({ body, outfit, pose, walk, speed, seed, aimWhileWalking, skinTint })
  *   body    man (= male: the plain mannequin, dressed by the wardrobe) | woman | heavy | woman2 | mh_man (old baked man)
  *   outfit  operator | uniform | suit | civilian | dark | casual
  *   pose    stand | aim | lowready | sit | point | crossed | think | handsup   (any key of POSES)
- *   walk    true → plays the walk cycle (in place; move the group yourself, ~1.3 m/s at speed 1)
+ *   walk    true → walks in place (code-driven gait); move the group at group.userData.groundSpeed m/s (1.15 × speed)
  *   upper   pose for the upper body while walking (default: 'lowready' for operators; 'push' for a pram/cart)
  *   rifle   'carbine' | 'bolt' (scoped, wooden stock) for non-operators; hat 'flatcap'|'cloche'|'fedora'|'beret'
  *   outfit 'coat' adds a knee-length overcoat (coatColor)
@@ -352,7 +395,7 @@ async function getWalk() {
  *            civilian and uniform use them automatically. colours: { shirt, jacket, trousers, skirt, ... } overrides
  *   facial   'moustache' | 'handlebar' | 'beard';  hairColor tints hair, brows and facial hair
  * Returns a THREE.Group facing +z, feet at y=0, ~1.75 m tall (man).
- * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s) }
+ * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s), groundSpeed (m/s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
   rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair } = {}) {
@@ -429,11 +472,42 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   // remember the rest pose so every frame starts clean
   const rest = Object.fromEntries(Object.entries(bones).map(([k, b]) => [k, b.quaternion.clone()]));
   const restPelvis = bones.pelvis.position.clone();
-  let mixer = null, action = null;
+  // walking: the code-driven gait above, measured on this body in its standing pose (group-local metres)
+  const mixer = walk || null;
+  const loc = (n) => root.worldToLocal(bones[n].getWorldPosition(V(0, 0, 0)));
+  let gait = null;
   if (walk) {
-    mixer = new THREE.AnimationMixer(model);
-    action = mixer.clipAction(await getWalk()); action.play();
+    applyPose(model, bones, POSES.stand); root.updateWorldMatrix(true, true);
+    const hipL = loc('thigh_l'), kneeL = loc('calf_l'), ank = loc('foot_l'), ball = loc('ball_l');
+    gait = planGait({ l1: hipL.distanceTo(kneeL), l2: kneeL.distanceTo(ank), H0: (hipL.y + loc('thigh_r').y) / 2,
+      a0: ank.y, b0: ball.y, fl: ank.distanceTo(ball), beta0: Math.asin((ank.y - ball.y) / ank.distanceTo(ball)) });
+    for (const [k, q] of Object.entries(rest)) bones[k].quaternion.copy(q);
   }
+  const groundSpeed = WALK.speed * speed;
+  // pelvis height: as high as the planted foot (and a foot about to land) allows with a soft knee, so the hips dip
+  // where the legs spread and the knee stays nearly straight over the foot
+  const hipHeight = (p) => {
+    const L = (gait.l1 + gait.l2) * WALK.reach; let h = gait.H0;
+    for (const q of [p, (p + 0.5) % 1]) {
+      if (q >= WALK.stance && q < 0.9) continue;
+      const f = footAt(gait, q); h = Math.min(h, f.y + Math.sqrt(Math.max(0, L * L - f.z * f.z)));
+    }
+    return h;
+  };
+  // two-bone IK in the sagittal plane: thigh and calf directions that put the ankle on its target, knee forward
+  const legIK = (side, q) => {
+    root.updateWorldMatrix(true, true);
+    const H = loc(`thigh_${side}`), f = footAt(gait, q);
+    const A = V(H.x * 1.04, f.y, H.z + f.z);
+    let d = A.clone().sub(H); const dist = Math.min(d.length(), (gait.l1 + gait.l2) * 0.999); d.normalize();
+    const cosA = Math.min(1, Math.max(-1, (gait.l1 ** 2 + dist ** 2 - gait.l2 ** 2) / (2 * gait.l1 * dist))), al = Math.acos(cosA);
+    const thigh = V(d.x, d.y * Math.cos(al) + d.z * Math.sin(al), -d.y * Math.sin(al) + d.z * Math.cos(al)).normalize();
+    const K = H.clone().add(thigh.clone().multiplyScalar(gait.l1)), calf = A.clone().sub(K).normalize();
+    const sx = side === 'l' ? 1 : -1;
+    point(model, bones[`thigh_${side}`], bones[`calf_${side}`], thigh);
+    point(model, bones[`calf_${side}`], bones[`foot_${side}`], calf);
+    point(model, bones[`foot_${side}`], bones[`ball_${side}`], V(sx * 0.05, -Math.sin(f.beta), Math.cos(f.beta)));
+  };
   let current = POSES[pose] || POSES.stand;
   const upperPose = POSES[upper ?? (outfit === 'operator' ? 'lowready' : '')] || null;
   const phase = (seed * 0.37) % 1;
@@ -447,9 +521,13 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
     for (const [k, q] of Object.entries(rest)) bones[k].quaternion.copy(q);
     bones.pelvis.position.copy(restPelvis);
     if (mixer) {
-      action.time = ((t * speed + phase * 2) % action.getClip().duration + action.getClip().duration) % action.getClip().duration;
-      mixer.update(0);
-      bones.pelvis.position.x = restPelvis.x; bones.pelvis.position.z = restPelvis.z; // keep it in place
+      const p = (((t * speed) / gait.T + phase) % 1 + 1) % 1;
+      // pelvis height first (lowest in double support), then the legs reach for their feet
+      root.updateWorldMatrix(true, true);
+      const hy = (loc('thigh_l').y + loc('thigh_r').y) / 2, pw = bones.pelvis.getWorldPosition(V(0, 0, 0));
+      const pl = root.worldToLocal(pw.clone()); pl.y += hipHeight(p) - hy; bones.pelvis.position.copy(bones.pelvis.parent.worldToLocal(root.localToWorld(pl)));
+      applyPose(model, bones, walkPose(p));
+      legIK('l', p); legIK('r', (p + 0.5) % 1);
       if (upperPose) applyPose(model, bones, upperPose, { upperOnly: true });
       const g = upperPose?.grip ?? 0.3; curl(model, bones, 'l', g); curl(model, bones, 'r', g);
     } else {
@@ -484,9 +562,9 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   if (pose === 'sit') model.position.y = -0.46 * def.height / 1.77;
   update(0);
   root.userData = { update, bones, rifle, setPose: (p) => { current = (typeof p === 'object' ? p : POSES[p]) || current; },
-    cycle: action ? action.getClip().duration / speed : 0 };  // one full walk cycle, seconds
+    cycle: walk ? gait.T / speed : 0, groundSpeed: walk ? groundSpeed : 0 };  // walk-cycle length (s); speed to move the group (m/s)
   return root;
 }
 
 /** Preload bodies so later human() calls are instant. */
-export async function preload(...bodies) { await Promise.all(bodies.map((b) => load(BODIES[b].file))); await getWalk(); }
+export async function preload(...bodies) { await Promise.all(bodies.map((b) => load(BODIES[b].file))); }

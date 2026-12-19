@@ -5,7 +5,7 @@ export async function build({ THREE, world, props, fx, humans }) {
   const { scene, camera } = world;
   scene.add(props.corridor({ len: 16, w: 2.0 }));
   const team = [];
-  for (let i = 0; i < 4; i++) { // realistic operators, walking at low ready (walk cycle ≈ 1.25 m/s at speed 1)
+  for (let i = 0; i < 4; i++) { // realistic operators, walking at low ready (move at userData.groundSpeed)
     const f = await humans.human({ body: i === 2 ? 'heavy' : 'man', outfit: 'operator', walk: true, speed: 0.72, seed: i });
     scene.add(f); team.push(f);
   }
@@ -14,7 +14,7 @@ export async function build({ THREE, world, props, fx, humans }) {
   world.key.intensity = 0.4;
   const fill = new THREE.PointLight(0x9aa6ff, 5, 7); scene.add(fill);
   return (t) => {
-    team.forEach((f, i) => f.position.set(i % 2 ? 0.45 : -0.45, 0, -2 - i * 1.3 - t * 0.9));
+    team.forEach((f, i) => f.position.set(i % 2 ? 0.45 : -0.45, 0, -2 - i * 1.3 - t * f.userData.groundSpeed));
     team.forEach((f) => (f.rotation.y = Math.PI));
     const lead = team[3].position;
     camera.position.set(0.55, 1.45, -0.2 - t * 0.9);

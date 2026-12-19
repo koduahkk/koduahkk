@@ -18,7 +18,7 @@ export async function build({ THREE, world, props, fx, params, humans }) {
   return (t, u) => {
     h1.position.set(-10, 15 + Math.sin(t * 1.3) * 0.4, -8); h1.rotation.set(Math.sin(t) * 0.03, 0.6, Math.sin(t * 0.8) * 0.04);
     const a = t * 0.35 + 1; h2.position.set(Math.cos(a) * 40, 30, Math.sin(a) * 40); h2.rotation.set(0, -a, 0.25);
-    team.forEach((f, i) => { f.position.set(-16 + t * 1.3 + (i % 2) * 1.2, 0, -12 + Math.floor(i / 2) * 1.4); f.rotation.y = Math.PI / 2; });
+    team.forEach((f, i) => { f.position.set(-16 + t * f.userData.groundSpeed + (i % 2) * 1.2, 0, -12 + Math.floor(i / 2) * 1.4); f.rotation.y = Math.PI / 2; });
     return cam(u);
   };
 }
