@@ -13,12 +13,18 @@
  "shots": [
   {
    "src": "assets/map_a.mp4",
-   "dur": 5.0,
+   "dur": 8.6,
    "grade": "none",
    "hud": {
     "label": "17 FEBRUARY 2003",
     "label_size": 56
-   }
+   },
+   "sfx": [
+    [
+     "assets/fx.wav",
+     0
+    ]
+   ]
   },
   {
    "src": "scenes/s2_vault.js",
@@ -31,7 +37,7 @@
   },
   {
    "src": "scenes/s3_boxes.js",
-   "dur": 7.0,
+   "dur": 10.2,
    "hud": {
     "readout": {
      "value": "$100 MILLION+",
@@ -41,7 +47,7 @@
   },
   {
    "src": "scenes/s4_layers.js",
-   "dur": 4.2,
+   "dur": 4.1,
    "hud": {
     "label": "10 LAYERS OF SECURITY",
     "label_size": 50
@@ -49,7 +55,7 @@
   },
   {
    "src": "scenes/s5_office.js",
-   "dur": 5.5,
+   "dur": 6.0,
    "hud": {
     "kicker": "2000",
     "label": "LEONARDO NOTARBARTOLO",
@@ -58,7 +64,7 @@
   },
   {
    "src": "scenes/s6_pass.js",
-   "dur": 4.5,
+   "dur": 6.3,
    "hud": {
     "kicker": "Office tenant",
     "label": "A BOX IN THE VAULT",
@@ -67,7 +73,7 @@
   },
   {
    "src": "scenes/s7_pen.js",
-   "dur": 4.5,
+   "dur": 4.6,
    "hud": {
     "label": "PEN CAMERA",
     "label_size": 50
@@ -75,7 +81,7 @@
   },
   {
    "src": "scenes/s8_plate.js",
-   "dur": 6.0,
+   "dur": 7.8,
    "hud": {
     "kicker": "15-16 February",
     "label": "ALUMINIUM PLATE",
@@ -84,12 +90,12 @@
   },
   {
    "src": "assets/map_b.mp4",
-   "dur": 3.0,
+   "dur": 2.2,
    "grade": "none"
   },
   {
    "src": "scenes/s10_dump.js",
-   "dur": 4.5,
+   "dur": 3.0,
    "hud": {
     "kicker": "Near Brussels",
     "label": "E19 MOTORWAY",
@@ -98,7 +104,7 @@
   },
   {
    "src": "scenes/s11_bags.js",
-   "dur": 4.5,
+   "dur": 4.4,
    "hud": {
     "kicker": "The rubbish",
     "label": "DIAMOND CENTRE ENVELOPES",
@@ -107,7 +113,7 @@
   },
   {
    "src": "assets/suspects.mp4",
-   "dur": 3.2,
+   "dur": 2.8,
    "grade": "none",
    "hud": {
     "kicker": "Leonardo Notarbartolo",
@@ -117,7 +123,7 @@
   },
   {
    "src": "scenes/s3_boxes.js",
-   "dur": 3.5,
+   "dur": 3.3,
    "params": {
     "end": 1
    },
