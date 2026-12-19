@@ -477,6 +477,13 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   const dressList = dressing && def.base ? [...(typeof dressing === 'string' ? CLOTHES[dressing] : dressing), ['shoes', { color: shoes ?? 0x2a2420 }],
     ...(hair === 'none' || model.userData.newFace ? [] : [['hair', { color: hairColor ?? 0x2e2620, style: hair || (hat ? 'cropped' : 'short') }]])] : dressing;
   if (dressList) wear(model, dressList, { colours: outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours, shoes });
+  // the new face's neck: a neckline in the colour of the collar (or shirt, or jacket) covers the join to the body
+  if (model.userData.newFace && dressList) {
+    const cols = outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours;
+    const pick = (n) => { const e = dressList.find(([g]) => g === n); return e && (cols[n] ?? e[1]?.color ?? { shirt: 0xd9d4c8, collar: 0xe2ded4, jacket: 0x2d2b2c }[n]); };
+    const c = pick('collar') ?? pick('shirt') ?? pick('jacket');
+    if (c != null) model.userData.head.neckband(c, pick('collar') != null ? 'collar' : 'crew');
+  }
   if (outfit === 'suit' && !dressing) addSuitDetails(model, bones, s, seed);
   if (outfit === 'civilian') addCivilianDetails(model, bones, s);
   if (facial && !model.userData.newFace) addFacialHair(model, bones, s, facial, hairColor ?? 0x3a2a1e);

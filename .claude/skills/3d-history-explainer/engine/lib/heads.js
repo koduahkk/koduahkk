@@ -202,18 +202,26 @@ const bodyCuts = new WeakMap();
 export async function fitHead(model, bones, body, eyes, { hair = 'short', beard = 'none', hairColor = 0x33241a, beardColor, browColor, skinTint = 0xffffff, seed = 1, hat = false } = {}) {
   const src = await source();
   model.updateWorldMatrix(true, true);
-  // measure the mannequin's head (world, rest pose): crown height above the eyes
+  // size: true to life, not to the scanned mannequin's oversized skull. Eye height is ~0.936 of stature and a man is
+  // ~7.5 heads tall (chin to crown), so k follows from where his eyes are.
+  const stature = eyes.y / 0.936, k = (stature / 7.5) / (HEAD.top - HEAD.chin);
+  // place: eyes at the mannequin's eye height, neck centred on the body's own neck (front to back) so it rises
+  // straight out of the shoulders instead of sitting in front of them
   const BP = body.geometry.attributes.position, w = new THREE.Vector3();
-  let top = -1e9;
-  for (let i = 0; i < BP.count; i++) { body.getVertexPosition(i, w); w.applyMatrix4(body.matrixWorld); if (Math.abs(w.x - eyes.x) < 0.08 && Math.abs(w.z - eyes.z) < 0.15) top = Math.max(top, w.y); }
-  const k = THREE.MathUtils.clamp((top - eyes.y) / (HEAD.top - HEAD.eye), 0.85, 1.25) * 1.02;
-  // head space → world: scale k, eyes on the mannequin's eyes
-  const toWorld = new THREE.Matrix4().makeTranslation(eyes.x, eyes.y, eyes.z).multiply(new THREE.Matrix4().makeScale(k, k, k))
-    .multiply(new THREE.Matrix4().makeTranslation(0, -HEAD.eye, -HEAD.eyeZ));
+  // the body is cut just above the wardrobe's neckline (neck_01 + 1 cm), so shirts keep their clean top edge
+  const neckB = bones.neck_01 ? bones.neck_01.getWorldPosition(new THREE.Vector3()).y : -1e9;
+  const cutY = Math.max(eyes.y - (HEAD.eye - HEAD.cut) * k, neckB + 0.01);
+  let z0 = 1e9, z1 = -1e9;
+  for (let i = 0; i < BP.count; i++) {
+    body.getVertexPosition(i, w); w.applyMatrix4(body.matrixWorld);
+    if (Math.abs(w.x - eyes.x) < 0.03 && w.y > cutY - 0.04 && w.y < cutY) { z0 = Math.min(z0, w.z); z1 = Math.max(z1, w.z); }
+  }
+  const neckZ = z1 > z0 ? (z0 + z1) / 2 : eyes.z - (HEAD.eyeZ - HEAD.neckZ) * k;
+  const toWorld = new THREE.Matrix4().makeTranslation(eyes.x, eyes.y, neckZ).multiply(new THREE.Matrix4().makeScale(k, k, k))
+    .multiply(new THREE.Matrix4().makeTranslation(0, -HEAD.eye, -HEAD.neckZ));
   const toLocal = body.matrixWorld.clone().invert().multiply(toWorld);           // head space → body bind space
 
   // cut the mannequin's own head off above the new neck (cached per body geometry and cut height)
-  const cutY = eyes.y - (HEAD.eye - HEAD.cut) * k;
   const cg = body.geometry, ck = Math.round(cutY * 1000);
   let byCut = bodyCuts.get(cg); if (!byCut) bodyCuts.set(cg, (byCut = new Map()));
   let cut = byCut.get(ck);
@@ -232,13 +240,16 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
   // skinning: head bone above the jaw, neck bone below, blended through the neck
   const names = body.skeleton.bones.map((b) => b.name);
   const iHead = names.indexOf('Head'), iNeck = Math.max(0, names.indexOf('neck_01'));
-  const skinned = (geo, name, material) => {
+  const iSpine = Math.max(0, names.indexOf('spine_03'));
+  const skinned = (geo, name, material, wfn) => {
     const P = geo.attributes.position, n = P.count, si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
     const g = geo.clone(), v = new THREE.Vector3();
     for (let i = 0; i < n; i++) {
       v.fromBufferAttribute(P, i);
       let wh = ss(0.085, 0.125, v.y); if (v.z > 0.04 && v.y > 0.105) wh = 1;
-      si.set([iHead, iNeck, 0, 0], i * 4); sw.set([wh, 1 - wh, 0, 0], i * 4);
+      const wf = wfn && wfn(v.y);
+      if (wf) { si.set([wf[0], wf[1], 0, 0], i * 4); sw.set([1 - wf[2], wf[2], 0, 0], i * 4); }
+      else { si.set([iHead, iNeck, 0, 0], i * 4); sw.set([wh, 1 - wh, 0, 0], i * 4); }
       v.applyMatrix4(toLocal); g.attributes.position.setXYZ(i, v.x, v.y, v.z);
     }
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
@@ -262,7 +273,7 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
     p.fromBufferAttribute(P, i); nn.fromArray(src.wn, i * 3);
     th[i] = hairT(p, nn, st, seed); tb[i] = browT(p); tw[i] = beardT(p, bst, seed);
   }
-  const out = { head };
+  const out = { head, fit: { k, neckZ, eyes: eyes.toArray(), cutY } };
   const hairM = st && shell(src, th, hairColor, 'hair');
   if (hairM) out.hair = skinned(hairM.geometry, 'hair', hairM.material);
   const bc = browColor ?? new THREE.Color(hairColor).lerp(new THREE.Color(0x2a2018), 0.25).getHex();
@@ -274,5 +285,62 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
     const b = shell(src, tw, c, 'beard', { drop: bst.drop || 0 });
     if (b) out.beard = skinned(b.geometry, 'beard', b.material);
   }
+  // the neckline: a fitted collar tube round the neck, measured ring by ring from the head's neck and the body's
+  // neck and shoulders below it. Its bottom sits just under the shirt, its top hugs the neck, so the join of head
+  // and body is always covered by cloth. style 'crew' (round neck) | 'collar' (stand collar)
+  out.neckband = (color, style = 'crew') => {
+    const inv = toWorld.clone().invert(), q = new THREE.Vector3(), pts = [];
+    const yB = HEAD.trim - 0.03, NB = 36;
+    const SP = src.geo.attributes.position;
+    for (let i = 0; i < SP.count; i++) { q.fromBufferAttribute(SP, i); if (q.y < 0.125 && !(q.y > 0.095 && q.z > 0.0 && Math.abs(q.x) > 0.02)) pts.push([q.x, q.y, q.z]); }   // not the jaw
+    const CP = body.geometry.attributes.position, used = new Uint8Array(CP.count);
+    for (const v of body.geometry.index.array) used[v] = 1;
+    for (let i = 0; i < CP.count; i++) {
+      if (!used[i]) continue;
+      body.getVertexPosition(i, q); q.applyMatrix4(body.matrixWorld).applyMatrix4(inv);
+      if (q.y > yB - 0.01 && q.y < 0.125 && Math.hypot(q.x, q.z - HEAD.neckZ) < 0.2) pts.push([q.x, q.y, q.z]);
+    }
+    // radius by height (every 4 mm) and angle round the neck axis
+    const dy = 0.004, NY = Math.ceil((0.125 - yB) / dy) + 1, R = [];
+    for (let j = 0; j < NY; j++) {
+      const y = yB + j * dy, bins = new Array(NB).fill(0);
+      for (const [x, py, z] of pts) if (Math.abs(py - y) < 0.005) {
+        const a = Math.atan2(x, z - HEAD.neckZ), b = ((Math.round(a / (2 * Math.PI) * NB) % NB) + NB) % NB;
+        bins[b] = Math.max(bins[b], Math.hypot(x, z - HEAD.neckZ));
+      }
+      for (let pass = 0; pass < NB; pass++) for (let b = 0; b < NB; b++) if (!bins[b]) bins[b] = Math.max(bins[(b + 1) % NB], bins[(b + NB - 1) % NB]);
+      let sm = bins; for (let k2 = 0; k2 < 3; k2++) sm = sm.map((_, b) => (sm[(b + NB - 1) % NB] + 2 * sm[b] + sm[(b + 1) % NB]) / 4);
+      R.push(sm);
+    }
+    // a neck, not the shoulders: no wider than the neck above it allows (a collar spreading onto the shoulders
+    // would poke through jackets); smoothed between heights
+    const jT = Math.round((HEAD.trim + 0.012 - yB) / dy);
+    for (let j = 0; j < NY; j++) for (let b = 0; b < NB; b++) {
+      const cap = R[jT][b] * (1 + 0.35 * ss(HEAD.trim + 0.012, yB, yB + j * dy));
+      R[j][b] = Math.min(R[j][b], cap);
+    }
+    for (let pass = 0; pass < 2; pass++) for (let j = 1; j < NY - 1; j++) for (let b = 0; b < NB; b++) R[j][b] = (R[j - 1][b] + 2 * R[j][b] + R[j + 1][b]) / 4;
+    const rAt = (y, b) => { const t = Math.min(NY - 1.001, Math.max(0, (y - yB) / dy)), j = Math.floor(t), f = t - j; return R[j][b] * (1 - f) + R[j + 1][b] * f; };
+    const tall = style === 'collar';
+    const rings = 12, pos = [], idx = [];
+    for (let i = 0; i <= rings + 1; i++) for (let b = 0; b < NB; b++) {
+      const a = b / NB * 2 * Math.PI, back = ss(0.5, 2.6, Math.abs(a > Math.PI ? 2 * Math.PI - a : a));
+      const yT = (tall ? 0.108 : 0.098) + back * (tall ? 0.02 : 0.016);
+      const f = Math.min(i, rings) / rings, y = yB + (yT - yB) * f;
+      // off: 0 at the bottom (under the shirt) → cloth thickness above the head's trim; the last ring folds inward
+      let off = (tall ? 0.006 : 0.0045) * ss(yB, HEAD.trim, y);
+      if (i === rings + 1) off -= 0.004;
+      const r = rAt(y, b) + off;
+      pos.push(Math.sin(a) * r, i === rings + 1 ? y - 0.002 : y, HEAD.neckZ + Math.cos(a) * r);
+    }
+    for (let i = 0; i <= rings; i++) for (let b = 0; b < NB; b++) {
+      const a0 = i * NB + b, a1 = i * NB + (b + 1) % NB, c0 = a0 + NB, c1 = a1 + NB;
+      idx.push(a0, a1, c1, a0, c1, c0);
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+    g.computeVertexNormals();
+    const m = skinned(g, 'neckband', new THREE.MeshStandardMaterial({ color, roughness: 0.9 }), (y) => [iSpine, iNeck, 0.15 + 0.85 * ss(yB, 0.105, y)]);   // stretches from chest to neck as the head bends
+    return (out.collar = m);
+  };
   return out;
 }

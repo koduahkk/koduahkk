@@ -118,6 +118,12 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
 - The face: the textured head replaces the mannequin's blank one (cut off at the neck, skinned to `neck_01`/`Head`,
   so it turns and bends with the pose). Hair, brows and facial hair are shells grown from the head mesh itself, so
   they always fit the face; outside their shape they sink just under the skin, which keeps the edges clean.
+  - Size: life-size, not the scanned mannequin's oversized skull. Stature = eye height / 0.936 and the head
+    (chin to crown) is 1/7.5 of it (≈0.235 m on a 1.76 m man). The neck is centred front-to-back on the body's own
+    neck, and the body is cut 1 cm above the wardrobe's neckline (`neck_01`).
+  - Neckline: a fitted collar tube (measured ring by ring from the head's neck and the body's neck) covers the
+    join, its bottom under the shirt. It takes the colour of the `collar` garment (a stand collar), else `shirt`,
+    else `jacket` (a crew neck); bare torsos get none. Skinned chest→neck, so it stretches as the head bends.
   - `hair`: `none buzz cropped short side slick quiff curly long receding balding` (default `short`; under a hat
     the longer styles flatten to `cropped`)
   - `beard`: `none stubble moustache handlebar goatee chinstrap short full long muttonchops` (old `facial:`
