@@ -173,21 +173,26 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
   colour). A `top` covers the shell `shirt` (and `jacket`), so give it `trousers`; an `outfit` replaces shirt,
   trousers (and shoes or jacket) — the `covers` list in `index.json`. Prefer them to the shell `suit`/`casual`
   for modern men close to camera; the shells stay for period dress (worker, gentleman, uniform, coat…).
-  - Poses: sweater, leather and suit hold up in stand, walk, sit, crossed arms, point, aim and think. The open jacket
+  - Poses: sweater, leather and suit hold up in stand, walk, sit, crossed arms, point, aim and think (the leather
+    shows a dark under-arm web when the arm is raised to aim). The open jacket
     (`open_jacket`, `jacket_*`) is for arms-low shots (stand, walk, sit, crossed, think): a raised, pointing or aiming arm
     tears its baggy armpit; its double cuff is ragged in an extreme wrist close-up.
   - How it fits (once per garment, ~8–15 s, then cached in `<id>.fit.bin` next to the GLB — delete that file after
     changing the GLB, the body or `garments.js`): the garment is scaled and placed by a grid search so its outer
-    surface lies just outside the skin; its sleeves and legs are swung onto his arms and legs; a T- or A-posed
-    garment is draped down in 15° steps; sleeves are found along the cloth (grown from the forearm, nearer the arm's
+    surface lies just outside the skin; its sleeves and legs are swung onto his arms and legs; a garment modelled with
+    its arms out more than 25° is draped down in 15° steps; sleeves are found along the cloth (grown from the forearm, nearer the arm's
     skin than the trunk's) and take the arm's weights, the rest takes the nearest skin's (smoothed over ~10 cm of
-    cloth); each piece is pushed out of the skin, inner pieces (a shirt under a jacket) 3 mm under outer ones; then
-    it is un-skinned to the bind pose. At run time `cover()` hides body skin, shell clothes and inner pieces where
+    cloth); each piece is pushed out of all skin but the hands, inner pieces (a shirt under a jacket) 3 mm under
+    outer ones; trunk cloth below the armpits standing more than `loose` off the body is drawn in (so a side panel
+    left outside a lowered arm does not flap); bridge triangles (sleeve to trunk) and cloth buried inside the arm
+    below the armpit are dropped; then it is un-skinned to the bind pose. At run time `cover()` hides body skin, shell clothes and inner pieces where
     a garment covers them.
   - Adding one: `python3 -I tools/garment_prep.py IN OUT.glb [--texture IMG] [--zup] [--flipv] [--subdivide 1]`
     (IN: .glb/.gltf/.obj/.dae/.blend; one mesh out, y up, facing +z, texture embedded; `--subdivide` for low-poly
     models), then an `index.json` entry: `file`, `kind` (`top` | `outfit`), `covers`, `look`, `era`, optional
-    `off` (skin clearance, default 0.008 m) and `pull` (loose cloth over an arm is drawn in to this distance).
+    `off` (skin clearance, default 0.008 m), `pull` (loose cloth over an arm is drawn in to this distance),
+    `loose` (trunk cloth further than this off the body is drawn in, default 0.05 m) and `smooth` (Taubin passes
+    that iron anatomy sculpted into the back panel flat — the open jacket uses 20; check the back view).
     Check it with a pose sheet (stand, sit, crossed, point, walk, aim, think) front and back. Debug:
     `globalThis.GARMENT_DEBUG = 1` logs the fit; `GARMENT_RANKS = 1` colours pieces by layer, `'sleeve'` by sleeve
     weight (delete the `.fit.bin` before and after, it stores those colours).

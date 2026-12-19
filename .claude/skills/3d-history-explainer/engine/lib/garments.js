@@ -224,6 +224,16 @@ async function fitGarment(model, bones, body, id, point, def, src) {
   if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id}: s=${(T.s / s0).toFixed(3)}×guess ty=${T.ty.toFixed(3)} tz=${T.tz.toFixed(3)} cost=${T.c.toFixed(4)} ${((performance.now() - t0) / 1000).toFixed(1)} s`);
   const tf = place(T.s, T.ty, T.tz);
   const GW = G0.map((p) => tf(p));
+  // "smooth": n — some models carry the body's anatomy (spine groove, shoulder blades) sculpted into the back of the cloth;
+  // n Taubin passes (smooth without shrinking) iron it flat, on the back panel only (not the collar, sleeves or sides)
+  if (def.smooth) {
+    const nrm = nodeNormals(GW), xs = Math.abs(Pb('upperarm_l').x - Pb('upperarm_r').x) / 2, topY = neck.y - 0.12;
+    const back = GW.map((p, i) => nrm[i].z < -0.2 && Math.abs(p.x) < xs && p.y < topY);
+    for (let pass = 0; pass < def.smooth; pass++) for (const k of [0.5, -0.53]) {
+      const d = GW.map((p, i) => { if (!back[i] || !W.adj[i].length) return null; const a = V(); for (const j of W.adj[i]) a.add(GW[j]); return a.divideScalar(W.adj[i].length).sub(p).multiplyScalar(k); });
+      for (let i = 0; i < nN; i++) if (d[i]) GW[i].add(d[i]);
+    }
+  }
 
   // skin weights and push-out, for the body in its current pose (run again after draping, below)
   // cloth never follows the hand: hand and finger weights go to the forearm, so a cuff doesn't twist as the wrist bends
@@ -261,20 +271,20 @@ async function fitGarment(model, bones, body, id, point, def, src) {
       // position along the arm (0 shoulder … 1 elbow … 2 past the wrist), for the sleeve's own centreline
       const along = (v) => { const u = seg(v, c.S, c.E), f = seg(v, c.E, T2); return u[1] < f[1] ? u[0] : 1 + f[0]; };
       let axisAt = (v) => (seg(v, c.S, c.E)[1] < seg(v, c.E, T2)[1] ? near3(v, c.S, c.E) : near3(v, c.E, T2));
-      // nearer this arm's skin than the trunk's (a back or side panel beside the arm lies on the trunk)
+      // hugging the arm, or nearer this arm's skin than the trunk's (a back or side panel beside the arm lies on the trunk)
       const armD = new Float32Array(nN).fill(-1);
-      const armSide = (i) => { if (armD[i] < 0) { const a = bodyNear(GW[i], 1, (j) => reg[j] === c.sd, 8), t = bodyNear(GW[i], 1, (j) => reg[j] === 'T', 8);
+      const armSide = (i) => { if (armD[i] < 0 && poly(GW[i]) < 1.15 * c.R) armD[i] = 1; if (armD[i] < 0) { const a = bodyNear(GW[i], 1, (j) => reg[j] === c.sd, 8), t = bodyNear(GW[i], 1, (j) => reg[j] === 'T', 8);
         armD[i] = !a.length ? 0 : !t.length || Math.sqrt(a[0][0]) < Math.sqrt(t[0][0]) + 0.01 ? 1 : 0; } return armD[i] === 1; };
       const grow = () => {
         const faces = (i) => nrm[i].dot(GW[i].clone().sub(axisAt(GW[i])).normalize()) > -0.3;
         const ok = (i) => { const v = GW[i], d = poly(v); return seg(v, c.S, c.E)[0] > 0.12 && d < room(v) && (d < 0.8 * c.R || faces(i)) && armSide(i); };
         const seen = new Uint8Array(nN), queue = [];
         for (let i = 0; i < nN; i++) { const e = seg(GW[i], c.E, c.W); if (e[0] > 0.2 && e[0] < 0.9 && e[1] < c.R && faces(i)) { seen[i] = 1; queue.push(i); } }
-        // a separate cuff (a shirt's, showing past a jacket's sleeve) touches the sleeve nowhere: a piece lying wholly
-        // round the forearm or wrist is sleeve as a whole
-        for (const m of pieceNodes) { if (m.length > 400) continue;
-          let k = 0; for (const i of m) { const f = seg(GW[i], c.E, T2); if (f[0] > 0.3 && f[1] < 1.6 * c.R) k++; }
-          if (k > 0.8 * m.length) for (const i of m) if (!seen[i]) { seen[i] = 1; queue.push(i); } }
+        // a separate cuff (a shirt's, showing past a jacket's sleeve), an elbow strap or an upper sleeve sewn on at the
+        // elbow is not joined to the forearm's cloth: a piece lying (3/4 of it) along the arm is sleeve as a whole
+        for (const m of pieceNodes) {
+          let k = 0; for (const i of m) if (seg(GW[i], c.S, c.E)[0] > 0.12 && poly(GW[i]) < 1.6 * c.R) k++;
+          if (k > 0.75 * m.length) for (const i of m) if (!seen[i]) { seen[i] = 1; queue.push(i); } }
         for (let h = 0; h < queue.length; h++) for (const nb of W.adj[queue[h]]) if (!seen[nb] && ok(nb)) { seen[nb] = 1; queue.push(nb); }
         for (let pass = 0; pass < 6; pass++) {   // close the gaps the facing test leaves (folds, the elbow)
           const add = [];
@@ -375,23 +385,40 @@ async function fitGarment(model, bones, body, id, point, def, src) {
       for (let i = 0; i < nN; i++) layer[i] = extra.get(comp[i]) ?? 0;
       rankOf = new Int32Array(nN).fill(-1); big.forEach((x) => { for (let i = 0; i < nN; i++) if (comp[i] === x.c) rankOf[i] = x.m; }); nRank = Math.max(0, ...big.map((x) => x.m)) + 1;
       if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id}: ${nc} pieces, layer ranks ${big.map((x) => x.m).join(' ')}`); }
+    // which skin a node is kept outside of: a sleeve its arm, a trouser leg its leg, the rest all of it (the seat under
+    // a hem, an arm a loose back panel lies over)
+    const pushOk = (p, i) => { const sideArm = armness(i); return sideArm.f >= 0.5 ? (j) => reg[j] === sideArm.sd : (outfit && p.y < crotch) ? (j) => reg[j] === (p.x > 0 ? 'L' : 'R') : (j) => reg[j] !== 'h'; };
     const push = GW.map((p, i) => {
-      const sideArm = armness(i);
-      const ok = sideArm.f >= 0.5 ? (j) => reg[j] === sideArm.sd : (outfit && p.y < crotch) ? (j) => reg[j] === (p.x > 0 ? 'L' : 'R') : (j) => reg[j] !== 'h';   // clear of all the skin (the seat under a hem, an arm a back panel lies on)
+      const ok = pushOk(p, i);
       const r = bodyNear(p, 3, ok, 5); if (!r.length) return V();
-      let d = Infinity, n = null, nj = -1; for (const [, j] of r) { const dj = p.clone().sub(P[j]).dot(N[j]); if (dj < d) { d = dj; n = N[j]; nj = j; } }
+      let d = Infinity, n = null; for (const [, j] of r) { const dj = p.clone().sub(P[j]).dot(N[j]); if (dj < d) { d = dj; n = N[j]; } }
       const o = off + layer[i];
       if (d < o) return n.clone().multiplyScalar(Math.min(o - d, 0.08));
       // a garment may set `pull`: loose cloth standing further than that off an arm is drawn in to it
-      return def.pull && d > def.pull && d < 0.2 && (reg[nj] === 'l' || reg[nj] === 'r') ? n.clone().multiplyScalar(def.pull - d) : V();
+      // trunk cloth below the armpit standing more than `loose` (5 cm) off the trunk was under an arm held out in the
+      // model (a side panel): drawn in, it folds onto the ribs instead of standing out beside the arm
+      const loose = def.loose ?? 0.05;
+      if (armness(i).f < 0.5 && p.y < armpitY) {
+        const rt = bodyNear(p, 3, anyBody, 6); let dt = Infinity, nt = null;
+        for (const [, j] of rt) { const dj = p.clone().sub(P[j]).dot(N[j]); if (dj < dt) { dt = dj; nt = N[j]; } }
+        if (dt > loose && dt < 0.25) return nt.clone().multiplyScalar(loose - dt);
+      }
+      if (!def.pull) return V();
+      const ra = bodyNear(p, 3, (j) => reg[j] === 'l' || reg[j] === 'r', 5); if (!ra.length) return V();
+      let da = Infinity, na = null; for (const [, j] of ra) { const dj = p.clone().sub(P[j]).dot(N[j]); if (dj < da) { da = dj; na = N[j]; } }
+      if (!(da > def.pull && da < 0.2)) return V();
+      const rt = bodyNear(p, 3, (j) => reg[j] !== 'h' && reg[j] !== 'l' && reg[j] !== 'r', 5);   // only where the arm is the nearest skin
+      let dt = Infinity; for (const [, j] of rt) dt = Math.min(dt, p.clone().sub(P[j]).length());
+      return Math.sqrt(ra[0][0]) < dt ? na.clone().multiplyScalar(def.pull - da) : V();
     });
     // the inside of a thick shell (a hem's turn-up, a cuff's lining) faces the body: it moves with the outside next
     // to it instead of being pushed on its own (which would press it onto the outside, where they flicker)
+    let inward, twin;
     { const nrm = nodeNormals(GW), outer = [], outerIx = [];
-      const inward = GW.map((p, i) => { const r = bodyNear(p, 1, null, 4); return r.length && nrm[i].dot(N[r[0][1]]) < -0.2; });
+      inward = GW.map((p, i) => { const r = bodyNear(p, 1, null, 4); return r.length && nrm[i].dot(N[r[0][1]]) < -0.2; });
       for (let i = 0; i < nN; i++) if (!inward[i]) { outer.push(GW[i]); outerIx.push(i); }
-      const on = grid(outer, 0.02);
-      for (let i = 0; i < nN; i++) if (inward[i]) { const h = on(GW[i], 1, null, 2); push[i] = h.length && h[0][0] < 0.03 * 0.03 ? push[outerIx[h[0][1]]].clone() : V(); } }
+      const on = grid(outer, 0.02); twin = new Int32Array(nN).fill(-1);
+      for (let i = 0; i < nN; i++) if (inward[i]) { const h = on(GW[i], 1, null, 2); if (h.length && h[0][0] < 0.03 * 0.03) twin[i] = outerIx[h[0][1]]; push[i] = twin[i] >= 0 ? push[twin[i]].clone() : V(); } }
     let disp = push;
     for (let pass = 0; pass < 4; pass++) disp = disp.map((d, i) => { const a = V(); for (const j of W.adj[i]) a.add(disp[j]); if (W.adj[i].length) a.divideScalar(W.adj[i].length); return a.length() > d.length() ? a : d; });
     for (let i = 0; i < nN; i++) GW[i].add(disp[i]);
@@ -412,9 +439,9 @@ async function fitGarment(model, bones, body, id, point, def, src) {
     return { cur, caps, armness, sleeveF, sleeveSd, foreArm };
   };
   let st = stage();
-  // drape: a garment modelled with its arms held high (a T-pose) is bent, with these weights, to arms 15° out, then
+  // drape: a garment modelled with its arms held out (a T- or A-pose, over 25°) is bent, with these weights, to arms 15° out, then
   // weighed and pushed out again there, so the usual poses (arms down) stay close to the pose it was fitted in
-  if (Math.max(limbDir.l?.a ?? 0, limbDir.r?.a ?? 0) > 55) {
+  if (Math.max(limbDir.l?.a ?? 0, limbDir.r?.a ?? 0) > 25) {
     // in steps of at most 15°, the sleeves found and the weights taken again at each: the cloth under a T-posed arm
     // joins the sleeve as the arm comes down instead of being left standing out from the ribs
     const a0 = Math.max(limbDir.l?.a ?? 0, limbDir.r?.a ?? 0), DR = 15, nStep = Math.max(1, Math.ceil((a0 - DR) / 15));
@@ -465,8 +492,17 @@ async function fitGarment(model, bones, body, id, point, def, src) {
   // stretch into a spike as soon as the arm moves: it is dropped (the armhole, up at the shoulder, is never cut)
   const drop = [];
   { const ix = geo.index ? geo.index.array : [...Array(nG).keys()], fa = (i) => st.foreArm[W.node[i]], tor = (i) => !st.sleeveSd[W.node[i]];
-    for (let t = 0; t + 2 < ix.length; t += 3) { const v = [ix[t], ix[t + 1], ix[t + 2]]; if (v.some(fa) && v.some(tor)) drop.push(t / 3); }
-    if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id}: ${drop.length} bridge triangles dropped`); }
+    // and trunk cloth below the armpit that the arm now lies in (a side panel under an arm modelled held out): hidden by the sleeve here, it
+    // would stand out of it as soon as the arm moves
+    const { P, N, reg } = bodyNow(body), armNear = grid(P.filter((_, j) => reg[j] === 'l' || reg[j] === 'r'), 0.03), AJ = [];
+    for (let j = 0; j < P.length; j++) if (reg[j] === 'l' || reg[j] === 'r') AJ.push(j);
+    const buried = new Uint8Array(nN);
+    const pitY = (Pb('upperarm_l').y + Pb('upperarm_r').y) / 2 - 0.1;
+    for (let n = 0; n < nN; n++) { if (st.sleeveSd[n] || GW[n].y > pitY) continue; const h = armNear(GW[n], 3, null, 3); if (!h.length) continue;
+      let d = Infinity; for (const [, k] of h) d = Math.min(d, GW[n].clone().sub(P[AJ[k]]).dot(N[AJ[k]])); if (d < -0.004) buried[n] = 1; }
+    const bur = (i) => buried[W.node[i]];
+    for (let t = 0; t + 2 < ix.length; t += 3) { const v = [ix[t], ix[t + 1], ix[t + 2]]; if ((v.some(fa) && v.some(tor)) || v.every(bur)) drop.push(t / 3); }
+    if (globalThis.GARMENT_DEBUG) console.warn(`garment ${id}: ${drop.length} bridge / buried triangles dropped`); }
   const rk = new Uint8Array(nG); for (let i = 0; i < nG; i++) rk[i] = Math.max(0, rankOf ? rankOf[W.node[i]] : 0);
   if (globalThis.GARMENT_RANKS === 'sleeve') for (let i = 0; i < nG; i++) rk[i] = st.sleeveSd[W.node[i]] ? (st.sleeveF[W.node[i]] >= 1 ? 1 : 2) : 0;
   const fit = { drop: Uint32Array.from(drop), rank: rk, pos: restPos, si, sw, limbs: Object.fromEntries(Object.entries(limbDir).map(([k, b]) => [k, [b.a, b.b]])), T };
