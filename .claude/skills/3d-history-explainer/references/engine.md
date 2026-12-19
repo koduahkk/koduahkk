@@ -138,12 +138,19 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
 - Arms (`lib/arms.js`): a scanned arm, shoulder to clenched fist, replaces the mannequin's arms and hands on every
   man with the new face. It is laid along his arm bones (wrist, elbow, shoulder), sized slice by slice to the
   mannequin arm and kept inside its outline, so sleeves still cover it, and it takes the skin weights of the arm it
-  replaces: it bends at shoulder, elbow and wrist exactly as his sleeves do. The hands are **fists**, except in
-  poses that ask for open hands: then a scanned open hand (`lib/hands.js`, `assets/people/hands/`) with rigged
-  fingers takes the fist's place: its cuff follows the scanned forearm's own cross-section angle by angle, laps
-  1 cm over its end and carries the arm's skin weights there, so wrist and forearm read as one piece. `point` shows them (right index out, the
-  other fingers curled), and any pose object can set `open: true | 'l' | 'r' | ['l','r']` plus `grip` (finger
-  curl 0..1), e.g. `{...humans.POSES.stand, open: 'r', grip: 0.2}`; `model.userData.arms.setOpen()` does it by
+  replaces: it bends at shoulder, elbow and wrist exactly as his sleeves do. Every pose (standing, sitting,
+  walking, aiming, pushing, pointing…) now uses a scanned open hand (`lib/hands.js`, `assets/people/hands/`) whose
+  fingers are rigged and curled per pose: its cuff follows the scanned forearm's own cross-section angle by angle,
+  laps 1 cm over its end and carries the arm's skin weights there, so wrist and forearm read as one piece. The
+  finger bones are moved onto the scan's own finger centrelines (phalanx proportions 0.47/0.28/0.25, thumb
+  0.36/0.36/0.28) with weights that blend across each knuckle's plane, so fingers bend at their creases without
+  tearing. `grip` in a pose sets the curl: a number 0..1 (0.3 relaxed, 0.7 holding a handle, 1 a fist with the
+  thumb wrapped over the fingers), one value per finger (`{index:0, middle:1, ring:1, pinky:1, thumb:0.9}` is
+  `point`), or one per hand (`{r: …, l: …}`). Curls cascade (pinky tighter than index) and close slightly toward
+  the middle finger; the thumb reaches for the curled fingers. Defaults: 0.3 when a pose sets none (`stand`, walking), `handsup` 0.08, `sit` 0.25,
+  `crossed` 0.55, `push` 0.7, `aim`/`lowready` 0.8, `think` 0.75 (right), `fist` 1. Any pose object can set
+  `open: false | 'l' | 'r' | ['l','r']` to show the sculpted clenched fists instead (all hands are open by
+  default), e.g. `{...humans.POSES.stand, grip: {r: 0.9, l: 0.3}}`; `model.userData.arms.setOpen()` does it by
   hand. Arm and hand share one skin: both are vertex-coloured to the neck's skin tone and take `skinTint`.
   The join to the body is half-way down the upper arm (under any sleeve), not at the shoulder: the mannequin's
   arm is clipped off there on a plane, the scan's top is pressed onto that plane at the stump's own outline and

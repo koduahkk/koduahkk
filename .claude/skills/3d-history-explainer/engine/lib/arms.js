@@ -39,6 +39,7 @@ const ARMBONE = (side) => new RegExp(`^(upperarm|lowerarm|hand|thumb|index|middl
 export async function fitArms(model, bones, body, { skinTint = 0xffffff } = {}) {
   const src = await source(), LM = src.LM;
   model.updateWorldMatrix(true, true);
+  model.updateMatrixWorld(true);   // (also the skinned meshes' bindMatrixInverse, as the renderer has it: measured and fitted in that frame)
   const names = body.skeleton.bones.map((x) => x.name), bi = (nm) => names.indexOf(nm);
   const W = (nm) => bones[nm].getWorldPosition(new THREE.Vector3());
   const g0 = body.geometry, BP = g0.attributes.position, SI = g0.attributes.skinIndex, SW = g0.attributes.skinWeight;

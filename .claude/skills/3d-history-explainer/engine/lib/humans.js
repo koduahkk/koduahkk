@@ -97,23 +97,24 @@ export const POSES = {
   stand: { spine: [0, 1, 0.02], neck: [0, 1, 0.08], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0.0, -1, 0.12]), ...legsStand },
   // rifle at the shoulder, right-handed
   aim: { spine: [0, 1, 0.1], neck: [0, 1, 0.35], ...arms([-0.3, -0.32, 0.9], [-0.42, 0.12, 0.9], [-0.3, 0, 1], [-0.6, -0.3, 0.45], [0.8, 0.3, 0.5], [0.3, 0.1, 1]), ...legsStand, rifle: { lead: 0.85 }, grip: 0.8 },
-  // (grip: finger curl 0..1 for each pose; default 0.25 relaxed)
+  // (grip: finger curl 0 open … 1 fist; default 0.3 relaxed. A number, per finger {index, middle, ring, pinky, thumb},
+  //  or per hand {l, r} of either)
   // rifle held low, muzzle down (patrol / low ready)
   lowready: { spine: [0, 1, 0.08], neck: [0, 1, 0.15], ...arms([-0.15, -0.75, 0.65], [-0.55, -0.45, 0.7], [-0.3, -0.5, 1], [-0.2, -0.95, 0.25], [0.45, 0.05, 0.9], [0.1, -0.3, 1]), ...legsStand, rifle: { lead: 0.85 }, grip: 0.8 },
   // seated on a chair, hands forward on a desk
-  sit: { spine: [0, 1, 0.05], neck: [0, 1, 0.12], ...arms([0.2, -0.85, 0.45], [-0.15, -0.05, 1], [-0.05, -0.1, 1]),
+  sit: { grip: 0.25, spine: [0, 1, 0.05], neck: [0, 1, 0.12], ...arms([0.2, -0.85, 0.45], [-0.15, -0.05, 1], [-0.05, -0.1, 1]),
     thigh_l: [0.08, -0.02, 1], calf_l: [0, -1, 0.02], foot_l: [0.05, -0.3, 1], thigh_r: [-0.08, -0.02, 1], calf_r: [0, -1, 0.02], foot_r: [-0.05, -0.3, 1] },
   // pointing at something ahead and below (a map, a table)
-  point: { spine: [0, 1, 0.1], neck: [0, 1, 0.3], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.2, -0.3, 1], [-0.05, -0.25, 1], [0, -0.3, 1]), ...legsStand },
+  point: { grip: { r: { index: 0, middle: 1, ring: 1, pinky: 1, thumb: 0.9 }, l: 0.3 }, open: true, spine: [0, 1, 0.1], neck: [0, 1, 0.3], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.2, -0.3, 1], [-0.05, -0.25, 1], [0, -0.3, 1]), ...legsStand },
   // arms crossed, standing and listening
   fist: { grip: 1 },
-  crossed: { spine: [0, 1, 0.0], neck: [0, 1, 0.05], ...arms([0.25, -0.9, 0.3], [-0.95, 0.25, 0.2], [-1, 0.1, 0], [-0.25, -0.9, 0.35], [0.95, 0.3, 0.15], [1, 0.1, 0]), ...legsStand },
+  crossed: { grip: 0.55, spine: [0, 1, 0.0], neck: [0, 1, 0.05], ...arms([0.25, -0.9, 0.3], [-0.95, 0.25, 0.2], [-1, 0.1, 0], [-0.25, -0.9, 0.35], [0.95, 0.3, 0.15], [1, 0.1, 0]), ...legsStand },
   // hand to chin, thinking (right hand)
-  think: { spine: [0, 1, 0.06], neck: [0, 1, 0.1], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.15, -0.9, 0.4], [0.25, 0.95, 0.35], [0.1, 1, 0.2]), ...legsStand },
+  think: { grip: { r: 0.75, l: 0.3 }, spine: [0, 1, 0.06], neck: [0, 1, 0.1], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.15, -0.9, 0.4], [0.25, 0.95, 0.35], [0.1, 1, 0.2]), ...legsStand },
   // hands up / surrender
   // both hands forward at waist height: pushing a pram, cart or barrow (use as `upper` while walking)
   push: { spine: [0, 1, 0.12], neck: [0, 1, 0.12], ...arms([0.12, -0.8, 0.55], [0.02, -0.3, 1], [0, -0.35, 1]), ...legsStand, grip: 0.7 },
-  handsup: { spine: [0, 1, -0.02], neck: [0, 1, 0.05], ...arms([0.75, 0.6, 0.1], [0.05, 1, 0.05], [0, 1, 0]), ...legsStand },
+  handsup: { grip: 0.08, spine: [0, 1, -0.02], neck: [0, 1, 0.05], ...arms([0.75, 0.6, 0.1], [0.05, 1, 0.05], [0, 1, 0]), ...legsStand },
 };
 /** blend two poses (names or objects): k = 0 gives a, 1 gives b. Use with setPose for smooth gestures:
  *  p.userData.setPose(mixPose('sit', myReach, smoothstep(t, 1, 1.8))) */
@@ -191,7 +192,13 @@ function applyPose(root, bones, pose, { upperOnly = false, w = 1 } = {}) {
 // ---------- hands ----------
 const FINGERS = ['index', 'middle', 'ring', 'pinky'];
 /** curl the four fingers (0 open … 1 fist) and tuck the thumb; works in world space, rig-agnostic */
+const gripOf = (g, side) => (g && typeof g === 'object' && (g.l !== undefined || g.r !== undefined) ? (g[side] ?? 0.3) : g);
 function curl(root, bones, side, amt, straight = []) {
+  if (root.userData.arms) return curlScan(root, bones, side, amt, straight);
+  if (amt && typeof amt === 'object') {            // per finger on the mannequin hand: its fingers curl as one
+    straight = FINGERS.filter((f) => (amt[f] ?? amt.fingers ?? 0.3) <= 0.05);
+    amt = Math.max(...FINGERS.map((f) => amt[f] ?? amt.fingers ?? 0.3));
+  }
   if (amt <= 0) return;
   const P = (n) => bones[`${n}_${side}`].getWorldPosition(new THREE.Vector3());
   root.updateWorldMatrix(true, true);
@@ -210,11 +217,69 @@ function curl(root, bones, side, amt, straight = []) {
       // next segment bends relative to the new direction
     }
   }
-  // (the scanned open hand's thumb is splayed: tucked hard across the palm its root folds through the palm, so it
-  // only closes in toward the index)
-  const T = root.userData.arms ? [0.7, 0.2, -0.2] : [0.6, 0.5, 0.2];
-  const tdir = along.clone().multiplyScalar(T[0]).add(palm.clone().multiplyScalar(T[1])).add(across.clone().multiplyScalar(-T[2] * amt));
+  const tdir = along.clone().multiplyScalar(0.6).add(palm.clone().multiplyScalar(0.5)).add(across.clone().multiplyScalar(-0.2 * amt));
   point(root, bones[`thumb_02_${side}`], bones[`thumb_03_${side}`], tdir.applyQuaternion(inv));
+}
+
+/** the scanned hands (lib/hands.js), whose finger bones sit in the scan's own knuckles: each finger flexes joint by
+ *  joint about its own knuckle axis (a fist is about 75° at the knuckle, 95° more at the middle joint, 60° more at
+ *  the last), the fingers draw together as they close, a relaxed hand cascades (index straightest, pinky most
+ *  curled), and the thumb reaches for the middle joints of the first curled fingers (CCD over its three bones, the
+ *  root moving least), so a fist wraps the thumb over the fingers and a point tucks it over the middle finger.
+ *  amt: 0 open … 1 fist (a number, or per finger {index, middle, ring, pinky, thumb}); straight: fingers kept out */
+const CASCADE = { index: 0.85, middle: 1, ring: 1.12, pinky: 1.25 };
+function curlScan(root, bones, side, amt, straight = []) {
+  const per = typeof amt === 'object' ? amt : null, gOf = (f) => (straight.includes(f) ? 0 : per ? (per[f] ?? per.fingers ?? 0.25) : amt);
+  const B = (n) => bones[`${n}_${side}`], P = (n) => B(n).getWorldPosition(new THREE.Vector3());
+  root.updateWorldMatrix(true, true);
+  const wrist = P('hand'), along = P('middle_01').sub(wrist).normalize();
+  const across = P('index_01').sub(P('pinky_01')).normalize();
+  // the palm's side from the hand's handedness (the scanned thumb splays a little behind the palm, so "the side the
+  // thumb is on" can pick the back of the hand and the fingers would bend backwards)
+  const palm = new THREE.Vector3().crossVectors(across, along).normalize().multiplyScalar(side === 'r' ? 1 : -1);
+  const inv = root.getWorldQuaternion(new THREE.Quaternion()).invert();
+  const segDir = (f, j) => P(j < 3 ? `${f}_0${j + 1}` : `${f}_04_leaf`).sub(P(`${f}_0${j}`)).normalize();
+  const midDir = segDir('middle', 1);
+  const flat = (v) => v.clone().addScaledVector(palm, -v.dot(palm)).normalize();
+  for (const f of FINGERS) {
+    const g = gOf(f); if (g <= 0) continue;
+    const d = [1, 2, 3].map((j) => segDir(f, j));
+    // draw in toward the middle finger as the hand closes (about the palm's normal)
+    if (f !== 'middle') {
+      const a0 = flat(d[0]), m0 = flat(midDir), ang = Math.atan2(new THREE.Vector3().crossVectors(a0, m0).dot(palm), a0.dot(m0));
+      const qa = new THREE.Quaternion().setFromAxisAngle(palm, ang * Math.min(1, g) * 0.6);
+      d.forEach((x) => x.applyQuaternion(qa));
+    }
+    const k = new THREE.Vector3().crossVectors(d[0], palm).normalize();   // turning +θ about k bends toward the palm
+    const sc = THREE.MathUtils.lerp(CASCADE[f], 1, Math.min(1, g)), th = [1.3, 1.65, 1.05].map((x) => x * g * sc);
+    let cum = 0;
+    for (let j = 1; j <= 3; j++) {
+      cum += th[j - 1];
+      const t = d[j - 1].clone().applyAxisAngle(k, cum);
+      point(root, B(`${f}_0${j}`), B(j < 3 ? `${f}_0${j + 1}` : `${f}_04_leaf`), t.applyQuaternion(inv));
+    }
+  }
+  // the thumb: toward the middle joints of the first two curled fingers, just in front of them
+  const gt = per ? (per.thumb ?? Math.max(...FINGERS.map(gOf))) : Math.max(...FINGERS.map(gOf));
+  if (gt <= 0) return;
+  root.updateWorldMatrix(true, true);
+  const curled = FINGERS.filter((f) => gOf(f) > 0.3).slice(0, 2);
+  const tipRest = P('thumb_04_leaf');
+  let goal = tipRest.clone();
+  if (curled.length) {
+    const c = curled.map((f) => P(`${f}_02`).add(P(`${f}_03`)).multiplyScalar(0.5)).reduce((a2, b2) => a2.add(b2), new THREE.Vector3()).multiplyScalar(1 / curled.length);
+    c.addScaledVector(palm, 0.014);                     // resting on the fingers, not in them
+    goal = tipRest.clone().lerp(c, Math.min(1, gt) ** 1.2);
+  } else goal = tipRest.clone().addScaledVector(palm, 0.03 * gt).addScaledVector(across, 0.02 * gt);
+  const damp = { thumb_01: 0.3, thumb_02: 0.7, thumb_03: 0.9 }, qw = new THREE.Quaternion(), qp = new THREE.Quaternion();
+  for (let it = 0; it < 4; it++) for (const n of ['thumb_03', 'thumb_02', 'thumb_01']) {
+    const b = B(n); b.updateWorldMatrix(true, true);
+    const pj = P(n), tip = P('thumb_04_leaf');
+    const q = new THREE.Quaternion().setFromUnitVectors(tip.sub(pj).normalize(), goal.clone().sub(pj).normalize());
+    q.slerp(new THREE.Quaternion(), 1 - damp[n]);
+    b.getWorldQuaternion(qw); b.parent.getWorldQuaternion(qp);
+    b.quaternion.copy(qp.invert().multiply(q.multiply(qw))); b.updateWorldMatrix(false, true);
+  }
 }
 
 // ---------- gear (attached once, in rest pose, so it follows the bones) ----------
@@ -557,14 +622,15 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
       applyPose(model, bones, walkPose(p));
       legIK('l', p); legIK('r', (p + 0.5) % 1);
       if (upperPose) applyPose(model, bones, upperPose, { upperOnly: true });
-      const g = upperPose?.grip ?? 0.3; curl(model, bones, 'l', g); curl(model, bones, 'r', g);
-      model.userData.arms?.setOpen(upperPose?.open ?? false);
+      const g = upperPose?.grip ?? 0.3; curl(model, bones, 'l', gripOf(g, 'l')); curl(model, bones, 'r', gripOf(g, 'r'));
+      model.userData.arms?.setOpen(upperPose?.open ?? true);
     } else {
-      // scanned arms end in fists: a pose with open: true | 'l' | 'r' | ['l','r'] shows open hands (point does)
-      model.userData.arms?.setOpen(current.open ?? (current === POSES.point ? true : false));
+      // the scanned arms end in the scanned, rigged hands, shaped by the pose's grip; open: false shows the sculpted
+      // fists instead (or 'l' | 'r' | ['l','r']: open hands on those sides only)
+      model.userData.arms?.setOpen(current.open ?? true);
       applyPose(model, bones, current);
-      const g = current.grip ?? (current === POSES.point ? 0 : 0.3);
-      curl(model, bones, 'l', g); curl(model, bones, 'r', current === POSES.point ? 1.15 : g, current === POSES.point ? ['index'] : []);
+      const g = current.grip ?? 0.3;
+      curl(model, bones, 'l', gripOf(g, 'l')); curl(model, bones, 'r', gripOf(g, 'r'));
       // breathing + tiny weight shift so held poses never freeze
       const br = Math.sin(t * 1.6 + phase * 6) * 0.012;
       bones.spine_02.rotateX(br); bones.neck_01.rotateX(-br * 0.5);
