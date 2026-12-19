@@ -303,6 +303,45 @@ def cmd_title(a):
     render(a.o, a.fps, a.dur, fr)
 
 
+def cmd_opener(a):
+    """Opening title card (every video starts with one): pure black, a small grey date line above a big bold
+    sans-serif title whose fill is brushed metal: white in the middle, falling to grey at both ends. Fades up,
+    drifts slightly larger, a faint light sweeps across the letters, fades out. No grain, no vignette."""
+    import numpy as np
+    title, kick = a.name.upper(), a.kicker.upper()
+    S = 2  # supersample for clean edges
+    big = ImageFont.truetype(os.path.join(FONTS, "Inter-Bold.otf"), 100 * S)
+    w0 = big.getbbox(title)[2]
+    big = ImageFont.truetype(os.path.join(FONTS, "Inter-Bold.otf"), int(100 * S * min(1.6, 0.84 * W * S / w0)))
+    small = ImageFont.truetype(os.path.join(FONTS, "Inter-Bold.otf"), int(big.size * 0.25))
+    bw, bh = big.getbbox(title)[2], big.getbbox(title)[3]
+    gap = int(big.size * 0.42)
+    tw, th = W * S, H * S
+    def layer(t):
+        m = Image.new("L", (tw, th), 0); d = ImageDraw.Draw(m)
+        y = th // 2 + int(big.size * 0.12)
+        d.text((tw // 2, y), title, font=big, fill=255, anchor="ms")
+        k = Image.new("L", (tw, th), 0); dk = ImageDraw.Draw(k)
+        if kick: dk.text((tw // 2, y - bh * 0.78 - gap), kick, font=small, fill=255, anchor="ms")
+        return m, k
+    mask, kmask = layer(0)
+    xs = (np.arange(tw) - tw / 2) / (bw / 2)
+    metal = np.clip(1 - 0.42 * np.abs(xs) ** 1.6, 0.5, 1.0)          # white centre, grey ends
+    tm = np.asarray(mask, np.float32) / 255; km = np.asarray(kmask, np.float32) / 255
+    def fr(t, u):
+        al = ease((t - 0.15) / 0.9) * (1 - ease((t - (a.dur - 0.7)) / 0.7))
+        sweep = np.exp(-((xs - (-1.4 + 2.8 * ease((t - 0.4) / 2.2))) / 0.18) ** 2) * 0.35
+        lum = np.clip(metal + sweep, 0, 1)[None, :] * tm * 0.96 + km * 0.72
+        img = Image.fromarray((np.clip(lum, 0, 1) * 255 * al).astype(np.uint8))
+        z = 1 + 0.035 * u                                             # slow push in
+        zw, zh = int(tw * z), int(th * z)
+        img = img.resize((zw, zh), Image.LANCZOS).crop(((zw - tw) // 2, (zh - th) // 2, (zw - tw) // 2 + tw, (zh - th) // 2 + th))
+        return img.resize((W, H), Image.LANCZOS).convert("RGB")
+    p = writer(a.o, a.fps); n = int(a.fps * a.dur)
+    for i in range(n): p.stdin.write(fr(i / a.fps, i / max(1, n - 1)).tobytes())
+    p.stdin.close(); p.wait(); print("wrote", a.o)
+
+
 def cmd_grid(a):
     def fr(t, u):
         img = Image.new("RGB", (W, H), (6, 9, 24)); d = ImageDraw.Draw(img)
@@ -414,9 +453,11 @@ if __name__ == "__main__":
     p.add_argument("--n", type=int, default=3); p.add_argument("--highlight", type=int, default=0)
     p = sp.add_parser("title"); common(p, 3.5)
     p.add_argument("--kicker", default=""); p.add_argument("--name", required=True)
+    p = sp.add_parser("opener"); common(p, 3.5)
+    p.add_argument("--kicker", default=""); p.add_argument("--name", required=True)
     p = sp.add_parser("grid"); common(p, 5)
     p = sp.add_parser("chain"); common(p, 0)
     p.add_argument("--nodes", required=True); p.add_argument("--highlight-last", action="store_true")
     a = ap.parse_args()
     vignette_mask = vignette()
-    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "grid": cmd_grid, "chain": cmd_chain}[a.cmd](a)
+    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "opener": cmd_opener, "grid": cmd_grid, "chain": cmd_chain}[a.cmd](a)

@@ -48,6 +48,11 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
    (see Narration in the style bible). `script.md`, one paragraph per beat.
 3. **Shot list** — 3–9 s shots (avg ~6 s, action 2–4 s), each tagged with a catalogue id
    `S1…S12`. Alternate 3D and 2D; never 3 of one type in a row. Write `shots.json`.
+   **Every video opens on its title card** (the first shot, ~3.5 s, before any narration):
+   `make_graphic.py opener -o assets/opener.mp4 --kicker "<date of the event>" --name "<video title>"` — pure
+   black, small grey date line, big bold title in brushed-metal white-to-grey, slow push and a light sweep.
+   Put it first in `shots.json` with `"grade": "none"`; start the voiceover after it (shift every VO cue by its
+   length) and give it only a low drone and a soft hit in the sound.
 4. **Find before you make.** The job is to find assets that match each line and adapt them; build only what
    cannot be found. For every object, place and person the shot needs, in this order:
    1. a found 3D model: `python3 scripts/find_models.py search "<description>" --sheet /tmp/m.jpg` (try 2–3

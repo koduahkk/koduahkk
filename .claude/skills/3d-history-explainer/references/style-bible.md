@@ -96,6 +96,7 @@ Calm, measured, slightly low; neutral and factual, never hype. Pattern:
 | S8 suspect board | `make_graphic.py suspects --n 3 --highlight 2` |
 | S9 clue chain | `make_graphic.py chain --nodes "NAME:person,PHONE:phone,CAR:car,HOUSE:house" --highlight-last` |
 | S12 archival | user-supplied photo in shots.json with `move` + `grade: archival` |
+| opening title (always the first shot) | `make_graphic.py opener --kicker "MAY 1, 2011" --name "HOW AMERICA FOUND BIN LADEN"` |
 | chapter cards | `make_graphic.py title --kicker "CHAPTER 2" --name "THE COURIER"` |
 
 For S7 without a photo, render a still of a generic `figure` close-up with the engine

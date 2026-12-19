@@ -1,5 +1,5 @@
 """Voiceover placement, score and effects for the Antwerp diamond heist 1-minute test (all synthesised with audio_kit).
-Cuts (s): 0 map, 8.6 open vault, 13.1 forced boxes, 23.3 ten layers, 27.4 office, 33.4 pass + key, 39.7 pen camera,
+Title card 0-3.5 s, then cuts (s, from the end of the title): 0 map, 8.6 open vault, 13.1 forced boxes, 23.3 ten layers, 27.4 office, 33.4 pass + key, 39.7 pen camera,
 44.3 the plate, 52.1 E19 map, 54.3 roadside dump, 57.3 the bags, 61.7 suspects board, 64.5 empty boxes, 67.8 black,
 end 68.8."""
 import os, subprocess, sys
@@ -8,12 +8,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", ".claude", "skills", "3d-history-explainer", "scripts"))
 from audio_kit import *  # noqa: E402,F403
 
-T = 68.8
+OPEN = 3.5   # title card before the story: everything below is timed from the end of it
+T = 68.8 + OPEN
 VO = {"A": 0.4, "B": 8.8, "C": 13.3, "D": 23.5, "E": 27.6, "F": 39.9, "G": 44.5, "H": 52.3, "I": 57.5, "J": 61.9}
 TEMPO = 1.1
 
 ins = sum([["-i", os.path.join(HERE, "assets", "vo", f"{k}.wav")] for k in VO], [])
-mix = ";".join(f"[{i}:a]atempo={TEMPO},adelay={int(t * 1000)}|{int(t * 1000)}[v{i}]" for i, t in enumerate(VO.values()))
+mix = ";".join(f"[{i}:a]atempo={TEMPO},adelay={int((t + OPEN) * 1000)}|{int((t + OPEN) * 1000)}[v{i}]" for i, t in enumerate(VO.values()))
 subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_complex",
                 mix + ";" + "".join(f"[v{i}]" for i in range(len(VO))) + f"amix=inputs={len(VO)}:normalize=0,apad=whole_dur={T}",
                 "-ac", "1", "-ar", "44100", os.path.join(HERE, "assets", "voiceover.wav")], check=True)
@@ -21,7 +22,13 @@ subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *ins, "-filter_comple
 # ---- music: E minor, cold and patient. A low pad under the map; a hollow open chord at the vault; strings for the
 # scale of the theft; a ticking pulse through the plan (office, pass, pen) that tightens for the weekend; it drops
 # out on the motorway, returns low for the evidence, and ends on an unresolved chord.
-mu = Track(T)
+class Shifted(Track):
+    def add(self, x, t, gain=0.0): return super().add(x, t + OPEN, gain)
+    def add_abs(self, x, t, gain=0.0): return Track.add(self, x, t, gain)
+
+
+mu = Shifted(T)
+mu.add_abs(fade(pad(["E1", "B1", "E2"], OPEN + 0.6, bright=0.1, attack=1.2, release=0.8), 0.01, 0.8), 0, -13)   # title drone
 mu.add(fade(pad(["E2", "B2", "G3"], 8.6, bright=0.16, attack=1.5, release=0.6), 0.01, 0.6), 0, -11)
 mu.add(strings([(0, "B3"), (4.5, "G3")], 8.6, attack=2.0, release=0.6), 0, -20)
 mu.add(fade(pad(["E2", "B2", "E3"], 4.5, bright=0.12, attack=0.2, release=0.5), 0.01, 0.5), 8.6, -11)     # the open door
@@ -41,7 +48,8 @@ mu.add(strings([(0, "B4"), (2.8, "A4")], 7.1, attack=1.0, release=2.5), 61.7, -1
 mu.write(os.path.join(HERE, "assets", "music.wav"))
 
 # ---- effects
-fx = Track(T)
+fx = Shifted(T)
+fx.add_abs(boom(3.0), 0.3, -19); fx.add_abs(whoosh(1.0, False), OPEN - 0.6, -20)                    # title hit
 fx.add(whoosh(0.7, False), 0.1, -15); fx.add(tick(), 2.2, -10)                                          # map hex
 fx.add(room_tone(4.5), 8.6, -26); fx.add(creak(1.6, rate=1.2, f=380), 8.8, -22)                         # vault door
 fx.add(room_tone(10.2), 13.1, -27)

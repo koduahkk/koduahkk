@@ -12,19 +12,24 @@
  "sfx_db": 0,
  "shots": [
   {
-   "src": "assets/map_a.mp4",
-   "dur": 8.6,
+   "src": "assets/opener.mp4",
+   "dur": 3.5,
    "grade": "none",
-   "hud": {
-    "label": "17 FEBRUARY 2003",
-    "label_size": 56
-   },
    "sfx": [
     [
      "assets/fx.wav",
      0
     ]
    ]
+  },
+  {
+   "src": "assets/map_a.mp4",
+   "dur": 8.6,
+   "grade": "none",
+   "hud": {
+    "label": "17 FEBRUARY 2003",
+    "label_size": 56
+   }
   },
   {
    "src": "scenes/s2_vault.js",
