@@ -3,14 +3,14 @@
 Title card: **MAY 1, 2011 / HOW AMERICA FOUND BIN LADEN** (3.5 s, before the narration)
 
 Narration is newly written (it follows the same story beats as the original, not its words). Voice: Daniel.
-About 430 words, roughly 3 minutes at the documentary pace.
+About 400 words, roughly 3 minutes at the documentary pace.
 
 ## Part 1: the mission (0:00–0:50)
 
 A| The first of May, 2011. Two modified Black Hawk helicopters race low over the mountains of eastern Afghanistan, heading for Pakistan.
 B| On board are twenty-three Navy SEALs, an interpreter, and a dog.
 C| Their target is Osama bin Laden, the man behind the September 11th attacks.
-D| Only a handful of people in Washington know this mission exists.
+D| Only a handful of people in Washington know this mission exists. Even America's allies have not been told.
 E| After almost ten years of searching, the trail has led to a walled house in the city of Abbottabad.
 F| The plan has three stages. Land without being seen. Get inside the compound. Then capture or kill the target.
 
@@ -19,25 +19,25 @@ F| The plan has three stages. Land without being seen. Get inside the compound. 
 G| But this house was built to keep the world out.
 H| Concrete walls, between twelve and eighteen feet high and topped with barbed wire, surround it.
 I| At its centre stands a three-storey house with very few windows, and a seven-foot privacy wall around the top-floor terrace.
-J| Even from the air, nobody can see who lives inside. The SEALs are going in blind.
+J| Even from the air, nobody can see who lives inside. No one knows how many people are in there, or whether they are armed. The SEALs are going in blind.
 
 ## Part 3: the plan (1:25–2:20)
 
 K| After about ninety minutes in the air, the lights of Abbottabad appear.
 L| Pakistan has not been told. If the helicopters are spotted, they could be treated as enemy aircraft.
 M| And less than a mile from the compound sits Pakistan's main military academy.
-N| So every move has been rehearsed. The helicopters fly low, under the radar.
+N| So every move has been rehearsed, for weeks, on a full-size copy of the compound. The helicopters fly low, hugging the valleys to stay under the radar.
 O| The first Black Hawk will hover over the roof, while SEALs slide down ropes and enter from the top floor.
 P| The second will put a team down at the front, so no one inside can slip away.
 Q| Two heavy Chinook helicopters wait nearby as backup.
-R| In Washington, the President and his team watch it unfold.
+R| In Washington, the President and his team watch it unfold on a screen, in near silence.
 
 ## Part 4: the crash (2:20–3:05)
 
 S| But one thing has not been planned for.
 T| As the first Black Hawk tries to hover inside the high walls, it loses lift.
 U| Its tail strikes the wall, and it comes down hard in the courtyard.
-V| No one on board is badly hurt. The second helicopter lands outside the walls instead.
+V| Somehow, no one on board is badly hurt. Watching this, the second pilot changes plan and lands in the open field outside the walls.
 W| The SEALs move to their entry points, not knowing if the house is already awake.
 
 ## Shot plan (3D scenes use found Sketchfab models; environment found too)
