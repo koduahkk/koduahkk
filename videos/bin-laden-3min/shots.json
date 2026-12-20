@@ -1,0 +1,32 @@
+{
+  "title": "How America Found Bin Laden: first 3 minutes (mirrored remake)",
+  "fps": 30, "size": [1920, 1080], "look": "flat",
+  "voiceover": "assets/voiceover.wav", "music": "assets/music.wav", "music_db": 3, "sfx_db": 0,
+  "shots": [
+    {"src": "assets/opener.mp4", "dur": 3.8, "grade": "none"},
+    {"src": "scenes/s01_fly.js", "dur": 12.8, "hud": {"kicker": "Eastern Afghanistan", "label": "MAY 2, 2011", "label_size": 56}},
+    {"src": "scenes/s02_cabin.js", "dur": 6.0, "hud": {"readout": {"value": "24", "unit": "NAVY SEALS"}}},
+    {"src": "scenes/s03_board.js", "dur": 3.4},
+    {"src": "scenes/s04_room.js", "dur": 3.4, "hud": {"label": "TOP SECRET", "label_size": 50}},
+    {"src": "scenes/s01_fly.js", "dur": 4.8, "params": {"side": 1}, "hud": {"readout": {"value": "10 YEARS", "unit": "OF SEARCHING"}}},
+    {"src": "assets/steps.mp4", "dur": 12.8, "grade": "none"},
+    {"src": "scenes/s07_compound.js", "dur": 6.3, "params": {"mode": "push"}, "hud": {"kicker": "Abbottabad, Pakistan", "label": "THE COMPOUND", "label_size": 50}},
+    {"src": "scenes/s07_compound.js", "dur": 8.6, "params": {"mode": "wall"}},
+    {"src": "scenes/s07_compound.js", "dur": 9.1, "params": {"mode": "drone"}, "hud": {"label": "SURVEILLANCE DRONE", "label_size": 44}},
+    {"src": "scenes/s10_city.js", "dur": 7.4, "hud": {"readout": {"value": "90 MIN", "unit": "IN THE AIR"}}},
+    {"src": "scenes/s07_compound.js", "dur": 6.0, "params": {"mode": "aerial"}},
+    {"src": "assets/eighteen.mp4", "dur": 3.6, "grade": "none"},
+    {"src": "scenes/s13_desk.js", "dur": 7.7, "hud": {"label": "PAKISTAN NOT INFORMED", "label_size": 50}},
+    {"src": "assets/map_academy.mp4", "dur": 7.3, "grade": "none"},
+    {"src": "scenes/s15_holo.js", "dur": 17.5, "params": {"mode": "route"}, "hud": {"label": "FLY LOW, UNDER RADAR", "label_size": 46}},
+    {"src": "scenes/s15_holo.js", "dur": 11.3, "params": {"mode": "rope"}, "hud": {"label": "HELICOPTER 1: THE ROOF", "label_size": 46}},
+    {"src": "scenes/s15_holo.js", "dur": 11.0, "params": {"mode": "front"}, "hud": {"label": "HELICOPTER 2: THE FRONT", "label_size": 46}},
+    {"src": "assets/map_backup.mp4", "dur": 2.8, "grade": "none"},
+    {"src": "scenes/s04_room.js", "dur": 11.0, "params": {"watch": 1}, "hud": {"kicker": "Washington, D.C.", "label": "WATCHING LIVE", "label_size": 50}},
+    {"src": "assets/hex1.mp4", "dur": 2.0, "grade": "none"},
+    {"src": "scenes/s07_compound.js", "dur": 7.7, "params": {"mode": "crash"}},
+    {"src": "scenes/s07_compound.js", "dur": 5.3, "params": {"mode": "tail"}},
+    {"src": "scenes/s07_compound.js", "dur": 5.4, "params": {"mode": "land"}},
+    {"src": "scenes/s07_compound.js", "dur": 8.0, "params": {"mode": "stack"}}
+  ]
+}

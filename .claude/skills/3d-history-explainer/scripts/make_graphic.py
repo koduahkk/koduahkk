@@ -9,6 +9,8 @@ Each subcommand renders an MP4 (1920x1080, H.264) by piping PIL frames to ffmpeg
   suspects  silhouettes in red-bordered boxes, appearing one by one; one can be lit
   title     chapter card: grey kicker + huge white title on near-black
   grid      hologram blueprint grid background (for compositing 3D renders on)
+  steps     numbered plan: heading + red numbered hexagons with captions lighting one by one
+            (--items "LAND,ENTER,TARGET" --times 1.5,4.5,8 --heading "OPERATION X"; --only 1 = one big hex)
   chain     clue chain: pink-red flat icons joined by arrows that draw on one by one
             (--nodes "A NAME:person,PHONE:phone,CAR:car,HOUSE:house"; icons: person phone car
              house laptop doc money pin plane)
@@ -342,6 +344,44 @@ def cmd_opener(a):
     p.stdin.close(); p.wait(); print("wrote", a.o)
 
 
+def cmd_steps(a):
+    """Numbered plan: a heading, then N red hexagons with big numbers and a caption under each, each lighting up
+    at its time (--times, seconds); earlier steps dim to outline once the next one lights. --only k shows just
+    hexagon k, big and centred (a chapter beat such as "1")."""
+    items = [x.strip() for x in a.items.split(",")]
+    n = len(items)
+    times = [float(x) for x in a.times.split(",")] if a.times else [0.4 + 1.2 * i for i in range(n)]
+    base = texture_bg(11, (14, 14, 18), 8)
+    if a.only:
+        k = a.only - 1; xs, R, cy = {k: W / 2}, 200, H / 2 - 20
+    else:
+        gap = min(520, (W - 360) / max(1, n - 1)); xs = {i: W / 2 + (i - (n - 1) / 2) * gap for i in range(n)}; R, cy = 150, H / 2 + 20
+    def fr(t, u):
+        img = push(base, u, 0.03).convert("RGBA")
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        if a.heading and not a.only:
+            al = ease((t - 0.1) / 0.6)
+            d.text((W / 2, 170), a.heading.upper(), font=font(84), fill=(255, 255, 255, int(255 * al)), anchor="mm")
+        for i, x in xs.items():
+            t0 = times[i] if not a.only else 0.2
+            s = ease((t - t0) / 0.45)
+            if s <= 0:
+                continue
+            nxt = times[i + 1] if (i + 1 < n and not a.only) else 1e9
+            lit = 1 - 0.65 * ease((t - nxt) / 0.4)
+            r = R * (0.7 + 0.3 * s)
+            fill = tuple(int(c * lit) for c in RED) + (int(235 * s),)
+            d.polygon(hexagon(x, cy, r, 90), fill=fill)
+            d.text((x, cy + 4), str(i + 1), font=font(int(r * 1.05)), fill=(255, 255, 255, int(255 * s)), anchor="mm")
+            if not a.only:
+                d.text((x, cy + R + 70), items[i].upper(), font=font(52), fill=(255, 255, 255, int(255 * s * (0.55 + 0.45 * lit))), anchor="mm")
+        sharp = lay
+        blur = lay.filter(ImageFilter.GaussianBlur(18))
+        img = Image.alpha_composite(Image.alpha_composite(img, blur), sharp)
+        return img.convert("RGB")
+    render(a.o, a.fps, a.dur, fr)
+
+
 def cmd_grid(a):
     def fr(t, u):
         img = Image.new("RGB", (W, H), (6, 9, 24)); d = ImageDraw.Draw(img)
@@ -456,8 +496,11 @@ if __name__ == "__main__":
     p = sp.add_parser("opener"); common(p, 3.5)
     p.add_argument("--kicker", default=""); p.add_argument("--name", required=True)
     p = sp.add_parser("grid"); common(p, 5)
+    p = sp.add_parser("steps"); common(p, 6)
+    p.add_argument("--items", required=True); p.add_argument("--times", default="")
+    p.add_argument("--heading", default=""); p.add_argument("--only", type=int, default=0)
     p = sp.add_parser("chain"); common(p, 0)
     p.add_argument("--nodes", required=True); p.add_argument("--highlight-last", action="store_true")
     a = ap.parse_args()
     vignette_mask = vignette()
-    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "opener": cmd_opener, "grid": cmd_grid, "chain": cmd_chain}[a.cmd](a)
+    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "opener": cmd_opener, "grid": cmd_grid, "chain": cmd_chain, "steps": cmd_steps}[a.cmd](a)

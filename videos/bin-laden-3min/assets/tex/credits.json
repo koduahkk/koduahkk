@@ -1,0 +1,14 @@
+{
+ "grass": {
+  "source": "polyhaven:grass_ground",
+  "licence": "CC0-1.0",
+  "credit": "Grass Ground by Charlotte Baglioni, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/grass_ground"
+ },
+ "dirt": {
+  "source": "polyhaven:brown_mud_dry",
+  "licence": "CC0-1.0",
+  "credit": "Brown Mud Dry by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/brown_mud_dry"
+ }
+}
