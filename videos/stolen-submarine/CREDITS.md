@@ -32,8 +32,22 @@ Sounds (Freesound):
 - "Long Distant Foghorn.aiff" by Danjocross (CC0-1.0): https://freesound.org/people/Danjocross/sounds/507471/
 - "Wind blowing into some cactus spine, on the top of the mountain, in the desert of Atacama (Chile)." by felix.blume (CC0-1.0): https://freesound.org/people/felix.blume/sounds/156414/
 - "Helicopter Flyby" by m_cel (CC0-1.0): https://freesound.org/people/m_cel/sounds/534855/
-- "Vehicle_Helicopter_Flyby_Distant_Stereo.wav" by Nox_Sound (CC0-1.0): https://freesound.org/people/Nox_Sound/sounds/546805/
-- "AMB-Helicopter,Flyby,CarPass-09Oct2022,11.38" by soundandmelodies (CC0-1.0): https://freesound.org/people/soundandmelodies/sounds/776241/
 - "waves lap at small boat hull motorboat +distant birds.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637980/
 - "door metal knock heavy bang from other side.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637480/
 - "FmKlaxonReverberant.wav" by zimbot (CC-BY-4.0): https://freesound.org/people/zimbot/sounds/266157/
+- "shuffle-papers_1.wav" by mohomran (CC0-1.0): https://freesound.org/people/mohomran/sounds/180244/
+- "Underwater Ambience" by Fission9 (CC0-1.0): https://freesound.org/people/Fission9/sounds/504641/
+- "Pirita Storm waves06.12.2015.flac" by jrosin (CC-BY-4.0): https://freesound.org/people/jrosin/sounds/330408/
+- "Reel to Reel tape rewind.wav" by nomenclatures (CC0-1.0): https://freesound.org/people/nomenclatures/sounds/261022/
+- "Camera shutter and flash combined" by montclairguy (CC0-1.0): https://freesound.org/people/montclairguy/sounds/353044/
+- "Deep Sonar Ping" by Qvantor (CC0-1.0): https://freesound.org/people/Qvantor/sounds/883527/
+- "Sonar Ping and Echo" by Qvantor (CC0-1.0): https://freesound.org/people/Qvantor/sounds/883529/
+- "G45-24-Submarine Interior Engine Room.wav" by craigsmith (CC0-1.0): https://freesound.org/people/craigsmith/sounds/438726/
+- "Great echoing foghorn.aiff" by Danjocross (CC0-1.0): https://freesound.org/people/Danjocross/sounds/507472/
+- "applause cheer ext medium crowd enthusiastic whistling for outdoor show nice if take out close claps.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/455659/
+- "Typewriter Typing.wav" by escritor1 (CC0-1.0): https://freesound.org/people/escritor1/sounds/455044/
+- "Old_Truck_Metal_Squeaks-Creaks-Rattle-Impact_Small_Squeaks_Noisey.wav" by dilsun (CC0-1.0): https://freesound.org/people/dilsun/sounds/508277/
+- "anchor raising" by mycompasstv (CC0-1.0): https://freesound.org/people/mycompasstv/sounds/477129/
+- "ferry engine room2.wav" by mrmayo (CC0-1.0): https://freesound.org/people/mrmayo/sounds/74915/
+
+Voice: "Daniel" (ElevenLabs). Music and all other sounds: made in code for this video (audio_kit).

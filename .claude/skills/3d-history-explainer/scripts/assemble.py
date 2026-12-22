@@ -15,8 +15,11 @@ readout). Grades include "newsreel" and "colorised" for period flashbacks render
 
 usage: assemble.py shots.json [--preview] [--jobs N]
   --preview  960x540 @ 15 fps, fast look at the whole cut (out/preview.mp4)
+  --draft    640x360 @ 5 fps, a rough moving storyboard to judge voice, sound and timing (out/draft.mp4)
+
+A top-level "soundtrack" is a finished mix: it replaces voiceover, music and sfx and is used unchanged.
 """
-import json, os, subprocess, sys, hashlib
+import json, os, re, subprocess, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hud import overlay_png  # noqa: E402
 from concurrent.futures import ThreadPoolExecutor
@@ -132,6 +135,17 @@ def render_shot(s, i, root, fps, W, H, tmp, length):
     return out
 
 
+def scene_code(path, seen=None):
+    """source of a scene module plus, recursively, the ./ files it imports"""
+    seen = {} if seen is None else seen
+    path = os.path.normpath(path)
+    if path not in seen and os.path.exists(path):
+        seen[path] = open(path).read()
+        for m in re.findall(r"""(?:from|import)\s*\(?\s*['"](\.{1,2}/[^'"]+)['"]""", seen[path]):
+            scene_code(os.path.join(os.path.dirname(path), m), seen)
+    return "".join(seen[k] for k in sorted(seen))
+
+
 def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
     """Render every .js shot to an mp4 and point the shot at it."""
     todo, flat2d = [], []
@@ -159,17 +173,15 @@ def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
         params = json.dumps(s.get("params", {}), sort_keys=True)
         shot_look = s.get("look", look)  # "" = 3D (default), "flat" = comic look
         engine = "".join(open(os.path.join(ENGINE, "lib", f)).read() for f in sorted(os.listdir(os.path.join(ENGINE, "lib"))))
-        # the scene's own folder too (shared helpers such as scenes/_common.js), so editing them re-renders
-        sib = "".join(open(os.path.join(os.path.dirname(scene), f)).read() for f in sorted(os.listdir(os.path.dirname(scene) or "."))
-                      if f.endswith((".js", ".mjs")))
-        key = hashlib.sha1(f"{sib}{engine}{length}{fps}{W}{H}{params}{shot_look}".encode()).hexdigest()[:10]
+        sib = scene_code(scene)  # the scene and every local file it imports, so editing a shared helper re-renders its users
+        key = hashlib.sha1(f"{sib}{engine}{length}{fps}{W}{H}{params}{shot_look}{json.dumps(s.get('warp', ''))}".encode()).hexdigest()[:10]
         out = os.path.join(tmp, f"scene{i:03d}_{key}.mp4")
         s["src"] = os.path.relpath(out, root)
         s.setdefault("grade", "none")  # already graded in-engine
         if not os.path.exists(out):
             todo.append(["node", os.path.join(ENGINE, "render.mjs"), scene, "-o", out, "--dur", f"{length:.3f}",
                          "--fps", str(fps), "--size", f"{W}x{H}", "--params", params]
-                        + (["--look", shot_look] if shot_look else []))
+                        + (["--look", shot_look] if shot_look else []) + (["--warp", json.dumps(s["warp"])] if s.get("warp") else []))
     def go(cmd):
         print("render", os.path.basename(cmd[2]), "->", os.path.basename(cmd[4]))
         subprocess.run(cmd, check=True, stderr=subprocess.DEVNULL)
@@ -180,27 +192,40 @@ def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
         subprocess.run(cmd, check=True)
 
 
-def main(path, preview=False, jobs=2):
+def main(path, preview=False, jobs=2, draft=False):
     cfg = json.load(open(path))
     root = os.path.dirname(os.path.abspath(path))
     fps, (W, H) = cfg.get("fps", 30), cfg.get("size", [1920, 1080])
     if preview:
         fps, W, H = 15, 960, 540
-    tmp = os.path.join(root, "out", "tmp_preview" if preview else "tmp"); os.makedirs(tmp, exist_ok=True)
+    if draft:
+        fps, W, H = 5, 640, 360
+    kind = "draft" if draft else "preview" if preview else "final"
+    tmp = os.path.join(root, "out", "tmp" if kind == "final" else f"tmp_{kind}"); os.makedirs(tmp, exist_ok=True)
     shots = cfg["shots"]
+    end = 0.0  # running end of the cut: rounding each shot against it keeps a long film in step with its sound
     for s in shots:  # snap to whole frames: xfade ends the cut early if a clip is a fraction of a frame short
-        s["dur"] = round(float(s["dur"]) * fps) / fps
+        a, end = end, end + float(s["dur"])
+        s["dur"] = (round(end * fps) - round(a * fps)) / fps
         for k in ("black", "xfade"):
             if s.get(k):
                 s[k] = max(1, round(float(s[k]) * fps)) / fps
     tr = [trans(s, fps) for s in shots]
+    cuts = len(shots) > 1 and not any(s.get("black") or s.get("xfade") for s in shots)
+    if cuts:  # hard cuts only: the clips are joined end to end, without a filter chain over every shot
+        tr = [("cut", 0.0)] * len(shots)
     render_scenes(shots, tr, root, fps, W, H, tmp, jobs, cfg.get("look", ""))
     # clip i = its own duration + the overlap eaten by the transition into shot i+1
     # (+1 spare frame: xfade stops the whole chain if its first input ends even a hair before offset+duration)
     clips = [render_shot(s, i, root, fps, W, H, tmp,
-                         float(s["dur"]) + (tr[i + 1][1] + 1.0 / fps if i + 1 < len(shots) else 0))
+                         float(s["dur"]) + (tr[i + 1][1] + (0 if cuts else 1.0 / fps) if i + 1 < len(shots) else 0))
              for i, s in enumerate(shots)]
     inputs, fc, prev, t = [], [], "[0:v]", 0.0
+    if cuts:
+        lst = os.path.join(tmp, "clips.txt"); open(lst, "w").write("".join(f"file '{os.path.abspath(c)}'\n" for c in clips))
+        clips = [os.path.join(tmp, "joined.mp4")]
+        run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", clips[0]])
+        shots = [dict(shots[0], dur=sum(s["dur"] for s in shots), sfx=None)] if cfg.get("soundtrack") else shots
     for c in clips:
         inputs += ["-i", c]
     for i in range(1, len(clips)):
@@ -213,6 +238,12 @@ def main(path, preview=False, jobs=2):
     n = len(clips)
     # audio: voiceover (-16 LUFS) + music bed (-28 LUFS + music_db, ducked under the VO) + sfx track
     stems, k = [], n
+    if cfg.get("soundtrack"):  # a finished mix (see build_audio.py of the video): used as it is
+        out = os.path.join(root, "out", kind + ".mp4")
+        run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", os.path.join(root, cfg["soundtrack"]), *(["-filter_complex", ";".join(fc)] if fc else []),
+             "-map", vlabel if fc else "0:v", "-map", f"{n}:a", "-t", f"{t:.3f}", *(["-c:v", "copy"] if cuts else ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]),
+             "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])
+        print("wrote", out, f"({t:.1f}s)"); return
     if any(sh.get("sfx") for sh in shots):
         sfx = os.path.join(root, "out", "sfx.wav")
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sound.py"),
@@ -240,7 +271,7 @@ def main(path, preview=False, jobs=2):
                   "acompressor=threshold=-20dB:ratio=2:attack=20:release=300:makeup=1dB,"
                   "loudnorm=I=-14:LRA=7:TP=-1.5,aresample=48000[a]")
     maps = ["-map", vlabel] + (["-map", "[a]"] if stems else [])
-    out = os.path.join(root, "out", "preview.mp4" if preview else "final.mp4")
+    out = os.path.join(root, "out", kind + ".mp4")
     if len(clips) == 1:
         fc.insert(0, "[0:v]null[v0]"); maps[1] = "[v0]"
     run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), *maps,
@@ -253,4 +284,4 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     jobs = int(a[a.index("--jobs") + 1]) if "--jobs" in a else 2
     files = [x for x in a if x.endswith(".json")]
-    main(files[0] if files else "shots.json", preview="--preview" in a, jobs=jobs)
+    main(files[0] if files else "shots.json", preview="--preview" in a, jobs=jobs, draft="--draft" in a)

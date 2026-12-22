@@ -62,5 +62,125 @@
   "license": "CC-BY-4.0",
   "url": "https://freesound.org/people/zimbot/sounds/266157/",
   "duration": 3.0
+ },
+ "paper": {
+  "id": 180244,
+  "title": "shuffle-papers_1.wav",
+  "author": "mohomran",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mohomran/sounds/180244/",
+  "duration": 3.2
+ },
+ "underwater": {
+  "id": 504641,
+  "title": "Underwater Ambience",
+  "author": "Fission9",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Fission9/sounds/504641/",
+  "duration": 46.9
+ },
+ "storm": {
+  "id": 330408,
+  "title": "Pirita Storm waves06.12.2015.flac",
+  "author": "jrosin",
+  "license": "CC-BY-4.0",
+  "url": "https://freesound.org/people/jrosin/sounds/330408/",
+  "duration": 129.7
+ },
+ "tape_rewind": {
+  "id": 261022,
+  "title": "Reel to Reel tape rewind.wav",
+  "author": "nomenclatures",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/nomenclatures/sounds/261022/",
+  "duration": 36.5
+ },
+ "camera_flash": {
+  "id": 353044,
+  "title": "Camera shutter and flash combined",
+  "author": "montclairguy",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/montclairguy/sounds/353044/",
+  "duration": 3.0
+ },
+ "flash_charge": {
+  "id": 119902,
+  "title": "Camera Flash Charging.aif",
+  "author": "ftpalad",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/ftpalad/sounds/119902/",
+  "duration": 7.4
+ },
+ "sonar_deep": {
+  "id": 883527,
+  "title": "Deep Sonar Ping",
+  "author": "Qvantor",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Qvantor/sounds/883527/",
+  "duration": 6.1
+ },
+ "sonar_echo": {
+  "id": 883529,
+  "title": "Sonar Ping and Echo",
+  "author": "Qvantor",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Qvantor/sounds/883529/",
+  "duration": 6.5
+ },
+ "sub_engine": {
+  "id": 438726,
+  "title": "G45-24-Submarine Interior Engine Room.wav",
+  "author": "craigsmith",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/craigsmith/sounds/438726/",
+  "duration": 133.0
+ },
+ "horn_near": {
+  "id": 507472,
+  "title": "Great echoing foghorn.aiff",
+  "author": "Danjocross",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Danjocross/sounds/507472/",
+  "duration": 6.0
+ },
+ "applause": {
+  "id": 455659,
+  "title": "applause cheer ext medium crowd enthusiastic whistling for outdoor show nice if take out close claps.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/455659/",
+  "duration": 31.8
+ },
+ "typewriter": {
+  "id": 455044,
+  "title": "Typewriter Typing.wav",
+  "author": "escritor1",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/escritor1/sounds/455044/",
+  "duration": 27.7
+ },
+ "metal_creak": {
+  "id": 508277,
+  "title": "Old_Truck_Metal_Squeaks-Creaks-Rattle-Impact_Small_Squeaks_Noisey.wav",
+  "author": "dilsun",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/dilsun/sounds/508277/",
+  "duration": 12.6
+ },
+ "chain": {
+  "id": 477129,
+  "title": "anchor raising",
+  "author": "mycompasstv",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mycompasstv/sounds/477129/",
+  "duration": 36.4
+ },
+ "ship_engine": {
+  "id": 74915,
+  "title": "ferry engine room2.wav",
+  "author": "mrmayo",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mrmayo/sounds/74915/",
+  "duration": 58.8
  }
 }

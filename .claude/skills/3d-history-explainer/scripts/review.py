@@ -34,6 +34,8 @@ def job(item):
     i, s = item; src = os.path.join(root, s["src"]); d = s["dur"]; n = a.frames; at = s.get("at", d * 0.55); log = []; still = f"{tmp}/s{i}.jpg"
     if src.endswith(".js"):
         base = ["node", ENG, src, "--look", s.get("look", spec.get("look", "none")), "--params", json.dumps(s.get("params", {}))]
+        if s.get("warp"):  # the shot runs on the narration's clock: "at" is a scene second, find its film second
+            base += ["--warp", json.dumps(s["warp"])]; at = min((abs(q - at), p) for p, q in s["warp"])[1]
         log += run(base + ["--still", str(at), "-o", still, "--size", "960x540"])
         log += run(base + ["--dur", str(d), "--fps", f"{n / d:.5f}", "-o", f"{tmp}/m{i}.mp4", "--size", "480x270"])
         run(["ffmpeg", "-v", "error", "-y", "-i", f"{tmp}/m{i}.mp4", f"{tmp}/f{i}_%d.png"])

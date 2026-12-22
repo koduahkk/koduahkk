@@ -3,6 +3,7 @@
 // usage: node render.mjs <scene.js> -o out.mp4 [--dur 6] [--fps 30] [--size 1920x1080]
 //        [--params '{"key":1}']  (passed to the scene's build() as `params`)
 //        [--look flat]  (2D illustrated look: cel shading + ink outlines)
+//        [--warp '[[0,0],[4,3.1]]']  (time map: film second -> scene second, to land moments on the narration)
 //        [--preview]  (960x540, 15 fps)   [--still 2.5 -o frame.jpg]  (one frame at t=2.5 s)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -24,6 +25,12 @@ const fps = +opt('--fps', preview ? 15 : 30);
 const out = path.resolve(opt('-o', scene.replace(/\.m?js$/, '.mp4')));
 const still = opt('--still');
 const params = opt('--params', '{}');
+const warp = JSON.parse(opt('--warp', 'null'));
+const clock = (t) => { // piecewise-linear lookup; past the last point the last slope goes on
+  if (!warp) return t;
+  let i = 0; while (i < warp.length - 2 && t > warp[i + 1][0]) i++;
+  const [a, b] = [warp[i], warp[i + 1]]; return a[1] + (t - a[0]) * (b[1] - a[1]) / (b[0] - a[0]);
+};
 const look = opt('--look', '');
 
 const types = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff': 'font/woff' };
@@ -57,7 +64,7 @@ await page.waitForFunction('window.ready === true', null, { timeout: 600000 });
 const meta = await page.evaluate('window.meta');
 const dur = +opt('--dur', meta.dur);
 
-const grab = async (t) => Buffer.from((await page.evaluate((t) => window.renderFrame(t), t)).split(',')[1], 'base64');
+const grab = async (t) => Buffer.from((await page.evaluate((t) => window.renderFrame(t), clock(t))).split(',')[1], 'base64');
 if (still !== undefined) {
   fs.writeFileSync(out, await grab(+still)); console.log('wrote', out);
 } else {
