@@ -40,3 +40,8 @@ Sources: **[CIA85]** "Project Azorian: The Story of the Hughes Glomar Explorer",
 **Soviet flag at the funeral:** secondary sources only (accounts of the 1992 handover say Gates also gave Yeltsin the flag). To confirm against the released film before recording. Burial date: 4 September 1974 (CIA museum page).
 **Kept out on purpose:** the "K-129 went rogue" and "all of it was recovered" theories, total cost (sources disagree widely), named living people.
 **On-screen note:** "Scenes are reconstructions."
+
+## Part 2 pictures: what is adapted
+- Two 1960s convertibles stand for "more than 7,000 pounds" (roughly 3,500 to 4,000 lb each); an illustration, not a quoted comparison.
+- Newspaper front pages are invented and carry no real paper's name. The claw's arm layout, the cutaway and the barge are simplified.
+- Howard Hughes is only a figure seen from behind; the film on his screen is generic.
