@@ -14,5 +14,29 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/felix.blume/sounds/156414/",
   "duration": 120.1
+ },
+ "heli_pass_a": {
+  "id": 534855,
+  "title": "Helicopter Flyby",
+  "author": "m_cel",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/m_cel/sounds/534855/",
+  "duration": 31.9
+ },
+ "heli_pass_b": {
+  "id": 546805,
+  "title": "Vehicle_Helicopter_Flyby_Distant_Stereo.wav",
+  "author": "Nox_Sound",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/546805/",
+  "duration": 33.7
+ },
+ "heli_pass_c": {
+  "id": 776241,
+  "title": "AMB-Helicopter,Flyby,CarPass-09Oct2022,11.38",
+  "author": "soundandmelodies",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/soundandmelodies/sounds/776241/",
+  "duration": 40.8
  }
 }

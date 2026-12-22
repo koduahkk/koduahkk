@@ -1,11 +1,11 @@
 # Sound picks (Freesound, CC0 or CC BY only)
 
-Get each with `find_sounds.py get <id> --name <name> --out assets/sfx`. Not yet listened to in the mix.
+Get each with `find_sounds.py get <id> --name <name> --out assets/sfx`. All are downloaded (`find_sounds.py restore` brings them back); not yet used in a mix.
 
 | name | id | licence | used for |
 |---|---|---|---|
-| foghorn_far | 507471 | CC0 | opening (downloaded) |
-| wind | 156414 | CC0 | opening, search (downloaded) |
+| foghorn_far | 507471 | CC0 | opening |
+| wind | 156414 | CC0 | opening, search |
 | hull_waves | 637980 | CC0 | opening, ship |
 | heli_pass_a / b / c | 534855 / 546805 / 776241 | CC0 | helicopter |
 | door_bang | 637480 | CC0 | control room |

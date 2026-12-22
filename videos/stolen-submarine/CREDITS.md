@@ -17,3 +17,6 @@ Sounds (Freesound):
 
 - "Long Distant Foghorn.aiff" by Danjocross (CC0-1.0): https://freesound.org/people/Danjocross/sounds/507471/
 - "Wind blowing into some cactus spine, on the top of the mountain, in the desert of Atacama (Chile)." by felix.blume (CC0-1.0): https://freesound.org/people/felix.blume/sounds/156414/
+- "Helicopter Flyby" by m_cel (CC0-1.0): https://freesound.org/people/m_cel/sounds/534855/
+- "Vehicle_Helicopter_Flyby_Distant_Stereo.wav" by Nox_Sound (CC0-1.0): https://freesound.org/people/Nox_Sound/sounds/546805/
+- "AMB-Helicopter,Flyby,CarPass-09Oct2022,11.38" by soundandmelodies (CC0-1.0): https://freesound.org/people/soundandmelodies/sounds/776241/
