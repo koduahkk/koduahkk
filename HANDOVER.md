@@ -39,7 +39,7 @@ Saved as network secrets on the environment (the proxy injects them; never ask f
 |---|---|---|---|
 | ElevenLabs (voice) | `api.elevenlabs.io` | `xi-api-key` | Use the literal value `proxy-injected` in scripts. The key has **no speech-to-text permission** (use local Whisper). |
 | Sketchfab (3D models) | `api.sketchfab.com` | `Authorization: Token …` | Downloads work (account Koduahkk). |
-| Freesound (real sound effects) | `freesound.org` | `Authorization: Token …` | Being set up now; previews download from `cdn.freesound.org`. See section 9. |
+| Freesound (real sound effects) | `freesound.org` | `Authorization: Token …` | **Working** (tested: search + HQ MP3 preview download). Previews come from `cdn.freesound.org` (allowed). See section 9. |
 
 Allowed hosts include Poly Haven, Sketchfab media, Wikimedia, Openverse, Kenney, Quaternius, Hugging Face
 (`huggingface.co`, `us.aws.cdn.hf.co`, for Whisper models).
@@ -187,7 +187,10 @@ Housekeeping:
 - Never ask the user to paste secrets in chat; use the environment's network secrets.
 - The user likes short status updates while work runs, and sees review sheets/videos sent as files.
 
-## 9. Freesound setup (for real sound effects)
+## 9. Freesound (real sound effects) — set up and tested
+
+Already done on the Default environment; steps kept for reference.
+
 
 1. Log in at freesound.org (free account), then open `https://freesound.org/apiv2/apply` and create API
    credentials (any name/description, accept the terms). Copy the **Client secret / API key**.
