@@ -256,5 +256,41 @@
   "licence": "CC-BY-4.0",
   "credit": "\"Headset\" by Eveston - Elite Big Speakerman - Hugo (https://sketchfab.com/EvesStudio2008), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/headset-bb70c18faf524f70bf0698e872093aa0"
+ },
+ "f16": {
+  "source": "sketchfab:d54c72e055a647ad9173e01548e50db3",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Lockheed Martin F-16e/f \"Fighting Falcon\"\" by andertan (https://sketchfab.com/andertan), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/lockheed-martin-f-16ef-fighting-falcon-d54c72e055a647ad9173e01548e50db3"
+ },
+ "cvn": {
+  "source": "sketchfab:acc8e2ab9cff4f6aa41c7f6db5e59abb",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Low-poly Uss nimitz\" by SIpriv (https://sketchfab.com/S1Priv), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/low-poly-uss-nimitz-acc8e2ab9cff4f6aa41c7f6db5e59abb"
+ },
+ "digger": {
+  "source": "sketchfab:3c4d505819294b4982a67218fa8baaa2",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Excavator\" by Anton Krupnov (https://sketchfab.com/Anton_Krupnov), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/excavator-3c4d505819294b4982a67218fa8baaa2"
+ },
+ "watch": {
+  "source": "sketchfab:fbad4cb705104df9b60cab174680707a",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Digital Watch\" by SpatialNeglect (https://sketchfab.com/jeandiz), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/digital-watch-fbad4cb705104df9b60cab174680707a"
+ },
+ "pcparts": {
+  "source": "sketchfab:4daeb72925d140809bdfd51634a1908e",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Computer Components\" by crimsonfalcon (https://sketchfab.com/crimsonfalcon), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/computer-components-4daeb72925d140809bdfd51634a1908e"
+ },
+ "tapemeasure": {
+  "source": "sketchfab:dc9f5433db9f4bec8ce573e5ca8fbb19",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Tape Measure\" by Exact (https://sketchfab.com/yason001), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/tape-measure-dc9f5433db9f4bec8ce573e5ca8fbb19"
  }
 }

@@ -145,7 +145,7 @@ The date was September.
 
 The CIA had no idea. If they had missed that one dark week in May, and waited until they were sure, they could have landed at an empty house.
 
-*[Picture: an empty plot of grass under the mountains, morning. Birds, wind, children far away.]*
+*[Picture: an empty plot of bare, dry ground under the mountains, morning. Birds, wind, children far away.]*
 
 Nine months later, Pakistan knocked the house down. There is nothing there now.
 

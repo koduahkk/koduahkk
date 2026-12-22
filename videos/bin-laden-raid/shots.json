@@ -820,6 +820,272 @@
      "shade": true
     }
    }
+  },
+  {
+   "part": 4,
+   "src": "scenes/bag_set.js",
+   "dur": 7,
+   "at": 4.0,
+   "say": "McRaven has given them thirty minutes. After that, he believes, every raid starts to go wrong.",
+   "params": {
+    "mode": "thirty"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/bag_set.js",
+   "dur": 8.5,
+   "at": 3.3,
+   "say": "Then the commander on the ground calls. They have found computers, hard drives, and piles of papers. They're putting it all into rubbish bags.",
+   "params": {
+    "mode": "bags"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/bag_set.js",
+   "dur": 4.5,
+   "at": 2.6,
+   "say": "McRaven looks at his watch, and lets them stay.",
+   "params": {
+    "mode": "stay"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 7.5,
+   "at": 3.0,
+   "say": "Outside, people are coming out of their houses. The interpreter tells them to go home, and turn off the lights.",
+   "params": {
+    "mode": "street"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 5.5,
+   "at": 3.6,
+   "say": "Pakistan's army is starting to wake up. Fighter jets are getting ready.",
+   "params": {
+    "mode": "jets"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 7.5,
+   "at": 4.85,
+   "say": "The SEALs pack the broken helicopter with explosives, and blow it apart, so nobody can study it.",
+   "params": {
+    "mode": "blow"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 5.5,
+   "at": 2.2,
+   "say": "At forty-eight minutes, by McRaven's count, they are gone.",
+   "params": {
+    "mode": "gone"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 8.5,
+   "at": 4.8,
+   "say": "But they don't have enough fuel to get home. So, in the dark, still inside Pakistan, they land.",
+   "params": {
+    "mode": "land"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 6.5,
+   "at": 5.4,
+   "say": "It takes nineteen minutes. McRaven calls them the longest of his life.",
+   "params": {
+    "mode": "hose"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 11,
+   "at": 5.6,
+   "say": "And then some local people walk up, and ask what is going on. Just an exercise, they are told. Can we watch? Sure. So they stand there, and watch.",
+   "params": {
+    "mode": "watch"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/home_set.js",
+   "dur": 4,
+   "at": 2.2,
+   "say": "The jets arrive too late.",
+   "params": {
+    "mode": "late"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/s_dawn.js",
+   "dur": 5,
+   "at": 3,
+   "say": "Before sunrise, everybody is back in Afghanistan."
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 5,
+   "at": 4,
+   "say": "And there is still the same question. Is it him?",
+   "params": {
+    "mode": "doubt"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 5.5,
+   "at": 4,
+   "say": "They need to know how tall he is. But nobody has brought a tape measure.",
+   "params": {
+    "mode": "notape"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 7,
+   "at": 5,
+   "say": "So a SEAL, about six foot three, lies down on the floor next to the body.",
+   "params": {
+    "mode": "lie"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 8.5,
+   "at": 6.5,
+   "say": "It is close enough. Then the face matches. Then the DNA. The chance of a mistake is close to zero.",
+   "params": {
+    "mode": "match"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 6,
+   "at": 4.8,
+   "say": "Later, the President gives McRaven a present. It is a tape measure.",
+   "params": {
+    "mode": "gift"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 4,
+   "at": 2.5,
+   "say": "That night, Obama tells the world.",
+   "params": {
+    "mode": "tell"
+   },
+   "hud": {
+    "kicker": "Washington",
+    "label": "1 MAY 2011",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/s_burial.js",
+   "dur": 7.5,
+   "at": 4,
+   "say": "Less than a day after the raid, bin Laden is buried at sea, from an American aircraft carrier."
+  },
+  {
+   "part": 4,
+   "src": "scenes/end_set.js",
+   "dur": 7.5,
+   "at": 6,
+   "say": "But some questions stay open. How could he live for years beside a military academy?",
+   "params": {
+    "mode": "beside"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 11,
+   "at": 9.2,
+   "say": "Pakistan's own investigation blamed the failure of its army, its police, and its spies. It couldn't rule out that somebody helped him.",
+   "params": {
+    "mode": "report"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/bag_set.js",
+   "dur": 5,
+   "at": 4,
+   "say": "And in those rubbish bags, the CIA found one more thing.",
+   "params": {
+    "mode": "found"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 9.5,
+   "at": 7.3,
+   "say": "The brothers who protected bin Laden were exhausted, and wanted him gone. Three months before the raid, he agreed in writing to move out.",
+   "params": {
+    "mode": "letter"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/proof_set.js",
+   "dur": 4,
+   "at": 3,
+   "say": "The date was September.",
+   "params": {
+    "mode": "sept"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/s_empty.js",
+   "dur": 11.5,
+   "at": 8.6,
+   "say": "The CIA had no idea. If they had missed that one dark week in May, and waited until they were sure, they could have landed at an empty house."
+  },
+  {
+   "part": 4,
+   "src": "scenes/end_set.js",
+   "dur": 8,
+   "at": 2.4,
+   "say": "Nine months later, Pakistan knocked the house down. There is nothing there now.",
+   "params": {
+    "mode": "down"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/end_set.js",
+   "dur": 14,
+   "at": 7,
+   "say": "It took ten years to find the house. It took nine minutes to find the man. (hold: only wind, birds, children far away)",
+   "params": {
+    "mode": "plot"
+   }
   }
  ]
 }

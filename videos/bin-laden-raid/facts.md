@@ -44,3 +44,4 @@ Sources: **[CTC]** Adm. W. McRaven and N. Rasmussen, *CTC Sentinel*, West Point,
 **Pictures:** no likeness of bin Laden, the President or anyone real; figures seen from behind, in shadow or by their hands. No seals, logos or extremist symbols. The body is never shown.
 
 - Picture choice: the ground round the house is drawn as dry, sandy desert (requested look). The real Abbottabad is a green hill town with farm fields; the script never calls it a desert.
+- Part 4 pictures: the body is never shown, only a curtain and an empty dashed outline; the 0.8 mile map is not to scale; the jets and the carrier are typical types, not the exact ones; the last shot shows bare ground, to match the rest of the film.

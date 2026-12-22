@@ -44,6 +44,12 @@
 - "Toy Truck" by martn00 (https://sketchfab.com/martn00), CC-BY-4.0: https://sketchfab.com/3d-models/toy-truck-37f3ff420f414c128de6f1cf648415dc
 - "Military Radio" by curichenkow (https://sketchfab.com/curichenkow), CC-BY-4.0: https://sketchfab.com/3d-models/military-radio-f5c8f0420f054b32a2e977fbcd248d84
 - "Headset" by Eveston - Elite Big Speakerman - Hugo (https://sketchfab.com/EvesStudio2008), CC-BY-4.0: https://sketchfab.com/3d-models/headset-bb70c18faf524f70bf0698e872093aa0
+- "Lockheed Martin F-16e/f "Fighting Falcon"" by andertan (https://sketchfab.com/andertan), CC-BY-4.0: https://sketchfab.com/3d-models/lockheed-martin-f-16ef-fighting-falcon-d54c72e055a647ad9173e01548e50db3
+- "Low-poly Uss nimitz" by SIpriv (https://sketchfab.com/S1Priv), CC-BY-4.0: https://sketchfab.com/3d-models/low-poly-uss-nimitz-acc8e2ab9cff4f6aa41c7f6db5e59abb
+- "Excavator" by Anton Krupnov (https://sketchfab.com/Anton_Krupnov), CC-BY-4.0: https://sketchfab.com/3d-models/excavator-3c4d505819294b4982a67218fa8baaa2
+- "Digital Watch" by SpatialNeglect (https://sketchfab.com/jeandiz), CC-BY-4.0: https://sketchfab.com/3d-models/digital-watch-fbad4cb705104df9b60cab174680707a
+- "Computer Components" by crimsonfalcon (https://sketchfab.com/crimsonfalcon), CC-BY-4.0: https://sketchfab.com/3d-models/computer-components-4daeb72925d140809bdfd51634a1908e
+- "Tape Measure" by Exact (https://sketchfab.com/yason001), CC-BY-4.0: https://sketchfab.com/3d-models/tape-measure-dc9f5433db9f4bec8ce573e5ca8fbb19
 
 Ground textures: Poly Haven (CC0).
 
