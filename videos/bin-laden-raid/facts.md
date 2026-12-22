@@ -42,3 +42,5 @@ Sources: **[CTC]** Adm. W. McRaven and N. Rasmussen, *CTC Sentinel*, West Point,
 **To say plainly:** the user's topic was "how the US captured bin Laden". He was killed, not captured, and the film says so.
 **Left out on purpose:** Seymour Hersh's claim that Pakistan knew (disputed, not proven), the cost, the names of SEALs and neighbours, anything graphic.
 **Pictures:** no likeness of bin Laden, the President or anyone real; figures seen from behind, in shadow or by their hands. No seals, logos or extremist symbols. The body is never shown.
+
+- Picture choice: the ground round the house is drawn as dry, sandy desert (requested look). The real Abbottabad is a green hill town with farm fields; the script never calls it a desert.

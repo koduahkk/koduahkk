@@ -64,8 +64,14 @@ export async function chinook({ length = 30, bright = 2.0 } = {}) {
 export async function compound({ length = 62, k = 0.72 } = {}) {
   const c = await found.model(M('compound'), { length });
   c.traverse((x) => { if (x.isMesh) for (const m of [].concat(x.material)) { m.metalness = 0; m.color && m.color.multiplyScalar(k); } });
-  return c;
+  dry(c); return c;
 }
+/** dry, dusty earth: the ground round the house, by day (EARTH) and inside its walls (YARD) */
+export const EARTH = 0xc79c78, YARD = 0xbfa377;
+/** stones scattered on open desert ground */
+export const stones = (scene, { n = 700, area = [[-200, 200], [-200, 150]], seed = 21, avoid = (x, z) => x > -42 && x < 40 && z > -20 && z < 21 } = {}) => { const R = rnd(seed), im = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: 0xa88560, roughness: 1 }), n), M4 = new THREE.Matrix4(), q = new THREE.Quaternion(); for (let i = 0; i < n; i++) { let x, z; do { x = lerp(area[0][0], area[0][1], R()); z = lerp(area[1][0], area[1][1], R()); } while (avoid(x, z)); const s = 0.12 + Math.pow(R(), 3) * 0.6; q.setFromEuler(new THREE.Euler(R() * 3, R() * 6, R() * 3)); im.setMatrixAt(i, M4.compose(V(x, s * 0.25, z), q, V(s * 1.3, s * 0.7, s))); } im.castShadow = im.receiveShadow = true; im.frustumCulled = false; scene.add(im); return im; };
+/** the found compound comes with a lawn: turn every grass surface into bare earth */
+const dry = (o) => o.traverse((x) => { if (x.isMesh) for (const m of [].concat(x.material)) if (/grass/i.test(m.name)) { m.map = null; m.color.set(YARD); m.needsUpdate = true; } });
 
 /** a range of the found snowy mountain, tiled with seeded scale/rotation in a ring of [r0,r1] m around the origin */
 export async function range({ count = 14, r = [500, 1800], size = [700, 1300], seed = 3, k = 0.8, skip } = {}) {
@@ -122,7 +128,7 @@ export const flat = (geo, color, o = {}) => { const m = new THREE.Mesh(geo, new 
 export const loadTex = async (p) => { const t = await new THREE.TextureLoader().loadAsync(p); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 /** Abbottabad asleep: found houses on a grid, trees, a few lamps, mountains round it. avoid(x, z) keeps ground free */
 export async function sleepingTown(scene, { avoid = () => false, area = [[-230, 230], [-260, 160]], k = 0.55, lamps = 60, seed = 4, trees = 70, mountains = true, mk = 0.42 } = {}) {
-  scene.add(await texGround('grass/grass_ground_diff_1k.jpg', { k: 0.42, size: 5000, repeat: 700 }));
+  scene.add(await texGround('dirt/brown_mud_dry_diff_1k.jpg', { k: 0.5, size: 5000, repeat: 700 }));
   scene.add(await town({ area, cell: 24, h: [4, 8], seed, avoid, k }));
   scene.add(await found.forest(M('pines3'), { count: trees, area, h: [6, 11], seed: 7, tint: 0x4f7488, avoid }));
   const R = rnd(seed + 9), pts = []; for (let i = 0; i < lamps; i++) { const x = lerp(area[0][0], area[0][1], R()), z = lerp(area[1][0], area[1][1], R()); if (avoid(x, z)) continue; const g = glow([0xffc070, 0xffb050, 0xffd898][i % 3], 0.42); g.position.set(x, 3 + R() * 3, z); scene.add(g); pts.push(g); }
@@ -166,8 +172,8 @@ export async function soldier(humans, o = {}) {
 export const DAY = { sky: ['#7f9ab8', '#f0d9b4'], fog: 0.0009, hemi: [0xffecd2, 0x4a3f3a, 1.35] };
 /** Abbottabad by day around the compound (74 m long, house at x -9..0, z 6..19, garden x -25..-11, field x 8..36) */
 export async function dayTown(scene, { free = (x, z) => x > -52 && x < 52 && z > -34 && z < 36, seed = 4, trees = 90, comp = true, k = 0.95, area = [[-260, 220], [-260, 190]] } = {}) {
-  const g = await texGround('grass/grass_ground_diff_1k.jpg', { size: 4000 }); g.material = new THREE.MeshStandardMaterial({ color: 0x64875a, roughness: 1 }); scene.add(g); scene.fog.density = 0.0009;
-  const T = await town({ area, cell: 27, h: [4, 7], seed, avoid: free, k }); scene.add(T); scene.add(await found.forest(M('pines3'), { count: trees, area, h: [6, 12], seed: 7, tint: 0x8fae8a, avoid: free }));
+  const g = await texGround('dirt/brown_mud_dry_diff_1k.jpg', { size: 4000 }); g.material = new THREE.MeshStandardMaterial({ color: EARTH, roughness: 1 }); scene.add(g); scene.fog.density = 0.0009; if (comp) stones(scene, {});
+  const T = await town({ area, cell: 27, h: [4, 7], seed, avoid: free, k }); scene.add(T); scene.add(await found.forest(M('pines3'), { count: Math.round(trees * 0.3), area, h: [5, 9], seed: 7, tint: 0xa8a078, avoid: free }));
   const rg = await range({ count: 24, r: [620, 1400], size: [560, 1000], seed: 13, k: 1 }); rg.traverse((o) => { o.castShadow = false; }); scene.add(rg);
   const c = comp ? await compound({ k, length: 74 }) : null; if (c) scene.add(c); return { town: T, comp: c };
 }
