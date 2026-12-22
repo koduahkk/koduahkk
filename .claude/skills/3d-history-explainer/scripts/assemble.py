@@ -244,7 +244,7 @@ def main(path, preview=False, jobs=2, draft=False):
         out = os.path.join(root, "out", kind + ".mp4")
         run(["ffmpeg", "-v", "error", "-y", *inputs, "-i", os.path.join(root, cfg["soundtrack"]), *(["-filter_complex", ";".join(fc)] if fc else []),
              "-map", vlabel if fc else "0:v", "-map", f"{n}:a", "-t", f"{t:.3f}", *(["-c:v", "copy"] if cuts else ["-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p"]),
-             "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", out])
+             "-c:a", "aac", "-b:a", "384k", "-movflags", "+faststart", out])
         print("wrote", out, f"({t:.1f}s)"); return
     if any(sh.get("sfx") for sh in shots):
         sfx = os.path.join(root, "out", "sfx.wav")
