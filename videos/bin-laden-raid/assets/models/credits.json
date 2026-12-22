@@ -62,7 +62,7 @@
  "stall1": {
   "source": "sketchfab:ee541c999b8a419ebc540d9461b2f693",
   "licence": "CC-BY-4.0",
-  "credit": "\"Medieval Market Stall Asset Model 1/4\" by Uğur Yakışık (https://sketchfab.com/UgurYksk), CC-BY-4.0",
+  "credit": "\"Medieval Market Stall Asset Model 1/4\" by U\u011fur Yak\u0131\u015f\u0131k (https://sketchfab.com/UgurYksk), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/medieval-market-stall-asset-model-14-ee541c999b8a419ebc540d9461b2f693"
  },
  "mountain": {
@@ -160,5 +160,59 @@
   "licence": "CC-BY-4.0",
   "credit": "\"Blue Retro Telephone 3D Model\" by mata (https://sketchfab.com/mah.in), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/blue-retro-telephone-3d-model-f7c45ef7bb0144c8969b2b3041fff900"
+ },
+ "reaper": {
+  "source": "sketchfab:eff549610fee4f20904f7b388a3a0830",
+  "licence": "CC-BY-4.0",
+  "credit": "\"MQ-9 Reaper\" by Tyler V Howell (https://sketchfab.com/TVHowell), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/mq-9-reaper-eff549610fee4f20904f7b388a3a0830"
+ },
+ "bomb": {
+  "source": "sketchfab:8dedf70020a540558b75e21eb78870dd",
+  "licence": "CC-BY-4.0",
+  "credit": "\"GBU-31 JDAM Bomb - Low Poly, Textured\" by xFORTUNAx (https://sketchfab.com/xFORTUNAx), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/gbu-31-jdam-bomb-low-poly-textured-8dedf70020a540558b75e21eb78870dd"
+ },
+ "binoculars": {
+  "source": "sketchfab:9bd6f62fb9644b3ebff27d90da125824",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Binoculars Low-poly\" by MaX3Dd (https://sketchfab.com/MaX3Dd), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/binoculars-low-poly-9bd6f62fb9644b3ebff27d90da125824"
+ },
+ "camera": {
+  "source": "sketchfab:7ad805b5c8914e5e9ef69c77f484a92c",
+  "licence": "CC-BY-4.0",
+  "credit": "\"photographic camera\" by mostafahussein (https://sketchfab.com/mostafahussein293), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/photographic-camera-7ad805b5c8914e5e9ef69c77f484a92c"
+ },
+ "trashbag": {
+  "source": "sketchfab:f0c68a0742904c0abaac94e8cd427023",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Trash Bag\" by bikravnis (https://sketchfab.com/bikravnis), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/trash-bag-f0c68a0742904c0abaac94e8cd427023"
+ },
+ "duffel": {
+  "source": "sketchfab:6058bb33f14c4d86a4c45ee0e57499d7",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Low-poly Duffel Bag\" by Station_09_studios (https://sketchfab.com/tristanshearman2012), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/low-poly-duffel-bag-6058bb33f14c4d86a4c45ee0e57499d7"
+ },
+ "cooler": {
+  "source": "sketchfab:22ecae8aa13c4384bba96e0a65297ca5",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Cooler Box\" by LT96 (https://sketchfab.com/LT96), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/cooler-box-22ecae8aa13c4384bba96e0a65297ca5"
+ },
+ "barrel": {
+  "source": "sketchfab:501f399b21c844948d374607eca0b623",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Rusty Burn Barrel\" by temuuuuh (https://sketchfab.com/artem.velet), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/rusty-burn-barrel-501f399b21c844948d374607eca0b623"
+ },
+ "fence": {
+  "source": "sketchfab:f7d34687536a45108fac3bf1a1055ee2",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Chain Link Fence Low Poly Version\" by Kain Hunter (https://sketchfab.com/Polygons_Oh_My), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/chain-link-fence-low-poly-version-f7d34687536a45108fac3bf1a1055ee2"
  }
 }

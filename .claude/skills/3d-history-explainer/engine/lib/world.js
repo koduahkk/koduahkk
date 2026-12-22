@@ -276,6 +276,13 @@ export function createWorld(opts = {}) {
     ink.uniforms.debug.value = +(new URLSearchParams(location.search).get('inkdebug') || 0);
     ink.uniforms.near.value = camera.near; ink.uniforms.far.value = camera.far;
     composer.addPass(ink);
+    // labels marked userData.overlay go on after the ink, so no line from the things behind is drawn across the letters
+    composer.addPass({ enabled: true, needsSwap: false, clear: false, renderToScreen: false, setSize() {}, dispose() {}, render(r, write, read) {
+      const labels = []; scene.traverse((o) => { if (o.userData.overlay && o.isMesh) { o.layers.set(5); labels.push(o); const m = o.material; if (m.map && m.map.colorSpace !== THREE.NoColorSpace) { m.map.colorSpace = THREE.NoColorSpace; m.map.needsUpdate = true; m.needsUpdate = true; } } });
+      if (!labels.length) return;
+      const bg = scene.background, ac = r.autoClear, mask = camera.layers.mask, su = r.shadowMap.autoUpdate; scene.background = null; r.autoClear = false; r.shadowMap.autoUpdate = false; camera.layers.set(5);
+      r.setRenderTarget(read); r.render(scene, camera); scene.background = bg; r.autoClear = ac; r.shadowMap.autoUpdate = su; camera.layers.mask = mask;
+    } });
   }
   const grad = flat ? toonGradient(3) : null;
   let flatLit = false;
@@ -318,6 +325,6 @@ export function createWorld(opts = {}) {
     },
     /** point the key light's shadow box at a target */
     aimKey(x, y, z) { key.target.position.set(x, y, z); key.position.set(x + kp[0], y + kp[1], z + kp[2]); },
-    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad); if (style.inkFog) ink.uniforms.fogInk.value = scene.fog ? scene.fog.density : 0; inkPass(); } grade.uniforms.time.value = t; composer.render(); },
+    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad); ink.uniforms.near.value = camera.near; if (style.inkFog) ink.uniforms.fogInk.value = scene.fog ? scene.fog.density : 0; inkPass(); } grade.uniforms.time.value = t; composer.render(); },
   };
 }

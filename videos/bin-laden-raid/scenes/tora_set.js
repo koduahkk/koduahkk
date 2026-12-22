@@ -2,7 +2,7 @@
 import * as C from './_common.js';
 export const meta = { dur: 7, style: 'dusk', fov: 34, look: 'flat', shadowSize: 60, override: { bg: 0xb9c0c6, sky: ['#6f86a4', '#d9d2c4'], fog: 0.0011, hemi: [0xdfe6ee, 0x4a4742, 1.5], key: [0xffe0b4, 2.6, [-60, 40, 30]] } };
 export async function build({ THREE, world, humans, found, fx, params }) {
-  const { scene, camera } = world, { box, smooth, lerp } = C, mode = params.mode || 'trapped', R = C.rnd(21);
+  world.camera.near = 0.4; world.camera.updateProjectionMatrix(); const { scene, camera } = world, { box, smooth, lerp } = C, mode = params.mode || 'trapped', R = C.rnd(21);
   const snow = mode === 'vanish', gnd = new THREE.PlaneGeometry(1400, 1400, 170, 170); gnd.rotateX(-Math.PI / 2); const P = gnd.attributes.position; const flatK = (x, z) => mode === 'ask' ? smooth(Math.hypot(x, z), 7, 60) : 1; const H = (x, z) => flatK(x, z) * (5 * Math.sin(x * 0.021 + 1) * Math.cos(z * 0.027) + 2.4 * Math.sin(x * 0.07 + z * 0.05) + 0.9 * Math.sin(x * 0.19 - z * 0.13)); for (let i = 0; i < P.count; i++) P.setY(i, H(P.getX(i), P.getZ(i))); gnd.computeVertexNormals();
   const gm = new THREE.Mesh(gnd, new THREE.MeshStandardMaterial({ color: 0x9c8f7c, roughness: 1 })); if (snow) gm.material = new THREE.MeshStandardMaterial({ color: 0xdfe6ec }); gm.receiveShadow = true; scene.add(gm);
   scene.add(await C.range({ count: 24, r: [560, 1300], size: [620, 1150], seed: 17, k: 1.0 }));

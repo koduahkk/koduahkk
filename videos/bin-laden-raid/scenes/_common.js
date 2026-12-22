@@ -45,8 +45,9 @@ export async function blackhawk({ length = 19, bright = 2.6 } = {}) {
   let main, tail;
   h.traverse((o) => { if (o.isMesh && /main.rotor/i.test(o.parent.name)) main = o; if (o.isMesh && /TAIL.ROTOR/i.test(o.parent.name)) tail = o; });
   const mp = hubPivot(main), tp = hubPivot(tail);
-  const g = new THREE.Group(); g.add(h);
-  g.userData.spin = (t) => { mp.rotation.y = t * 26; tp.rotation.x = t * 60; };
+  // spin about the true vertical (main) and the true side axis (tail), whatever way the found model's own axes point
+  const g = new THREE.Group(); g.add(h); g.updateMatrixWorld(true); const ax = (p, v) => v.applyQuaternion(p.parent.getWorldQuaternion(new THREE.Quaternion()).invert()).normalize(), am = ax(mp, V(0, 1, 0)), at = ax(tp, V(1, 0, 0));
+  g.userData.spin = (t) => { mp.quaternion.setFromAxisAngle(am, t * 26); tp.quaternion.setFromAxisAngle(at, t * 60); };
   return g;
 }
 
@@ -111,7 +112,7 @@ export async function town({ area = [[-220, 220], [-220, 220]], cell = 22, h = [
 /** ground with a found Poly Haven texture (CC0), darkened by k */
 export async function texGround(name, { size = 800, repeat = 120, k = 0.6, y = 0 } = {}) {
   const map = await found.surface(DIR + '/tex/' + name, { repeat });
-  const g = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ map, color: new THREE.Color(k, k, k), roughness: 1 }));
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(size, size, Math.ceil(size / 25), Math.ceil(size / 25)), new THREE.MeshStandardMaterial({ map, color: new THREE.Color(k, k, k), roughness: 1 }));
   g.rotation.x = -Math.PI / 2; g.position.y = y; g.receiveShadow = true; return g;
 }
 
@@ -160,3 +161,23 @@ export async function soldier(humans, o = {}) {
   const hd = W('Head'), cs = new THREE.Mesh(new THREE.TorusGeometry(0.083, 0.006, 6, 28, Math.PI * 1.02).rotateZ(Math.PI), dk); cs.scale.y = 1.35; if (helmet) { const hp = helmet.getWorldPosition(V(0, 0, 0)); put('Head', cs, V(hp.x, hp.y - 0.015, hp.z + 0.025)); }
   m.userData.setPose(pose); if (m.userData.rifle && !o.rifleShown) m.userData.rifle.visible = false; return m;
 }
+
+/* ---------------------------------------------------------------- part 2 */
+export const DAY = { sky: ['#7f9ab8', '#f0d9b4'], fog: 0.0009, hemi: [0xffecd2, 0x4a3f3a, 1.35] };
+/** Abbottabad by day around the compound (74 m long, house at x -9..0, z 6..19, garden x -25..-11, field x 8..36) */
+export async function dayTown(scene, { free = (x, z) => x > -52 && x < 52 && z > -34 && z < 36, seed = 4, trees = 90, comp = true, k = 0.95, area = [[-260, 220], [-260, 190]] } = {}) {
+  const g = await texGround('grass/grass_ground_diff_1k.jpg', { size: 4000 }); g.material = new THREE.MeshStandardMaterial({ color: 0x64875a, roughness: 1 }); scene.add(g); scene.fog.density = 0.0009;
+  const T = await town({ area, cell: 27, h: [4, 7], seed, avoid: free, k }); scene.add(T); scene.add(await found.forest(M('pines3'), { count: trees, area, h: [6, 12], seed: 7, tint: 0x8fae8a, avoid: free }));
+  const rg = await range({ count: 24, r: [620, 1400], size: [560, 1000], seed: 13, k: 1 }); rg.traverse((o) => { o.castShadow = false; }); scene.add(rg);
+  const c = comp ? await compound({ k, length: 74 }) : null; if (c) scene.add(c); return { town: T, comp: c };
+}
+/** flat red frame on the ground (or at height y) */
+export const frame = (x0, x1, z0, z1, y, w = 1, color = 0xff2430) => { const g = new THREE.Group(); for (const [a, b, x, z] of [[x1 - x0 + w, w, (x0 + x1) / 2, z0], [x1 - x0 + w, w, (x0 + x1) / 2, z1], [w, z1 - z0, x0, (z0 + z1) / 2], [w, z1 - z0, x1, (z0 + z1) / 2]]) { const m = flat(new THREE.BoxGeometry(a, w * 0.5, b), color); m.position.set(x, y, z); g.add(m); } return g; };
+/** the outline of the compound wall (74 m model), as a red line at height y */
+export const OUT = [[-38, 14.6], [-38, 19], [37.4, 19], [37.6, 10.5], [29, 1], [12, -15], [4, -19], [-5, -14], [-16, 0], [-25, 9]];
+export const outline = (y = 5.6, w = 0.9, color = 0xff2430, pts = OUT) => { const g = new THREE.Group(); pts.forEach(([x, z], i) => { const [a, b] = pts[(i + 1) % pts.length], L = Math.hypot(a - x, b - z), m = flat(new THREE.BoxGeometry(L + w * 0.6, w * 0.5, w), color); m.position.set((x + a) / 2, y, (z + b) / 2); m.rotation.y = -Math.atan2(b - z, a - x); g.add(m); }); return g; };
+/** a wall of concrete panels along x with pilasters, coping and coiled barbed wire */
+export function bigWall({ x0 = -30, x1 = 30, h = 5.5, z = 0, color = 0xc9b594, wire = true } = {}) { const g = new THREE.Group(); g.add(box(x1 - x0, h, 0.3, color, (x0 + x1) / 2, h / 2, z), box(x1 - x0, 0.14, 0.46, 0xa8957a, (x0 + x1) / 2, h + 0.05, z)); for (let x = x0; x <= x1; x += 3) g.add(box(0.36, h, 0.5, 0xb7a383, x, h / 2, z)); if (wire) { const p = []; for (let i = 0; i <= (x1 - x0) * 26; i++) { const a = i * 0.55; p.push(V(x0 + a * 0.07 / 1 * ((x1 - x0) / ((x1 - x0) * 26 * 0.55 * 0.07)), h + 0.48 + Math.sin(a) * 0.33, z + Math.cos(a) * 0.33)); } const l = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.014, 0.014, 1, 4), new THREE.MeshStandardMaterial({ color: 0x3a3c40 }), p.length - 1), d = new THREE.Object3D(); for (let i = 0; i < p.length - 1; i++) { d.position.copy(p[i]).lerp(p[i + 1], 0.5); d.scale.set(1, p[i].distanceTo(p[i + 1]), 1); d.quaternion.setFromUnitVectors(V(0, 1, 0), p[i + 1].clone().sub(p[i]).normalize()); d.updateMatrix(); l.setMatrixAt(i, d.matrix); } l.frustumCulled = false; g.add(l); } return g; }
+/** comic smoke column / flames: opaque balls */
+export function smoker(scene, { n = 34, color = 0x6b6660, x = 0, y = 0, z = 0, h = 14, r = 1.1, drift = 3, speed = 0.16, seed = 5 } = {}) { const R = rnd(seed), P = []; for (let i = 0; i < n; i++) { const m = mesh(new THREE.IcosahedronGeometry(1, 2), new THREE.Color(color).multiplyScalar(0.8 + R() * 0.4).getHex()); m.castShadow = false; scene.add(m); P.push([m, R(), R() * 6.28, R()]); } return (t) => P.forEach(([m, o, a, b]) => { const k = (t * speed + o) % 1; m.position.set(x + drift * k * k + Math.cos(a) * r * (0.1 + k * 1.3) * b, y + k * h, z + Math.sin(a) * r * (0.1 + k * 1.3) * b); m.scale.setScalar(Math.max(0.001, r * (0.12 + k * 0.95) * Math.min(1, (1 - k) * 4) * (0.6 + b * 0.5))); }); }
+export function flames(scene, { x = 0, y = 0, z = 0, r = 0.3, h = 1, n = 16, seed = 3 } = {}) { const R = rnd(seed), P = []; for (let i = 0; i < n; i++) { const m = flat(new THREE.IcosahedronGeometry(1, 1), [0xff7a1c, 0xffb52e, 0xffe27a, 0xf2461c][i % 4]); scene.add(m); P.push([m, R(), R() * 6.28, R()]); } return (t) => P.forEach(([m, o, a, b]) => { const k = (t * 1.5 + o) % 1; m.position.set(x + Math.cos(a) * r * b * (1 - k), y + k * h, z + Math.sin(a) * r * b * (1 - k)); const s = r * 0.4 * (1 - k); m.scale.set(s, s * 1.9, s); }); }

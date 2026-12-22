@@ -12,15 +12,15 @@
 - "Door Of The Solitary Cell Of The Prison 14MB" by Mehdi Shahsavan (https://sketchfab.com/ahmagh2e), CC-BY-4.0: https://sketchfab.com/3d-models/door-of-the-solitary-cell-of-the-prison-14mb-23db3362debb4d98a56856416e1e9c58
 - "Satellite Phone" by duck123acb (https://sketchfab.com/duck123acb), CC-BY-4.0: https://sketchfab.com/3d-models/satellite-phone-20a2f09d8a4b48e0b4fe0dedb740eb2f
 - "Mobile phone" by Ilia_S (https://sketchfab.com/I.sln), CC-BY-4.0: https://sketchfab.com/3d-models/mobile-phone-799470f0ca144092848ca2d5144dcb4f
-- "Medieval Market Stall Asset Model 1/4" by Uğur Yakışık (https://sketchfab.com/UgurYksk), CC-BY-4.0: https://sketchfab.com/3d-models/medieval-market-stall-asset-model-1-4-ee541c999b8a419ebc540d9461b2f693
+- "Medieval Market Stall Asset Model 1/4" by Uğur Yakışık (https://sketchfab.com/UgurYksk), CC-BY-4.0: https://sketchfab.com/3d-models/medieval-market-stall-asset-model-14-ee541c999b8a419ebc540d9461b2f693
 - "Snow Mountain" by hkp941111 (https://sketchfab.com/hkp941111), CC-BY-4.0: https://sketchfab.com/3d-models/snow-mountain-e84a8e5edb2040c591be36350e2536f5
 - "Conference Table - rectangular 6m" by MozillaHubs (https://sketchfab.com/mozillareality), CC-BY-4.0: https://sketchfab.com/3d-models/conference-table-rectangular-6m-1ba845e95a964809a9437c2a92ac59ab
-- "PSX - Cork/Evidence Board 2" by Kasujin (https://sketchfab.com/Kasujin), CC-BY-4.0: https://sketchfab.com/3d-models/psx-cork-evidence-board-2-5eafc1f0e7014b28b0d8a484cb4dddd9
+- "PSX - Cork/Evidence Board 2" by Kasujin (https://sketchfab.com/Kasujin), CC-BY-4.0: https://sketchfab.com/3d-models/psx-corkevidence-board-2-5eafc1f0e7014b28b0d8a484cb4dddd9
 - "Night Vision Goggles Navy Seals" by karmy2k (https://sketchfab.com/karmy2k), CC-BY-4.0: https://sketchfab.com/3d-models/night-vision-goggles-navy-seals-6cf9c96971fb4dc19a225d68a14d1458
 - "Pine Trees Pack | PS1 Low Poly" by Vova Truestory (https://sketchfab.com/FlowOff), CC-BY-4.0: https://sketchfab.com/3d-models/pine-trees-pack-ps1-low-poly-347d7f6122af4bf684f752df2dd0eb5a
 - "Boeing CH-47 Chinook Military Transport Aircraft" by Muhamad Mirza Arrafi (https://sketchfab.com/MirzaArrafiERV_45), CC-BY-4.0: https://sketchfab.com/3d-models/boeing-ch-47-chinook-military-transport-aircraft-cdac73e931f6482e86960a326fef73bf
 - "Desert Mud Concrete House Lowpoly" by 00amza (https://sketchfab.com/00amza), CC-BY-4.0: https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
-- "Osama bin laden House/compound - Abbottabad" by Abdullah5007 (https://sketchfab.com/Abdullah5007), CC-BY-4.0: https://sketchfab.com/3d-models/osama-bin-laden-house-compound-abbottabad-f20bcb355a1b4dd5988c8abdecfda6e3
+- "Osama bin laden House/compound - Abbottabad" by Abdullah5007 (https://sketchfab.com/Abdullah5007), CC-BY-4.0: https://sketchfab.com/3d-models/osama-bin-laden-housecompound-abbottabad-f20bcb355a1b4dd5988c8abdecfda6e3
 - "US Army UH-60M Black Hawk low poly model" by Yi Tsung Lee (https://sketchfab.com/WTigerTw), CC-BY-4.0: https://sketchfab.com/3d-models/us-army-uh-60m-black-hawk-low-poly-model-854bf0feee5b42dc92ac5329976f7942
 - "Office Table" by Mikhail Kadilnikov (https://sketchfab.com/MikhailKadilnikov), CC-BY-4.0: https://sketchfab.com/3d-models/office-table-ffd3829519564395a6023b2a5b3dcd4b
 - "Office Chair" by AK STUDIO (https://sketchfab.com/inven2000), CC-BY-4.0: https://sketchfab.com/3d-models/office-chair-2206e982ea5f40b5be49390308de2db3
@@ -28,6 +28,15 @@
 - "Office Chair" by artvolodskikh (https://sketchfab.com/artvolodskikh), CC-BY-4.0: https://sketchfab.com/3d-models/office-chair-a7fefb5dde954c84896949246dde5be6
 - "Barbed Wire V2" by daftvid (https://sketchfab.com/daftvid), CC-BY-4.0: https://sketchfab.com/3d-models/barbed-wire-v2-c225c5e9ace0499690809858330ffbd0
 - "Blue Retro Telephone 3D Model" by mata (https://sketchfab.com/mah.in), CC-BY-4.0: https://sketchfab.com/3d-models/blue-retro-telephone-3d-model-f7c45ef7bb0144c8969b2b3041fff900
+- "MQ-9 Reaper" by Tyler V Howell (https://sketchfab.com/TVHowell), CC-BY-4.0: https://sketchfab.com/3d-models/mq-9-reaper-eff549610fee4f20904f7b388a3a0830
+- "GBU-31 JDAM Bomb - Low Poly, Textured" by xFORTUNAx (https://sketchfab.com/xFORTUNAx), CC-BY-4.0: https://sketchfab.com/3d-models/gbu-31-jdam-bomb-low-poly-textured-8dedf70020a540558b75e21eb78870dd
+- "Binoculars Low-poly" by MaX3Dd (https://sketchfab.com/MaX3Dd), CC-BY-4.0: https://sketchfab.com/3d-models/binoculars-low-poly-9bd6f62fb9644b3ebff27d90da125824
+- "photographic camera" by mostafahussein (https://sketchfab.com/mostafahussein293), CC-BY-4.0: https://sketchfab.com/3d-models/photographic-camera-7ad805b5c8914e5e9ef69c77f484a92c
+- "Trash Bag" by bikravnis (https://sketchfab.com/bikravnis), CC-BY-4.0: https://sketchfab.com/3d-models/trash-bag-f0c68a0742904c0abaac94e8cd427023
+- "Low-poly Duffel Bag" by Station_09_studios (https://sketchfab.com/tristanshearman2012), CC-BY-4.0: https://sketchfab.com/3d-models/low-poly-duffel-bag-6058bb33f14c4d86a4c45ee0e57499d7
+- "Cooler Box" by LT96 (https://sketchfab.com/LT96), CC-BY-4.0: https://sketchfab.com/3d-models/cooler-box-22ecae8aa13c4384bba96e0a65297ca5
+- "Rusty Burn Barrel" by temuuuuh (https://sketchfab.com/artem.velet), CC-BY-4.0: https://sketchfab.com/3d-models/rusty-burn-barrel-501f399b21c844948d374607eca0b623
+- "Chain Link Fence Low Poly Version" by Kain Hunter (https://sketchfab.com/Polygons_Oh_My), CC-BY-4.0: https://sketchfab.com/3d-models/chain-link-fence-low-poly-version-f7d34687536a45108fac3bf1a1055ee2
 
 Ground textures: Poly Haven (CC0).
 

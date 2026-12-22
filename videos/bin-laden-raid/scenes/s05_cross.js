@@ -2,7 +2,7 @@
 import * as C from './_common.js';
 export const meta = { dur: 8, style: 'night', fov: 36, look: 'flat', shadowSize: 60 };
 export async function build({ THREE, world }) {
-  const { scene, camera } = world, { smooth, lerp } = C; scene.fog.density = 0.0011; world.key.intensity *= 0.75;
+  world.camera.near = 0.8; world.camera.updateProjectionMatrix(); const { scene, camera } = world, { smooth, lerp } = C; scene.fog.density = 0.0011; world.key.intensity *= 0.75;
   scene.add(await C.texGround('dirt/brown_mud_dry_diff_1k.jpg', { size: 7000, repeat: 260, k: 0.32 }));
   scene.add(await C.range({ count: 26, r: [520, 1700], size: [560, 1100], seed: 5, k: 0.75 }));
   // valley walls beside the flight path (flown along +x)

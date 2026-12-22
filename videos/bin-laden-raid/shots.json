@@ -250,6 +250,253 @@
    "params": {
     "mode": "house"
    }
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_set.js",
+   "dur": 6,
+   "at": 4,
+   "say": "It is about eight times bigger than the homes around it.",
+   "params": {
+    "mode": "size"
+   },
+   "hud": {
+    "readout": {
+     "value": "8×",
+     "unit": "BIGGER",
+     "shade": true
+    }
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_set.js",
+   "dur": 6,
+   "at": 3.6,
+   "say": "The outer walls rise as high as eighteen feet, with barbed wire on top.",
+   "params": {
+    "mode": "wall"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_set.js",
+   "dur": 4.5,
+   "at": 3,
+   "say": "There is no telephone line, and no internet.",
+   "params": {
+    "mode": "line"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_set.js",
+   "dur": 6,
+   "at": 1.5,
+   "say": "The neighbours put their rubbish out for collection. This family burns theirs.",
+   "params": {
+    "mode": "burn"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_set.js",
+   "dur": 7.5,
+   "at": 5.4,
+   "say": "On the top floor there is a balcony. But a wall runs all the way along it, tall enough to hide a tall man.",
+   "params": {
+    "mode": "balcony"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/s32_academy.js",
+   "dur": 5.5,
+   "at": 5,
+   "say": "And less than a mile away is Pakistan's most important military academy.",
+   "hud": {
+    "readout": {
+     "value": "0.8",
+     "unit": "MILE",
+     "shade": true
+    }
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_set.js",
+   "dur": 6,
+   "at": 4,
+   "say": "The CIA rents a house nearby, and watches.",
+   "params": {
+    "mode": "window"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_set.js",
+   "dur": 11,
+   "at": 5.5,
+   "say": "Analysts even count the washing on the line. There are clothes for the courier's family, and for his brother's family. Then there are more clothes. A third family lives here, and it never goes out.",
+   "params": {
+    "mode": "washing"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/pacer_set.js",
+   "dur": 7,
+   "at": 5,
+   "say": "Then they see him. A man who comes out into the garden, and walks. Round and round, like a prisoner in a yard.",
+   "params": {
+    "mode": "above"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/pacer_set.js",
+   "dur": 6.5,
+   "at": 4,
+   "say": "He never leaves. He never helps with the work. They call him the Pacer.",
+   "params": {
+    "mode": "yard"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/pacer_set.js",
+   "dur": 7.5,
+   "at": 4.4,
+   "say": "From above, they try to work out his height. They try to get a photograph of his face, and they fail.",
+   "params": {
+    "mode": "height"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/s38_vaccine.js",
+   "dur": 12,
+   "at": 5.6,
+   "say": "The CIA even runs a fake vaccination programme in the town, hoping for the family's DNA. That fails too, and it damages trust in real vaccines for years."
+  },
+  {
+   "part": 2,
+   "src": "scenes/pacer_set.js",
+   "dur": 3.5,
+   "at": 3,
+   "say": "So who is he?",
+   "params": {
+    "mode": "who"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/sit_set.js",
+   "dur": 5.5,
+   "at": 4,
+   "say": "In March 2011, President Obama looks at his choices.",
+   "params": {
+    "mode": "room"
+   },
+   "hud": {
+    "kicker": "Washington",
+    "label": "MARCH 2011",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/sit_set.js",
+   "dur": 13,
+   "at": 9.4,
+   "say": "He could bomb the house. But to be sure of destroying it, the planners want thirty-two bombs, of two thousand pounds each. Neighbours would die. And nothing would be left to prove who was inside.",
+   "params": {
+    "mode": "bombs"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/sit_set.js",
+   "dur": 6,
+   "at": 2.9,
+   "say": "He could use a small missile, fired from a drone. Same problem. No proof.",
+   "params": {
+    "mode": "drone"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/sit_set.js",
+   "dur": 3.5,
+   "at": 2.6,
+   "say": "Or he could send people.",
+   "params": {
+    "mode": "people"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/plan_set.js",
+   "dur": 8,
+   "at": 5.8,
+   "say": "The man asked to plan it is Admiral William McRaven. He keeps it simple. Fly in, take the house, fly out.",
+   "params": {
+    "mode": "board"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/plan_set.js",
+   "dur": 7,
+   "at": 3.4,
+   "say": "When the President asks if it will work, McRaven says he doesn't know. Not until his team has practised it.",
+   "params": {
+    "mode": "know"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/plan_set.js",
+   "dur": 4,
+   "at": 3.3,
+   "say": "He is given three weeks.",
+   "params": {
+    "mode": "weeks"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/s46_leave.js",
+   "dur": 7,
+   "at": 3,
+   "say": "He picks a team of Navy SEALs who have just come home on leave, because nobody will notice they are gone."
+  },
+  {
+   "part": 2,
+   "src": "scenes/s47_brief.js",
+   "dur": 8.5,
+   "at": 6.4,
+   "say": "They are told it's only an exercise. Then a CIA officer stands up, and starts to talk about bin Laden."
+  },
+  {
+   "part": 2,
+   "src": "scenes/train_set.js",
+   "dur": 6.5,
+   "at": 3.4,
+   "say": "They train on a full-size copy of the house, again and again.",
+   "params": {
+    "mode": "copy"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/train_set.js",
+   "dur": 8.5,
+   "at": 2,
+   "say": "But at one practice site, the outer walls are made of chain-link fence. The real ones are solid. It seems like a small difference.",
+   "params": {
+    "mode": "fence"
+   }
   }
  ]
 }
