@@ -1,0 +1,255 @@
+{
+ "title": "The Hunt for Bin Laden",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "shots": [
+  {
+   "part": 1,
+   "src": "assets/opener.mp4",
+   "dur": 3.8,
+   "at": 2,
+   "say": "(title card)",
+   "grade": "none",
+   "still_ok": true
+  },
+  {
+   "part": 1,
+   "src": "scenes/s01_sleep.js",
+   "dur": 11,
+   "at": 7,
+   "say": "(crickets, a dog far away, then very faint rotor blades) Abbottabad, Pakistan. It is the middle of the night,"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_set.js",
+   "dur": 5.5,
+   "at": 4,
+   "say": "and a man is awake at his computer.",
+   "params": {
+    "mode": "awake"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_set.js",
+   "dur": 7,
+   "at": 6.2,
+   "say": "He hears something strange, so he types it out for the world to read. Helicopter hovering above Abbottabad at 1 a.m. Then he adds: is a rare event.",
+   "params": {
+    "mode": "tweet"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_set.js",
+   "dur": 4.5,
+   "at": 2.6,
+   "say": "He has no idea what he is watching.",
+   "params": {
+    "mode": "look"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/s05_cross.js",
+   "dur": 7.5,
+   "at": 3,
+   "say": "Two American helicopters have just crossed a hundred and sixty miles of Pakistan, without permission.",
+   "hud": {
+    "readout": {
+     "value": "160",
+     "unit": "MILES",
+     "shade": true
+    }
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/s06_house.js",
+   "dur": 4.5,
+   "at": 3,
+   "say": "They are heading for one house."
+  },
+  {
+   "part": 1,
+   "src": "scenes/s07_cabin.js",
+   "dur": 8.5,
+   "at": 5,
+   "say": "The men on board have been told who lives there. But nobody, not even the President, knows if it is true. (hard cut to black, one beat of silence)"
+  },
+  {
+   "part": 1,
+   "src": "assets/rewind.mp4",
+   "dur": 5,
+   "at": 3.6,
+   "say": "To understand why they went anyway, we have to go back ten years.",
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/s10_candles.js",
+   "dur": 9,
+   "at": 5,
+   "say": "It is December, 2001. Three months earlier, al-Qaeda killed nearly three thousand people on September the eleventh.",
+   "hud": {
+    "kicker": "New York",
+    "label": "AUTUMN 2001",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/tora_set.js",
+   "dur": 7,
+   "at": 5,
+   "say": "Now its leader, Osama bin Laden, is trapped in the mountains of Tora Bora.",
+   "params": {
+    "mode": "trapped"
+   },
+   "hud": {
+    "kicker": "Tora Bora, Afghanistan",
+    "label": "DECEMBER 2001",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/tora_set.js",
+   "dur": 5.5,
+   "at": 3,
+   "say": "American bombs fall on the caves for days.",
+   "params": {
+    "mode": "bombs"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/tora_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "A CIA officer asks for hundreds of soldiers,",
+   "params": {
+    "mode": "ask"
+   }
+  },
+  {
+   "part": 1,
+   "src": "assets/m22_ask.mp4",
+   "dur": 7.5,
+   "at": 5,
+   "say": "to block the passes into Pakistan. The answer is no.",
+   "grade": "none",
+   "map": "m22_ask"
+  },
+  {
+   "part": 1,
+   "src": "scenes/tora_set.js",
+   "dur": 5,
+   "at": 1.6,
+   "say": "And bin Laden disappears.",
+   "params": {
+    "mode": "vanish"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/s15_board.js",
+   "dur": 7,
+   "at": 6,
+   "say": "Years go by. There are rumours, and false sightings, but nothing real."
+  },
+  {
+   "part": 1,
+   "src": "scenes/s16_silent.js",
+   "dur": 5,
+   "at": 3.6,
+   "say": "He uses no telephone. He sends no email."
+  },
+  {
+   "part": 1,
+   "src": "scenes/s17_carrier.js",
+   "dur": 8,
+   "at": 3.6,
+   "say": "So the CIA stops looking for the man, and starts looking for whoever carries his messages."
+  },
+  {
+   "part": 1,
+   "src": "scenes/s19_name.js",
+   "dur": 5.5,
+   "at": 4.6,
+   "say": "Prisoners mention a name. Abu Ahmed, from Kuwait."
+  },
+  {
+   "part": 1,
+   "src": "scenes/cell_set.js",
+   "dur": 8,
+   "at": 3,
+   "say": "Some of them were held in secret prisons, and what that treatment really produced is still argued over today."
+  },
+  {
+   "part": 1,
+   "src": "scenes/cell_set.js",
+   "dur": 9,
+   "at": 3.7,
+   "say": "But one thing stands out. When the most senior prisoners are asked about this courier, they play him down. It sounds as if they are protecting him.",
+   "params": {
+    "mode": "protect"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/s21_call.js",
+   "dur": 7.5,
+   "at": 5.3,
+   "say": "It takes years to learn his real name. Then, in 2010, a phone call gives him away."
+  },
+  {
+   "part": 1,
+   "src": "scenes/jeep_set.js",
+   "dur": 8,
+   "at": 4.8,
+   "say": "Agents find him in the city of Peshawar, in a white jeep. On the back is a spare tyre, with a picture of a rhinoceros.",
+   "params": {
+    "mode": "rhino"
+   },
+   "hud": {
+    "kicker": "Peshawar, Pakistan",
+    "label": "2010",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/jeep_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "It makes him very easy to follow.",
+   "params": {
+    "mode": "follow"
+   }
+  },
+  {
+   "part": 1,
+   "src": "assets/m24_route.mp4",
+   "dur": 6,
+   "at": 5.5,
+   "say": "And he leads them to Abbottabad.",
+   "grade": "none",
+   "map": "m24_route"
+  },
+  {
+   "part": 1,
+   "src": "scenes/jeep_set.js",
+   "dur": 7.5,
+   "at": 7,
+   "say": "To the end of a dirt road, and to a house that makes no sense.",
+   "params": {
+    "mode": "house"
+   }
+  }
+ ]
+}

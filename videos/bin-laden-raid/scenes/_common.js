@@ -1,0 +1,141 @@
+// Shared pieces for "The Hunt for Bin Laden".
+import * as THREE from 'three';
+import * as found from '/engine/lib/found.js';
+export const DIR = '/home/user/koduahkk/videos/bin-laden-raid/assets';
+export const M = (n) => `${DIR}/models/${n}/scene.gltf`;
+export const V = (x, y, z) => new THREE.Vector3(x, y, z);
+export const rnd = (seed) => { let s = seed * 7919 + 1; return () => ((s = (s * 16807) % 2147483647) / 2147483647); };
+export const box = (w, h, d, color, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color, roughness: 0.8 })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+export const glow = (color, s = 1) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s, 12, 8), new THREE.MeshBasicMaterial({ color })); m.userData.keepMaterial = true; return m; };
+export const smooth = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
+export const matte = (g, gain = 1) => { g.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { m.metalness = 0; m.roughness = 0.75; m.side = THREE.DoubleSide; if (gain !== 1) m.color.multiplyScalar(gain); } }); return g; };
+export function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { redraw: (k) => { q.clearRect(0, 0, w, h); draw(q, w, h, k); t.needsUpdate = true; } }; t.userData.redraw(0); return t; }
+export function seat(m, y = 0.44) { m.updateMatrixWorld(true); const p = V(0, 0, 0); (m.userData.bones.pelvis || Object.values(m.userData.bones)[0]).getWorldPosition(p); m.position.y += y + 0.12 - p.y; return m; }
+export function curtain(world) { const m = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false })); m.userData.keepMaterial = true; m.renderOrder = 1000; m.position.z = -1; world.camera.add(m); world.scene.add(world.camera); return (k) => { m.material.opacity = clamp(k, 0, 1); m.visible = k > 0.001; }; }
+export function secretPage(seed, { bars = 0.6, words = [], stamp } = {}) { return canvasTex(700, 940, (q, w, h) => { const R = rnd(seed); q.fillStyle = '#efe9d9'; q.fillRect(0, 0, w, h); q.fillStyle = '#23211e'; for (let y = 90; y < 860; y += 34) { let x = 60; const end = R() < 0.16 ? 330 : 640; while (x < end) { const l = 24 + R() * 86; q.fillStyle = '#55514a'; q.fillRect(x, y + 7, Math.min(l, end - x), 10); x += l + 12; } if (R() < bars) { q.fillStyle = '#0b0b0b'; const a = 55 + R() * 160; q.fillRect(a, y - 4, 200 + R() * (380 - a * 0.8), 31); } } if (stamp) { q.save(); q.translate(w / 2, 480); q.rotate(-0.16); q.strokeStyle = q.fillStyle = '#c21d14'; q.lineWidth = 12; q.font = '700 110px Oswald, sans-serif'; q.textAlign = 'center'; const sw = q.measureText(stamp).width / 2 + 36; q.fillStyle = 'rgba(239,233,217,0.86)'; q.fillRect(-sw, -92, sw * 2, 150); q.strokeRect(-sw, -92, sw * 2, 150); q.fillStyle = '#c21d14'; q.fillText(stamp, 0, 24); q.restore(); } q.textAlign = 'left'; for (const [s, x, y, z] of words) { q.font = `700 ${z}px Oswald, sans-serif`; q.fillStyle = '#efe9d9'; q.fillRect(x - 14, y - z, q.measureText(s).width + 28, z * 1.3); q.fillStyle = '#1b1917'; q.fillText(s, x, y); } }); }
+export function counter(world, text, { a = 0, b = 1e9, plate = false } = {}) {
+  const c = document.createElement('canvas'); c.width = 1100; c.height = 220; const q = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const cam = world.camera, d = 2, m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.2), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false })); m.userData.keepMaterial = true; m.renderOrder = 999;
+  world.scene.add(cam); cam.add(m);
+  m.userData.update = (t) => { const h = 2 * d * Math.tan(cam.fov * Math.PI / 360), w = h * cam.aspect, W = w * 0.42; m.scale.setScalar(W); m.position.set(w / 2 - W / 2 - w * 0.04, -h / 2 + W * 0.1 + h * 0.055, -d);
+    const o = THREE.MathUtils.clamp((t - a) / 0.3, 0, 1) * THREE.MathUtils.clamp((b - t) / 0.3, 0, 1); m.material.opacity = o; const [v, u] = text(t);
+    q.clearRect(0, 0, 1100, 220); q.textBaseline = 'alphabetic'; q.textAlign = 'right'; q.shadowColor = 'rgba(0,0,0,0.8)'; if (plate) { q.shadowBlur = 0; q.fillStyle = 'rgba(8,12,16,0.78)'; q.font = '700 170px Oswald'; const w1 = q.measureText(v).width; q.font = '500 62px Oswald'; q.fillRect(1100 - (w1 + q.measureText(u).width + 70), 20, 1100, 200); } q.shadowBlur = 14; q.fillStyle = '#e6e6e6'; q.font = '500 62px Oswald'; q.fillText(u, 1085, 190); const uw = q.measureText(u).width; q.fillStyle = '#fff'; q.font = '700 170px Oswald'; q.fillText(v, 1085 - uw - 24, 190); tex.needsUpdate = true; };
+  return m;
+}
+const lighten = (o, k, metal = 0.15) => o.traverse((x) => { if (x.isMesh) for (const m of [].concat(x.material)) { m.metalness = metal; m.roughness = 0.6; m.color && m.color.multiplyScalar(k); } });
+
+/** re-parent `mesh` under a pivot at its vertex centroid (the hub), so it can spin about its own centre */
+function hubPivot(mesh) {
+  mesh.updateWorldMatrix(true, false);
+  const p = mesh.geometry.attributes.position, v = new THREE.Vector3(), c = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) c.add(v.fromBufferAttribute(p, i));
+  c.divideScalar(p.count).applyMatrix4(mesh.matrixWorld);
+  const parent = mesh.parent, piv = new THREE.Group();
+  parent.worldToLocal(piv.position.copy(c)); parent.add(piv); piv.attach(mesh);
+  return piv;
+}
+
+/** Black Hawk (UH-60M low poly, Sketchfab CC BY). Nose +z, skids at y=0, ~length m long including rotors.
+ *  userData.spin(t) turns the rotors; userData.rotorBlur toggles a faint disc for motion. */
+export async function blackhawk({ length = 19, bright = 2.6 } = {}) {
+  const h = await found.model(M('blackhawk'), { length });
+  lighten(h, bright);
+  h.updateMatrixWorld(true);
+  let main, tail;
+  h.traverse((o) => { if (o.isMesh && /main.rotor/i.test(o.parent.name)) main = o; if (o.isMesh && /TAIL.ROTOR/i.test(o.parent.name)) tail = o; });
+  const mp = hubPivot(main), tp = hubPivot(tail);
+  const g = new THREE.Group(); g.add(h);
+  g.userData.spin = (t) => { mp.rotation.y = t * 26; tp.rotation.x = t * 60; };
+  return g;
+}
+
+/** Chinook (Boeing CH-47, Sketchfab CC BY). */
+export async function chinook({ length = 30, bright = 2.0 } = {}) {
+  const h = await found.model(M('chinook'), { length });
+  lighten(h, bright);
+  const g = new THREE.Group(); g.add(h); g.userData.spin = () => {};
+  return g;
+}
+
+/** The Abbottabad compound (Sketchfab CC BY, "Osama bin laden House/compound"), ~length m along its long side.
+ *  Toned down for night (the model's plaster is near white). */
+export async function compound({ length = 62, k = 0.72 } = {}) {
+  const c = await found.model(M('compound'), { length });
+  c.traverse((x) => { if (x.isMesh) for (const m of [].concat(x.material)) { m.metalness = 0; m.color && m.color.multiplyScalar(k); } });
+  return c;
+}
+
+/** a range of the found snowy mountain, tiled with seeded scale/rotation in a ring of [r0,r1] m around the origin */
+export async function range({ count = 14, r = [500, 1800], size = [700, 1300], seed = 3, k = 0.8, skip } = {}) {
+  let s = seed * 9301 + 49297; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  const base = await found.model(M('mountain'), { length: 1 });
+  base.traverse((x) => { if (x.isMesh) for (const m of [].concat(x.material)) { m.metalness = 0; m.color && m.color.multiplyScalar(k); } });
+  const g = new THREE.Group();
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + rnd() * 0.4, d = r[0] + rnd() * (r[1] - r[0]);
+    if (skip && skip(a)) continue;
+    const m = base.clone(); const sc = size[0] + rnd() * (size[1] - size[0]);
+    m.scale.set(sc, sc * (0.7 + rnd() * 0.6), sc); m.rotation.y = rnd() * 6.28;
+    m.position.set(Math.cos(a) * d, -sc * 0.04, Math.sin(a) * d); g.add(m);
+  }
+  return g;
+}
+
+/** a thin unlit glow (for lamps, windows, beacons) */
+
+/** the town around the compound: found flat-roofed houses (Sketchfab CC BY "Desert Mud Concrete House Lowpoly") on
+ *  a rough street grid, yaw in quarter turns, skipping cells where avoid(x,z) is true. */
+export async function town({ area = [[-220, 220], [-220, 220]], cell = 22, h = [5, 9], seed = 4, avoid = null, k = 0.75 } = {}) {
+  const src = await found.model(M('town'), { height: 1 });
+  src.updateMatrixWorld(true);
+  const vars = [];
+  src.traverse((o) => { if (!o.isMesh) return;
+    for (const m of [].concat(o.material)) { m.metalness = 0; m.color && m.color.multiplyScalar(k); }
+    const g = o.geometry.clone().applyMatrix4(o.matrixWorld); g.computeBoundingBox();
+    const bb = g.boundingBox, c = bb.getCenter(new THREE.Vector3()); g.translate(-c.x, -bb.min.y, -c.z);
+    vars.push({ g, m: o.material, hh: bb.max.y - bb.min.y }); });
+  let s = seed * 7919 + 1; const R = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  const out = new THREE.Group();
+  for (let x = area[0][0]; x <= area[0][1]; x += cell) for (let z = area[1][0]; z <= area[1][1]; z += cell) {
+    for (const [dx, dz] of [[-0.22, -0.22], [0.22, -0.22], [-0.22, 0.22], [0.22, 0.22]]) {
+      const px = x + dx * cell + (R() - 0.5) * 2, pz = z + dz * cell + (R() - 0.5) * 2;
+      if (R() < 0.4 || (avoid && avoid(px, pz))) continue;
+      const v = vars[Math.floor(R() * vars.length)], H = h[0] + R() * (h[1] - h[0]);
+      const m = new THREE.Mesh(v.g, v.m); m.scale.setScalar(H / v.hh); m.position.set(px, 0, pz); m.rotation.y = Math.floor(R() * 4) * Math.PI / 2; m.castShadow = m.receiveShadow = true; out.add(m);
+    }
+  }
+  return out;
+}
+
+/** ground with a found Poly Haven texture (CC0), darkened by k */
+export async function texGround(name, { size = 800, repeat = 120, k = 0.6, y = 0 } = {}) {
+  const map = await found.surface(DIR + '/tex/' + name, { repeat });
+  const g = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshStandardMaterial({ map, color: new THREE.Color(k, k, k), roughness: 1 }));
+  g.rotation.x = -Math.PI / 2; g.position.y = y; g.receiveShadow = true; return g;
+}
+
+/* ---------------------------------------------------------------- sets for part 1 */
+export const mesh = (geo, color) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.85 })); m.castShadow = m.receiveShadow = true; return m; };
+export const flat = (geo, color, o = {}) => { const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, ...o })); m.userData.keepMaterial = true; return m; };
+export const loadTex = async (p) => { const t = await new THREE.TextureLoader().loadAsync(p); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+/** Abbottabad asleep: found houses on a grid, trees, a few lamps, mountains round it. avoid(x, z) keeps ground free */
+export async function sleepingTown(scene, { avoid = () => false, area = [[-230, 230], [-260, 160]], k = 0.55, lamps = 60, seed = 4, trees = 70, mountains = true, mk = 0.42 } = {}) {
+  scene.add(await texGround('grass/grass_ground_diff_1k.jpg', { k: 0.42, size: 5000, repeat: 700 }));
+  scene.add(await town({ area, cell: 24, h: [4, 8], seed, avoid, k }));
+  scene.add(await found.forest(M('pines3'), { count: trees, area, h: [6, 11], seed: 7, tint: 0x4f7488, avoid }));
+  const R = rnd(seed + 9), pts = []; for (let i = 0; i < lamps; i++) { const x = lerp(area[0][0], area[0][1], R()), z = lerp(area[1][0], area[1][1], R()); if (avoid(x, z)) continue; const g = glow([0xffc070, 0xffb050, 0xffd898][i % 3], 0.42); g.position.set(x, 3 + R() * 3, z); scene.add(g); pts.push(g); }
+  if (mountains) scene.add(await range({ count: 22, r: [650, 1500], size: [560, 1050], seed: 13, k: mk }));
+  return pts;
+}
+/** a seated person at rest height, typing hands */
+export const typing = (humans, t = 0, spd = 9) => { const a = Math.sin(t * spd) * 0.05, b = Math.sin(t * spd * 1.3 + 1) * 0.05; return { ...humans.POSES.sit, spine: [0, 1, 0.16], neck: [0, 1, 0.16], upperarm_l: [0.12, -0.86, 0.5], lowerarm_l: [-0.12, -0.06 + a, 1], hand_l: [-0.05, -0.2 + a, 1], upperarm_r: [-0.12, -0.86, 0.5], lowerarm_r: [0.12, -0.06 + b, 1], hand_r: [0.05, -0.2 + b, 1], grip: 0.35 }; };
+/** the white Suzuki (found scan): its ground patch cut away, plate painted out; nose +x, rear at -x; rhino picture on the spare wheel */
+export async function suzuki({ rhino = true, gain = 1 } = {}) {
+  const m = matte(await found.model(M('jimny'), { length: 4.32, yaw: Math.PI }), gain), g = new THREE.Group(); m.position.y -= 0.53; g.add(m); // the scan's ground lies 0.53 m up, and its own street is longer than the car
+  m.updateMatrixWorld(true); const v = V(0, 0, 0);
+  m.traverse((o) => { if (!o.isMesh) return; const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(), p = geo.attributes.position, keep = []; for (let i = 0; i < p.count; i += 3) { let hi = -9; const w = []; for (let j = 0; j < 3; j++) { v.fromBufferAttribute(p, i + j).applyMatrix4(o.matrixWorld); hi = Math.max(hi, v.y); w.push(v.clone()); } const n = w[1].sub(w[0]).cross(w[2].sub(w[0])).normalize(); if (hi > 0.05 && !(hi < 0.24 && Math.abs(n.y) > 0.55)) keep.push(i, i + 1, i + 2); } geo.setIndex(keep); o.geometry = geo; o.frustumCulled = false; });
+  g.userData.body = m;
+  if (rhino) { const im = await new THREE.ImageLoader().loadAsync('/fs' + DIR + '/img/rhino.png'); const tx = canvasTex(700, 700, (q, w) => { q.fillStyle = '#f3f1ea'; q.fillRect(0, 0, w, w); q.strokeStyle = '#1b1c1f'; q.lineWidth = 22; q.beginPath(); q.arc(w / 2, w / 2, w * 0.46, 0, 7); q.stroke(); const W = w * 0.76, H = W * im.height / im.width; q.drawImage(im, (w - W) / 2, (w - H) / 2 + 8, W, H); });
+    g.userData.cover = tx; }
+  return g;
+}

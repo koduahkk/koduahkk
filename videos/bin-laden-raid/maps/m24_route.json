@@ -1,0 +1,4 @@
+{"fps":30,"land":"pakistan.json","dur":6,"camera":[[0,71.65,34.02,190],[4.6,72.6,34.1,330]],
+"routes":[{"pts":[[71.55,34.01],[71.98,34.02],[72.3,33.98],[72.62,33.86],[72.86,33.92],[72.98,34.05],[73.22,34.17]],"t0":0.6,"t1":4.0}],
+"labels":[{"text":"PESHAWAR","at":[71.55,34.01],"t0":0.1,"size":74,"dx":0,"dy":78,"anchor":"mm"},{"text":"ABBOTTABAD","at":[73.22,34.17],"t0":4.0,"size":92,"dx":0,"dy":-150,"anchor":"mm"},{"text":"ISLAMABAD","at":[73.05,33.68],"t0":1.6,"size":46,"dx":0,"dy":0,"anchor":"mm"}],
+"hexes":[{"icon":"target","at":[73.22,34.17],"t":4.0,"r":84,"pin":false}],"note":"*Route simplified"}

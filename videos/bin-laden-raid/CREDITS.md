@@ -1,0 +1,34 @@
+# Credits
+
+3D models (Sketchfab, CC BY 4.0; repainted and altered for this video):
+
+- "Old Low-Poly Laptop | PSX Retro Prop" by ZwiebelGames (https://sketchfab.com/ZwiebelGames), CC-BY-4.0: https://sketchfab.com/3d-models/old-low-poly-laptop-psx-retro-prop-a2d9f3d0080b412983e19825aace11b5
+- "Indian Rhino (Smoothie 3D)" by Thomas Flynn (https://sketchfab.com/nebulousflynn), CC-BY-4.0: https://sketchfab.com/3d-models/indian-rhino-smoothie-3d-7e9695868ed64f419e09efdfe3120cb4
+- "market stall" by Kisielev Mikhail (https://sketchfab.com/kiselevmiki), CC-BY-4.0: https://sketchfab.com/3d-models/market-stall-6bb15dc7056241bfac6ee747fc866e45
+- "Boeing B-52 Stratofortress" by bohmerang (https://sketchfab.com/bohmerang), CC-BY-4.0: https://sketchfab.com/3d-models/boeing-b-52-stratofortress-38b0c64bd552431394efa8625d7f5144
+- "SUZUKI Jimny JA11" by higan69 (https://sketchfab.com/higan69), CC-BY-4.0: https://sketchfab.com/3d-models/suzuki-jimny-ja11-9f53946a57484cee9da85dc6694cbca5
+- "Utility Pole (PBR)" by SLASH / RENDAR (https://sketchfab.com/SLASH-RENDAR), CC-BY-4.0: https://sketchfab.com/3d-models/utility-pole-pbr-92f4d3b0ef38472d8c1c62a28fe15135
+- "Military Tent" by Khata (https://sketchfab.com/Khatagames), CC-BY-4.0: https://sketchfab.com/3d-models/military-tent-d0d6d9a9f5ab4939932dd27bbaa5ca7d
+- "Door Of The Solitary Cell Of The Prison 14MB" by Mehdi Shahsavan (https://sketchfab.com/ahmagh2e), CC-BY-4.0: https://sketchfab.com/3d-models/door-of-the-solitary-cell-of-the-prison-14mb-23db3362debb4d98a56856416e1e9c58
+- "Satellite Phone" by duck123acb (https://sketchfab.com/duck123acb), CC-BY-4.0: https://sketchfab.com/3d-models/satellite-phone-20a2f09d8a4b48e0b4fe0dedb740eb2f
+- "Mobile phone" by Ilia_S (https://sketchfab.com/I.sln), CC-BY-4.0: https://sketchfab.com/3d-models/mobile-phone-799470f0ca144092848ca2d5144dcb4f
+- "Medieval Market Stall Asset Model 1/4" by Uğur Yakışık (https://sketchfab.com/UgurYksk), CC-BY-4.0: https://sketchfab.com/3d-models/medieval-market-stall-asset-model-1-4-ee541c999b8a419ebc540d9461b2f693
+- "Snow Mountain" by hkp941111 (https://sketchfab.com/hkp941111), CC-BY-4.0: https://sketchfab.com/3d-models/snow-mountain-e84a8e5edb2040c591be36350e2536f5
+- "Conference Table - rectangular 6m" by MozillaHubs (https://sketchfab.com/mozillareality), CC-BY-4.0: https://sketchfab.com/3d-models/conference-table-rectangular-6m-1ba845e95a964809a9437c2a92ac59ab
+- "PSX - Cork/Evidence Board 2" by Kasujin (https://sketchfab.com/Kasujin), CC-BY-4.0: https://sketchfab.com/3d-models/psx-cork-evidence-board-2-5eafc1f0e7014b28b0d8a484cb4dddd9
+- "Night Vision Goggles Navy Seals" by karmy2k (https://sketchfab.com/karmy2k), CC-BY-4.0: https://sketchfab.com/3d-models/night-vision-goggles-navy-seals-6cf9c96971fb4dc19a225d68a14d1458
+- "Pine Trees Pack | PS1 Low Poly" by Vova Truestory (https://sketchfab.com/FlowOff), CC-BY-4.0: https://sketchfab.com/3d-models/pine-trees-pack-ps1-low-poly-347d7f6122af4bf684f752df2dd0eb5a
+- "Boeing CH-47 Chinook Military Transport Aircraft" by Muhamad Mirza Arrafi (https://sketchfab.com/MirzaArrafiERV_45), CC-BY-4.0: https://sketchfab.com/3d-models/boeing-ch-47-chinook-military-transport-aircraft-cdac73e931f6482e86960a326fef73bf
+- "Desert Mud Concrete House Lowpoly" by 00amza (https://sketchfab.com/00amza), CC-BY-4.0: https://sketchfab.com/3d-models/desert-mud-concrete-house-lowpoly-bd4917fa72c84e41aa1e5299871f1b2e
+- "Osama bin laden House/compound - Abbottabad" by Abdullah5007 (https://sketchfab.com/Abdullah5007), CC-BY-4.0: https://sketchfab.com/3d-models/osama-bin-laden-house-compound-abbottabad-f20bcb355a1b4dd5988c8abdecfda6e3
+- "US Army UH-60M Black Hawk low poly model" by Yi Tsung Lee (https://sketchfab.com/WTigerTw), CC-BY-4.0: https://sketchfab.com/3d-models/us-army-uh-60m-black-hawk-low-poly-model-854bf0feee5b42dc92ac5329976f7942
+- "Office Table" by Mikhail Kadilnikov (https://sketchfab.com/MikhailKadilnikov), CC-BY-4.0: https://sketchfab.com/3d-models/office-table-ffd3829519564395a6023b2a5b3dcd4b
+- "Office Chair" by AK STUDIO (https://sketchfab.com/inven2000), CC-BY-4.0: https://sketchfab.com/3d-models/office-chair-2206e982ea5f40b5be49390308de2db3
+- "Victorian Desk Lamp" by Faheem Yusuf (https://sketchfab.com/FameProductions), CC-BY-4.0: https://sketchfab.com/3d-models/victorian-desk-lamp-11bcb1c2e9264457814bcfdca6860ad8
+- "Office Chair" by artvolodskikh (https://sketchfab.com/artvolodskikh), CC-BY-4.0: https://sketchfab.com/3d-models/office-chair-a7fefb5dde954c84896949246dde5be6
+- "Barbed Wire V2" by daftvid (https://sketchfab.com/daftvid), CC-BY-4.0: https://sketchfab.com/3d-models/barbed-wire-v2-c225c5e9ace0499690809858330ffbd0
+- "Blue Retro Telephone 3D Model" by mata (https://sketchfab.com/mah.in), CC-BY-4.0: https://sketchfab.com/3d-models/blue-retro-telephone-3d-model-f7c45ef7bb0144c8969b2b3041fff900
+
+Ground textures: Poly Haven (CC0).
+
+Borders: Natural Earth (public domain).
