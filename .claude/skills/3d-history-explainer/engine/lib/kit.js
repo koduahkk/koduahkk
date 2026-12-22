@@ -6,3 +6,4 @@ export * as fx from './fx.js';
 export * as humans from './humans.js';
 export * as period from './period.js';
 export * as found from './found.js';
+export * as sea from './sea.js';

@@ -1,0 +1,19 @@
+# Sound picks (Freesound, CC0 or CC BY only)
+
+Get each with `find_sounds.py get <id> --name <name> --out assets/sfx`. Not yet listened to in the mix.
+
+| name | id | licence | used for |
+|---|---|---|---|
+| foghorn_far | 507471 | CC0 | opening (downloaded) |
+| wind | 156414 | CC0 | opening, search (downloaded) |
+| hull_waves | 637980 | CC0 | opening, ship |
+| heli_pass_a / b / c | 534855 / 546805 / 776241 | CC0 | helicopter |
+| door_bang | 637480 | CC0 | control room |
+| klaxon | 266157 | CC BY | control room |
+| paper | 180244 | CC0 | control room, photographs |
+| underwater | 504641 | CC0 | all deep shots |
+| sonar_deep / sonar_echo | 883527 / 883529 | CC0 | microphones, wreck |
+| sub_engine | 438726 | CC0 | K-129, Halibut |
+| storm | 330408 | CC BY | Soviet search |
+| tape_rewind | 261022 | CC0 | rewind, tape room |
+| camera_flash / flash_charge | 353044 / 119902 | CC0 | sea-floor photographs |

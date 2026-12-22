@@ -1,0 +1,7 @@
+out/
+assets/*.mp4
+assets/*.wav
+assets/vo/
+assets/models/*/
+assets/tex/*/
+assets/sfx/*.mp3

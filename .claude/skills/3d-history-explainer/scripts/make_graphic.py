@@ -344,6 +344,30 @@ def cmd_opener(a):
     p.stdin.close(); p.wait(); print("wrote", a.o)
 
 
+def cmd_rewind(a):
+    """Years rolling back on black, like a film counter: --name 1974-1968. Big metallic digits, each year drops through,
+    fast then slowing, with a slight vertical blur while it moves; settles on the last year. --kicker = small line above."""
+    import numpy as np
+    y0, y1 = [int(x) for x in a.name.split("-")]; ys = list(range(y0, y1 + (1 if y1 > y0 else -1), 1 if y1 > y0 else -1))
+    f = ImageFont.truetype(os.path.join(FONTS, "Inter-Bold.otf"), 330); small = ImageFont.truetype(os.path.join(FONTS, "Inter-Bold.otf"), 44)
+    step, n = 420, len(ys); strip = Image.new("L", (W, step * n), 0); d = ImageDraw.Draw(strip)
+    for i, y in enumerate(ys): d.text((W // 2, step * i + step // 2), str(y), font=f, fill=255, anchor="mm")
+    S0 = np.asarray(strip, np.float32) / 255; yy = np.abs(np.arange(H) - H / 2) / (H / 2)
+    win = np.clip(1.25 - 2.2 * yy, 0, 1)[:, None]; xs = np.abs(np.arange(W) - W / 2) / (W / 2); metal = np.clip(1 - 0.75 * xs ** 1.6, 0.4, 1)[None, :]
+    pos = lambda t: ease((t - 0.5) / (a.dur - 1.6)) * (n - 1) * step
+    kick = Image.new("L", (W, H), 0); ImageDraw.Draw(kick).text((W // 2, H // 2 - 250), a.kicker.upper(), font=small, fill=255, anchor="mm"); K = np.asarray(kick, np.float32) / 255
+    def fr(t, u):
+        v = pos(t + 1 / 60) - pos(t - 1 / 60); acc = np.zeros((H, W), np.float32); m = 9 if abs(v) > 4 else 1
+        for j in range(m):
+            top = int(round(pos(t) + v * 1.3 * (j / max(1, m - 1) - 0.5) + step / 2 - H / 2)); a0, b0 = max(0, top), min(S0.shape[0], top + H)
+            if b0 > a0: acc[a0 - top:b0 - top] += S0[a0:b0] / m
+        al = ease(t / 0.4) * (1 - ease((t - (a.dur - 0.35)) / 0.35))
+        return Image.fromarray((np.clip((acc * win * metal * 0.96 + K * 0.72) * al, 0, 1) * 255).astype(np.uint8)).convert("RGB")
+    p = writer(a.o, a.fps); n2 = int(a.fps * a.dur)
+    for i in range(n2): p.stdin.write(fr(i / a.fps, i / max(1, n2 - 1)).tobytes())
+    p.stdin.close(); p.wait(); print("wrote", a.o)
+
+
 def cmd_steps(a):
     """Numbered plan: a heading, then N red hexagons with big numbers and a caption under each, each lighting up
     at its time (--times, seconds); earlier steps dim to outline once the next one lights. --only k shows just
@@ -495,6 +519,8 @@ if __name__ == "__main__":
     p.add_argument("--kicker", default=""); p.add_argument("--name", required=True)
     p = sp.add_parser("opener"); common(p, 3.5)
     p.add_argument("--kicker", default=""); p.add_argument("--name", required=True)
+    p = sp.add_parser("rewind"); common(p, 4)
+    p.add_argument("--kicker", default=""); p.add_argument("--name", required=True, help="1974-1968")
     p = sp.add_parser("grid"); common(p, 5)
     p = sp.add_parser("steps"); common(p, 6)
     p.add_argument("--items", required=True); p.add_argument("--times", default="")
@@ -503,4 +529,4 @@ if __name__ == "__main__":
     p.add_argument("--nodes", required=True); p.add_argument("--highlight-last", action="store_true")
     a = ap.parse_args()
     vignette_mask = vignette()
-    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "opener": cmd_opener, "grid": cmd_grid, "chain": cmd_chain, "steps": cmd_steps}[a.cmd](a)
+    {"map": cmd_map, "hex": cmd_hex, "suspects": cmd_suspects, "title": cmd_title, "opener": cmd_opener, "rewind": cmd_rewind, "grid": cmd_grid, "chain": cmd_chain, "steps": cmd_steps}[a.cmd](a)

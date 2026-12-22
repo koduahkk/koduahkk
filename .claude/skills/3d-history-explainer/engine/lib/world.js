@@ -34,6 +34,28 @@ export const STYLES = {
     grade: { tint: [0.99, 1.0, 1.02], sat: 0.9, lift: 0.02, gamma: 1.0, gain: 1.02, vig: 1.0, grain: 0.035 },
     flat: { hemi: 1.5, point: 0.5, exposure: 1.0 },
   },
+  sea: { // open ocean under low overcast, fog to the horizon (lib/sea.js)
+    inkFog: true,
+    bg: 0x8d9ca2, sky: ['#5c6d78', '#a3b0b4'], fog: 0.0062, exposure: 1.0,
+    hemi: [0xd4e0e6, 0x33444a, 1.7], key: [0xf2f4ee, 2.0, [-45, 50, 30]],
+    grade: { tint: [0.95, 1.0, 1.04], sat: 0.72, lift: 0.0, gamma: 0.94, gain: 0.98, vig: 1.2, grain: 0.04 },
+    flat: { hemi: 1.35, point: 0.6, exposure: 0.92 },
+  },
+  seanight: { // the same sea by night: moon through cloud, ships' lamps
+    inkFog: true,
+    bg: 0x0d1622, sky: ['#070c16', '#1c2c3e'], fog: 0.0045, exposure: 1.15,
+    hemi: [0x7f98c4, 0x121a24, 1.7], key: [0xc0d2ff, 2.4, [-40, 45, -30]],
+    grade: { tint: [0.93, 0.98, 1.07], sat: 0.7, lift: 0.0, gamma: 1.0, gain: 1.1, vig: 1.15, grain: 0.045 },
+    flat: { hemi: 2.0, point: 0.8, exposure: 1.0 },
+  },
+  deep: { // the abyss: no daylight at all, only lamps (sea.lamp) and a trace of blue so silhouettes read
+    inkFog: true,
+    bg: 0x03101a, fog: 0.016, exposure: 1.15,
+    hemi: [0x4f86a0, 0x0a1a22, 1.0], key: [0x7fb4d0, 0.7, [-20, 50, 15]],
+    grade: { tint: [0.9, 1.0, 1.06], sat: 0.85, lift: 0.0, gamma: 1.0, gain: 1.12, vig: 1.2, grain: 0.045 },
+    bloom: [0.25, 0.5, 0.75],
+    flat: { hemi: 1.5, point: 1.0, exposure: 1.0 },
+  },
   indoor: { // daytime interior (museum, office, house, stairwell): soft warm window light, neutral colour.
     // Use this for any interior seen by day; 'interior' is the cool, dim night/ops-room look.
     bg: 0x2a2520, fog: 0.012, exposure: 1.05,
@@ -56,10 +78,11 @@ const InkShader = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null },
     res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 },
     width: { value: 1.0 }, levels: { value: 5 }, halftone: { value: 0.35 }, paper: { value: 1 }, debug: { value: 0 },
+    fogInk: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
     inkCol: { value: new THREE.Vector3(0.035, 0.04, 0.06) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug; uniform vec3 inkCol;
+    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk; uniform vec3 inkCol;
     varying vec2 vUv;
     float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
     float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -70,13 +93,13 @@ const InkShader = {
       vec2 px = width / res;
       vec3 c = texture2D(tDiffuse, vUv).rgb;
       float dc = lin(vUv); vec3 nc = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;
-      float de = 0.0, ne = 0.0, ce = 0.0, lc = sqrt(lum(c));
+      float dn = dc, de = 0.0, ne = 0.0, ce = 0.0, lc = sqrt(lum(c));
       vec2 o[8]; o[0] = vec2(1,0); o[1] = vec2(-1,0); o[2] = vec2(0,1); o[3] = vec2(0,-1);
       o[4] = vec2(0.7,0.7); o[5] = vec2(-0.7,0.7); o[6] = vec2(0.7,-0.7); o[7] = vec2(-0.7,-0.7);
       for (int i = 0; i < 8; i++) {
         vec2 uv = (vUv + o[i] * px);
         vec4 nn = texture2D(tNormal, uv);
-        de = max(de, (lin(uv) - dc) / dc);            // far side of a depth jump draws the silhouette line
+        dn = min(dn, lin(uv)); de = max(de, (lin(uv) - dc) / dc);            // far side of a depth jump draws the silhouette line
         if (nn.a > 0.5) ne = max(ne, 1.0 - dot(nc, nn.xyz * 2.0 - 1.0));
         float dl = sqrt(lum(texture2D(tDiffuse, uv).rgb)) - lc;
         // on sky / glow pixels (rain, wires, lamps drawn as lines or basic glows) only the darker side of a colour
@@ -84,6 +107,7 @@ const InkShader = {
         ce = max(ce, texture2D(tNormal, vUv).a < 0.5 ? max(dl, 0.0) : abs(dl));
       }
       float bg = 1.0 - texture2D(tNormal, vUv).a;     // nothing drawn here (sky / glows): no crease lines
+      if (fogInk > 0.0) de *= mix(1.0, clamp(nc.z * 5.0, 0.0, 1.0), 1.0 - bg);
       float e = max(smoothstep(0.03, 0.08, de), (1.0 - bg) * smoothstep(0.2, 0.45, ne));
       e = max(e, smoothstep(0.16, 0.30, ce) * 0.6);
       // brightness posterise, hue preserved
@@ -99,6 +123,7 @@ const InkShader = {
       // paper: soft fibres + tooth
       float pn = vnoise(vUv * res / 3.0) * 0.6 + vnoise(vUv * res / 40.0) * 0.4;
       c *= mix(1.0, 0.94 + 0.1 * pn, paper);
+      if (fogInk > 0.0) e *= exp(-pow(fogInk * dn, 2.0));
       c = mix(c, inkCol, e);
       gl_FragColor = vec4(c, 1.0);
       if (debug > 0.5) gl_FragColor = vec4(debug > 1.5 ? vec3(fract(dc * 0.1)) : nc * 0.5 + 0.5, 1.0);
@@ -293,6 +318,6 @@ export function createWorld(opts = {}) {
     },
     /** point the key light's shadow box at a target */
     aimKey(x, y, z) { key.target.position.set(x, y, z); key.position.set(x + kp[0], y + kp[1], z + kp[2]); },
-    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad); inkPass(); } grade.uniforms.time.value = t; composer.render(); },
+    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad); if (style.inkFog) ink.uniforms.fogInk.value = scene.fog ? scene.fog.density : 0; inkPass(); } grade.uniforms.time.value = t; composer.render(); },
   };
 }

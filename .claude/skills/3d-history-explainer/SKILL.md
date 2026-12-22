@@ -246,3 +246,15 @@ sound and the full render come only after that.
   in the frame; save frontal faces for wide shots.
 - Fonts in `assets/fonts/` are SIL OFL 1.1 (licence files alongside); keep the licences with the fonts.
 - Measurements, distances and counts on screen are facts: check them, and mark approximations (`*approximate`).
+
+## Sea, sounds and motion review (added with "The CIA's Stolen Submarine")
+- **Sea and deep water:** `sea` in every scene (`engine/lib/sea.js`): `ocean`, `ride` (a ship on the swell), `fogBanks`,
+  `snow` (marine snow), `seabed`, `lamp`. World styles `sea`, `seanight`, `deep`; ink lines fade into their fog.
+- **Check a found model first:** `engine/scenes/model_view.js --params '{"src":"…/scene.gltf","names":true}'` (size, axes, part names).
+- **Maps on real coastlines:** `hud.py geomap` with `land`, `rings`, `areas`, `crosses`; `--still T` for one frame. Mark
+  positions you had to assume with `"note": "… ILLUSTRATIVE"`.
+- **Review motion, not only stills:** `scripts/review.py shots.json --part N` writes a stills sheet and a motion sheet (six
+  frames per shot) and flags dark, blown-out and dead shots. Fix what the motion sheet shows before asking for approval.
+- **Real sounds:** `scripts/find_sounds.py` (Freesound, CC0/CC BY only). Search sparingly: a burst of requests gets the key refused.
+- **Opening:** a quiet place with its natural sound, then the threat arrives. Vehicles at believable speed.
+- **Photographs:** public-domain or properly licensed photos of public figures may go on boards; never a 3D likeness.

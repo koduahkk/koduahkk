@@ -373,6 +373,10 @@ def cmd_geomap(a):
       labels:  [{"text", "at": [lon,lat], "t0", "t1" (fade out), "size", "anchor": "lm", "dx", "dy"}]
       hexes:   [{"icon", "at": [lon,lat], "t", "r", "pin": true}]     glowing red badge pops at t
       watermark: {"text", "at": [lon,lat], "size_km", "angle", "t0"} huge faint country name
+      land:    "path/to/land.json"       coastlines: [[[lon,lat],...], ...] lon may run past 180; land pale, sea dark, thin coast line
+      rings:   [{"at": [lon,lat], "t0", "t1", "km": 900, "n": 3, "color": "red"}]   circles spreading from a point (a sound, a search)
+      crosses: [{"at": [lon,lat], "t", "size": 40}]     red X struck at a point (lost, sunk)
+      areas:   [{"pts": [[lon,lat],...], "t0", "t1"}]   red hatched search area fading in
       flash:   {"t": 5.1, "d": 0.3}  red flash + target reticle at the end (cut into the next shot)
     """
     spec = json.load(open(a.spec)); fps = spec.get("fps", 30); dur = spec["dur"]; n = int(round(dur * fps))
@@ -382,10 +386,12 @@ def cmd_geomap(a):
     routes = spec.get("routes", []); labels = spec.get("labels", []); hexes = spec.get("hexes", [])
     rpts = [curve([(x * kx, -y * ky) for x, y in r["pts"]], 10) for r in routes]  # km, y down
     racc = [arclen(p) for p in rpts]
+    land = json.load(open(os.path.join(os.path.dirname(os.path.abspath(a.spec)), spec['land']))) if spec.get('land') else []
     badges = {}
-    ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
-    p = mg.writer(a.o, fps)
-    for i in range(n):
+    BG = 2 if land else 1    # coast maps: background computed at half size (it is soft anyway), twice as fast
+    ys, xs = np.mgrid[0:H:BG, 0:W:BG].astype(np.float32)
+    p = None if a.still is not None else mg.writer(a.o, fps)
+    for i in ([int(a.still * fps)] if a.still is not None else range(n)):
         t = i / fps
         lon, lat, wkm = _lerp_keys(spec["camera"], t)
         sc = W / wkm  # px per km
@@ -393,18 +399,29 @@ def cmd_geomap(a):
         S = lambda q: ((q[0] - cxk) * sc + W / 2, (q[1] - cyk) * sc + H / 2)
         G = lambda ll: S((ll[0] * kx, -ll[1] * ky))
         # background: two octaves of the tiling texture, blended so the zoom never shows a seam
-        lv = math.log2(wkm / 2); f = lv - math.floor(lv); img = np.zeros((H, W), np.float32)
+        lv = math.log2(wkm / 2); f = lv - math.floor(lv); img = np.zeros(xs.shape, np.float32)
         for j, wgt in ((0, 1 - f), (1, f)):
             P_km = 2 ** (math.floor(lv) + j)          # texture period in km
             tx = ((xs - W / 2) / sc + cxk) / P_km * TN; ty = ((ys - H / 2) / sc + cyk) / P_km * TN
             img += wgt * tex[ty.astype(np.int64) % TN, tx.astype(np.int64) % TN]
         base = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.6))
+        if BG > 1: base = base.resize((W, H), Image.BILINEAR)
+        if land:
+            LS = [[G(q) for q in b] for b in land]
+            LS = [q for q in LS if max(x for x, _ in q) > 0 and min(x for x, _ in q) < W and max(y for _, y in q) > 0 and min(y for _, y in q) < H]
+            m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m)
+            for q in LS: md.polygon(q, fill=255)
+            sea = Image.merge("RGB", [base.point(lambda v, k=k, o=o: int(v * k + o)) for k, o in ((.34, 6), (.5, 14), (.66, 24))])
+            lnd = Image.merge("RGB", [base.point(lambda v, k=k, o=o: int(v * k + o)) for k, o in ((1.0, 62), (.98, 64), (.92, 66))])
+            sh = m.filter(ImageFilter.GaussianBlur(14)); sea = Image.composite(sea.point(lambda v: int(v * .55)), sea, sh)
+            base3 = Image.composite(lnd, sea, m); cd = ImageDraw.Draw(base3)
+            for q in LS: cd.line(q + [q[0]], fill=(196, 206, 214), width=2)
         if borders:
             m = Image.new("L", (W, H), 0); md = ImageDraw.Draw(m)
             for b in borders:
                 md.polygon([G(q) for q in b], fill=255)
             base = Image.composite(base, base.point(lambda v: int(v * 0.42)), m.filter(ImageFilter.GaussianBlur(3)))
-        frame = Image.merge("RGB", [base] * 3).convert("RGBA")
+        frame = (base3 if land else Image.merge("RGB", [base] * 3)).convert("RGBA")
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
         wm = spec.get("watermark")
         if wm and t >= wm.get("t0", 0):
@@ -415,6 +432,21 @@ def cmd_geomap(a):
                 ImageDraw.Draw(txt).text((txt.width / 2, txt.height / 2), wm["text"], font=F(fs), fill=(0, 0, 0, int(120 * al)), anchor="mm")
                 txt = txt.rotate(wm.get("angle", 0), expand=True, resample=Image.BICUBIC)
                 X, Y = G(wm["at"]); ov.alpha_composite(txt, (int(X - txt.width / 2), int(Y - txt.height / 2)))
+        for ar in spec.get("areas", []):
+            al = ease_out((t - ar["t0"]) / 0.6) * (1 - ease_out((t - ar.get("t1", 1e9)) / 0.5))
+            if al <= 0.01: continue
+            q = [G(p) for p in ar["pts"]]; am = Image.new("L", (W, H), 0); ImageDraw.Draw(am).polygon(q, fill=255)
+            ht = Image.new("RGBA", (W, H), (190, 24, 30, int(46 * al))); hd = ImageDraw.Draw(ht); off = (t * 14) % 34
+            for x in range(-H, W, 34): hd.line([(x + off, H), (x + off + H, 0)], fill=(255, 60, 60, int(120 * al)), width=4)
+            ov.paste(ht, (0, 0), am); d.line(q + [q[0]], fill=(255, 70, 70, int(255 * al)), width=5)
+        for rg in spec.get("rings", []):
+            if not rg["t0"] <= t <= rg.get("t1", 1e9): continue
+            X, Y = G(rg["at"]); N = rg.get("n", 3); col = (255, 70, 70) if rg.get("color", "red") == "red" else (150, 220, 255)
+            for j in range(N):
+                u = (t - rg["t0"]) / rg.get("period", 2.4) - j / N
+                if u <= 0: continue
+                u %= 1; R = u * rg["km"] * sc; fade = min(1, (rg.get("t1", 1e9) - t) / 0.4)
+                d.ellipse([X - R, Y - R, X + R, Y + R], outline=col + (int(230 * (1 - u) * max(0, fade)),), width=6)
         for b in borders:
             pts = [G(q) for q in b] + [G(b[0])]
             fringe_line(ov, dashes(curve(pts, 6), 16, 11), 3, (240, 240, 240), 2)
@@ -445,6 +477,11 @@ def cmd_geomap(a):
             X, Y = G(lb["at"])
             text_shadow(d, (X + lb.get("dx", 40), Y + lb.get("dy", 0)), lb["text"], F(lb.get("size", 70)),
                         (255, 255, 255, int(255 * al)), anchor=lb.get("anchor", "lm"))
+        for cr in spec.get("crosses", []):
+            if t < cr["t"]: continue
+            X, Y = G(cr["at"]); s = cr.get("size", 40) * ease_back((t - cr["t"]) / 0.3)
+            for k in (-1, 1): d.line([(X - s, Y - k * s), (X + s, Y + k * s)], fill=(10, 10, 12, 255), width=26)
+            for k in (-1, 1): d.line([(X - s, Y - k * s), (X + s, Y + k * s)], fill=(255, 45, 50, 255), width=15)
         for hx in hexes:
             if t < hx["t"]:
                 continue
@@ -468,6 +505,7 @@ def cmd_geomap(a):
             rd = ImageDraw.Draw(red); cx, cy = W / 2, H / 2
             glyph(rd, "target", cx, cy, 150, (255, 255, 255, 230), (150, 10, 20, 255))
             frame = Image.alpha_composite(frame, red)
+        if p is None: mg.finish(frame.convert("RGB")).save(a.o); return
         p.stdin.write(mg.finish(frame.convert("RGB")).tobytes())
     p.stdin.close(); p.wait(); print("wrote", a.o)
 
@@ -584,6 +622,8 @@ def overlay_png(spec, out, size=(W, H), root="."):
     ro = spec.get("readout")
     if ro:
         x, y = S(W - 90), S(H - 70)
+        if ro.get("shade"):  # dark fade behind the number, for busy or bright pictures
+            g = Image.linear_gradient("L").resize((img.width, S(330))).point(lambda v: int(v * 0.95)); img.paste((0, 0, 0, 255), (0, img.height - S(330)), g)
         d.text((x, y), str(ro.get("unit", "")).upper(), font=F(S(40), "oswald500"), fill=(230, 230, 230, 255), anchor="rs")
         uw = d.textlength(str(ro.get("unit", "")).upper(), font=F(S(40), "oswald500"))
         text_shadow(d, (x - uw - S(16), y), str(ro["value"]), F(S(120)), anchor="rs", sh=S(3))
@@ -611,7 +651,7 @@ if __name__ == "__main__":
     p.add_argument("--step", type=float, default=0.25); p.add_argument("--title", default=""); p.add_argument("--caption", default="")
     p.add_argument("--bg"); p.add_argument("--seed", type=int, default=2)
     p = sp.add_parser("geomap", help="map on real coordinates with camera moves (JSON spec)")
-    p.add_argument("spec"); p.add_argument("-o", required=True)
+    p.add_argument("spec"); p.add_argument("-o", required=True); p.add_argument("--still", type=float, help="one frame at this second, to an image")
     p = sp.add_parser("overlay"); p.add_argument("spec"); p.add_argument("-o", required=True)
     a = ap.parse_args()
     mg.vignette_mask = mg.vignette()
