@@ -184,7 +184,9 @@ def render_scenes(shots, tr, root, fps, W, H, tmp, jobs, look=""):
                         + (["--look", shot_look] if shot_look else []) + (["--warp", json.dumps(s["warp"])] if s.get("warp") else []))
     def go(cmd):
         print("render", os.path.basename(cmd[2]), "->", os.path.basename(cmd[4]))
-        subprocess.run(cmd, check=True, stderr=subprocess.DEVNULL)
+        out = cmd[4]; part = out[:-4] + ".part.mp4"  # finished files only: an interrupted render is never taken for a cached one
+        subprocess.run(cmd[:4] + [part] + cmd[5:], check=True, stderr=subprocess.DEVNULL)
+        os.replace(part, out)
     with ThreadPoolExecutor(jobs) as ex:
         list(ex.map(go, todo))
     for cmd in flat2d:
