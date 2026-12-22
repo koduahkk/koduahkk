@@ -1,6 +1,6 @@
 # Sound picks (Freesound, CC0 or CC BY only)
 
-Get each with `find_sounds.py get <id> --name <name> --out assets/sfx`. All are downloaded (`find_sounds.py restore` brings them back); not yet used in a mix.
+5 of 17 are downloaded (foghorn_far, wind, heli_pass_a, b, c). Freesound refuses the key after a few requests; get the rest in small batches with `find_sounds.py get <id> --name <name> --out assets/sfx`. None has been used in a mix yet.
 
 | name | id | licence | used for |
 |---|---|---|---|
