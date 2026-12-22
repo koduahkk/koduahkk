@@ -73,9 +73,10 @@ export function seg(t, a, b, e = ease.inOut) { return e(clamp01((t - a) / (b - a
 export function holoMaterial(color = 0x3c64ff, strength = 1.0, base = 0.05) {
   return new THREE.ShaderMaterial({
     uniforms: { color: { value: new THREE.Color(color) }, strength: { value: strength }, base: { value: base } },
-    vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+    vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vN = normalMatrix*normal; vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
     fragmentShader: `uniform vec3 color; uniform float strength, base; varying vec3 vN; varying vec3 vV;
-      void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 2.0); gl_FragColor = vec4(color * (base + f * 0.7) * strength, base + f * 0.5); }`,
+      void main(){ float l = length(vN); // zero-length normals and dot products a hair over 1 must not make a NaN: bloom spreads one bad pixel into a white flash
+      float d = l > 1e-5 ? clamp(abs(dot(vN / l, normalize(vV))), 0.0, 1.0) : 1.0; float f = (1.0 - d) * (1.0 - d); gl_FragColor = vec4(color * (base + f * 0.7) * strength, base + f * 0.5); }`,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   });
 }
