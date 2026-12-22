@@ -1,0 +1,7 @@
+// Plans to go back for the rest: the hologram of a second mission. The lost section on the bottom, a new claw coming down for it.
+import * as C from './_common.js';
+export const meta = { dur: 4.5, style: 'hologram', fov: 36, look: 'flat' };
+export async function build({ THREE, world, fx }) {
+  const { scene, camera } = world, { V, smooth, lerp } = C; scene.fog = null; const gr = fx.holoGrid(260, 52); gr.position.y = 0; scene.add(gr); const H = await C.halves(), W = new THREE.Group(); H.lost.position.set(7, -3.6, 0); W.add(H.lost); W.position.y = 4.2; W.rotation.z = 0.09; fx.xray(W, { wire: 0.0025, strength: 0.05, color: 0xff3a2a, edge: 0xff4a36 }); scene.add(W); const c = C.claw(); fx.xray(c, { wire: 0.05, strength: 0.6 }); scene.add(c); const pipe = C.box(0.6, 120, 0.6, 0x4f86ff, 0, 74, 0); pipe.material = new THREE.MeshBasicMaterial({ color: 0x4f86ff }); pipe.userData.keepMaterial = true; c.add(pipe); const l = fx.textPlane('SECOND MISSION', { color: '#ffffff', height: 3.6 }); scene.add(l);
+  return (t) => { c.userData.close(0.05); c.position.set(-3, lerp(36, 14, smooth(t, 0, 4.8)), 0); const a = 1.15 + t * 0.07; camera.position.set(Math.cos(a) * 72, 17, Math.sin(a) * 72); camera.lookAt(0, 11, 0); camera.updateMatrixWorld(true); l.position.copy(V(0, -16.5, -72).applyMatrix4(camera.matrixWorld)); l.quaternion.copy(camera.quaternion); l.material.opacity = smooth(t, 0.6, 1); return 72; };
+}

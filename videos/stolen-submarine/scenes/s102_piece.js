@@ -1,0 +1,7 @@
+// They got a piece. The missile was lost: the whole section as a hologram, thirty-eight feet staying lit, the rest going red and sinking.
+import * as C from './_common.js';
+export const meta = { dur: 5.5, style: 'hologram', fov: 34, look: 'flat' };
+export async function build({ THREE, world, fx }) {
+  const { scene, camera } = world, { V, smooth, lerp } = C; scene.fog = null; const gr = fx.holoGrid(260, 52); gr.position.y = -16; scene.add(gr); const H = await C.halves({ torn: false }), L = new THREE.Group(), B = new THREE.Group(); B.add(H.bow); H.lost.position.y = 0; L.add(H.lost); fx.xray(B, { wire: 0.018, strength: 0.42 }); fx.xray(L, { wire: 0.012, strength: 0.34, color: 0xff3a2a, edge: 0xff9a88 }); scene.add(B, L); const a1 = fx.textPlane('RECOVERED', { color: '#9ed0ff', height: 2.6 }), a2 = fx.textPlane('LOST', { color: '#ff5a48', height: 2.6 }); scene.add(a1, a2);
+  return (t) => { const d = smooth(t, 1.9, 6.2); L.position.set(-2.5 * smooth(t, 0.3, 2.4), -11 * d, 0); L.rotation.z = 0.24 * d; B.position.x = 1.5 * smooth(t, 0.3, 2.4); const a = 1.72 - t * 0.05; camera.position.set(Math.cos(a) * 66, 9, Math.sin(a) * 66); camera.lookAt(-1, 1, 0); a1.position.set(15.5, 12.5, 0); a2.position.set(-9 + L.position.x, 13.5 + L.position.y * 0.6, 0); for (const l of [a1, a2]) l.quaternion.copy(camera.quaternion); a1.material.opacity = smooth(t, 0.4, 0.8); a2.material.opacity = smooth(t, 2.0, 2.4); return 66; };
+}

@@ -37,7 +37,7 @@ Sources: **[CIA85]** "Project Azorian: The Story of the Hughes Glomar Explorer",
 | "Neither confirm nor deny" older than Glomar | US National Archives blog (text-message, "Before the Glomar Explorer") | |
 | Families told only that they had died; names unpublished 25+ years | CIA12 p27 | |
 
-**Soviet flag at the funeral:** secondary sources only (accounts of the 1992 handover say Gates also gave Yeltsin the flag). To confirm against the released film before recording. Burial date: 4 September 1974 (CIA museum page).
+**Soviet flag at the funeral: confirmed.** Robert Gates, *From the Shadows* (1996), p. 553-54 (quoted in [WK]): he carried to Moscow "the Soviet naval flag that had shrouded the coffins" and a videotape of the burial, with prayers and the Soviet anthem. The pictures use the Soviet **naval** flag. Burial date: 4 September 1974, about 90 nautical miles southwest of Hawaii.
 **Kept out on purpose:** the "K-129 went rogue" and "all of it was recovered" theories, total cost (sources disagree widely), named living people.
 **On-screen note:** "Scenes are reconstructions."
 
@@ -53,3 +53,11 @@ Sources: **[CIA85]** "Project Azorian: The Story of the Hughes Glomar Explorer",
 - Pipe lengths are drawn shorter than 60 ft so that a joint stays in the picture. Which two arms broke, the crack lines and the shape of the break are our illustration; the number (two) and about 100 ft lost are from CIA12 p27.
 - The bow piece left in the claw is drawn at roughly 38 ft. The missile is drawn enlarged as it falls.
 - On-screen quotes are the two radio lines from CIA85 p39-40 (the first is shortened).
+
+## Part 4 pictures: what is adapted
+- The tug left on the evening of 6 August (three blasts, waving, headed for Petropavlovsk): CIA85 p45-46.
+- The funeral layout, clothes, lines of men and the way the casket is lowered are our reconstruction. The flag is taken off before the casket goes down, because it was kept and handed over in 1992. The black and white film on the television is made from our own scenes, not from the real footage.
+- The list of recovered items, the pages on the wall, the letter in the typewriter and the "editors" list are props. The only real words in the letter are "neither confirm nor deny". "The CIA says / others say" are short labels, not quotes.
+- Leaders are shown from behind or by their hands only. Jack Anderson is a generic figure seen from behind.
+- "In 1992 the film": Gates calls it a videotape, so a videotape is shown.
+- The two torpedoes, the protective suits and the covered bodies are generic. The Soviet guard ship is a Petya-class frigate; the sources do not name the ship.

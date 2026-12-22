@@ -142,5 +142,23 @@
   "licence": "CC-BY-4.0",
   "credit": "\"St. Basil's Cathedral, Moscow (night lit)\" by Dimiter (https://sketchfab.com/Dimitera), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/st-basils-cathedral-moscow-night-lit-0d82df8af1de4de5b15ab5a63ed64276"
+ },
+ "phone": {
+  "source": "sketchfab:f7c45ef7bb0144c8969b2b3041fff900",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Blue Retro Telephone 3D Model\" by mata (https://sketchfab.com/mah.in), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/blue-retro-telephone-3d-model-f7c45ef7bb0144c8969b2b3041fff900"
+ },
+ "typewriter": {
+  "source": "sketchfab:1d6009449fe84fd79454c4081eb743bf",
+  "licence": "CC-BY-4.0",
+  "credit": "\"1930s style typewriter - w/o branding\" by Kuba \"Volant\" W\u00f3jcik (https://sketchfab.com/KWojcik), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/1930s-style-typewriter-wo-branding-1d6009449fe84fd79454c4081eb743bf"
+ },
+ "filmcam": {
+  "source": "polyhaven:vintage_video_camera",
+  "licence": "CC0-1.0",
+  "credit": "Vintage Video Camera by James Ray Cock, Jenelle van Heerden, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/vintage_video_camera"
  }
 }

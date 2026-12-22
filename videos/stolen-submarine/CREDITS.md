@@ -20,6 +20,10 @@
 - "Military Radio - Ra 801 MT" by LuddePudde (https://sketchfab.com/luddepubde), CC-BY-4.0: https://sketchfab.com/3d-models/military-radio-ra-801-mt-1893f906c3e846468160bfeefb4bfca4
 - "Boeing 707" by Zihan Chi (https://sketchfab.com/zihanchi), CC-BY-4.0: https://sketchfab.com/3d-models/boeing-707-14fc6bd770b04040be1cae46e1c56bb0
 - "St. Basil's Cathedral, Moscow (night lit)" by Dimiter (https://sketchfab.com/Dimitera), CC-BY-4.0: https://sketchfab.com/3d-models/st-basils-cathedral-moscow-night-lit-0d82df8af1de4de5b15ab5a63ed64276
+- "PSX CRT TV" by Tomitos (https://sketchfab.com/Tomitos_), CC-BY-4.0: https://sketchfab.com/3d-models/psx-crt-tv-14c4034011ff4faebd99de03c7ab1635
+- "Blue Retro Telephone 3D Model" by mata (https://sketchfab.com/mah.in), CC-BY-4.0: https://sketchfab.com/3d-models/blue-retro-telephone-3d-model-f7c45ef7bb0144c8969b2b3041fff900
+- "1930s style typewriter - w/o branding" by Kuba "Volant" Wójcik (https://sketchfab.com/KWojcik), CC-BY-4.0: https://sketchfab.com/3d-models/1930s-style-typewriter-wo-branding-1d6009449fe84fd79454c4081eb743bf
+- Vintage Video Camera by James Ray Cock, Jenelle van Heerden, Poly Haven (CC0): https://polyhaven.com/a/vintage_video_camera
 
 Coastlines: Natural Earth (public domain).
 
