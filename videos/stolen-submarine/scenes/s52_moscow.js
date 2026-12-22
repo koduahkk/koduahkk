@@ -1,0 +1,12 @@
+// He flies out on the third of July: a jet climbs away over the domes of Moscow at sunset.
+import * as C from './_common.js';
+export const meta = { dur: 5.5, style: 'day', fov: 36, look: 'flat', shadowSize: 90, override: { sky: ['#3d5a86', '#f2b98a'], bg: 0xe9b48c, hemi: [0xffe2c8, 0x4a4250, 1.7], key: [0xffc48a, 3.4, [-50, 26, 50]] } };
+export async function build({ THREE, world, found, fx }) {
+  const { scene, camera } = world, { V, box } = C; scene.fog = new THREE.FogExp2(0xe9b48c, 0.0022);
+  const b = await found.model(C.M('basil'), { height: 47 }); b.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { m.metalness = 0; m.color && m.color.multiplyScalar(1.7); if (m.emissive) m.emissive.set(0); } }); b.position.set(14, 0, -70); scene.add(b); scene.add(box(1200, 1, 900, 0x7b6a64, 0, -0.5, -300));
+  const R = C.rnd(4), br = 0x8d3c30; scene.add(box(260, 15, 5, br, -130, 7.5, -112)); for (let x = -258; x < 0; x += 4) scene.add(box(2, 2.4, 5, br, x, 16, -112)); for (const [x, h] of [[-6, 44], [-90, 38], [-180, 38]]) { scene.add(box(13, h * 0.55, 13, 0x9a4334, x, h * 0.275, -112), box(8, h * 0.2, 8, 0x9a4334, x, h * 0.65, -112)); const c = new THREE.Mesh(new THREE.ConeGeometry(6, h * 0.42, 4).rotateY(Math.PI / 4), new THREE.MeshStandardMaterial({ color: 0x3d5a4a })); c.position.set(x, h * 0.96, -112); scene.add(c); }
+  for (let i = 0; i < 46; i++) { const h = 12 + R() * 26; scene.add(box(14 + R() * 20, h, 16, [0xb59a86, 0xa88a7c, 0xc0a48c, 0x8f7a78][i % 4], -340 + i * 16, h / 2, -190 - R() * 90)); }
+  const j = await found.model(C.M('jet'), { length: 46 }); j.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) { m.metalness = 0; m.color.set(0xeef0ee); if (m.map) m.map = null; } }); const J = new THREE.Group(); J.add(j); scene.add(J);
+  const sm = [...Array(4)].map((_, i) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.6, 90, 8, 1, true).rotateZ(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x4a4048, transparent: true, opacity: 0.16, depthWrite: false })); m.userData.keepMaterial = true; m.position.set(-62, -2, [-13, -8, 8, 13][i]); J.add(m); return m; });
+  return (t) => { const x = -92 + t * 34; J.position.set(x, 46 + t * 6, -96); J.rotation.order = 'YXZ'; J.rotation.set(0, 0, 0.16); camera.position.set(0, 3, 62); camera.lookAt(-10 + t * 5, 36 + t * 2.4, -60); fx.handheld(camera, t, 1.0); return 120; };
+}

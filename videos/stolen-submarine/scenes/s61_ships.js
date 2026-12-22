@@ -1,0 +1,7 @@
+// "What kind of vessel are you?" The two ships face each other across a mile of grey water, signals passing between them.
+import * as C from './_common.js';
+export const meta = { dur: 6, style: 'sea', fov: 30, look: 'flat', shadowSize: 240, override: { fog: 0.0014, bg: 0xc2b8a8, sky: ['#6b8492', '#e2cdb0'], key: [0xffe4bc, 3.0, [-70, 40, 60]], hemi: [0xe8e4da, 0x4a5458, 1.8] } };
+export async function build({ THREE, world, sea, fx }) {
+  const { scene, camera } = world, { V } = C; const o = sea.ocean({ amp: 0.7, dir: 2.2, size: 760, div: 190 }); scene.add(o); const A = await C.explorer({ detail: false }), B = await C.chazhma(); scene.add(A, B); const mk = (c) => [...Array(4)].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 60), new THREE.MeshBasicMaterial({ color: c, transparent: true, fog: false })); m.userData.keepMaterial = true; scene.add(m); return m; }), ra = mk(0x2f8fd0), rb = mk(0xe03a2a);
+  return (t) => { sea.ride(A, o, t, { len: 188, beam: 28, x: -120, z: 0, yaw: 0.35, k: 0.4 }); sea.ride(B, o, t, { len: 140, beam: 18, x: 150, z: -40, yaw: Math.PI - 0.3, k: 0.5 }); const ask = t < 2.7; [[rb, V(141, 38, -40), ask], [ra, V(-120, 78, 0), !ask]].forEach(([r, p, on]) => r.forEach((m, i) => { const u = (t * 0.55 + i / 4) % 1; m.visible = on; m.position.copy(p); m.scale.setScalar(4 + u * 60); m.material.opacity = Math.min(1, 1.6 * (1 - u)); m.quaternion.copy(camera.quaternion); })); camera.position.set(-20 + t * 3, 24, 420 - t * 4); camera.lookAt(10, 26, 0); return 420; };
+}

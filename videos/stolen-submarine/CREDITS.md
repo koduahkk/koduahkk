@@ -16,6 +16,10 @@
 - "Hughes H-4" by manilov.ap (https://sketchfab.com/manilov.ap), CC-BY-4.0: https://sketchfab.com/3d-models/hughes-h-4-9e7cb8f51ea94d7ba5a2a7a96beaa8dd
 - "Conference Table - rectangular 6m" by MozillaHubs (https://sketchfab.com/mozillareality), CC-BY-4.0: https://sketchfab.com/3d-models/conference-table-rectangular-6m-1ba845e95a964809a9437c2a92ac59ab
 - "Old Wooden Chair 05 Low-poly PBR" by MaX3Dd (https://sketchfab.com/MaX3Dd), CC-BY-4.0: https://sketchfab.com/3d-models/old-wooden-chair-05-low-poly-pbr-b30ba5535d8444daacaeb2c8da75523c
+- "tugBoat_wip" by pisachoff (https://sketchfab.com/pisachoff), CC-BY-4.0: https://sketchfab.com/3d-models/tugboat-wip-13f5a79025134018a59d1c3b945861e5
+- "Military Radio - Ra 801 MT" by LuddePudde (https://sketchfab.com/luddepubde), CC-BY-4.0: https://sketchfab.com/3d-models/military-radio-ra-801-mt-1893f906c3e846468160bfeefb4bfca4
+- "Boeing 707" by Zihan Chi (https://sketchfab.com/zihanchi), CC-BY-4.0: https://sketchfab.com/3d-models/boeing-707-14fc6bd770b04040be1cae46e1c56bb0
+- "St. Basil's Cathedral, Moscow (night lit)" by Dimiter (https://sketchfab.com/Dimitera), CC-BY-4.0: https://sketchfab.com/3d-models/st-basils-cathedral-moscow-night-lit-0d82df8af1de4de5b15ab5a63ed64276
 
 Coastlines: Natural Earth (public domain).
 

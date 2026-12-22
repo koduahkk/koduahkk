@@ -1,0 +1,7 @@
+// And right beside it, the Americans begin to lower the claw: from below, two hulls on a bright surface, and Clementine sinking out of the big one.
+import * as C from './_common.js';
+export const meta = { dur: 6.5, style: 'deep', fov: 52, look: 'flat', shadowSize: 180, override: { fog: 0.0062, bg: 0x0f4a60, hemi: [0xa4e0e8, 0x10303c, 1.6], key: [0xe6fff8, 1.6, [30, 90, 70]] } };
+export async function build({ THREE, world, sea, fx }) {
+  const { scene, camera } = world, { V, smooth, lerp } = C; scene.fog.color.set(0x0f4a60); scene.background = scene.fog.color; const ul = C.underlight(scene, { shafts: 14, color: 0x8fd6de }); const S = await C.explorerCut(); scene.add(S); S.userData.gates(1); const c = C.claw(), G = new THREE.Group(); G.add(c, C.steel([[V(0, 14, 0), V(0, 100, 0), 0.45]], 0xc9a26a, 12)); scene.add(G); c.userData.close(0.15); const T = await C.sb10(); scene.add(T); const bb = C.bubbles(70, 4, (R) => [-26 + R() * 52, -48, -10 + R() * 18], 8, 0.4); scene.add(bb); const pw = C.bubbles(90, 9, (R) => [-26 - R() * 34, -4.5, -2 + R() * 4], 1.2, 0.5); T.add(pw); scene.add(sea.snow({ count: 700, area: [120, 60, 60], centre: [0, -26, 40], size: 0.12 }));
+  return (t) => { ul(t); bb.userData.update(t, 46); pw.userData.update(t, 4); G.position.y = lerp(-6, -44, smooth(t, -0.6, 7.2)); T.position.set(-46 + t * 9, 0, 42); camera.position.set(38 - t * 1.6, -42 - t * 0.6, 88 - t); camera.lookAt(-4, lerp(-9, -17, smooth(t, 0, 6.5)), 4); fx.handheld(camera, t, 0.7); return 100; };
+}

@@ -1,396 +1,85 @@
 {
  "title": "The CIA's Stolen Submarine",
  "fps": 30,
- "size": [
-  1920,
-  1080
- ],
+ "size": [1920, 1080],
  "look": "flat",
  "shots": [
-  {
-   "part": 1,
-   "src": "assets/opener.mp4",
-   "dur": 3.8,
-   "at": 2,
-   "grade": "none",
-   "still_ok": true,
-   "say": "(title card)"
-  },
-  {
-   "part": 1,
-   "src": "scenes/s01_fog.js",
-   "dur": 11,
-   "at": 5.8,
-   "say": "(wind, swell, foghorn) The middle of the Pacific Ocean."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s02_circle.js",
-   "dur": 7,
-   "at": 3,
-   "say": "A Soviet helicopter is circling an American ship. It makes pass after pass, photographing everything."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s03_deck.js",
-   "dur": 6,
-   "at": 2.5,
-   "say": "On the ship's helicopter deck, the crew has piled up crates, so it cannot land."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s04_control.js",
-   "dur": 7,
-   "at": 3,
-   "say": "In the control room, one team stands ready to hold the door, just long enough to destroy the secrets inside."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s05_ship.js",
-   "dur": 6,
-   "at": 3,
-   "say": "The Americans say they are mining the ocean floor. They are lying."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s06_descent.js",
-   "dur": 8.5,
-   "at": 7.8,
-   "say": "Three miles below them lies a Soviet submarine, with nuclear weapons on board."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s07_steal.js",
-   "dur": 5,
-   "at": 4,
-   "say": "And the CIA has come to steal it. (hard cut to black, one beat of silence)"
-  },
-  {
-   "part": 1,
-   "src": "assets/rewind.mp4",
-   "dur": 4.6,
-   "at": 3.8,
-   "grade": "none",
-   "say": "To understand how they got here, we have to go back six years."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s09_leave.js",
-   "dur": 8.5,
-   "at": 4,
-   "hud": {
-    "kicker": "Kamchatka, Soviet Union",
-    "label": "EARLY 1968",
-    "label_size": 56
-   },
-   "say": "It is early 1968. A Soviet submarine, K-129, leaves its base on the Kamchatka peninsula."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s10_hundred.js",
-   "dur": 7,
-   "at": 5,
-   "say": "It carries ninety-eight men, and three nuclear missiles."
-  },
-  {
-   "part": 1,
-   "src": "assets/m11_silent.mp4",
-   "dur": 10,
-   "at": 8.5,
-   "grade": "none",
-   "say": "Its orders are to patrol the Pacific, within reach of the United States. It never arrives. In March, K-129 goes silent."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s12_search.js",
-   "dur": 7,
-   "at": 3,
-   "say": "The Soviets search for two months, across a huge stretch of ocean. They find nothing."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s13_listen.js",
-   "dur": 9,
-   "at": 4,
-   "say": "But somebody else has been listening. Under the Pacific, the United States keeps a network of underwater microphones. Some were built to hear nuclear tests."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s14_tapes.js",
-   "dur": 8,
-   "at": 5.5,
-   "say": "When analysts go back through the recordings, they find a sound that doesn't belong."
-  },
-  {
-   "part": 1,
-   "src": "assets/m15_fix.mp4",
-   "dur": 7.5,
-   "at": 6.5,
-   "grade": "none",
-   "say": "They trace it to a patch of empty sea, about fifteen hundred miles northwest of Hawaii."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s16_halibut.js",
-   "dur": 8.5,
-   "at": 7,
-   "say": "So the Navy sends a submarine of its own. The Halibut tows a set of cameras and lights on a long cable, just above the sea floor."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s17_flash.js",
-   "dur": 7,
-   "at": 4.22,
-   "say": "After weeks in the dark, the pictures show a hull. It is K-129."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s18_photos.js",
-   "dur": 5.5,
-   "at": 3,
-   "hud": {
-    "readout": {
-     "value": "20,000+",
-     "unit": "PHOTOGRAPHS (REPORTED)",
-     "shade": true
-    }
-   },
-   "say": "The Halibut reportedly takes more than twenty thousand photographs."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s19_inside.js",
-   "dur": 10.5,
-   "at": 6,
-   "say": "Part of the submarine is still in one piece. Inside, there could be a nuclear missile, and the machines and books that keep Soviet messages secret."
-  },
-  {
-   "part": 1,
-   "src": "assets/m20_know.mp4",
-   "dur": 6,
-   "at": 5,
-   "grade": "none",
-   "say": "The Soviets don't know where their submarine is. The Americans do."
-  },
-  {
-   "part": 1,
-   "src": "scenes/s21_problem.js",
-   "dur": 5.5,
-   "at": 2.6,
-   "say": "There was just one problem."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s24_down.js",
-   "dur": 4.5,
-   "at": 2.5,
-   "say": "It lies sixteen thousand, five hundred feet down."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s23_stack.js",
-   "dur": 9,
-   "at": 8.4,
-   "say": "If you stood the Empire State Building on the sea floor, you would need eleven more on top of it to reach the surface."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s25_inch.js",
-   "dur": 7,
-   "at": 5.5,
-   "say": "At that depth, the water presses with more than seven thousand pounds on every square inch.",
-   "hud": {
-    "readout": {
-     "value": "7,000+",
-     "unit": "POUNDS"
-    }
-   }
-  },
-  {
-   "part": 2,
-   "src": "scenes/s26_heavy.js",
-   "dur": 6.5,
-   "at": 3,
-   "say": "No country has ever lifted anything this heavy, from anywhere near this deep."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s27_room.js",
-   "dur": 7.5,
-   "at": 6,
-   "say": "In 1969, the CIA puts a small group of engineers in a room, and asks them how it could be done."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s28_concepts.js",
-   "dur": 9,
-   "at": 3.3,
-   "say": "They consider lifting the wreck with gas, made on the sea floor. They consider giant winches, and wire rope."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s30_idea.js",
-   "dur": 9.5,
-   "at": 6.8,
-   "say": "In the end, they choose the most direct idea of all. Build a claw. Lower it on three miles of steel pipe. Grab the submarine, and pull."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s31_ten.js",
-   "dur": 5,
-   "at": 3,
-   "say": "The first estimate of success is ten percent.",
-   "hud": {
-    "readout": {
-     "value": "10%",
-     "unit": "CHANCE OF SUCCESS"
-    }
-   }
-  },
-  {
-   "part": 2,
-   "src": "scenes/s32_azorian.js",
-   "dur": 5.5,
-   "at": 4.8,
-   "say": "They build it anyway. The project gets a code name: Azorian."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s33_section.js",
-   "dur": 7,
-   "at": 4,
-   "say": "The section they want is a hundred and thirty-two feet long, and weighs around seventeen hundred and fifty tons.",
-   "hud": {
-    "readout": {
-     "value": "1,750",
-     "unit": "TONS"
-    }
-   }
-  },
-  {
-   "part": 2,
-   "src": "scenes/s34_ship.js",
-   "dur": 8,
-   "at": 5,
-   "say": "So the ship has to be enormous. More than six hundred feet from end to end, with a tower standing over its centre."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s35_pool.js",
-   "dur": 7.5,
-   "at": 5,
-   "say": "And its real secret is inside. In the middle of the hull is a hidden pool, with a floor that slides open to the sea."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s36_rise.js",
-   "dur": 7,
-   "at": 3,
-   "say": "The submarine can come up from below, straight into the ship,"
-  },
-  {
-   "part": 2,
-   "src": "scenes/s37_watch.js",
-   "dur": 4.5,
-   "at": 2,
-   "say": "and nobody watching from outside will see a thing."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s38_claw.js",
-   "dur": 9,
-   "at": 5,
-   "say": "Now the claw. Engineers call it the capture vehicle. The crew calls it Clementine. It has a row of steel arms, shaped to close around the hull."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s39_tow.js",
-   "dur": 6.5,
-   "at": 3,
-   "say": "But a claw that size is hard to explain. So it is built inside a covered barge, the size of a football field. The barge is towed to a quiet cove off California,"
-  },
-  {
-   "part": 2,
-   "src": "scenes/s40_sink.js",
-   "dur": 5.5,
-   "at": 3.2,
-   "say": "and sunk, on purpose."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s41_roof.js",
-   "dur": 8.5,
-   "at": 5.5,
-   "say": "Then the ship parks right above it, the roof opens, and the claw rises into the hidden pool."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s42_press.js",
-   "dur": 6,
-   "at": 2.3,
-   "say": "One question is left. How do you explain a ship like this to the rest of the world?"
-  },
-  {
-   "part": 2,
-   "src": "scenes/s43_hughes.js",
-   "dur": 10,
-   "at": 6,
-   "say": "You find somebody famous for doing strange things. Howard Hughes is one of the richest men in America. He's a film maker, a pilot, and a recluse."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s44_wood.js",
-   "dur": 6,
-   "at": 2.6,
-   "say": "He once built one of the largest aircraft in the world, out of wood."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s45_cover.js",
-   "dur": 6.5,
-   "at": 3.5,
-   "say": "If Hughes announces that he's going to mine metal from the bottom of the ocean, people will believe it. So that becomes the story."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s46_launch.js",
-   "dur": 6.5,
-   "at": 2.45,
-   "say": "The ship is launched with champagne and speeches,"
-  },
-  {
-   "part": 2,
-   "src": "scenes/s47_paper.js",
-   "dur": 5.5,
-   "at": 4,
-   "say": "and the newspapers print it. Her name is the Hughes Glomar Explorer."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s48_nine.js",
-   "dur": 6,
-   "at": 4,
-   "say": "By the summer of 1974, she's ready. The team now puts its chances at ninety percent.",
-   "hud": {
-    "readout": {
-     "value": "90%",
-     "unit": "CHANCE OF SUCCESS"
-    }
-   }
-  },
-  {
-   "part": 2,
-   "src": "scenes/s49_burglars.js",
-   "dur": 7,
-   "at": 3,
-   "say": "But two weeks before she sails, thieves break into a Hughes office in Los Angeles."
-  },
-  {
-   "part": 2,
-   "src": "scenes/s50_missing.js",
-   "dur": 6,
-   "at": 4.5,
-   "say": "And one of the papers that may be missing describes the CIA's plan."
-  }
+  {"part": 1, "src": "assets/opener.mp4", "dur": 3.8, "at": 2, "grade": "none", "still_ok": true, "say": "(title card)"},
+  {"part": 1, "src": "scenes/s01_fog.js", "dur": 11, "at": 5.8, "say": "(wind, swell, foghorn) The middle of the Pacific Ocean."},
+  {"part": 1, "src": "scenes/s02_circle.js", "dur": 7, "at": 3, "say": "A Soviet helicopter is circling an American ship. It makes pass after pass, photographing everything."},
+  {"part": 1, "src": "scenes/s03_deck.js", "dur": 6, "at": 2.5, "say": "On the ship's helicopter deck, the crew has piled up crates, so it cannot land."},
+  {"part": 1, "src": "scenes/s04_control.js", "dur": 7, "at": 3, "say": "In the control room, one team stands ready to hold the door, just long enough to destroy the secrets inside."},
+  {"part": 1, "src": "scenes/s05_ship.js", "dur": 6, "at": 3, "say": "The Americans say they are mining the ocean floor. They are lying."},
+  {"part": 1, "src": "scenes/s06_descent.js", "dur": 8.5, "at": 7.8, "say": "Three miles below them lies a Soviet submarine, with nuclear weapons on board."},
+  {"part": 1, "src": "scenes/s07_steal.js", "dur": 5, "at": 4, "say": "And the CIA has come to steal it. (hard cut to black, one beat of silence)"},
+  {"part": 1, "src": "assets/rewind.mp4", "dur": 4.6, "at": 3.8, "grade": "none", "say": "To understand how they got here, we have to go back six years."},
+  {"part": 1, "src": "scenes/s09_leave.js", "dur": 8.5, "at": 4, "hud": {"kicker": "Kamchatka, Soviet Union", "label": "EARLY 1968", "label_size": 56}, "say": "It is early 1968. A Soviet submarine, K-129, leaves its base on the Kamchatka peninsula."},
+  {"part": 1, "src": "scenes/s10_hundred.js", "dur": 7, "at": 5, "say": "It carries ninety-eight men, and three nuclear missiles."},
+  {"part": 1, "src": "assets/m11_silent.mp4", "dur": 10, "at": 8.5, "grade": "none", "say": "Its orders are to patrol the Pacific, within reach of the United States. It never arrives. In March, K-129 goes silent."},
+  {"part": 1, "src": "scenes/s12_search.js", "dur": 7, "at": 3, "say": "The Soviets search for two months, across a huge stretch of ocean. They find nothing."},
+  {"part": 1, "src": "scenes/s13_listen.js", "dur": 9, "at": 4, "say": "But somebody else has been listening. Under the Pacific, the United States keeps a network of underwater microphones. Some were built to hear nuclear tests."},
+  {"part": 1, "src": "scenes/s14_tapes.js", "dur": 8, "at": 5.5, "say": "When analysts go back through the recordings, they find a sound that doesn't belong."},
+  {"part": 1, "src": "assets/m15_fix.mp4", "dur": 7.5, "at": 6.5, "grade": "none", "say": "They trace it to a patch of empty sea, about fifteen hundred miles northwest of Hawaii."},
+  {"part": 1, "src": "scenes/s16_halibut.js", "dur": 8.5, "at": 7, "say": "So the Navy sends a submarine of its own. The Halibut tows a set of cameras and lights on a long cable, just above the sea floor."},
+  {"part": 1, "src": "scenes/s17_flash.js", "dur": 7, "at": 4.22, "say": "After weeks in the dark, the pictures show a hull. It is K-129."},
+  {"part": 1, "src": "scenes/s18_photos.js", "dur": 5.5, "at": 3, "hud": {"readout": {"value": "20,000+", "unit": "PHOTOGRAPHS (REPORTED)", "shade": true}}, "say": "The Halibut reportedly takes more than twenty thousand photographs."},
+  {"part": 1, "src": "scenes/s19_inside.js", "dur": 10.5, "at": 6, "say": "Part of the submarine is still in one piece. Inside, there could be a nuclear missile, and the machines and books that keep Soviet messages secret."},
+  {"part": 1, "src": "assets/m20_know.mp4", "dur": 6, "at": 5, "grade": "none", "say": "The Soviets don't know where their submarine is. The Americans do."},
+  {"part": 1, "src": "scenes/s21_problem.js", "dur": 5.5, "at": 2.6, "say": "There was just one problem."},
+  {"part": 2, "src": "scenes/s24_down.js", "dur": 4.5, "at": 2.5, "say": "It lies sixteen thousand, five hundred feet down."},
+  {"part": 2, "src": "scenes/s23_stack.js", "dur": 9, "at": 8.4, "say": "If you stood the Empire State Building on the sea floor, you would need eleven more on top of it to reach the surface."},
+  {"part": 2, "src": "scenes/s25_inch.js", "dur": 7, "at": 5.5, "say": "At that depth, the water presses with more than seven thousand pounds on every square inch.", "hud": {"readout": {"value": "7,000+", "unit": "POUNDS"}}},
+  {"part": 2, "src": "scenes/s26_heavy.js", "dur": 6.5, "at": 3, "say": "No country has ever lifted anything this heavy, from anywhere near this deep."},
+  {"part": 2, "src": "scenes/s27_room.js", "dur": 7.5, "at": 6, "say": "In 1969, the CIA puts a small group of engineers in a room, and asks them how it could be done."},
+  {"part": 2, "src": "scenes/s28_concepts.js", "dur": 9, "at": 3.3, "say": "They consider lifting the wreck with gas, made on the sea floor. They consider giant winches, and wire rope."},
+  {"part": 2, "src": "scenes/s30_idea.js", "dur": 9.5, "at": 6.8, "say": "In the end, they choose the most direct idea of all. Build a claw. Lower it on three miles of steel pipe. Grab the submarine, and pull."},
+  {"part": 2, "src": "scenes/s31_ten.js", "dur": 5, "at": 3, "say": "The first estimate of success is ten percent.", "hud": {"readout": {"value": "10%", "unit": "CHANCE OF SUCCESS"}}},
+  {"part": 2, "src": "scenes/s32_azorian.js", "dur": 5.5, "at": 4.8, "say": "They build it anyway. The project gets a code name: Azorian."},
+  {"part": 2, "src": "scenes/s33_section.js", "dur": 7, "at": 4, "say": "The section they want is a hundred and thirty-two feet long, and weighs around seventeen hundred and fifty tons.", "hud": {"readout": {"value": "1,750", "unit": "TONS"}}},
+  {"part": 2, "src": "scenes/s34_ship.js", "dur": 8, "at": 5, "say": "So the ship has to be enormous. More than six hundred feet from end to end, with a tower standing over its centre."},
+  {"part": 2, "src": "scenes/s35_pool.js", "dur": 7.5, "at": 5, "say": "And its real secret is inside. In the middle of the hull is a hidden pool, with a floor that slides open to the sea."},
+  {"part": 2, "src": "scenes/s36_rise.js", "dur": 7, "at": 3, "say": "The submarine can come up from below, straight into the ship,"},
+  {"part": 2, "src": "scenes/s37_watch.js", "dur": 4.5, "at": 2, "say": "and nobody watching from outside will see a thing."},
+  {"part": 2, "src": "scenes/s38_claw.js", "dur": 9, "at": 5, "say": "Now the claw. Engineers call it the capture vehicle. The crew calls it Clementine. It has a row of steel arms, shaped to close around the hull."},
+  {"part": 2, "src": "scenes/s39_tow.js", "dur": 6.5, "at": 3, "say": "But a claw that size is hard to explain. So it is built inside a covered barge, the size of a football field. The barge is towed to a quiet cove off California,"},
+  {"part": 2, "src": "scenes/s40_sink.js", "dur": 5.5, "at": 3.2, "say": "and sunk, on purpose."},
+  {"part": 2, "src": "scenes/s41_roof.js", "dur": 8.5, "at": 5.5, "say": "Then the ship parks right above it, the roof opens, and the claw rises into the hidden pool."},
+  {"part": 2, "src": "scenes/s42_press.js", "dur": 6, "at": 2.3, "say": "One question is left. How do you explain a ship like this to the rest of the world?"},
+  {"part": 2, "src": "scenes/s43_hughes.js", "dur": 10, "at": 6, "say": "You find somebody famous for doing strange things. Howard Hughes is one of the richest men in America. He's a film maker, a pilot, and a recluse."},
+  {"part": 2, "src": "scenes/s44_wood.js", "dur": 6, "at": 2.6, "say": "He once built one of the largest aircraft in the world, out of wood."},
+  {"part": 2, "src": "scenes/s45_cover.js", "dur": 6.5, "at": 3.5, "say": "If Hughes announces that he's going to mine metal from the bottom of the ocean, people will believe it. So that becomes the story."},
+  {"part": 2, "src": "scenes/s46_launch.js", "dur": 6.5, "at": 2.45, "say": "The ship is launched with champagne and speeches,"},
+  {"part": 2, "src": "scenes/s47_paper.js", "dur": 5.5, "at": 4, "say": "and the newspapers print it. Her name is the Hughes Glomar Explorer."},
+  {"part": 2, "src": "scenes/s48_nine.js", "dur": 6, "at": 4, "say": "By the summer of 1974, she's ready. The team now puts its chances at ninety percent.", "hud": {"readout": {"value": "90%", "unit": "CHANCE OF SUCCESS"}}},
+  {"part": 2, "src": "scenes/s49_burglars.js", "dur": 7, "at": 3, "say": "But two weeks before she sails, thieves break into a Hughes office in Los Angeles."},
+  {"part": 2, "src": "scenes/s50_missing.js", "dur": 6, "at": 4.5, "say": "And one of the papers that may be missing describes the CIA's plan."},
+  {"part": 3, "src": "scenes/s51_approve.js", "dur": 8.5, "at": 5.2, "say": "President Nixon approves the mission, with one condition. He's about to visit Moscow. Nothing may be touched until he has left.", "hud": {"kicker": "Washington, D.C.", "label": "JUNE 1974", "label_size": 56}},
+  {"part": 3, "src": "scenes/s52_moscow.js", "dur": 5, "at": 2.8, "say": "He flies out on the third of July.", "hud": {"kicker": "Moscow, Soviet Union", "label": "JULY 3, 1974", "label_size": 56}},
+  {"part": 3, "src": "scenes/s53_arrive.js", "dur": 6, "at": 4.8, "say": "The next day, Independence Day, the Glomar Explorer arrives above the wreck.", "hud": {"kicker": "North Pacific Ocean", "label": "JULY 4, 1974", "label_size": 56}},
+  {"part": 3, "src": "scenes/s54_fog.js", "dur": 4, "at": 2, "say": "And almost everything goes wrong. First comes the fog."},
+  {"part": 3, "src": "scenes/s55_typhoon.js", "dur": 4, "at": 2, "say": "Then the swell from a distant typhoon."},
+  {"part": 3, "src": "scenes/s56_weld.js", "dur": 7, "at": 4.6, "say": "Then cracks, in the steel that guides the claw. The repair takes three days."},
+  {"part": 3, "src": "scenes/s57_chazhma.js", "dur": 8, "at": 4.5, "say": "Then, on the eighteenth of July, the Soviets arrive. She is called the Chazhma, and she carries the helicopter.", "hud": {"kicker": "Above the wreck", "label": "JULY 18, 1974", "label_size": 56}},
+  {"part": 3, "src": "scenes/s58_photo.js", "dur": 5.2, "at": 1.5, "say": "For more than an hour it circles, and photographs."},
+  {"part": 3, "src": "scenes/s59_radio.js", "dur": 5.5, "at": 4, "say": "Then the radio comes alive. The Soviets ask what the Americans are doing."},
+  {"part": 3, "src": "scenes/s60_reply.js", "dur": 4.5, "at": 2.5, "say": "The answer is calm. We are conducting ocean mining tests.", "hud": {"quote": {"who": "Glomar Explorer", "text": "We are conducting ocean mining tests.", "color": [130, 205, 255]}}},
+  {"part": 3, "src": "scenes/s61_ships.js", "dur": 6, "at": 1.6, "say": "They ask what kind of ship this is. A deep ocean mining vessel, comes the reply."},
+  {"part": 3, "src": "scenes/s62_goodbye.js", "dur": 7, "at": 3, "say": "And then the Soviet ship signs off. I wish you all the best. That night, she sails for home.", "hud": {"quote": {"who": "Chazhma", "text": "I wish you all the best.", "color": [255, 120, 100]}}},
+  {"part": 3, "src": "scenes/s63_tug.js", "dur": 12, "at": 2.2, "say": "Four days later, another one takes her place. A Soviet tug, the SB-10. This one doesn't leave. It circles, day and night, sometimes only two hundred feet away.", "hud": {"kicker": "Soviet tug SB-10", "label": "JULY 22, 1974", "label_size": 56}},
+  {"part": 3, "src": "scenes/s64_under.js", "dur": 5.5, "at": 3.5, "say": "And right beside it, the Americans begin to lower the claw."},
+  {"part": 3, "src": "scenes/s65_pipe.js", "dur": 11, "at": 2.4, "say": "The pipe goes down in sixty foot lengths. Each one weighs about fifteen tons. Lift, turn, lock, lower. More than two hundred and seventy times."},
+  {"part": 3, "src": "scenes/s66_sonar.js", "dur": 9, "at": 4.9, "say": "After days of this, the sonar draws a flat line. The sea floor. Then, on one pass, the line jumps. A hump. And again. And again."},
+  {"part": 3, "src": "scenes/s67_found.js", "dur": 4, "at": 3, "say": "It is the submarine."},
+  {"part": 3, "src": "scenes/s68_crew.js", "dur": 7, "at": 3.5, "say": "The cameras come close, and the crew files through the control room, a few at a time, to see it."},
+  {"part": 3, "src": "scenes/s69_settle.js", "dur": 5.5, "at": 4.7, "say": "Clementine settles over the wreck."},
+  {"part": 3, "src": "scenes/s70_close.js", "dur": 8.5, "at": 5, "say": "The bottom is harder than anyone expected, so they push down with extra weight, to force the arms beneath the hull. The arms close."},
+  {"part": 3, "src": "scenes/s71_liftoff.js", "dur": 7.5, "at": 4.8, "say": "On the first of August, for the first time in six years, K-129 leaves the sea floor.", "hud": {"kicker": "16,000 feet down", "label": "AUGUST 1, 1974", "label_size": 56}},
+  {"part": 3, "src": "scenes/s72_pumps.js", "dur": 5.5, "at": 3.8, "say": "The lift takes days. Pumps fail. Seals leak."},
+  {"part": 3, "src": "scenes/s77_up.js", "dur": 6.5, "at": 3, "say": "One by one, the pipes come off. The load gets lighter, and the crew starts to believe it."},
+  {"part": 3, "src": "scenes/s73_rise.js", "dur": 8, "at": 4, "say": "One thousand feet. Three thousand. Six thousand."},
+  {"part": 3, "src": "scenes/s74_snap.js", "dur": 5.5, "at": 3.3, "say": "And then, more than a mile above the sea floor, the steel gives way."},
+  {"part": 3, "src": "scenes/s75_brittle.js", "dur": 9, "at": 6.6, "say": "The arms are made from a very strong steel. But in deep, cold water, it is also brittle. Two of them snap."},
+  {"part": 3, "src": "scenes/s76_slide.js", "dur": 7, "at": 3.8, "say": "The hull breaks apart, and about a hundred feet of submarine slides through the gap."},
+  {"part": 3, "src": "scenes/s78_fall.js", "dur": 8, "at": 5.2, "say": "It falls all the way back down. And with it goes the missile."}
  ]
 }

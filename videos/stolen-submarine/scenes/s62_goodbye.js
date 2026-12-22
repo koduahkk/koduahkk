@@ -1,0 +1,7 @@
+// "I wish you all the best." She turns away and sails for home into the evening.
+import * as C from './_common.js';
+export const meta = { dur: 6, style: 'sea', fov: 34, look: 'flat', shadowSize: 200, override: { fog: 0.0013, bg: 0xd99a72, sky: ['#33476a', '#f0a470'], key: [0xffb87a, 3.2, [-60, 22, -70]], hemi: [0xe0c0b8, 0x3a3e52, 1.7] } };
+export async function build({ THREE, world, sea, fx }) {
+  const { scene, camera } = world, { V } = C; const o = sea.ocean({ amp: 0.7, dir: 1.2, size: 700, div: 190, color: 0x2b3f58, crest: 0xe0a888 }); scene.add(o); const B = await C.chazhma(); scene.add(B); const wk = C.wake(220); scene.add(wk); const h = await C.ka25({ blur: false }); const sun = new THREE.Mesh(new THREE.CircleGeometry(38, 48), new THREE.MeshBasicMaterial({ color: 0xffe2b0, fog: false })); sun.userData.keepMaterial = true; sun.position.set(-190, 34, -900); scene.add(sun); const l = [[19, 33, 0], [-14, 28, 0]].map(([x, y, z]) => { const g = C.glow(0xfff0c8, 0.7); g.material.fog = false; g.position.set(x, y, z); B.add(g); return g; }); h.position.copy(B.userData.heli); B.add(h);
+  return (t) => { const yaw = 1.95, x = -20 - t * 3.4, z = -60 - t * 8.4; sea.ride(B, o, t, { len: 140, beam: 18, x, z, yaw, k: 0.5 }); wk.userData.place(t, o, x, z, yaw, 9, 140, 20); l[1].visible = (t * 2.2) % 1 < 0.45 || (t * 0.7) % 1 < 0.25; camera.position.set(34, 9 + 0.5 * o.userData.height(34, 110, t), 104); camera.lookAt(-40 - t * 2, 17, -120); fx.handheld(camera, t, 0.8); return 190; };
+}

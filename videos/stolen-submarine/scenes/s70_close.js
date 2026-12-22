@@ -1,0 +1,5 @@
+// They push down with extra weight; the arms grind through the mud and close beneath the hull.
+import * as C from './_common.js'; import { set } from './grab_set.js';
+export const meta = { dur: 7.5, style: 'deep', fov: 50, look: 'flat', shadowSize: 60, override: { fog: 0.012 } };
+export async function build(a) { const { world, fx } = a, { camera } = world, { V, smooth, lerp } = C, s = await set(a, { intensity: 620, fill: 300 });
+  return (t) => { const push = smooth(t, 0.4, 2.8) * 1.9, sh = t > 0.4 && t < 3 ? 1 : 0; s.G.position.set(0.05 * Math.sin(t * 31) * sh, 11.2 - push + 0.04 * Math.sin(t * 27) * sh, 0); s.c.userData.close([...Array(8)].map((_, i) => 0.08 + 0.92 * smooth(t, 2.6 + i * 0.3, 4.5 + i * 0.3))); s.puff(t - 0.5, 1); camera.position.set(29 - t * 1.1, 3.4 + t * 0.35, 27 - t * 0.3); camera.lookAt(3 - t * 0.8, 5.6, 0); fx.handheld(camera, t, 1 + sh * 2.2); s.sn.userData.centre.copy(camera.position); s.l.userData.aim(V(20, 17, 32), V(2, 4, 0)); s.l2.userData.aim(V(-28, 26, 30), V(-6, 5, 0)); return 38; }; }

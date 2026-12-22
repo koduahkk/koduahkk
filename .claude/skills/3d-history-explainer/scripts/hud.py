@@ -17,6 +17,7 @@ Per-shot overlays (transparent PNG; assemble.py draws these from a shot's "hud" 
   portrait  square B&W photo in a white frame with a big name across its bottom edge
   scope     black mask with circle + crosshair (sniper / binocular POV)
   readout   big number + unit, bottom right ("45 MPH")
+  quote     {"who","text"}: a line of recorded speech, centred low (only words found in a source)
 
 Examples
   hud.py route --path "0.08,0.70 0.30,0.62 0.52,0.55 0.70,0.40 0.88,0.30" \
@@ -619,6 +620,11 @@ def overlay_png(spec, out, size=(W, H), root="."):
         if po.get("name"):
             fn = F(S(po.get("name_size", 110)))
             text_shadow(d, (cx, cy + side / 2 + S(10)), po["name"].upper(), fn, anchor="ms", sh=S(4))
+    qu = spec.get("quote")
+    if qu:  # spoken words from a source: who, then the line, low and centred on a dark fade
+        g = Image.linear_gradient("L").resize((img.width, S(360))).point(lambda v: int(v * 0.9)); img.paste((0, 0, 0, 255), (0, img.height - S(360)), g)
+        text_shadow(d, (S(W / 2), S(H - 178)), qu.get("who", "").upper(), F(S(34), "oswald500"), tuple(qu.get("color", (255, 190, 90))) + (255,), anchor="ms", sh=S(2))
+        text_shadow(d, (S(W / 2), S(H - 92)), "\u201c" + qu["text"] + "\u201d", F(S(qu.get("size", 68))), anchor="ms", sh=S(3))
     ro = spec.get("readout")
     if ro:
         x, y = S(W - 90), S(H - 70)

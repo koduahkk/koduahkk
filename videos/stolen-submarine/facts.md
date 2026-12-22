@@ -45,3 +45,11 @@ Sources: **[CIA85]** "Project Azorian: The Story of the Hughes Glomar Explorer",
 - Two 1960s convertibles stand for "more than 7,000 pounds" (roughly 3,500 to 4,000 lb each); an illustration, not a quoted comparison.
 - Newspaper front pages are invented and carry no real paper's name. The claw's arm layout, the cutaway and the barge are simplified.
 - Howard Hughes is only a figure seen from behind; the film on his screen is generic.
+
+## Part 3 pictures: what is adapted
+- Dates checked in CIA85: approval 7 June 1974, Moscow visit 27 June to 3 July, arrival 4 July (p36-37), Chazhma 18 July, SB-10 on the morning of 22 July (p40), lift-off 1 August (p43).
+- The Chazhma is a freighter hull rebuilt in code (light grey, radar domes, stern helicopter deck, 140 m); the SB-10 is a found tug model scaled to 155 ft. Neither is an exact copy.
+- The president is a generic figure seen from behind; the memo and calendar are props, and no seal is shown. The jet carries no markings.
+- Pipe lengths are drawn shorter than 60 ft so that a joint stays in the picture. Which two arms broke, the crack lines and the shape of the break are our illustration; the number (two) and about 100 ft lost are from CIA12 p27.
+- The bow piece left in the claw is drawn at roughly 38 ft. The missile is drawn enlarged as it falls.
+- On-screen quotes are the two radio lines from CIA85 p39-40 (the first is shortened).

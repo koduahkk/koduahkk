@@ -1,0 +1,9 @@
+// The SB-10: a Soviet tug that will not leave. She cuts across under the big ship's side, two hundred feet away, men at her rail.
+import * as C from './_common.js';
+export const meta = { dur: 9, style: 'sea', fov: 40, look: 'flat', shadowSize: 150, override: { fog: 0.002, key: [0xfaf2e0, 2.8, [50, 50, 80]] } };
+export async function build({ THREE, world, sea, fx, humans }) {
+  const { scene, camera } = world, { V, smooth } = C; const o = sea.ocean({ amp: 0.8, dir: 2.2, size: 460, div: 190 }); scene.add(o); const S = await C.explorer(); scene.add(S); const T = await C.sb10(); scene.add(T); const wk = C.wake(170); scene.add(wk);
+  T.updateMatrixWorld(true); const dk = (x, z) => { const r = new THREE.Raycaster(V(x, 30, z), V(0, -1, 0)), h = r.intersectObject(T, true)[0]; return h ? h.point.y : 3; }; const men = []; for (const [x, z, ry, c, p, s] of [[10.6, 3.0, 0.2, 0x5f86a8, 'stand', 4], [12.4, 2.6, -0.2, 0xb8893c, 'crossed', 15], [17.8, 2.6, 0.1, 0x9a5a3c, 'stand', 26]]) { const [m] = await C.crew(humans, T, [[x, z, ry, c, 0x3c4a58, p, s]], dk(x, z)); men.push(m); }
+  const look = { ...humans.POSES.stand, upperarm_r: [-0.6, 0.1, 0.8], lowerarm_r: [0.85, 0.5, 0.0], hand_r: [0.8, 0.3, 0], grip: 0.6 };
+  return (t) => { sea.ride(S, o, t, { len: 188, beam: 28, x: -10, z: -62, yaw: 0.06, k: 0.4 }); const x = -62 + t * 9.5, z = 22 - 6 * Math.sin(t * 0.25), yaw = 0.05 + 0.06 * t / 4; sea.ride(T, o, t, { len: 47, beam: 10, x, z, yaw, k: 1 }); wk.userData.place(t, o, x, z, yaw, 9.5, 46, 11); men[0].userData.setPose(humans.mixPose('stand', look, smooth(t, 1.5, 2.4))); men[2].userData.setPose(humans.mixPose('stand', look, smooth(t, 4, 5))); camera.position.set(-14 + t * 5.4, 6.5 + 0.7 * o.userData.height(-14 + t * 5.4, 72, t), 74); camera.fov = 21 + 19 * smooth(t, 2.6, 5.6); camera.updateProjectionMatrix(); camera.lookAt(x + 9 - 3 * smooth(t, 2.6, 5.6), 11 + 4 * smooth(t, 2.6, 5.6), -4); fx.handheld(camera, t, 1.4); return 60; };
+}
