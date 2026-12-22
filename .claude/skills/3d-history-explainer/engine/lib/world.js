@@ -290,8 +290,8 @@ export function createWorld(opts = {}) {
   // Glows (basic materials, points, lines: holograms, screens, rotor blur, city lights) are left out.
   const inkPass = () => {
     if (!flatLit) { // point lamps make hard rings on cel-shaded walls: soften them, lift the ambient
-      scene.traverse((o) => { if (o.isPointLight || o.isSpotLight) o.intensity *= style.flat?.point ?? 0.45; });
-      hemi.intensity *= style.flat?.hemi ?? 1.5; flatLit = true;
+      scene.traverse((o) => { if ((o.isPointLight || o.isSpotLight) && !o.userData.raw) o.intensity *= style.flat?.point ?? 0.45; });
+      if (!hemi.userData.raw) hemi.intensity *= style.flat?.hemi ?? 1.5; flatLit = true;
     }
     const hidden = [];
     scene.traverse((o) => {

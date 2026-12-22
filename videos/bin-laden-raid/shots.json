@@ -497,6 +497,329 @@
    "params": {
     "mode": "fence"
    }
+  },
+  {
+   "part": 3,
+   "src": "scenes/s51_moon.js",
+   "dur": 6,
+   "at": 3.2,
+   "say": "There is a deadline. They want a night with almost no moon."
+  },
+  {
+   "part": 3,
+   "src": "scenes/s52_heat.js",
+   "dur": 7,
+   "at": 5,
+   "say": "And the weather is getting hotter, which makes it harder for a helicopter to stay in the air."
+  },
+  {
+   "part": 3,
+   "src": "scenes/when_set.js",
+   "dur": 6.5,
+   "at": 5,
+   "say": "If they miss the start of May, they may have to wait four months. Until September.",
+   "params": {
+    "mode": "months"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/sit_set.js",
+   "dur": 7,
+   "at": 3.6,
+   "say": "In the last days of April, the President goes round the table. Some analysts are almost certain.",
+   "params": {
+    "mode": "round"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/when_set.js",
+   "dur": 8,
+   "at": 5,
+   "say": "But a separate team has checked the evidence, and it puts the chance at somewhere between forty and sixty percent.",
+   "params": {
+    "mode": "odds"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/when_set.js",
+   "dur": 4.5,
+   "at": 2.6,
+   "say": "McRaven hears forty, and thinks the mission is over.",
+   "params": {
+    "mode": "forty"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/plan_set.js",
+   "dur": 4.5,
+   "at": 2.6,
+   "say": "On the twenty-ninth, Obama says yes.",
+   "params": {
+    "mode": "yes"
+   },
+   "hud": {
+    "kicker": "Washington",
+    "label": "29 APRIL 2011",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_set.js",
+   "dur": 7.5,
+   "at": 3.6,
+   "say": "On the night of the first of May, two Black Hawks lift off from Jalalabad, in Afghanistan.",
+   "params": {
+    "mode": "lift"
+   },
+   "hud": {
+    "kicker": "Jalalabad, Afghanistan",
+    "label": "1 MAY 2011",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_set.js",
+   "dur": 7,
+   "at": 5.6,
+   "say": "They have been specially modified, to be quieter, and harder to see on radar.",
+   "params": {
+    "mode": "stealth"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/s07_cabin.js",
+   "dur": 7,
+   "at": 4.5,
+   "say": "On board are two dozen SEALs, an interpreter, and a dog called Cairo.",
+   "params": {
+    "mode": "dog"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/s05_cross.js",
+   "dur": 5.5,
+   "at": 3,
+   "say": "They fly low, between the mountains, with no lights.",
+   "params": {
+    "mode": "low"
+   }
+  },
+  {
+   "part": 3,
+   "src": "assets/m62_fly.mp4",
+   "dur": 5.5,
+   "at": 5,
+   "say": "It takes ninety minutes. Nobody stops them."
+  },
+  {
+   "part": 3,
+   "src": "scenes/ops_set.js",
+   "dur": 8,
+   "at": 4,
+   "say": "In Washington, it is Sunday afternoon. The President sits in the corner of a small room, watching a screen.",
+   "params": {
+    "mode": "sit"
+   },
+   "hud": {
+    "kicker": "Washington",
+    "label": "SUNDAY AFTERNOON",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/crash_set.js",
+   "dur": 9.5,
+   "at": 6.8,
+   "say": "The plan is for the first helicopter to hover over the yard, while the men slide down ropes. But as it slows down, it starts to sink.",
+   "params": {
+    "mode": "hover"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/crash_set.js",
+   "dur": 10,
+   "at": 7.4,
+   "say": "This is what the fence didn't show them. A fence lets the wind from the rotors blow away. A solid wall traps it.",
+   "params": {
+    "mode": "wind"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/crash_set.js",
+   "dur": 6,
+   "at": 3.6,
+   "say": "The air is warm, the machine is heavy, and it falls into its own wind.",
+   "params": {
+    "mode": "fall"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/crash_set.js",
+   "dur": 7.5,
+   "at": 1.86,
+   "say": "The tail hits the wall. The pilot pushes the nose down into the dirt, and stops it from rolling over.",
+   "params": {
+    "mode": "hit"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/crash_set.js",
+   "dur": 6.5,
+   "at": 3.4,
+   "say": "The raid has barely begun, and the plan is gone. But nobody is badly hurt.",
+   "params": {
+    "mode": "down"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/ops_set.js",
+   "dur": 9.5,
+   "at": 6.4,
+   "say": "And McRaven has already decided what he'll do if he loses a helicopter. His voice doesn't change. He calls for the spare.",
+   "params": {
+    "mode": "calm"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 6.5,
+   "at": 4.2,
+   "say": "The SEALs climb out, and keep going. They blow open the gates.",
+   "params": {
+    "mode": "gate"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 5,
+   "at": 2.02,
+   "say": "There is shooting at the guest house, and the courier is killed.",
+   "params": {
+    "mode": "guest"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 8,
+   "at": 3,
+   "say": "In the main house they find his brother, his brother's wife, and one of bin Laden's sons. All three are killed.",
+   "params": {
+    "mode": "enter"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 5.5,
+   "at": 3.4,
+   "say": "Accounts still differ on who was armed, and who fired.",
+   "params": {
+    "mode": "cards"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 4,
+   "at": 3.2,
+   "say": "There are children on every floor.",
+   "params": {
+    "mode": "toys"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/nv_set.js",
+   "dur": 5,
+   "at": 2.5,
+   "say": "They climb in the dark, seeing only green.",
+   "params": {
+    "mode": "stairs"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/nv_set.js",
+   "dur": 6,
+   "at": 3.6,
+   "say": "At the top of the stairs, a tall man looks out from a doorway, and a SEAL fires.",
+   "params": {
+    "mode": "top"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 6.5,
+   "at": 5.2,
+   "say": "He is unarmed. Two guns are found in the room later.",
+   "params": {
+    "mode": "guns"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 6.5,
+   "at": 3.6,
+   "say": "Who fired the last shots is something the men who were there still disagree about.",
+   "params": {
+    "mode": "who"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 6,
+   "at": 4.6,
+   "say": "But by the CIA's own timeline, it has taken nine minutes.",
+   "params": {
+    "mode": "nine"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/ops_set.js",
+   "dur": 8.5,
+   "at": 6.6,
+   "say": "Then the radio speaks. For God and country. Geronimo, Geronimo, Geronimo.",
+   "params": {
+    "mode": "radio"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_set.js",
+   "dur": 9.5,
+   "at": 7.5,
+   "say": "It is the code word for bin Laden. But a code word isn't proof. And they are still a hundred and sixty miles inside Pakistan.",
+   "params": {
+    "mode": "far"
+   },
+   "hud": {
+    "readout": {
+     "value": "160",
+     "unit": "MILES",
+     "shade": true
+    }
+   }
   }
  ]
 }

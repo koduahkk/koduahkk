@@ -1,0 +1,10 @@
+// The moon thins to nothing above the house: the night they are waiting for.
+import * as C from './_common.js';
+export const meta = { dur: 6, style: 'night', fov: 40, look: 'flat', shadowSize: 60 };
+export async function build({ THREE, world }) {
+  world.camera.near = 0.8; world.camera.updateProjectionMatrix(); const { scene, camera } = world, { smooth, lerp } = C; await C.raidNight(world, { key: 0.62 }); world.hemi.userData.raw = true; const k0 = world.key.intensity, h0 = world.hemi.intensity;
+  const W = 512, tx = C.canvasTex(W, W, () => {}), q = tx.image.getContext('2d'), moon = C.flat(new THREE.CircleGeometry(62, 60), 0xffffff, { map: tx, transparent: true, fog: false }); scene.add(moon); const R = C.rnd(3), cr = Array.from({ length: 9 }, () => [130 + R() * 250, 130 + R() * 250, 14 + R() * 34]);
+  const st = C.flat(new THREE.SphereGeometry(1.5, 6, 5), 0xdfe6ff, { fog: false }); const stars = new THREE.InstancedMesh(st.geometry, st.material, 130); stars.userData.keepMaterial = true; const M4 = new THREE.Matrix4(); for (let i = 0; i < 130; i++) { const a = -2.6 + R() * 2.2, e = 0.24 + R() * 0.5, r = 1500, s = 0.4 + R() * 0.9; M4.makeScale(s, s, s).setPosition(Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r); stars.setMatrixAt(i, M4); } scene.add(stars);
+  return (t) => { const k = smooth(t, 0.7, 4.3); q.clearRect(0, 0, W, W); q.save(); q.beginPath(); q.arc(256, 256, 250, 0, 7); q.clip(); q.fillStyle = '#f3efdc'; q.fillRect(0, 0, W, W); q.fillStyle = '#cfcab4'; for (const [x, y, r] of cr) { q.beginPath(); q.arc(x, y, r, 0, 7); q.fill(); } q.fillStyle = '#0d1226'; q.beginPath(); const o = lerp(530, 22, k); q.arc(256 + o, 256 - o * 0.1, 256, 0, 7); q.fill(); q.restore(); tx.needsUpdate = true;
+    world.key.intensity = k0 * lerp(1.7, 0.6, k); world.hemi.intensity = h0 * lerp(1.15, 0.8, k); const u = smooth(t, 0, 6); camera.position.set(lerp(30, 24, u), lerp(9, 11, u), lerp(66, 62, u)); camera.lookAt(lerp(2, 0, u), lerp(20, 17, u), 0); moon.position.set(-95, 268, -760); moon.quaternion.copy(camera.quaternion); return 60; };
+}

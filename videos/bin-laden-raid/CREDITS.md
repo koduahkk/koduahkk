@@ -37,6 +37,13 @@
 - "Cooler Box" by LT96 (https://sketchfab.com/LT96), CC-BY-4.0: https://sketchfab.com/3d-models/cooler-box-22ecae8aa13c4384bba96e0a65297ca5
 - "Rusty Burn Barrel" by temuuuuh (https://sketchfab.com/artem.velet), CC-BY-4.0: https://sketchfab.com/3d-models/rusty-burn-barrel-501f399b21c844948d374607eca0b623
 - "Chain Link Fence Low Poly Version" by Kain Hunter (https://sketchfab.com/Polygons_Oh_My), CC-BY-4.0: https://sketchfab.com/3d-models/chain-link-fence-low-poly-version-f7d34687536a45108fac3bf1a1055ee2
+- "Belgian/German Shepherd - Sat Pose [MESHY]" by Ethan Cox (https://sketchfab.com/EthanfromEngland), CC-BY-4.0: https://sketchfab.com/3d-models/belgiangerman-shepherd-sat-pose-meshy-54e815c3abb9454ab20989b0e032c471
+- "AK-47" by iedalton (https://sketchfab.com/iedalton), CC-BY-4.0: https://sketchfab.com/3d-models/ak-47-fd15e931d18e4f5dbcef6db6ce47b652
+- "Makarov Pistol Handgun Free" by Danya (https://sketchfab.com/dsamuta), CC-BY-4.0: https://sketchfab.com/3d-models/makarov-pistol-handgun-free-fc8763e751234b80a4ab9168576ec658
+- "Teddy Bear" by Schmoldt5000 (https://sketchfab.com/Schmoldt5000), CC-BY-4.0: https://sketchfab.com/3d-models/teddy-bear-f7f6c575184e4b95b43f2e5fd9cebe4c
+- "Toy Truck" by martn00 (https://sketchfab.com/martn00), CC-BY-4.0: https://sketchfab.com/3d-models/toy-truck-37f3ff420f414c128de6f1cf648415dc
+- "Military Radio" by curichenkow (https://sketchfab.com/curichenkow), CC-BY-4.0: https://sketchfab.com/3d-models/military-radio-f5c8f0420f054b32a2e977fbcd248d84
+- "Headset" by Eveston - Elite Big Speakerman - Hugo (https://sketchfab.com/EvesStudio2008), CC-BY-4.0: https://sketchfab.com/3d-models/headset-bb70c18faf524f70bf0698e872093aa0
 
 Ground textures: Poly Haven (CC0).
 
