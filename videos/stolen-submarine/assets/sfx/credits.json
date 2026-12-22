@@ -38,5 +38,29 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/soundandmelodies/sounds/776241/",
   "duration": 40.8
+ },
+ "hull_waves": {
+  "id": 637980,
+  "title": "waves lap at small boat hull motorboat +distant birds.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637980/",
+  "duration": 119.2
+ },
+ "door_bang": {
+  "id": 637480,
+  "title": "door metal knock heavy bang from other side.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637480/",
+  "duration": 5.1
+ },
+ "klaxon": {
+  "id": 266157,
+  "title": "FmKlaxonReverberant.wav",
+  "author": "zimbot",
+  "license": "CC-BY-4.0",
+  "url": "https://freesound.org/people/zimbot/sounds/266157/",
+  "duration": 3.0
  }
 }

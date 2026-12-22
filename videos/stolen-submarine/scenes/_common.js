@@ -168,3 +168,63 @@ export function counter(world, text, { a = 0, b = 1e9 } = {}) {
   return m;
 }
 export const smooth = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
+
+/* ---------------------------------------------------------------- part 2: the machine */
+/** the hidden pool: cut the near side of the ship open and build the well inside. Well about 199 x 74 x 65 ft
+ *  (60 x 22 x 20 m). Returns the ship; userData.gates(k) slides the floor open (0 shut … 1 open), userData.well = floor y */
+export async function explorerCut({ crates = false, half = 30 } = {}) {
+  const s = await explorer({ crates, detail: false }), D = s.userData.deckY, y0 = -8.4, H = half;
+  // the near half of the hull and deck goes, between the well's ends
+  carve(s.userData.hullGroup, (x, y, z) => !(Math.abs(x) < H + 2 && z > -10.8), (m, p) => (Math.min(...p.map((q) => Math.abs(q.x))) < H + 6 && Math.max(...p.map((q) => q.z)) > -14 ? 3 : Infinity));
+  s.children.filter((o) => o.isMesh && !o.isInstancedMesh && Math.abs(o.position.x) < H && o.position.y < D + 6 && o.position.z > -5).forEach((o) => (o.visible = false)); // boxes standing on the removed deck
+  const wall = 0xaab3ad, dk = 0x59655f, g = new THREE.Group(); s.add(g);
+  g.add(box(H * 2 + 3, D - y0, 0.8, wall, 0, (D + y0) / 2, -11), box(0.9, D - y0, 22, wall, -H - 1, (D + y0) / 2, 0), box(0.9, D - y0, 22, wall, H + 1, (D + y0) / 2, 0));
+  const ribs = []; for (let x = -H + 2; x < H; x += 4) ribs.push([V(x, y0, -10.4), V(x, D, -10.4), 0.28]); for (const y of [y0 + 5, y0 + 10, y0 + 15]) ribs.push([V(-H, y, -10.4), V(H, y, -10.4), 0.22]); g.add(steel(ribs, dk));
+  g.add(box(H * 2 + 3, 1.1, 0.5, 0xb23a2a, 0, D + 0.4, -10.6)); // cut edge, red like an engineer's section
+  const cut = 0xb23a2a; for (const x of [-H - 1.5, H + 1.5]) g.add(box(0.7, D - y0 + 1, 0.7, cut, x, (D + y0) / 2, 11));
+  const ga = new THREE.Group(), gb = new THREE.Group(); ga.add(box(H, 1.1, 21, 0x7a8580, -H / 2, 0, 0), box(H, 0.3, 0.8, 0xd9a93a, -H / 2, 0.65, 10)); gb.add(box(H, 1.1, 21, 0x7a8580, H / 2, 0, 0), box(H, 0.3, 0.8, 0xd9a93a, H / 2, 0.65, 10)); ga.position.y = gb.position.y = y0; g.add(ga, gb);
+  // lamps down the well
+  for (const x of [-22, -8, 8, 22]) { const l = glow(0xffedc0, 0.35); l.position.set(x, D - 2.5, -10); g.add(l); }
+  s.userData.gates = (k) => { ga.position.x = -k * H * 0.98; gb.position.x = k * H * 0.98; }; s.userData.well = y0; return s;
+}
+
+/** the capture vehicle: a long steel spine over the hull, eight arms hinged along it (five one side, three the other),
+ *  four stout legs, lifting bridle. 40 m long. Its own y = 0 is the underside of the spine.
+ *  userData.close(k | [k0..k7]): 0 open … 1 round a hull 8 m wide. */
+export function claw({ color = 0xc8872c, legs = true } = {}) {
+  const g = new THREE.Group(), m = [], c2 = 0x7d6a4a; for (const z of [-3.1, 0, 3.1]) g.add(box(41, 1.5, 0.9, color, 0, 1, z)); for (let x = -20; x <= 20; x += 5) g.add(box(0.8, 1.3, 7.2, color, x, 1, 0));
+  for (let x = -20; x < 20; x += 5) { m.push([V(x, 1.7, -3.1), V(x + 5, 1.7, 0), 0.18], [V(x, 1.7, 3.1), V(x + 5, 1.7, 0), 0.18]); } for (const x of [-17, 17]) for (const z of [-2.6, 2.6]) m.push([V(x, 1.7, z), V(0, 13, 0), 0.3]); g.add(steel(m, 0x8a8f88), box(3, 2.2, 3, 0x6f7a78, 0, 13.6, 0));
+  for (const [x, z] of [[-14, 1.9], [-5, -1.9], [5, 1.9], [14, -1.9]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 1.7, 18), new THREE.MeshStandardMaterial({ color: 0x5c676a })); p.position.set(x, 2.4, z); g.add(p); } // hydraulics
+  if (legs) for (const x of [-19, 19]) for (const z of [-7.4, 7.4]) { const l = steel([[V(x, 1, Math.sign(z) * 3), V(x, 0.8, z), 0.55], [V(x, 1.6, z), V(x, -10.6, z), 0.8]], c2, 14); g.add(l); const f = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.2, 0.6, 18), new THREE.MeshStandardMaterial({ color: c2 })); f.position.set(x, -10.8, z); g.add(f); }
+  const arms = [[-16, 1], [-12, -1], [-8, 1], [-2, 1], [1, -1], [6, 1], [12, -1], [15.5, 1]].map(([x, s]) => {
+    const hinge = new THREE.Group(); hinge.position.set(x, 0.9, s * 3.7); const w = 1.5, seg = (a, b, t0, t1) => { const d = V(0, b[1] - a[1], (b[0] - a[0]) * s), L = d.length(), o = box(w, L * 1.04, (t0 + t1) / 2, color, 0, (a[1] + b[1]) / 2, ((a[0] + b[0]) / 2) * s); o.rotation.x = Math.atan2(d.z, d.y); return o; };
+    const P = [[0, 0.3], [1.5, -1.6], [1.9, -4.2], [1.1, -6.8], [-1.1, -8.7], [-3.2, -9.3]]; for (let i = 0; i < 5; i++) hinge.add(seg(P[i], P[i + 1], 1.25 - i * 0.14, 1.1 - i * 0.14)); const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 2.1, 16).rotateZ(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x3d4648 })); hinge.add(pin); g.add(hinge); return [hinge, s]; });
+  g.userData.close = (k) => arms.forEach(([h, s], i) => { h.rotation.x = -s * lerp(0.95, 0, clamp(Array.isArray(k) ? k[i] : k, 0, 1)); }); g.userData.close(0); return g;
+}
+
+/** the forward section of K-129 that the claw goes for, lying level, origin at its middle, keel at y = 0 */
+export async function target(opt = {}) { const w = await wreck({ aft: false, ...opt }), f = w.userData.forward; w.remove(f); f.rotation.set(0, 0, 0); f.position.set(0, 0, 0); const g = new THREE.Group(); g.add(f); g.userData.forward = f; return g; }
+
+/** the covered barge HMB-1: 99 x 32 m, a windowless shed on a flat hull, its arched roof in sections that slide back.
+ *  Waterline y = 0. userData.roof(k): 0 shut … 1 open. cut: true leaves the near wall off */
+export function barge({ cut = false } = {}) {
+  const g = new THREE.Group(), L = 99, B = 32, h = 15, d = 4, hullC = 0x6d3b30, skin = 0xb9beb6, rib = 0x8d958e;
+  g.add(box(L, 1.6, B, hullC, 0, -d + 0.8, 0)); for (const z of cut ? [-1] : [-1, 1]) { g.add(box(L, d + 2, 1.4, hullC, 0, -d / 2 + 1, z * (B / 2 - 0.7)), box(L, h - 2, 0.7, skin, 0, 2 + (h - 2) / 2, z * (B / 2 - 0.5))); for (let x = -L / 2 + 1; x < L / 2; x += 3.2) g.add(box(0.5, h - 2, 0.35, rib, x, 2 + (h - 2) / 2, z * (B / 2 - 0.05))); }
+  for (const x of [-1, 1]) g.add(box(1.4, h + d, B, x > 0 ? 0xaeb4ac : 0xaeb4ac, x * (L / 2 - 0.7), h / 2 - d / 2, 0));
+  const R = 20.5, a = Math.asin((B / 2) / R), pan = []; const n = 8, w = (L - 1) / n; for (let i = 0; i < n; i++) { const p = new THREE.Group(), sh = new THREE.Mesh(new THREE.CylinderGeometry(R, R, w * 0.985, 24, 1, true, -a, 2 * a).rotateZ(Math.PI / 2).rotateX(0), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xa7ada5 : 0xb7bdb5, side: THREE.DoubleSide })); sh.geometry.computeVertexNormals(); sh.castShadow = true; p.add(sh); p.position.set(-L / 2 + 0.5 + w * (i + 0.5), h - R * Math.cos(a), 0); g.add(p); pan.push(p); }
+  // the shell's arc must face up: find which way it points and turn it
+  pan.forEach((p) => { const c = new THREE.Box3().setFromObject(p.children[0]).getCenter(V(0, 0, 0)), top = V(0, 1, 0), v = V(0, c.y - p.position.y, c.z - p.position.z); if (v.length() > 0.1) p.children[0].rotation.x = Math.atan2(v.y, v.z) - Math.PI / 2; });
+  g.userData.roof = (k) => pan.forEach((p, i) => { const x0 = -L / 2 + 0.5 + w * (i + 0.5), end = i < n / 2 ? -L / 2 - w * 0.45 + i * 0.5 : L / 2 + w * 0.45 - (n - 1 - i) * 0.5; p.position.x = lerp(x0, end, k); p.scale.setScalar(1 + (i < n / 2 ? i : n - 1 - i) * 0.008); }); return g;
+}
+export async function tug() { const m = matte(await model(M('tug'), { length: 32, yaw: Math.PI / 2 }), 1.7), g = new THREE.Group(); m.position.y = -3.6; g.add(m); return g; }
+/** the real extent of a carved object: only the vertices still used by a triangle count */
+export function span(o) { o.updateMatrixWorld(true); const b = new THREE.Box3(), v = V(0, 0, 0); o.traverse((m) => { if (!m.isMesh || !m.visible) return; const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count; for (let i = 0; i < n; i++) b.expandByPoint(v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(m.matrixWorld)); }); return b; }
+/** wave-lit water seen from below: bright disc overhead, and shafts of light. Surface at y */
+export function underlight(scene, { y = 0, color = 0x9adbe0, shafts = 10, spread = 90, seed = 3 } = {}) {
+  const top = new THREE.Mesh(new THREE.CircleGeometry(900, 48).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color })); top.userData.keepMaterial = true; top.position.y = y + 0.1; scene.add(top); const R = rnd(seed), out = [];
+  for (let i = 0; i < shafts; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(3 + R() * 7, 90), new THREE.MeshBasicMaterial({ color: 0xd8fbff, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); m.userData.keepMaterial = true; m.position.set((R() - 0.5) * 2 * spread, y - 44, -20 - R() * 60); m.rotation.set(0.1, 0.3, 0.2); m.userData.p = R() * 6; scene.add(m); out.push(m); }
+  return (t) => out.forEach((m) => (m.material.opacity = 0.06 + 0.05 * Math.sin(t * 0.9 + m.userData.p)));
+}
+/** a crowd or crew of men in work or street clothes: spec [[x, z, ry, shirt, trousers, pose, seed]] */
+export async function crew(humans, parent, list, y = 0, extra = {}) { const out = []; for (const [x, z, ry, s, t, pose, seed] of list) { const m = await humans.human({ outfit: 'casual', clothes: [['shirt', { color: s }], ['trousers', { color: t }]], seed, pose, ...extra }); m.position.set(x, y, z); m.rotation.y = ry; parent.add(m); out.push(m); } return out; }
+export function bubbles(n, seed, place, speed = 5, size = 0.35) { const R = rnd(seed), g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: 0xd6f4f8, transparent: true, opacity: 0.65 }); for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(size * (0.4 + R()), 8, 6), mat); m.userData = { keepMaterial: true, o: place(R), s: speed * (0.7 + R() * 0.6), p: R() * 30 }; g.add(m); } g.userData.update = (t, h = 30) => g.children.forEach((m) => { const { o, s, p } = m.userData, u = (t * s + p) % h; m.position.set(o[0] + Math.sin(u * 0.7 + p) * 0.8, o[1] + u, o[2] + Math.cos(u * 0.6 + p) * 0.6); }); return g; }

@@ -1,0 +1,11 @@
+// "One of the largest aircraft in the world, out of wood": the great flying boat skims the harbour past us, just off the water.
+import * as C from './_common.js';
+export const meta = { dur: 6, style: 'sea', fov: 42, look: 'flat', shadowSize: 160, override: { fog: 0.0011, sky: ['#6fa3c0', '#efe0bd'], bg: 0xdfd4b6, hemi: [0xf0eee2, 0x7a8284, 2.6], key: [0xfff0c8, 3.8, [-20, 50, 90]] } };
+export async function build({ THREE, world, sea, found, fx }) {
+  const { scene, camera } = world, { V, smooth } = C; const o = sea.ocean({ amp: 0.1, dir: 0.8, size: 520, div: 170, color: 0x27596a, crest: 0x8fc0c6 }); scene.add(o);
+  const m = await found.model(C.M('h4'), { length: 66.6 }), G = new THREE.Group(); m.traverse((q) => { if (q.isMesh) for (const a of [].concat(q.material)) { a.metalness = 0; a.color.set(0xe4e6e2); } }); m.rotation.y -= Math.PI / 2; const b = new THREE.Box3().setFromObject(m); m.position.y -= b.min.y; G.add(m); scene.add(G);
+  const R = C.rnd(4), dk = [0x8d6f4a, 0x7d7463, 0x9a8a68, 0x6c7a78]; for (let i = 0; i < 44; i++) { const h = 5 + R() * 13, w = 14 + R() * 26; scene.add(C.box(w, h, 16, dk[i % 4], -520 + i * 24 + R() * 8, h / 2, -250 - R() * 24)); if (i % 5 === 2) scene.add(C.steel([[V(-520 + i * 24, 0, -228), V(-520 + i * 24, 34, -228), 0.8], [V(-520 + i * 24, 34, -228), V(-498 + i * 24, 42, -224), 0.6]], 0x5b5148)); } scene.add(C.box(1200, 2.4, 30, 0x6b665a, 0, 0.6, -236));
+  const fm = new THREE.MeshBasicMaterial({ color: 0xf2fbfb, transparent: true, opacity: 0.75, depthWrite: false }), sp = [...Array(230)].map(() => { const f = new THREE.Mesh(new THREE.SphereGeometry(1, 7, 5), fm); f.userData = { keepMaterial: true, u: R(), v: R(), w: R() }; scene.add(f); return f; });
+  return (t) => { const x = 175 - t * 46, y = 1.0 + smooth(t, 1.2, 4.6) * 9; G.position.set(x, y, -10); G.rotation.set(0, 0, 0); G.rotation.z = (G.userData.s || 1) * -0.035; const on = Math.max(0, 1 - (y - 1) / 5); sp.forEach((f) => { const { u, v, w } = f.userData, k = (u + t * 0.9) % 1, px = x - 4 + k * 95; f.position.set(px, 0.3 + (1 - k) * k * 9 * w, -10 + (v < 0.5 ? -1 : 1) * (2 + k * 9 * (0.5 + w * 0.6))); f.scale.setScalar((0.35 + k * 1.3) * (0.4 + w) * (0.2 + on)); f.visible = on > 0.02 || k > 0.5; });
+    camera.position.set(-20, 5.5, 74); camera.lookAt(x * 0.86 - 6, 11 + y * 0.6, -10); fx.handheld(camera, t, 1.6); return 100; };
+}

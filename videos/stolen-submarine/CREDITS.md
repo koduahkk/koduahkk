@@ -10,6 +10,12 @@
 - "Wooden Crate" by Memorie (https://sketchfab.com/Memorie), CC-BY-4.0: https://sketchfab.com/3d-models/wooden-crate-2a3ac54357bb4b92bfbc119111c09fd1
 - "Recorder TASCAM 32" by brow.wes (https://sketchfab.com/dan11l11l), CC-BY-4.0: https://sketchfab.com/3d-models/recorder-tascam-32-752baa792a744dcdaa2e947b26a1ebc5
 - "Nuclear Reactor Control Panel" by Jacob Smith (https://sketchfab.com/ChampComputings), CC-BY-4.0: https://sketchfab.com/3d-models/nuclear-reactor-control-panel-277cb52b569c4e3598b3a948ddd6e75c
+- "Empire State Building" by Union (https://sketchfab.com/krprom), CC-BY-4.0: https://sketchfab.com/3d-models/empire-state-building-0b5b5e4c66a7433f8f8ad24536eac167
+- "PS1-Style Abandoned Convertible Car" by blemkasohaib (https://sketchfab.com/blemkasohaib), CC-BY-4.0: https://sketchfab.com/3d-models/ps1-style-abandoned-convertible-car-f6aa065e2547450aa3edbad1ed55ce52
+- "Rastar 3200 tugboat" by Brout (https://sketchfab.com/davidbroutian), CC-BY-4.0: https://sketchfab.com/3d-models/rastar-3200-tugboat-1bbadbe4ab0a4b2599cd3f450942e6fe
+- "Hughes H-4" by manilov.ap (https://sketchfab.com/manilov.ap), CC-BY-4.0: https://sketchfab.com/3d-models/hughes-h-4-9e7cb8f51ea94d7ba5a2a7a96beaa8dd
+- "Conference Table - rectangular 6m" by MozillaHubs (https://sketchfab.com/mozillareality), CC-BY-4.0: https://sketchfab.com/3d-models/conference-table-rectangular-6m-1ba845e95a964809a9437c2a92ac59ab
+- "Old Wooden Chair 05 Low-poly PBR" by MaX3Dd (https://sketchfab.com/MaX3Dd), CC-BY-4.0: https://sketchfab.com/3d-models/old-wooden-chair-05-low-poly-pbr-b30ba5535d8444daacaeb2c8da75523c
 
 Coastlines: Natural Earth (public domain).
 
@@ -20,3 +26,6 @@ Sounds (Freesound):
 - "Helicopter Flyby" by m_cel (CC0-1.0): https://freesound.org/people/m_cel/sounds/534855/
 - "Vehicle_Helicopter_Flyby_Distant_Stereo.wav" by Nox_Sound (CC0-1.0): https://freesound.org/people/Nox_Sound/sounds/546805/
 - "AMB-Helicopter,Flyby,CarPass-09Oct2022,11.38" by soundandmelodies (CC0-1.0): https://freesound.org/people/soundandmelodies/sounds/776241/
+- "waves lap at small boat hull motorboat +distant birds.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637980/
+- "door metal knock heavy bang from other side.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637480/
+- "FmKlaxonReverberant.wav" by zimbot (CC-BY-4.0): https://freesound.org/people/zimbot/sounds/266157/

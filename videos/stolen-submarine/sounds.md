@@ -1,6 +1,6 @@
 # Sound picks (Freesound, CC0 or CC BY only)
 
-5 of 17 are downloaded (foghorn_far, wind, heli_pass_a, b, c). Freesound refuses the key after a few requests; get the rest in small batches with `find_sounds.py get <id> --name <name> --out assets/sfx`. None has been used in a mix yet.
+8 of 17 are downloaded (foghorn_far, wind, heli_pass_a, b, c, hull_waves, door_bang, klaxon). Freesound refuses the key after a few requests; get the rest in small batches with `find_sounds.py get <id> --name <name> --out assets/sfx`. None has been used in a mix yet.
 
 | name | id | licence | used for |
 |---|---|---|---|
