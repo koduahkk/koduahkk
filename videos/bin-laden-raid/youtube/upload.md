@@ -7,7 +7,7 @@
 - 48 Minutes in Abbottabad: The Hunt for Bin Laden
 - The Bin Laden Raid Went Wrong in the First Minutes
 
-**Description:** paste all of `description.txt` (4132 of 5,000 characters). It holds the chapters, the sources and the credits.
+**Description:** paste all of `description.txt` (3962 of 5,000 characters). It holds the chapters, the sources and the credits.
 
 **Pinned comment:** paste all of `pinned-comment.txt` (5058 of 10,000 characters), then pin it. It holds a question for viewers and the link to every 3D model. The free licences ask for these links and they do not all fit in the description, so do not skip it.
 

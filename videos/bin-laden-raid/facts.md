@@ -36,7 +36,7 @@ Sources: **[CTC]** Adm. W. McRaven and N. Rasmussen, *CTC Sentinel*, West Point,
 | Face match 90 to 95 percent; DNA | WK | |
 | Buried at sea about nine hours after the raid | CIA | USS Carl Vinson |
 | Pakistan's inquiry: collective failure; complicity neither shown nor ruled out | ACR | |
-| Agreed in writing, 2 February 2011, to leave by September 2011; unknown to the CIA | CIA5 | |
+| Agreed in writing, 2 February 2011, to leave by September 2011; unknown to the CIA | CIA, CIA5 | read in full in [CIA]: letters of 14 January and 2 February 2011, target date September 2011, not known to the CIA or the President |
 | House demolished February 2012 | WK | |
 
 **To say plainly:** the user's topic was "how the US captured bin Laden". He was killed, not captured, and the film says so.
