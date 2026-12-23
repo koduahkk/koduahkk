@@ -18,6 +18,11 @@
 - "LCT 3000 '95 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/DanielZhabotinsky), CC-BY-4.0: https://sketchfab.com/3d-models/lct-3000-95-low-poly-model-663a0953c038434a918cb85725c88ffa
 - "Trees (low-Poly, 4k Tris / Tree)" by Sereib (https://sketchfab.com/Sereib), CC-BY-4.0: https://sketchfab.com/3d-models/trees-low-poly-4k-tris-tree-6fad6d1b2d7e4b2187ea6e6a721606ff
 - "Desk Phone" by SolentCGI & Solent 3D Printing (https://sketchfab.com/solentcgi), CC-BY-4.0: https://sketchfab.com/3d-models/desk-phone-927f41f448764e0e9c5360054dcb34bd
+- "Low Poly Broadleaf Tree" by EliXO (https://sketchfab.com/elixo3d), CC-BY-4.0: https://sketchfab.com/3d-models/low-poly-broadleaf-tree-8d372f9742e742febd0130742a6d21da
+- "Binoculars Low-poly" by MaX3Dd (https://sketchfab.com/MaX3Dd), CC-BY-4.0: https://sketchfab.com/3d-models/binoculars-low-poly-9bd6f62fb9644b3ebff27d90da125824
+- "Victorian Desk Lamp" by Faheem Yusuf (https://sketchfab.com/FameProductions), CC-BY-4.0: https://sketchfab.com/3d-models/victorian-desk-lamp-11bcb1c2e9264457814bcfdca6860ad8
+- "Big Farm Tractor - Game Asset" by NILOWPOLY (https://sketchfab.com/nikko02), CC-BY-4.0: https://sketchfab.com/3d-models/big-farm-tractor-game-asset-69551dca0a3d4225ad7c3680c82db14d
+- "cinema camera with simple tripod" by SILVER KEY (https://sketchfab.com/silver_key_nerd), CC-BY-4.0: https://sketchfab.com/3d-models/cinema-camera-with-simple-tripod-1268b1dafe1c4aafb25e0d6be044da0b
 - "Male Tshirt and Shorts - Plain Texture" by kanesk06, CC-BY-4.0: https://sketchfab.com/3d-models/male-tshirt-and-shorts-plain-texture-06b9009696a64e1f87b5400ddbab1cdd
 
 People: MakeHuman (CC0), animation: Quaternius (CC0), via Dramatis. Skin tones: Monk Skin Tone Scale by Dr. Ellis Monk and Google, CC BY 4.0.

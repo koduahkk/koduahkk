@@ -295,6 +295,256 @@
    "params": {
     "mode": "landed"
    }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 7,
+   "at": 6,
+   "say": "Now look at the ground itself. There is a stage, a crowd, and a ring of security around them.",
+   "params": {
+    "mode": "ring"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5,
+   "at": 2.2,
+   "say": "Everyone inside that ring has walked through a metal detector.",
+   "params": {
+    "mode": "gate"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 9,
+   "at": 5.5,
+   "say": "But just outside it, to the north, is a group of low factory buildings. They belong to a company called American Glass Research.",
+   "params": {
+    "mode": "agr"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 9,
+   "at": 7,
+   "say": "From the nearest roof to the stage is a hundred and fifty-five yards. For a rifle, that is close. And there is nothing in the way.",
+   "params": {
+    "mode": "yards"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 8,
+   "at": 6.2,
+   "say": "People had noticed. The day before, one agent wanted to park some trucks there, to block the view.",
+   "params": {
+    "mode": "trucks"
+   },
+   "hud": {
+    "kicker": "The day before",
+    "label": "FRIDAY, JULY 12",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 9,
+   "at": 4.2,
+   "say": "She says the campaign's staff said no. The trucks would be too close to the press cameras, and spoil the picture.",
+   "params": {
+    "mode": "press"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5,
+   "at": 3.4,
+   "say": "She did not tell her bosses that the gap was still open.",
+   "params": {
+    "mode": "lone"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5.5,
+   "at": 2.2,
+   "say": "Those bosses walked the site that same afternoon, and they saw the gap too.",
+   "params": {
+    "mode": "walk"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 8,
+   "at": 3.4,
+   "say": "But they were told that local police would guard those buildings. So they worried about other things.",
+   "params": {
+    "mode": "told"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5,
+   "at": 4.4,
+   "say": "A tractor was moved, to block a street.",
+   "params": {
+    "mode": "tractor"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5.5,
+   "at": 3,
+   "say": "Flags and a crane went up, to block one tree.",
+   "params": {
+    "mode": "tree"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/desk_set.js",
+   "dur": 6.5,
+   "at": 4,
+   "say": "An agent sent a photograph of it. Her supervisor wrote back. “Looks much better.”",
+   "params": {
+    "mode": "photo"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "Nobody asked about the roof.",
+   "params": {
+    "mode": "roof"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/desk_set.js",
+   "dur": 10,
+   "at": 5.8,
+   "say": "And the local police? They were not guarding it. One agent remembers the state police agreeing to block that area. A state police supervisor says that conversation never happened.",
+   "params": {
+    "mode": "split"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 7,
+   "at": 5.6,
+   "say": "He says he put officers everywhere he was asked to, and nobody asked him for that one.",
+   "params": {
+    "mode": "pins"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 6,
+   "at": 3,
+   "say": "There were police snipers inside those buildings, up on the second floor.",
+   "params": {
+    "mode": "inside"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 8,
+   "at": 5.5,
+   "say": "But their orders were to watch the crowd, inside the ring. Not the ground below them, and not the roof.",
+   "params": {
+    "mode": "cone"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/desk_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "There is one more thing the people planning this rally did not know.",
+   "params": {
+    "mode": "secret"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/desk_set.js",
+   "dur": 9,
+   "at": 5,
+   "say": "Ten days earlier, the Secret Service had been told about secret intelligence. There was a long-range threat to Donald Trump's life.",
+   "params": {
+    "mode": "threat"
+   },
+   "hud": {
+    "kicker": "Ten days earlier",
+    "label": "JULY 3, 2024",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/desk_set.js",
+   "dur": 6.5,
+   "at": 4.6,
+   "say": "It was not about Butler, and no link to this gunman has ever been found.",
+   "params": {
+    "mode": "nolink"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5,
+   "at": 2,
+   "say": "But it was serious enough that snipers were sent.",
+   "params": {
+    "mode": "counter"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/desk_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "The agents planning the rally were not told why.",
+   "params": {
+    "mode": "planners"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 5.5,
+   "at": 3.5,
+   "say": "Even the leader of those snipers did not know. He guessed.",
+   "params": {
+    "mode": "leader"
+   }
+  },
+  {
+   "part": 2,
+   "src": "scenes/land_set.js",
+   "dur": 11,
+   "at": 4,
+   "say": "One senior agent says that if he had known, he would have asked for a team to search the ground outside the ring. And they would have gone straight to that building.",
+   "params": {
+    "mode": "team"
+   }
   }
  ]
 }

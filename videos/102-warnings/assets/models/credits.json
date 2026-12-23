@@ -160,5 +160,59 @@
   "licence": "CC-BY-4.0",
   "credit": "\"Chainlink Fence - Low Poly\" by Gamedirection (https://sketchfab.com/Gamedirection), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/chainlink-fence-low-poly-50901b0cc91b4e04a18ecd13bc379a90"
+ },
+ "binoculars": {
+  "source": "sketchfab:9bd6f62fb9644b3ebff27d90da125824",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Binoculars Low-poly\" by MaX3Dd (https://sketchfab.com/MaX3Dd), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/binoculars-low-poly-9bd6f62fb9644b3ebff27d90da125824"
+ },
+ "desk": {
+  "source": "sketchfab:ffd3829519564395a6023b2a5b3dcd4b",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Office Table\" by Mikhail Kadilnikov (https://sketchfab.com/MikhailKadilnikov), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/office-table-ffd3829519564395a6023b2a5b3dcd4b"
+ },
+ "leatherchair": {
+  "source": "sketchfab:a7fefb5dde954c84896949246dde5be6",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Office Chair\" by artvolodskikh (https://sketchfab.com/artvolodskikh), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/office-chair-a7fefb5dde954c84896949246dde5be6"
+ },
+ "lamp": {
+  "source": "sketchfab:11bcb1c2e9264457814bcfdca6860ad8",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Victorian Desk Lamp\" by Faheem Yusuf (https://sketchfab.com/FameProductions), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/victorian-desk-lamp-11bcb1c2e9264457814bcfdca6860ad8"
+ },
+ "mobile": {
+  "source": "sketchfab:799470f0ca144092848ca2d5144dcb4f",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Mobile phone\" by Ilia_S (https://sketchfab.com/I.sln), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/mobile-phone-799470f0ca144092848ca2d5144dcb4f"
+ },
+ "tractor": {
+  "source": "sketchfab:69551dca0a3d4225ad7c3680c82db14d",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Big Farm Tractor - Game Asset\" by NILOWPOLY (https://sketchfab.com/nikko02), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/big-farm-tractor-game-asset-69551dca0a3d4225ad7c3680c82db14d"
+ },
+ "detector": {
+  "source": "sketchfab:4a6e132c3dbd403f97487914d2668f05",
+  "licence": "CC-BY-4.0",
+  "credit": "\"metal detector ws\" by eventdesignws (https://sketchfab.com/eventdesignws), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/metal-detector-ws-4a6e132c3dbd403f97487914d2668f05"
+ },
+ "folder": {
+  "source": "sketchfab:11390179bba7462484d344e2fe22c703",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Document File Folder\" by Kami Rapacz (https://sketchfab.com/kuroderuta), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/document-file-folder-11390179bba7462484d344e2fe22c703"
+ },
+ "tvcam": {
+  "source": "sketchfab:1268b1dafe1c4aafb25e0d6be044da0b",
+  "licence": "CC-BY-4.0",
+  "credit": "\"cinema camera with simple tripod\" by SILVER KEY (https://sketchfab.com/silver_key_nerd), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/cinema-camera-with-simple-tripod-1268b1dafe1c4aafb25e0d6be044da0b"
  }
 }
