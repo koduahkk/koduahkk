@@ -891,6 +891,275 @@
     "mode": "still"
    },
    "dark_ok": true
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 4.5,
+   "at": 3,
+   "say": "Eight shots. It takes less than two seconds for the first three.",
+   "params": {
+    "mode": "three"
+   },
+   "dark_ok": true
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 7,
+   "at": 4,
+   "say": "Donald Trump is hit in the ear, and drops behind the lectern. Agents cover him with their own bodies.",
+   "params": {
+    "mode": "cover"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 3.5,
+   "at": 3,
+   "say": "Then there are five more.",
+   "params": {
+    "mode": "five"
+   },
+   "dark_ok": true
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 8,
+   "at": 3,
+   "say": "About a hundred and fifteen yards from the roof, a local police officer looks up, sees the rifle, and fires once. The shooting stops.",
+   "params": {
+    "mode": "officer"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 5,
+   "at": 1,
+   "say": "Moments later, a Secret Service sniper kills the gunman.",
+   "params": {
+    "mode": "sniper"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 5,
+   "at": 4,
+   "say": "From the first shot to the last, it is sixteen seconds.",
+   "params": {
+    "mode": "sixteen"
+   },
+   "dark_ok": true
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 8.5,
+   "at": 4,
+   "say": "In the stands, a former fire chief called Corey Comperatore has thrown himself over his family. He is killed.",
+   "params": {
+    "mode": "helmet"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 13,
+   "at": 9,
+   "say": "Two other men, David Dutch and James Copenhaver, are badly wounded. Both of them survive. But in September 2026, more than two years later, James Copenhaver dies.",
+   "params": {
+    "mode": "names"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 10,
+   "at": 5.5,
+   "say": "Then come the questions. Nine days after the shooting, the head of the Secret Service tells Congress that for Butler, no requests were refused.",
+   "params": {
+    "mode": "hearing"
+   },
+   "hud": {
+    "kicker": "Washington",
+    "label": "JULY 22, 2024",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 3.5,
+   "at": 2.6,
+   "say": "The next day, she resigns.",
+   "params": {
+    "mode": "resign"
+   },
+   "hud": {
+    "kicker": "Washington",
+    "label": "JULY 23, 2024",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 10,
+   "at": 5,
+   "say": "A Senate committee's report later says her answer was false. It says that extra drone support for Butler was asked for, and refused.",
+   "params": {
+    "mode": "false"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 5.5,
+   "at": 3,
+   "say": "She denies misleading anyone, and says she repeated what she had been told.",
+   "params": {
+    "mode": "denies"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 7.5,
+   "at": 3,
+   "say": "Six people are suspended, for between ten and forty-two days. Nobody is fired.",
+   "params": {
+    "mode": "six"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 5.5,
+   "at": 4,
+   "say": "The Senate says it only got the details after ordering the Secret Service to hand them over.",
+   "params": {
+    "mode": "order"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 7,
+   "at": 5.5,
+   "say": "And the gunman? The FBI says he acted alone. It says it has found no clear reason why.",
+   "params": {
+    "mode": "table"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 9.5,
+   "at": 6.5,
+   "say": "Some politicians, and Mr Trump himself, say there is more to the story. So far, no proof of a plot has been made public.",
+   "params": {
+    "mode": "noproof"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 7.5,
+   "at": 6,
+   "say": "As for the watchdog's report, it took nearly two years. You can read it today. But not all of it.",
+   "params": {
+    "mode": "pages"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 5.5,
+   "at": 4,
+   "say": "Where there should be a photograph of the broken machine, there is a black square.",
+   "params": {
+    "mode": "square"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 5.5,
+   "at": 4.4,
+   "say": "The secret threat, the reason those snipers were sent, is not explained at all.",
+   "params": {
+    "mode": "threat"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 5.5,
+   "at": 4.4,
+   "say": "And in a small note near the end, it mentions another report.",
+   "params": {
+    "mode": "note"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 5.5,
+   "at": 1.2,
+   "say": "The Secret Service wrote that one about itself. It is classified.",
+   "params": {
+    "mode": "drawer"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 14,
+   "at": 8,
+   "say": "Here is what we can see. Three months later, Donald Trump went back to the same field in Butler. This time, there were trucks in front of that roof. There were stands, a fence, a crane, and a giant flag.",
+   "params": {
+    "mode": "back"
+   },
+   "hud": {
+    "kicker": "Butler, three months later",
+    "label": "OCTOBER 5, 2024",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/after_set.js",
+   "dur": 5.5,
+   "at": 4,
+   "say": "The gap was closed. It took a few parked trucks.",
+   "params": {
+    "mode": "closed"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 9.5,
+   "at": 7.4,
+   "say": "On the day it mattered, the police saw him. They photographed him. They went looking for him, and they called for help a hundred and two times.",
+   "params": {
+    "mode": "panels"
+   }
+  },
+  {
+   "part": 4,
+   "src": "scenes/paper_set.js",
+   "dur": 11,
+   "at": 4,
+   "say": "The warnings were never missing. They were just sent to the wrong room. (the radio goes quiet, black)",
+   "params": {
+    "mode": "last"
+   },
+   "dark_ok": true
   }
  ]
 }

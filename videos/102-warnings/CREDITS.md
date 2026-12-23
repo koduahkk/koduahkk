@@ -25,6 +25,8 @@
 - "cinema camera with simple tripod" by SILVER KEY (https://sketchfab.com/silver_key_nerd), CC-BY-4.0: https://sketchfab.com/3d-models/cinema-camera-with-simple-tripod-1268b1dafe1c4aafb25e0d6be044da0b
 - "Wooden Picnic Table - 4096px²" by Mark Peters (https://sketchfab.com/mark-peters), CC-BY-4.0: https://sketchfab.com/3d-models/wooden-picnic-table-4096px2-c7d39c0bcee04553894d0de081d3aa9c
 - "Murphy '92 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/DanielZhabotinsky), CC-BY-4.0: https://sketchfab.com/3d-models/murphy-92-low-poly-model-bae7fbb58bc04de1ab2d62cd056a4652
+- "Firefighter Helmet" by G-Box (https://sketchfab.com/gabszf), CC-BY-4.0: https://sketchfab.com/3d-models/firefighter-helmet-7af304d40b3946d9ba8f7fe63b3a121a
+- "Desk Microphone" by Doverlock (https://sketchfab.com/Doverlock), CC-BY-4.0: https://sketchfab.com/3d-models/desk-microphone-f8e9c5020228431db3c8619740fc57ea
 - "Male Tshirt and Shorts - Plain Texture" by kanesk06, CC-BY-4.0: https://sketchfab.com/3d-models/male-tshirt-and-shorts-plain-texture-06b9009696a64e1f87b5400ddbab1cdd
 
 People: MakeHuman (CC0), animation: Quaternius (CC0), via Dramatis. Skin tones: Monk Skin Tone Scale by Dr. Ellis Monk and Google, CC BY 4.0.
