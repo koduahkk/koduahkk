@@ -1,0 +1,300 @@
+{
+ "title": "102 Warnings",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "shots": [
+  {
+   "part": 1,
+   "src": "assets/opener.mp4",
+   "dur": 3.8,
+   "at": 2,
+   "say": "(title card)",
+   "grade": "none",
+   "still_ok": true
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 4.5,
+   "at": 3,
+   "say": "(a summer evening, very quiet, then a police radio crackles)",
+   "params": {
+    "mode": "eve"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/cop_set.js",
+   "dur": 3.6,
+   "at": 1.9,
+   "say": "“Someone's on the roof.”",
+   "params": {
+    "mode": "radio"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/cop_set.js",
+   "dur": 7,
+   "at": 3,
+   "say": "It is eight minutes past six, in Butler, Pennsylvania. A police officer has just said those words into his radio.",
+   "params": {
+    "mode": "wide"
+   },
+   "hud": {
+    "kicker": "Butler, Pennsylvania",
+    "label": "6:08 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 6,
+   "at": 4.5,
+   "say": "Four hundred and sixty-five feet from that roof, Donald Trump is speaking to thousands of people.",
+   "params": {
+    "mode": "dist"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "Around him stand some of the best-trained bodyguards in the world. They do not hear it. They did not hear the warnings before it, either.",
+   "params": {
+    "mode": "guards"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 8,
+   "at": 6.4,
+   "say": "In half an hour, local police sent one hundred and two radio messages about this man. Not one of them reached the Secret Service's control room.",
+   "params": {
+    "mode": "calls"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 5,
+   "at": 4,
+   "say": "Three minutes from now, he will start shooting. (cut to black)",
+   "params": {
+    "mode": "edge"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "This is not the story of the shooting. You have seen that. This is the story of the hours before it.",
+   "params": {
+    "mode": "empty"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 7,
+   "at": 6.2,
+   "say": "In the summer of 2026, a government watchdog finally published its own report.",
+   "params": {
+    "mode": "report"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 7,
+   "at": 6.6,
+   "say": "And it shows how one of the most protected men in America was left open, by a cable, a truck, and a second room.",
+   "params": {
+    "mode": "three"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 4.5,
+   "at": 2.5,
+   "say": "It begins that morning.",
+   "params": {
+    "mode": "morn"
+   },
+   "hud": {
+    "kicker": "Butler Farm Show grounds",
+    "label": "SATURDAY MORNING",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/room_set.js",
+   "dur": 6,
+   "at": 2.2,
+   "say": "Some time after ten, a Secret Service agent switches on a machine that detects drones. It doesn't work.",
+   "params": {
+    "mode": "on"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/room_set.js",
+   "dur": 4,
+   "at": 3,
+   "say": "He is the only drone operator at the rally.",
+   "params": {
+    "mode": "alone"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 7,
+   "at": 6.4,
+   "say": "His team had asked headquarters for an expert. One request was turned down, and the other was never answered.",
+   "params": {
+    "mode": "mails"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 5,
+   "at": 4,
+   "say": "The man who trained him says the lesson lasted twenty minutes.",
+   "params": {
+    "mode": "lesson"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/room_set.js",
+   "dur": 6,
+   "at": 3,
+   "say": "So he phones the company that makes it. It is a Saturday.",
+   "params": {
+    "mode": "call"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 5,
+   "at": 0.5,
+   "say": "At twelve minutes past twelve, he can't reach anyone in technical support.",
+   "params": {
+    "mode": "ring"
+   },
+   "hud": {
+    "kicker": "Technical support",
+    "label": "12:12 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/room_set.js",
+   "dur": 6,
+   "at": 3.5,
+   "say": "At four minutes past three, he gets an email. It says they have limited support during the weekends.",
+   "params": {
+    "mode": "mail"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 6,
+   "at": 4,
+   "say": "And at nine minutes to four, a small drone rises over the fields.",
+   "params": {
+    "mode": "rise"
+   },
+   "hud": {
+    "kicker": "Butler",
+    "label": "3:51 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "It belongs to a twenty-year-old man. He flies it for around ten minutes.",
+   "params": {
+    "mode": "hands"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/field_set.js",
+   "dur": 7,
+   "at": 4.5,
+   "say": "From up there, its camera can see the stage, and the roof he will use two hours later.",
+   "params": {
+    "mode": "pov"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/room_set.js",
+   "dur": 5,
+   "at": 2.2,
+   "say": "The machine that should have found him is switched off.",
+   "params": {
+    "mode": "off"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/room_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "At about twenty past four, they finally find the fault. It is a broken network cable.",
+   "params": {
+    "mode": "fault"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 5,
+   "at": 2.2,
+   "say": "The agent borrows a new one, from the people running the sound and video.",
+   "params": {
+    "mode": "booth"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/room_set.js",
+   "dur": 4,
+   "at": 3.4,
+   "say": "The machine comes to life.",
+   "params": {
+    "mode": "life"
+   }
+  },
+  {
+   "part": 1,
+   "src": "scenes/extra_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "The drone has already landed.",
+   "params": {
+    "mode": "landed"
+   }
+  }
+ ]
+}
