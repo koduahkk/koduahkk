@@ -54,3 +54,44 @@
 Ground textures: Poly Haven (CC0).
 
 Borders: Natural Earth (public domain).
+
+Sounds (Freesound):
+
+- "Wind blowing into some cactus spine, on the top of the mountain, in the desert of Atacama (Chile)." by felix.blume (CC0-1.0): https://freesound.org/people/felix.blume/sounds/156414/
+- "shuffle-papers_1.wav" by mohomran (CC0-1.0): https://freesound.org/people/mohomran/sounds/180244/
+- "Helicopter Flyby" by m_cel (CC0-1.0): https://freesound.org/people/m_cel/sounds/534855/
+- "door metal knock heavy bang from other side.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637480/
+- "Camera shutter and flash combined" by montclairguy (CC0-1.0): https://freesound.org/people/montclairguy/sounds/353044/
+- "Old_Truck_Metal_Squeaks-Creaks-Rattle-Impact_Small_Squeaks_Noisey.wav" by dilsun (CC0-1.0): https://freesound.org/people/dilsun/sounds/508277/
+- "waves lap at small boat hull motorboat +distant birds.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637980/
+- "Crickets At Night - Clean sound" by Defelozedd94 (CC0-1.0): https://freesound.org/people/Defelozedd94/sounds/522298/
+- "country rural night crickets and distant dog bark with nice slap echo and gust of wind through trees and distant scooter pass Mallorca, Spain.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/450341/
+- "typing on laptop keyboard 1.wav" by Sorinious_Genious (CC0-1.0): https://freesound.org/people/Sorinious_Genious/sounds/561102/
+- "helicopter hovering (close)" by thegreatbelow (CC0-1.0): https://freesound.org/people/thegreatbelow/sounds/548340/
+- "Helicopter interior recording" by Sanderboah (CC0-1.0): https://freesound.org/people/Sanderboah/sounds/702748/
+- "Cannon explosion sound" by SamsterBirdies (CC0-1.0): https://freesound.org/people/SamsterBirdies/sounds/621000/
+- "DepthBomb_02.aif" by ZeSoundResearchInc. (CC0-1.0): https://freesound.org/people/ZeSoundResearchInc./sounds/147875/
+- "silenced pistol shot" by Clutvh (CC0-1.0): https://freesound.org/people/Clutvh/sounds/627087/
+- "Distant Gunshot 1.wav" by morganpurkis (CC0-1.0): https://freesound.org/people/morganpurkis/sounds/384717/
+- "Distant Gunshot 3.wav" by morganpurkis (CC0-1.0): https://freesound.org/people/morganpurkis/sounds/384715/
+- "Cell phone vibrate, on table hard surface.wav" by SpliceSound (CC0-1.0): https://freesound.org/people/SpliceSound/sounds/369839/
+- "bulldozer truck throaty nearby nice.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637340/
+- "building collapse / demolition" by greyfeather (CC0-1.0): https://freesound.org/people/greyfeather/sounds/712918/
+- "F15 Eagle flyover.wav" by klangfabrik (CC0-1.0): https://freesound.org/people/klangfabrik/sounds/324370/
+- "Distant suburban children playing nature sounds.wav" by myserval (CC0-1.0): https://freesound.org/people/myserval/sounds/274988/
+- "Wood fire crackling near flames" by felix.blume (CC0-1.0): https://freesound.org/people/felix.blume/sounds/779876/
+- "plastic bag rustle" by vladnegrila (CC0-1.0): https://freesound.org/people/vladnegrila/sounds/339961/
+- "Crowded market square in Valencia" by jdpietrzak (CC0-1.0): https://freesound.org/people/jdpietrzak/sounds/784650/
+- "squad march.wav" by martian (CC0-1.0): https://freesound.org/people/martian/sounds/333907/
+- "Tape Measure_1.wav" by NinjaSharkStudios (CC0-1.0): https://freesound.org/people/NinjaSharkStudios/sounds/565501/
+- "Tape Measure Open and Close 1.wav" by sophiehall3535 (CC0-1.0): https://freesound.org/people/sophiehall3535/sounds/248040/
+- "FEETHmn_Running Up Stairs_ODIMog_OWISFX" by OMogadime (CC0-1.0): https://freesound.org/people/OMogadime/sounds/766741/
+- "Birds Desert Morn" by cyanidecup45 (CC0-1.0): https://freesound.org/people/cyanidecup45/sounds/732076/
+- "auto truck int driving on dirt road +small rocks hitting bottom of car.flac" by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/637192/
+- "Generic Exterior Walla" by brunoboselli (CC0-1.0): https://freesound.org/people/brunoboselli/sounds/634880/
+- "Metal gate opening.WAV" by thomasanthony321 (CC0-1.0): https://freesound.org/people/thomasanthony321/sounds/682776/
+- "Fabric Flapping" by IENBA (CC0-1.0): https://freesound.org/people/IENBA/sounds/701647/
+- "Bag Zipper" by OwlStorm (CC0-1.0): https://freesound.org/people/OwlStorm/sounds/212180/
+- "ferry engine room2.wav" by mrmayo (CC0-1.0): https://freesound.org/people/mrmayo/sounds/74915/
+
+Voice: "Daniel" (ElevenLabs). Music and all other sounds: made in code for this video (audio_kit).
