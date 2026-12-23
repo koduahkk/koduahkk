@@ -28,6 +28,18 @@ const T = {
 <div class="t" style="left:40px;top:372px;font-size:158px">capture</div><div class="t r" style="left:36px;top:544px;font-size:138px;line-height:1.02">or kill!</div>`,
   'thumbnail-2c-poster': `<img class="bg" style="filter:saturate(1.1) contrast(1.05)" src="${im('crash-poster')}">
 <div class="t" style="left:36px;top:548px;font-size:134px;-webkit-text-stroke:0">capture</div><div class="t r" style="left:560px;top:554px;font-size:120px;line-height:1.1">or kill!</div>`,
+  // real photos, cropped and shaded only: White House (Pete Souza, 1 May 2011) and CIA
+  'thumbnail-4a-president': `<img style="position:absolute;left:0;top:0;width:1280px;filter:contrast(1.1) saturate(1.08)" src="${im('photo-president')}">
+<div style="position:absolute;inset:0;background:linear-gradient(20deg,rgba(0,0,0,.88) 16%,rgba(0,0,0,.35) 40%,transparent 56%)"></div>
+<div class="t" style="left:40px;top:392px;font-size:142px">capture</div><div class="t r" style="left:36px;top:544px;font-size:138px;line-height:1.02">or kill!</div>`,
+  'thumbnail-4b-house': `<div style="position:absolute;left:0;top:0;width:700px;height:720px;overflow:hidden"><svg width="700" height="720" viewBox="327 296 330 339.4" preserveAspectRatio="xMidYMid slice"><image href="${im('photo-house')}" width="976" height="774" style="filter:contrast(1.25) brightness(.72)"/><path d="M370 350L401 336L511 512L502 517L380 473L362 461L360 440L371 408Z" fill="rgba(255,30,20,.2)" stroke="#ff2a1c" stroke-width="9" stroke-linejoin="round"/></svg></div>
+<div style="position:absolute;left:590px;top:0;width:690px;height:720px;clip-path:polygon(110px 0,100% 0,100% 100%,0 100%);background:#fff"></div>
+<div style="position:absolute;left:602px;top:0;width:678px;height:720px;overflow:hidden;clip-path:polygon(110px 0,100% 0,100% 100%,0 100%)"><img style="position:absolute;left:-330px;top:0;width:1160px;filter:contrast(1.1) saturate(1.08)" src="${im('photo-president')}"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8) 8%,transparent 36%)"></div>
+<div class="t" style="left:36px;top:540px;font-size:128px">capture</div><div class="t r" style="left:548px;top:544px;font-size:116px;line-height:1.1">or kill!</div>`,
+  'thumbnail-4c-room': `<img style="position:absolute;left:-60px;top:-60px;width:1400px;filter:contrast(1.1) saturate(1.1)" src="${im('photo-room')}">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 14%,rgba(0,0,0,.3) 34%,transparent 46%)"></div>
+<div class="t" style="left:36px;top:548px;font-size:128px">capture</div><div class="t r" style="left:548px;top:552px;font-size:116px;line-height:1.1">or kill!</div>`,
   'thumbnail-3-redacted': `<img class="bg" style="left:150px;filter:saturate(.8) brightness(.86) contrast(1.1)" src="${im('green')}"><div style="position:absolute;left:938px;top:302px;width:52px;height:34px;border-radius:50%;background:#000"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 68% 48%,transparent 34%,rgba(0,14,4,.82) 74%)"></div>
 <svg style="position:absolute;left:0;top:0;filter:drop-shadow(10px 6px 0 rgba(0,0,0,.55))" width="1280" height="720"><path d="${tear()}" fill="#f3efe2" stroke="#050505" stroke-width="8" stroke-linejoin="round"/>
 <g transform="rotate(-3 240 360)">${line(52, 40, 400)}${line(100, 40, 250)}${line(612, 40, 390)}${line(660, 40, 230)}</g></svg>
@@ -39,4 +51,5 @@ const s = (u, w) => `<div style="position:relative"><img src="${u}" style="width
 const sheet = async (names, out) => { const I = names.map(n => [n.split('-')[1].toUpperCase(), `data:image/jpeg;base64,${b(`${here}/${n}.jpg`)}`]); const row = w => `<div style="display:flex;gap:12px;margin-top:10px">${I.map(([, u]) => s(u, w)).join('')}</div>`;
   await shot(`<body style="margin:16px;font:20px sans-serif;background:#fff"><div style="display:grid;grid-template-columns:800px 800px;gap:14px">${I.map(([l, u]) => `<div>${l}${s(u, 800)}</div>`).join('')}</div><div style="margin-top:14px">At phone size</div>${row(246)}${row(120)}`, 1646, 1000, { path: `${here}/${out}.png`, fullPage: true }); };
 const all = Object.keys(T); await sheet(all.filter(n => /-[123]-/.test(n)), 'thumbnails-preview'); await sheet(all.filter(n => n.includes('-2')), 'thumbnail-2-options');
+await sheet(all.filter(n => n.includes('-4')), 'thumbnail-4-real-photos');
 await br.close();
