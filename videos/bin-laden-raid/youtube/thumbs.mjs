@@ -40,6 +40,20 @@ const T = {
   'thumbnail-4c-room': `<img style="position:absolute;left:-60px;top:-60px;width:1400px;filter:contrast(1.1) saturate(1.1)" src="${im('photo-room')}">
 <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.92) 14%,rgba(0,0,0,.3) 34%,transparent 46%)"></div>
 <div class="t" style="left:36px;top:548px;font-size:128px">capture</div><div class="t r" style="left:548px;top:552px;font-size:116px;line-height:1.1">or kill!</div>`,
+  // real training photos from DVIDS (US military, public domain)
+  'thumbnail-4d-blackhawk': `<img style="position:absolute;left:0;top:-133px;width:1280px;filter:contrast(1.1) saturate(1.15)" src="${im('photo-blackhawk')}">
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55) 4%,transparent 30%)"></div>
+<div class="t" style="left:36px;top:556px;font-size:122px">capture</div><div class="t r" style="left:606px;top:560px;font-size:108px;line-height:1.1">or kill!</div>`,
+  'thumbnail-4e-soldier-president': `<div style="position:absolute;left:0;top:0;width:705px;height:720px;overflow:hidden"><img style="position:absolute;left:-150px;top:0;width:1080px;filter:contrast(1.15)" src="${im('photo-nightvision')}"></div>
+<div style="position:absolute;left:590px;top:0;width:690px;height:720px;clip-path:polygon(110px 0,100% 0,100% 100%,0 100%);background:#fff"></div>
+<div style="position:absolute;left:602px;top:0;width:678px;height:720px;overflow:hidden;clip-path:polygon(110px 0,100% 0,100% 100%,0 100%)"><img style="position:absolute;left:-330px;top:0;width:1160px;filter:contrast(1.1) saturate(1.08)" src="${im('photo-president')}"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8) 8%,transparent 36%)"></div>
+<div class="t" style="left:36px;top:540px;font-size:128px">capture</div><div class="t r" style="left:548px;top:544px;font-size:116px;line-height:1.1">or kill!</div>`,
+  'thumbnail-4f-soldier-house': `<div style="position:absolute;right:0;top:0;width:700px;height:720px;overflow:hidden"><svg width="700" height="720" viewBox="288 296 330 339.4"><image href="${im('photo-house')}" width="976" height="774" style="filter:contrast(1.25) brightness(.72)"/><path d="M370 350L401 336L511 512L502 517L380 473L362 461L360 440L371 408Z" fill="rgba(255,30,20,.2)" stroke="#ff2a1c" stroke-width="9" stroke-linejoin="round"/></svg></div>
+<div style="position:absolute;left:0;top:0;width:702px;height:720px;clip-path:polygon(0 0,100% 0,592px 100%,0 100%);background:#fff"></div>
+<div style="position:absolute;left:0;top:0;width:690px;height:720px;overflow:hidden;clip-path:polygon(0 0,100% 0,580px 100%,0 100%)"><img style="position:absolute;left:-150px;top:0;width:1080px;filter:contrast(1.15)" src="${im('photo-nightvision')}"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8) 8%,transparent 36%)"></div>
+<div class="t" style="left:36px;top:540px;font-size:128px">capture</div><div class="t r" style="left:548px;top:544px;font-size:116px;line-height:1.1">or kill!</div>`,
   'thumbnail-3-redacted': `<img class="bg" style="left:150px;filter:saturate(.8) brightness(.86) contrast(1.1)" src="${im('green')}"><div style="position:absolute;left:938px;top:302px;width:52px;height:34px;border-radius:50%;background:#000"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 68% 48%,transparent 34%,rgba(0,14,4,.82) 74%)"></div>
 <svg style="position:absolute;left:0;top:0;filter:drop-shadow(10px 6px 0 rgba(0,0,0,.55))" width="1280" height="720"><path d="${tear()}" fill="#f3efe2" stroke="#050505" stroke-width="8" stroke-linejoin="round"/>
 <g transform="rotate(-3 240 360)">${line(52, 40, 400)}${line(100, 40, 250)}${line(612, 40, 390)}${line(660, 40, 230)}</g></svg>
