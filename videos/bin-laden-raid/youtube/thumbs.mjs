@@ -1,4 +1,4 @@
-// Three 1280x720 thumbnails from finished film frames in art/. node thumbs.mjs
+// Three 1280x720 thumbnails. art/: film frames, and crash2 from scenes/thumb_crash.js. node thumbs.mjs
 import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = path.dirname(new URL(import.meta.url).pathname), b = f => fs.readFileSync(f).toString('base64');
@@ -14,9 +14,10 @@ const tear = () => { let d = 'M-20 -20H535'; for (let y = 14; y < 740; y += 26) 
 const T = {
   'thumbnail-1-is-it-him': `<img class="bg" src="${im('pacer')}"><div style="position:absolute;left:908px;top:164px;width:30px;height:32px;border-radius:50%;background:#000"></div>
 <div class="t" style="left:44px;top:82px;font-size:210px;color:#0b0b0c;-webkit-text-stroke:0">is it</div><div class="t r" style="left:40px;top:340px;font-size:210px">him?</div>`,
-  'thumbnail-2-plan-failed': `<img class="bg" style="filter:saturate(1.35) contrast(1.12) brightness(1.3)" src="${im('crash')}">
-<div style="position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(circle at 62% 40%,rgba(255,120,30,.6),rgba(190,40,10,.3) 26%,transparent 56%)"></div>
-<div class="t" style="right:44px;top:34px;font-size:150px">the plan</div><div class="t r" style="right:40px;top:392px;font-size:150px">failed</div>`,
+  'thumbnail-2-capture-or-kill': `<img class="bg" style="filter:saturate(1.3) contrast(1.15) brightness(1.08)" src="${im('crash2')}">
+<div style="position:absolute;inset:0;mix-blend-mode:multiply;background:linear-gradient(180deg,#fff 42%,#a5562f 66%,#3c140e 100%)"></div>
+<div style="position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(circle at 60% 40%,rgba(255,170,60,.95),rgba(255,90,15,.55) 12%,rgba(190,35,5,.25) 30%,transparent 52%)"></div>
+<div class="t" style="left:40px;top:372px;font-size:158px">capture</div><div class="t r" style="left:36px;top:544px;font-size:138px;line-height:1.02">or kill!</div>`,
   'thumbnail-3-redacted': `<img class="bg" style="left:150px;filter:saturate(.8) brightness(.86) contrast(1.1)" src="${im('green')}"><div style="position:absolute;left:938px;top:302px;width:52px;height:34px;border-radius:50%;background:#000"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 68% 48%,transparent 34%,rgba(0,14,4,.82) 74%)"></div>
 <svg style="position:absolute;left:0;top:0;filter:drop-shadow(10px 6px 0 rgba(0,0,0,.55))" width="1280" height="720"><path d="${tear()}" fill="#f3efe2" stroke="#050505" stroke-width="8" stroke-linejoin="round"/>
 <g transform="rotate(-3 240 360)">${line(52, 40, 400)}${line(100, 40, 250)}${line(612, 40, 390)}${line(660, 40, 230)}</g></svg>
