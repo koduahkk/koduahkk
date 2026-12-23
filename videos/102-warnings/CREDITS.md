@@ -23,6 +23,8 @@
 - "Victorian Desk Lamp" by Faheem Yusuf (https://sketchfab.com/FameProductions), CC-BY-4.0: https://sketchfab.com/3d-models/victorian-desk-lamp-11bcb1c2e9264457814bcfdca6860ad8
 - "Big Farm Tractor - Game Asset" by NILOWPOLY (https://sketchfab.com/nikko02), CC-BY-4.0: https://sketchfab.com/3d-models/big-farm-tractor-game-asset-69551dca0a3d4225ad7c3680c82db14d
 - "cinema camera with simple tripod" by SILVER KEY (https://sketchfab.com/silver_key_nerd), CC-BY-4.0: https://sketchfab.com/3d-models/cinema-camera-with-simple-tripod-1268b1dafe1c4aafb25e0d6be044da0b
+- "Wooden Picnic Table - 4096px²" by Mark Peters (https://sketchfab.com/mark-peters), CC-BY-4.0: https://sketchfab.com/3d-models/wooden-picnic-table-4096px2-c7d39c0bcee04553894d0de081d3aa9c
+- "Murphy '92 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/DanielZhabotinsky), CC-BY-4.0: https://sketchfab.com/3d-models/murphy-92-low-poly-model-bae7fbb58bc04de1ab2d62cd056a4652
 - "Male Tshirt and Shorts - Plain Texture" by kanesk06, CC-BY-4.0: https://sketchfab.com/3d-models/male-tshirt-and-shorts-plain-texture-06b9009696a64e1f87b5400ddbab1cdd
 
 People: MakeHuman (CC0), animation: Quaternius (CC0), via Dramatis. Skin tones: Monk Skin Tone Scale by Dr. Ellis Monk and Google, CC BY 4.0.

@@ -545,6 +545,352 @@
    "params": {
     "mode": "team"
    }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "Ten past five. One hour to go.",
+   "params": {
+    "mode": "hour"
+   },
+   "hud": {
+    "kicker": "Butler",
+    "label": "5:10 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 9,
+   "at": 4,
+   "say": "From a window on the second floor, a police sniper is watching a young man below. He sits by himself. He isn't looking at the show.",
+   "params": {
+    "mode": "window"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "Then he takes something out of his pocket, and points it at the stage.",
+   "params": {
+    "mode": "finder"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "It is a rangefinder. It tells you exactly how far away something is.",
+   "params": {
+    "mode": "reticle"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 8.5,
+   "at": 5.6,
+   "say": "Another sniper sends a text message. “He has a range finder.” But the officer he sends it to doesn't see it for about twenty-five minutes.",
+   "params": {
+    "mode": "text"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 4,
+   "at": 2.5,
+   "say": "By then, the young man has walked away.",
+   "params": {
+    "mode": "gone"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 8.5,
+   "at": 3,
+   "say": "At five forty-two, the search goes out on the police radio. And this is where it all breaks. Because at this rally, there are two control rooms.",
+   "params": {
+    "mode": "radio"
+   },
+   "hud": {
+    "kicker": "Police radio",
+    "label": "5:42 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 4.5,
+   "at": 2.5,
+   "say": "In one, the Secret Service sits with a state police officer.",
+   "params": {
+    "mode": "roomA"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 4.5,
+   "at": 2.5,
+   "say": "In the other sit the local police, who are running the search.",
+   "params": {
+    "mode": "roomB"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 7,
+   "at": 5.5,
+   "say": "The two rooms are two hundred and fifty-seven yards apart, and their radios don't talk to each other.",
+   "params": {
+    "mode": "apart"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 8.5,
+   "at": 3,
+   "say": "The rules say everyone should be in one room. Snipers from the local police had even offered the Secret Service snipers a radio. They did not collect it.",
+   "params": {
+    "mode": "offer"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 10,
+   "at": 8,
+   "say": "So every warning has to be passed on by mobile phone. The local police send a hundred and two messages. The Secret Service gets five calls, and three texts.",
+   "params": {
+    "mode": "calls"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 10,
+   "at": 4.8,
+   "say": "Those calls do work, a little. By eight minutes to six, at least nine Secret Service people know there is a suspicious man with a rangefinder. A few go out to look.",
+   "params": {
+    "mode": "nine"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 4.5,
+   "at": 3,
+   "say": "But nobody tells the agents who guard Donald Trump.",
+   "params": {
+    "mode": "backstage"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 7.5,
+   "at": 3.2,
+   "say": "Later, several of those agents were asked what they would have done. They said they would have delayed the speech, or taken him off the stage.",
+   "params": {
+    "mode": "would"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 8,
+   "at": 5.5,
+   "say": "At two minutes past six, a sniper loses sight of the man again. By mistake, the radio says he is walking away from the building.",
+   "params": {
+    "mode": "lost"
+   },
+   "hud": {
+    "kicker": "Butler",
+    "label": "6:02 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 4,
+   "at": 2.6,
+   "say": "He is not. He is behind it.",
+   "params": {
+    "mode": "behind"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 5,
+   "at": 2.5,
+   "say": "A minute later, Donald Trump walks out, to cheers.",
+   "params": {
+    "mode": "walkon"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 5,
+   "at": 3,
+   "say": "Five past six. The man climbs up by an air conditioning unit.",
+   "params": {
+    "mode": "climb"
+   },
+   "hud": {
+    "kicker": "Butler",
+    "label": "6:05 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 4.5,
+   "at": 3,
+   "say": "He crosses one roof, and then another.",
+   "params": {
+    "mode": "roofs"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 6,
+   "at": 3.4,
+   "say": "People in the crowd can see him. They point, and they shout to the police.",
+   "params": {
+    "mode": "point"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/cop_set.js",
+   "dur": 4,
+   "at": 1.9,
+   "say": "Eight minutes past. “Someone's on the roof.”",
+   "params": {
+    "mode": "radio"
+   },
+   "hud": {
+    "kicker": "Butler",
+    "label": "6:08 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 7.5,
+   "at": 2,
+   "say": "Nine minutes past. The local police phone the Secret Service room. There is a man on the roof of the AGR building.",
+   "params": {
+    "mode": "phoned"
+   },
+   "hud": {
+    "kicker": "Butler",
+    "label": "6:09 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 8,
+   "at": 4.4,
+   "say": "But nobody in that room knows where the AGR building is. And they don't ask. One of them starts to look it up on the internet.",
+   "params": {
+    "mode": "search"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 5,
+   "at": 4,
+   "say": "Ten minutes past. Police cars pull up outside.",
+   "params": {
+    "mode": "cars"
+   },
+   "hud": {
+    "kicker": "Butler",
+    "label": "6:10 PM",
+    "label_size": 56
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 6,
+   "at": 4.2,
+   "say": "An officer climbs onto another man's hands, and pulls his head above the edge of the roof.",
+   "params": {
+    "mode": "boost"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 6.5,
+   "at": 4,
+   "say": "The man is lying there, with a rifle. He turns, and points it at the officer's face.",
+   "params": {
+    "mode": "edge"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 3.5,
+   "at": 1.1,
+   "say": "The officer loses his grip, and falls.",
+   "params": {
+    "mode": "fall"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/hunt_set.js",
+   "dur": 5,
+   "at": 2,
+   "say": "From the ground, he shouts into his radio. “He's got a long gun.”",
+   "params": {
+    "mode": "shout"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 4.5,
+   "at": 3,
+   "say": "It goes to the wrong room.",
+   "params": {
+    "mode": "wrong"
+   }
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_set.js",
+   "dur": 6,
+   "at": 3,
+   "say": "In the other one, the agent is still searching the internet for the address. (black, then silence)",
+   "params": {
+    "mode": "still"
+   },
+   "dark_ok": true
   }
  ]
 }
