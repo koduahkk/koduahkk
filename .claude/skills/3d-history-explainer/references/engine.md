@@ -116,7 +116,8 @@ const e = await humans.human({ body: 'man', clothes: 'worker', ...humans.randomL
   `civilian`, `uniform`, `operator` work as for the MakeHuman bodies.
 - Shoes are always added (`shoes: 0x…`).
 - The face: the textured head replaces the mannequin's blank one (cut off at the neck, skinned to `neck_01`/`Head`,
-  so it turns and bends with the pose). Hair, brows and facial hair are shells grown from the head mesh itself, so
+  so it turns and bends with the pose). A pose's `neck: [side, up, forward]`: `side` TURNS the head (+ = the
+  character's left: 0.25 a glance ~19°, 0.5 ~36°, 0.75 ~50°, capped at 60°), `forward` nods it; it never leans over. Hair, brows and facial hair are shells grown from the head mesh itself, so
   they always fit the face; outside their shape they sink just under the skin, which keeps the edges clean.
   - Size: life-size, not the scanned mannequin's oversized skull. Stature = eye height / 0.936 and the head
     (chin to crown) is 1/7.5 of it (≈0.235 m on a 1.76 m man). The neck is centred front-to-back on the body's own

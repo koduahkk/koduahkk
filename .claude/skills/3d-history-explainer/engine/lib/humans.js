@@ -184,9 +184,25 @@ function footAt(G, q) {
 
 const UPPER = ['spine', 'neck', 'upperarm_l', 'lowerarm_l', 'hand_l', 'upperarm_r', 'lowerarm_r', 'hand_r'];
 
+/** neck: [side, up, forward]. up and forward bend the neck; side TURNS the head (a twist about the neck's own axis, to
+ *  the character's left when positive): 0.25 a glance (~19°), 0.5 ~36°, 0.75 ~50°, never past 60°. Before this, side
+ *  leaned the neck over and the ear fell to the shoulder. A third of the turn is in the neck, the rest in the head. */
+const TURN = { gain: 1.35, max: 1.05, neck: 0.33, lean: 0.08 };
+function turnHead(root, bones, [x, y, z], w = 1) {
+  point(root, bones.neck_01, bones.Head, V(x * TURN.lean, y, z), w);
+  const yaw = Math.max(-TURN.max, Math.min(TURN.max, TURN.gain * Math.atan2(x, Math.hypot(y, z)))) * w;
+  if (!bones.Head || Math.abs(yaw) < 1e-4) return;
+  const axis = bones.Head.getWorldPosition(V(0, 0, 0)).sub(bones.neck_01.getWorldPosition(V(0, 0, 0))).normalize();
+  for (const [b, k] of [[bones.neck_01, TURN.neck], [bones.Head, 1 - TURN.neck]]) {
+    b.getWorldQuaternion(_w); b.parent.getWorldQuaternion(_p);
+    b.quaternion.copy(_p.invert().multiply(_q.setFromAxisAngle(axis, yaw * k).multiply(_w))); b.updateWorldMatrix(false, true);
+  }
+}
+
 function applyPose(root, bones, pose, { upperOnly = false, w = 1 } = {}) {
   for (const k of ORDER) {
     if (!pose[k] || (upperOnly && !UPPER.includes(k))) continue;
+    if (k === 'neck') { turnHead(root, bones, pose.neck, w); continue; }
     const [b, c] = CHAIN[k];
     point(root, bones[b], bones[c], V(...pose[k]), w);
   }
