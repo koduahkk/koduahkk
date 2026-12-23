@@ -1,0 +1,15 @@
+# Rebuilt from code:
+#  make_graphic.py opener -o assets/opener.mp4 --kicker "MAY 2, 2011" --name "THE HUNT FOR BIN LADEN"
+#  make_graphic.py rewind -o assets/rewind.mp4 --dur 5 --name 2011-2001
+#  hud.py geomap maps/<name>.json -o assets/<name>.mp4
+assets/*.mp4
+
+# Restored with find_sounds.py / find_models.py, or made by the build scripts:
+out/
+assets/*.mp4
+assets/*.wav
+assets/models/*/
+assets/tex/*/
+assets/sfx/*.mp3
+assets/*.timed.json
+__pycache__/

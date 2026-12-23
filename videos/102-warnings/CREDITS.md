@@ -35,4 +35,6 @@ Ground textures: Poly Haven (CC0).
 
 Source for the facts: see `facts.md`. The drone detector is our own simple design; the real one is blacked out in the report.
 
-Voice and sound credits are added when those are made.
+Narration: ElevenLabs, voice "Daniel". Music: made in code for this film.
+
+Sound effects: Freesound, all CC0 (public domain); see `sounds.md` for the full list. Other sounds are made in code.
