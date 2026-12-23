@@ -1,0 +1,29 @@
+// Three 1280x720 thumbnails from finished film frames in art/. node thumbs.mjs
+import { createRequire } from 'module'; import fs from 'fs'; import path from 'path';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const here = path.dirname(new URL(import.meta.url).pathname), b = f => fs.readFileSync(f).toString('base64');
+const F = here + '/../../../.claude/skills/3d-history-explainer/assets/fonts/oswald-latin-700-normal.woff';
+const im = n => `data:image/jpeg;base64,${b(`${here}/art/${n}.jpg`)}`;
+const css = `@font-face{font-family:O;src:url(data:font/woff;base64,${b(F)})}*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:O;position:relative}
+.bg{position:absolute;inset:0;width:1280px;height:720px;filter:saturate(1.2) contrast(1.06) brightness(1.08)}
+.t{position:absolute;line-height:1.08;color:#fff;-webkit-text-stroke:14px #05080c;paint-order:stroke fill;text-transform:uppercase;white-space:nowrap}
+.r{background:#d3261c;-webkit-text-stroke:0;padding:0 24px 8px}`;
+const line = (y, x, w, h = 26) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0b0b0c"/>`;
+let sd = 5; const rn = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+const tear = () => { let d = 'M-20 -20H535'; for (let y = 14; y < 740; y += 26) d += `L${516 - y * .035 + (rn() - .5) * 34} ${y}`; return d + 'L470 750H-20Z'; };
+const T = {
+  'thumbnail-1-is-it-him': `<img class="bg" src="${im('pacer')}"><div style="position:absolute;left:908px;top:164px;width:30px;height:32px;border-radius:50%;background:#000"></div>
+<div class="t" style="left:44px;top:82px;font-size:210px;color:#0b0b0c;-webkit-text-stroke:0">is it</div><div class="t r" style="left:40px;top:340px;font-size:210px">him?</div>`,
+  'thumbnail-2-plan-failed': `<img class="bg" style="filter:saturate(1.35) contrast(1.12) brightness(1.3)" src="${im('crash')}">
+<div style="position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(circle at 62% 40%,rgba(255,120,30,.6),rgba(190,40,10,.3) 26%,transparent 56%)"></div>
+<div class="t" style="right:44px;top:34px;font-size:150px">the plan</div><div class="t r" style="right:40px;top:392px;font-size:150px">failed</div>`,
+  'thumbnail-3-redacted': `<img class="bg" style="left:150px;filter:saturate(.8) brightness(.86) contrast(1.1)" src="${im('green')}"><div style="position:absolute;left:938px;top:302px;width:52px;height:34px;border-radius:50%;background:#000"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 68% 48%,transparent 34%,rgba(0,14,4,.82) 74%)"></div>
+<svg style="position:absolute;left:0;top:0;filter:drop-shadow(10px 6px 0 rgba(0,0,0,.55))" width="1280" height="720"><path d="${tear()}" fill="#f3efe2" stroke="#050505" stroke-width="8" stroke-linejoin="round"/>
+<g transform="rotate(-3 240 360)">${line(52, 40, 400)}${line(100, 40, 250)}${line(612, 40, 390)}${line(660, 40, 230)}</g></svg>
+<div style="position:absolute;left:36px;top:150px;transform:rotate(-3deg);transform-origin:0 50%"><div class="t" style="position:static;font-size:130px;line-height:1.14;color:#0b0b0c;-webkit-text-stroke:0">They<br>found</div><div style="width:404px;height:112px;background:#d3261c;margin-top:14px"></div></div>` };
+const br = await chromium.launch(), shot = async (h, w, ht, o) => { const p = await br.newPage({ viewport: { width: w, height: ht } }); await p.setContent(h); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); await p.screenshot(o); await p.close(); };
+for (const [n, h] of Object.entries(T)) await shot(`<style>${css}</style>${h}`, 1280, 720, { path: `${here}/${n}.jpg`, type: 'jpeg', quality: 92 });
+// preview sheet: large, and at phone size with the length label YouTube adds
+const I = Object.keys(T).map(n => `data:image/jpeg;base64,${b(`${here}/${n}.jpg`)}`), s = (u, w) => `<div style="position:relative"><img src="${u}" style="width:${w}px;display:block">${w > 200 && w < 300 ? '<span style="position:absolute;right:4px;bottom:4px;background:#000c;color:#fff;font-size:13px;padding:2px 4px">12:09</span>' : ''}</div>`;
+await shot(`<body style="margin:16px;font:20px sans-serif;display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff">${I.map((u, i) => `<div>${i + 1}${s(u, 800)}</div>`).join('')}<div>At phone size<div style="display:flex;gap:12px;margin:10px 0">${I.map(u => s(u, 246)).join('')}</div><div style="display:flex;gap:12px">${I.map(u => s(u, 120)).join('')}</div></div>`, 1646, 1000, { path: `${here}/thumbnails-preview.png` });
+await br.close();
