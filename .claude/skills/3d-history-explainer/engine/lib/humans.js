@@ -97,9 +97,9 @@ const legsStand = { thigh_l: [0.03, -1, 0.0], calf_l: [0.0, -1, -0.03], foot_l: 
 /** poses a real garment is fitted in on its own (the arms far from hanging down) */
 const GARMENT_POSES = ['aim', 'lowready', 'point', 'crossed', 'think', 'push', 'handsup'];
 export const POSES = {
-  stand: { spine: [0, 1, 0.02], neck: [0, 1, 0.08], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0.0, -1, 0.12]), ...legsStand },
+  stand: { spine: [0, 1, 0.02], neck: [0, 1, 0.08], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0.0, -1, 0.12]), palm_l: [-1, 0, -0.15], palm_r: [1, 0, -0.15], ...legsStand },
   // rifle at the shoulder, right-handed
-  aim: { spine: [0, 1, 0.1], neck: [0, 1, 0.35], ...arms([-0.3, -0.32, 0.9], [-0.42, 0.12, 0.9], [-0.3, 0, 1], [-0.6, -0.3, 0.45], [0.8, 0.3, 0.5], [0.3, 0.1, 1]), ...legsStand, rifle: { lead: 0.85 }, grip: 0.8 },
+  aim: { spine: [0, 1, 0.1], neck: [0, 1, 0.42], ...arms([-0.3, 0.03, 0.9], [-0.42, 0.25, 0.9], [-0.3, 0, 1], [-0.62, -0.08, 0.45], [0.8, 0.42, 0.5], [0.3, 0.1, 1]), ...legsStand, rifle: { lead: 0.85 }, grip: 0.8 },
   // (grip: finger curl 0 open … 1 fist; default 0.3 relaxed. A number, per finger {index, middle, ring, pinky, thumb},
   //  or per hand {l, r} of either)
   // rifle held low, muzzle down (patrol / low ready)
@@ -111,7 +111,7 @@ export const POSES = {
   point: { grip: { r: { index: 0, middle: 1, ring: 1, pinky: 1, thumb: 0.9 }, l: 0.3 }, open: true, spine: [0, 1, 0.1], neck: [0, 1, 0.3], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.2, -0.3, 1], [-0.05, -0.25, 1], [0, -0.3, 1]), ...legsStand },
   // arms crossed, standing and listening
   fist: { grip: 1 },
-  crossed: { grip: 0.55, spine: [0, 1, 0.0], neck: [0, 1, 0.05], ...arms([0.25, -0.9, 0.3], [-0.95, 0.25, 0.2], [-1, 0.1, 0], [-0.25, -0.9, 0.35], [0.95, 0.3, 0.15], [1, 0.1, 0]), ...legsStand },
+  crossed: { grip: 0.35, spine: [0, 1, 0.0], neck: [0, 1, 0.05], ...arms([0.12, -0.85, 0.5], [-0.92, 0.08, 0.35], [-0.95, 0.05, 0.1], [-0.12, -0.8, 0.58], [0.9, 0.32, 0.3], [0.95, 0.25, -0.05]), palm_l: [0, 0, -1], palm_r: [0, 0, -1], ...legsStand },
   // hand to chin, thinking (right hand)
   think: { grip: { r: 0.75, l: 0.3 }, spine: [0, 1, 0.06], neck: [0, 1, 0.1], ...arms([0.13, -1, 0.02], [0.04, -1, 0.14], [0, -1, 0.12], [-0.15, -0.9, 0.4], [0.25, 0.95, 0.35], [0.1, 1, 0.2]), ...legsStand },
   // hands up / surrender
@@ -126,6 +126,8 @@ export function mixPose(a, b, k) {
   const out = {};
   for (const key of new Set([...Object.keys(a), ...Object.keys(b)])) {
     const x = a[key], y = b[key];
+    if (key.startsWith('palm_') && !(x && y)) { const q = x || y; out[key] = [q[0], q[1], q[2], (q[3] ?? 1) * (x ? 1 - k : k)]; continue; }
+    if (key.startsWith('palm_')) { out[key] = [0, 1, 2, 3].map((i) => (x[i] ?? 1) + ((y[i] ?? 1) - (x[i] ?? 1)) * k); continue; }
     if (Array.isArray(x) && Array.isArray(y)) out[key] = x.map((v, i) => v + (y[i] - v) * k);
     else if (typeof x === 'number' && typeof y === 'number') out[key] = x + (y - x) * k;
     else out[key] = k < 0.5 ? (x ?? y) : (y ?? x);
@@ -148,7 +150,7 @@ function walkArm(p, sx) {
 /** upper body of the walk at phase p (pose object for applyPose) */
 export function walkPose(p) {
   const al = walkArm(p, 1), ar = walkArm((p + 0.5) % 1, -1);
-  return { spine: [0, 1, 0.04], neck: [0, 1, 0.04], ...arms(al[0], al[1], al[2], ar[0], ar[1], ar[2]) };
+  return { spine: [0, 1, 0.04], neck: [0, 1, 0.04], ...arms(al[0], al[1], al[2], ar[0], ar[1], ar[2]), palm_l: [-1, 0, -0.15], palm_r: [1, 0, -0.15] };
 }
 /** measure a body in its standing pose and plan its gait: stride from the leg's reach, cycle time from the speed */
 function planGait(G) {
@@ -204,8 +206,30 @@ function applyPose(root, bones, pose, { upperOnly = false, w = 1 } = {}) {
     if (!pose[k] || (upperOnly && !UPPER.includes(k))) continue;
     if (k === 'neck') { turnHead(root, bones, pose.neck, w); continue; }
     const [b, c] = CHAIN[k];
+    if (k === 'hand_l' || k === 'hand_r') { wrist(root, bones, k.slice(-1), pose, w); continue; }
     point(root, bones[b], bones[c], V(...pose[k]), w);
   }
+}
+/** The hand follows its forearm and bends at most WRIST from it. Poses are often written as { ...stand, lowerarm_r: … },
+ *  which left the hand hanging straight down from a raised arm. palm_l / palm_r: [x, y, z, weight = 1], the way the palm
+ *  faces (character frame); 40% of that turn is made in the forearm, as in a real arm. */
+const WRIST = 0.42;
+function wrist(root, bones, side, pose, w) {
+  const h = bones[`hand_${side}`], m = bones[`middle_01_${side}`], f = bones[`lowerarm_${side}`]; if (!h || !m || !f) return;
+  root.updateWorldMatrix(true, true);
+  const inv = root.getWorldQuaternion(new THREE.Quaternion()).invert(), H = h.getWorldPosition(V(0, 0, 0)), fore = H.clone().sub(f.getWorldPosition(V(0, 0, 0))).normalize().applyQuaternion(inv);
+  const d = V(...pose[`hand_${side}`]).normalize(), a = fore.angleTo(d);
+  // far off the forearm is a direction left over from another pose, not a bent wrist: nearly straight then
+  const bend = a <= WRIST ? a : WRIST + (0.12 - WRIST) * Math.min(1, (a - WRIST) / 0.8);
+  if (a > WRIST) { const q = new THREE.Quaternion().setFromUnitVectors(fore, d); d.copy(fore).applyQuaternion(new THREE.Quaternion().slerp(q, bend / a)); }
+  point(root, h, m, d, w);
+  const pf = pose[`palm_${side}`]; if (!pf) return;
+  const P = (n) => bones[`${n}_${side}`].getWorldPosition(V(0, 0, 0)), al = P('middle_01').sub(P('hand')).normalize();
+  const n = V(0, 0, 0).crossVectors(P('index_01').sub(P('pinky_01')).normalize(), al).multiplyScalar(side === 'r' ? 1 : -1).normalize();
+  const g = V(pf[0], pf[1], pf[2]).applyQuaternion(inv.clone().invert()); g.addScaledVector(al, -g.dot(al)); if (g.lengthSq() < 0.02) return; g.normalize();
+  const turn = Math.atan2(V(0, 0, 0).crossVectors(n, g).dot(al), n.dot(g)) * (pf[3] ?? 1) * w;
+  const spin = (b, axis, k) => { const wq = b.getWorldQuaternion(new THREE.Quaternion()), pq = b.parent.getWorldQuaternion(new THREE.Quaternion()).invert(); b.quaternion.copy(pq.multiply(new THREE.Quaternion().setFromAxisAngle(axis, k).multiply(wq))); b.updateWorldMatrix(false, true); };
+  spin(f, fore.clone().applyQuaternion(inv.clone().invert()), turn * 0.4); spin(h, P('middle_01').sub(P('hand')).normalize(), turn * 0.6);
 }
 
 // ---------- hands ----------
@@ -360,6 +384,7 @@ function makeRifle(root, kind = 'carbine') {
       new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.3, 10), steel).rotateX(Math.PI / 2).translateY(0.14).translateZ(-0.07), // scope tube
       new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.022, 0.06, 10), steel).rotateX(Math.PI / 2).translateY(0.3).translateZ(-0.07),
       new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.02, 0.05, 10), steel).rotateX(Math.PI / 2).translateY(0.0).translateZ(-0.07),
+      box(0.014, 0.05, 0.02, steel).translateY(0.04).translateZ(0.06), box(0.014, 0.05, 0.02, steel).translateY(0.04).translateZ(0.22), // scope mounts
       box(0.012, 0.012, 0.05, steel).translateX(0.035).translateY(0.03).translateZ(0.05));      // bolt handle
   } else {
     rifle.add(box(0.045, 0.065, 0.5, dark).translateZ(0.17), box(0.035, 0.11, 0.045, dark).translateY(-0.075).translateZ(0.04),
