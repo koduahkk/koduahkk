@@ -4,6 +4,9 @@ Every building is decided before it is built: which one, where, which year. A wr
 who knows the place that nobody looked. Tools: `scripts/building.py` (facts, card, check, approval sheet),
 `engine/lib/building.js` (kit of parts), styles in `engine/assets/buildings/styles.json`.
 
+The look (sheet of building types, street and walk into the house) was approved by the user on 2026-12-24. Keep it; each film's own
+buildings still get a card and an approval sheet.
+
 ## The steps
 
 1. **What does the shot need?** A famous building, one of its kind, or a row in the background.
