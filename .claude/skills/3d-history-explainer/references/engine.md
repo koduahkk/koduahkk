@@ -280,9 +280,9 @@ light: `scenes/briefing.js`. All of it is opt-in, so older films keep their look
   `t_shirt t_tie t_trousers t_belt t_jacket t_field t_vest t_boots`. Mid-tone colours: dark ones go black in the comic look.
 - **Camera** (`lib/camera.js`): `cam.cuts(camera, [{ at, shot, fov, shake, push }], { jolts: [[t, 1.2]] })` with `cam.at`, `cam.ots`
   (over the shoulder), `cam.close`, `cam.follow`, `cam.passBy`. Tense scene: a cut every 1 to 2.5 s; let a fall play in one shot.
-- **Different people** (`lib/shape.js`): `human({ live: true, sex: 'f', who: 'heart', age: 27, weight: -0.2, build, height, hair: 'bun' })`.
-  `who` for men: plain square long round sharp broad hawk boyish; for women: oval heart strong soft. `age` in years, `weight`
-  -1 thin to 1 heavy. Women's hair: `bob shoulder bun ponytail`. A woman is 1.65 m unless `height` says otherwise. Give everybody
+- **Different people** (`lib/shape.js`): `human({ live: true, sex: 'f', who: 'heart', age: 0.15, weight: -0.2, build, height, hair: 'bun' })`.
+  `who` for men: plain square long round sharp broad hawk boyish; for women: oval heart strong soft. `age` 0 young to 1 old,
+  `weight` -1 thin to 1.2 heavy. Women's hair: `bob shoulder bun ponytail`. A woman is 1.65 m unless `height` says otherwise. Give everybody
   in one shot a different `who`, age and weight. Row of all of them: `videos/animation-test/scenes/people.js`.
 - **Hands** (`lib/grasp.js`): `const h = m.userData.hands; h.set({ r: [[0, 'relaxed'], [2, 'point'], [4, 'fist', 0.4]] })`; shapes:
   relaxed talk flat desk point tap fist tense claw pen phone two wide. `h.hold('r', cup, { r: 0.04 })` closes the fingers until they
