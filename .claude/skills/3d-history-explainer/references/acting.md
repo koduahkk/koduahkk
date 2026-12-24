@@ -31,6 +31,8 @@ Also `door`, `shake`, `grab` (arm or shoulder), `lean`, `atEar` (receiver at the
 
 ## 2b. Holding and using things: `hold.*` (lib/hold.js)
 
+Approved by the user on 2026-12-24 (sheet and reel of `videos/animation-test/holdsfilm.sh`): use these holds in new videos.
+
 The thing leads, the hands follow the grips on it. So one or two hands stay on it whatever the body does. Never glue a thing to a hand by hand-set numbers.
 
 - `const c = await hold.prop('suitcase', { kg: 24 }); hold.rig(scene, man, c, [[0, { world: [0.4, 0, 0.3], turn: 0.4 }], [1.6, 'carry'], [6, { world: [2, 0, 1] }]])`.
