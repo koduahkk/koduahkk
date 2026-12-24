@@ -68,25 +68,28 @@ export const of = (m, size = 'medium', { angle = 0.5, up = 0, push = 0.05, fov =
  *     { at: 0,   what: 'where', shot: at([…], […]) },            // your own shot, or `wide: man`
  *     { at: 2.2, what: 'talk', who: a, to: b },                   // over b's shoulder, closer each time he speaks again
  *     { at: 5,   what: 'react', who: b, size: 0.9 },              // a face; the bigger the news the closer
- *     { at: 7.1, what: 'do', who: a, on: cup },                   // hands and thing; cut a moment AFTER the movement began
+ *     { at: 7.1, what: 'do', who: a, to: b, on: cup },            // hands and thing, from the side if there is a `to`; cut a moment AFTER the movement began
  *     { at: 9,   what: 'thing', on: letter } ], { side: 1, end: 11 });
  *   return cuts(world.camera, shots)
  * Rules built in: the camera stays on one side of the line between two people; a cut comes 0.16 s into a movement and 0.12 s before
  * a reaction; no shot shorter than 1.1 s (beats closer together share one); every shot has a small move that fits its mood.
  */
 export function plan(beats, { side = 1, end = 10, min = 1.1, shake: sh = 0.25 } = {}) {
-  const out = [], said = new Map(); let last = null;
-  for (const b of beats) { const what = b.what || (b.shot ? 'where' : 'talk'), a = Math.max(0, b.cut ?? (what === 'react' ? b.at - 0.12 : what === 'do' ? b.at + 0.16 : b.at)); if (out.length && a - out.at(-1).at < min && !b.must) continue; let S;
-    const third = side * 0.55; if (b.shot) S = { shot: b.shot, fov: b.fov, shake: b.shake ?? sh * 0.6, push: b.push ?? 0.03 };
-    else if (what === 'where') S = b.to ? { shot: two(b.who, b.to, { side, up: 0.25, push: 0.08 }), shake: sh * 0.5 } : { shot: of(b.who, 'wide', { angle: third, push: 0.1 }), shake: sh * 0.5 };
-    else if (what === 'talk') { const n = (said.get(b.who) || 0) + 1; said.set(b.who, n); S = b.to && n === 1 ? { shot: ots(b.to, b.who, { side: sideOf(b.to, b.who, side) }), shake: sh } : { shot: of(b.who, n > 2 ? 'close' : 'medium', { angle: angleTo(b.who, b.to, side), push: 0.07 }), shake: sh }; }
-    else if (what === 'react') { const k = b.size ?? 0.6; S = { shot: of(b.who, k > 0.85 ? 'close' : k > 0.4 ? 'medium' : 'cowboy', { angle: b.angle ?? angleTo(b.who, b.to, side) * 0.7, push: 0.06 + 0.16 * k }), shake: sh + 0.25 * k }; }
-    else if (what === 'do') S = b.on ? { shot: (t, u) => { const p = v(b.on, t, u), f = facing(b.who).applyAxisAngle(V(0, 1, 0), side * 0.75), D = b.dist ?? 1.15; return { eye: p.clone().addScaledVector(f, D * (1 - 0.06 * u)).add(V(0, 0.36, 0)), look: p, fov: 30 }; }, shake: sh } : { shot: of(b.who, 'cowboy', { angle: third }), shake: sh };
+  const out = [], said = new Map(), pairs = []; let last = null;
+  // the line runs between the two; seen from the second person it is the other way round, so the sign turns with whoever the shot is about
+  const sided = (b) => { if (!b.to || !b.who) return side; let p = pairs.find((q) => q.includes(b.who) && q.includes(b.to)); if (!p) pairs.push(p = [b.who, b.to]); return p[0] === b.who ? side : -side; };
+  for (const b of beats) { const what = b.what || (b.shot ? 'where' : 'talk'), a = Math.max(0, b.cut ?? (what === 'react' ? b.at - 0.12 : what === 'do' ? b.at + 0.16 : b.at)); if (out.length && a - out.at(-1).at < min && !b.must) continue; let S; const sd = sided(b);
+    const third = sd * 0.55; if (b.shot) S = { shot: b.shot, fov: b.fov, shake: b.shake ?? sh * 0.6, push: b.push ?? 0.03 };
+    else if (what === 'where') S = b.to ? { shot: two(b.who, b.to, { side: sd, up: 0.25, push: 0.08 }), shake: sh * 0.5 } : { shot: of(b.who, 'wide', { angle: third, push: 0.1 }), shake: sh * 0.5 };
+    else if (what === 'talk') { const n = (said.get(b.who) || 0) + 1; said.set(b.who, n); S = b.to && n === 1 ? { shot: ots(b.to, b.who, { side: sideOf(b.to, b.who, -sd) }), shake: sh } : { shot: of(b.who, n > 2 ? 'close' : 'medium', { angle: angleTo(b.who, b.to, sd), push: 0.07 }), shake: sh }; }
+    else if (what === 'react') { const k = b.size ?? 0.6; S = { shot: of(b.who, k > 0.85 ? 'close' : k > 0.4 ? 'medium' : 'cowboy', { angle: b.angle ?? angleTo(b.who, b.to, sd) * 0.7, push: 0.06 + 0.16 * k, up: b.up ?? (b.who.userData.hat ? -0.1 : 0) }), shake: sh + 0.25 * k }; }
+    else if (what === 'do') S = b.on ? { shot: (t, u) => { const p = v(b.on, t, u), f = b.to ? across(b.who, b.to, sd) : facing(b.who).applyAxisAngle(V(0, 1, 0), side * 0.75), D = b.dist ?? 1.15; return { eye: p.clone().addScaledVector(f, D * (1 - 0.06 * u)).add(V(0, 0.36, 0)), look: p, fov: 30 }; }, shake: sh } : { shot: of(b.who, 'cowboy', { angle: third }), shake: sh };
     else if (what === 'thing') S = { shot: (t, u) => { const p = v(b.on, t, u), d = V(...(b.from || [0.35, 0.5, 0.8])).normalize(); return { eye: p.clone().addScaledVector(d, (b.dist ?? 0.7) * (1 - 0.1 * ease(u))), look: p, fov: 28 }; }, shake: sh * 0.4 };
     else throw new Error(`camera.plan: what is "${what}"? (where talk react do thing)`);
     out.push({ at: a, what, ...S, ...(b.also || {}) }); last = b; }
   out[0].at = 0; out.end = end; return out;
 }
+const across = (m, o, side) => { const d = headOf(m).sub(v(o)).setY(0).normalize().negate(); return V(-d.z, 0, d.x).multiplyScalar(side).addScaledVector(d, -0.25).normalize(); };
 // which way a face has to be seen so that he looks across the frame at the other one, camera on `side` of the line
 const angleTo = (m, o, side) => { if (!o) return side * 0.5; const A = headOf(m), B = v(o), d = B.sub(A).setY(0).normalize(), n = V(-d.z, 0, d.x).multiplyScalar(side), want = d.clone().multiplyScalar(0.82).addScaledVector(n, 0.57).normalize(), f = facing(m); return Math.atan2(f.z * want.x - f.x * want.z, f.dot(want)); };
 const sideOf = (a, b, side) => { const d = headOf(b).sub(headOf(a)).setY(0).normalize(), r = V(-d.z, 0, d.x), q = headOf(b).sub(headOf(a)).setY(0); return r.dot(V(-q.z, 0, q.x).multiplyScalar(side)) > 0 ? 'r' : 'l'; };

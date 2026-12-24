@@ -21,3 +21,9 @@ office also the old way (`{"old":true}`). `parts.js` is a shelf to look at found
 - `scenes/clip.js` shows one recorded clip on one man; `close.js`, `face.js`, `two.js` are the clothes, face and dialogue tests
 - `out/` is not kept in git. 3D models: see `../102-warnings/CREDITS.md`. Recorded movement: "The data used in this project
   was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217."
+
+## Acting, touching, clothes, camera, sound, check
+
+How to use them: `references/acting.md` in the skill. Scenes here: `phone.js` ("The call", 12 s), `envelope.js` ("The envelope", 14 s, two people, planned
+edit), `touching.js` (`{"what": "carry|shake|door|grab|gestures|react"}`), `period.js` (clothes line-up). Film one with check and sound:
+`bash film3.sh scenes/phone.js 12 out/call`. Recordings: `assets/foley/CREDITS.md` in the skill (all CC0). Clothes are generic, not yet researched.

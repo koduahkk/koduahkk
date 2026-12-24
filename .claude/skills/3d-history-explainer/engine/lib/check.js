@@ -38,7 +38,8 @@ export function make(world, update, meta) {
       s.P = P; s.shot = shot; state.set(m, s); });
     // the frame: the person in focus must not be cut off at the eyes
     const cam = camera.getWorldPosition(V()), h = n % 3 === 0 && cross(cam, cam.clone().add(camera.getWorldDirection(V()).multiplyScalar(0.25))); if (h) note(t, 'camera', `something is right in front of the lens: ${name(h.o)}`, 1);
-    const seen = L.map((m) => { const p = W(m.userData.bones.Head).project(camera), d = W(m.userData.bones.Head).distanceTo(cam); return { p, d }; }).filter((q) => q.p.z < 1).sort((a, b) => a.d - b.d); if (seen[0] && seen[0].d < 2.2 && Math.abs(seen[0].p.x) < 0.75 && seen[0].p.y > 0.93 && seen[0].p.y < 1.6) note(t, 'camera', 'cuts off the head of the one in front', seen[0].p.y);
+    const seen = L.map((m) => { const p = W(m.userData.bones.Head).project(camera), d = W(m.userData.bones.Head).distanceTo(cam); return { p, d }; }).filter((q) => q.p.z < 1).sort((a, b) => a.d - b.d); const now = (camera.userData.shots || []).filter((q) => q.at <= t).at(-1);   // hands or a thing fill the picture on purpose
+    if (!['do', 'thing'].includes(now?.what) && seen[0] && seen[0].d < 2.2 && Math.abs(seen[0].p.x) < 0.75 && seen[0].p.y > 0.93 && seen[0].p.y < 1.6) note(t, 'camera', 'cuts off the head of the one in front', seen[0].p.y);
   };
   const place = (p) => { const q = V(...p), r = q.clone().project(camera), d = q.distanceTo(W(camera)); return { dist: +d.toFixed(2), pan: +(Math.max(-1, Math.min(1, r.z < 1 ? r.x : Math.sign(-r.x || 1))) * 0.7).toFixed(2) }; };
   return { step, dt, result: () => ({ notes: [...notes.filter((q) => q.to - q.from >= 0.06 || /jerk|frozen/.test(q.what)).map((q) => ({ ...q, from: +q.from.toFixed(2), to: +q.to.toFixed(2), by: +q.by.toFixed(2) })), ...lint(camera.userData.shots || [], meta.dur).map((w) => ({ from: 0, to: 0, who: 'edit', what: w, by: 0 }))], people: state.size }),
