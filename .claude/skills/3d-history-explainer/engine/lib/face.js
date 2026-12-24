@@ -105,8 +105,8 @@ function analyse(src) {
 
 // ------------------------------------------------------------------ the rig of one man
 /** parts: { head, brows, beard } skinned meshes whose geometry shares the head's vertex order */
-export function faceRig(src, toLocal, parts) {
-  const { vs, W } = analyse(src), HP = src.geo.attributes.position, HN = src.geo.attributes.normal, m = toLocal.elements;
+export function faceRig(src, toLocal, parts, normals = null) {
+  const { vs, W } = analyse(src), HP = src.geo.attributes.position, HN = normals || src.geo.attributes.normal, m = toLocal.elements;
   const k = Math.hypot(m[0], m[1], m[2]);
   const meshes = Object.values(parts).filter(Boolean).map((q) => ({ q, p0: q.geometry.attributes.position.array.slice(), n0: q.geometry.attributes.normal.array.slice() }));
   let last = '';

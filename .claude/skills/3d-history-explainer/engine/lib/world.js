@@ -78,11 +78,11 @@ const InkShader = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null },
     res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 },
     width: { value: 1.0 }, levels: { value: 5 }, halftone: { value: 0.35 }, paper: { value: 1 }, debug: { value: 0 },
-    fogInk: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
+    soft: { value: 0 }, fogInk: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
     inkCol: { value: new THREE.Vector3(0.035, 0.04, 0.06) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk; uniform vec3 inkCol;
+    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft; uniform vec3 inkCol;
     varying vec2 vUv;
     float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
     float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -91,7 +91,7 @@ const InkShader = {
       return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
     void main(){
       vec2 px = width / res;
-      vec3 c = texture2D(tDiffuse, vUv).rgb;
+      vec4 c4 = texture2D(tDiffuse, vUv); vec3 c = c4.rgb; float person = soft * step(c4.a, 0.9), skin = soft * step(c4.a, 0.7);
       float dc = lin(vUv); vec3 nc = texture2D(tNormal, vUv).xyz * 2.0 - 1.0;
       float dn = dc, de = 0.0, ne = 0.0, ce = 0.0, lc = sqrt(lum(c));
       vec2 o[8]; o[0] = vec2(1,0); o[1] = vec2(-1,0); o[2] = vec2(0,1); o[3] = vec2(0,-1);
@@ -108,18 +108,19 @@ const InkShader = {
       }
       float bg = 1.0 - texture2D(tNormal, vUv).a;     // nothing drawn here (sky / glows): no crease lines
       if (fogInk > 0.0) de *= mix(1.0, clamp(nc.z * 5.0, 0.0, 1.0), 1.0 - bg);
-      float e = max(smoothstep(0.03, 0.08, de), (1.0 - bg) * smoothstep(0.2, 0.45, ne));
-      e = max(e, smoothstep(0.16, 0.30, ce) * 0.6);
+      float e = max(smoothstep(mix(0.03, 0.05, skin), mix(0.08, 0.1, skin), de), (1.0 - bg) * smoothstep(mix(0.2, 0.55, skin), mix(0.45, 1.1, skin), ne) * (1.0 - 0.45 * skin));
+      e = max(e, smoothstep(mix(0.16, 0.24, person), mix(0.30, 0.42, person), ce) * mix(0.6, 0.45, skin));
       // brightness posterise, hue preserved
       float l = lum(c), q = pow(floor(pow(l, 0.5) * levels + 0.6) / levels, 2.0);
       // full banding up close, none on the sky or in distant haze (else fogged hills and sky band apart)
       float pw = 0.8 * (1.0 - bg) * (1.0 - smoothstep(60.0, 450.0, dc));
-      c = mix(c, c * (q / max(l, 1e-4)), pw);
+      c = mix(c, c * (q / max(l, 1e-4)), pw * (1.0 - person * 0.8 - skin * 0.12) * mix(1.0, 0.7, soft));
+      if (soft > 0.5) c *= mix(vec3(0.93, 0.98, 1.1), vec3(1.035, 1.0, 0.955), smoothstep(0.03, 0.45, l));   // cool shade, warm light
       // halftone dots in the shadows (45 degree screen, ~7 px cells at 1080p)
       vec2 g = mat2(0.7071, -0.7071, 0.7071, 0.7071) * (vUv * res / (7.0 * width));
       float dark = clamp(1.0 - lum(c) * 3.2, 0.0, 1.0);
       float dot_ = 1.0 - smoothstep(dark * 0.55 - 0.08, dark * 0.55 + 0.08, length(fract(g) - 0.5));
-      c *= 1.0 - dot_ * halftone * dark;
+      c *= 1.0 - dot_ * halftone * dark * (1.0 - 0.8 * person);
       // paper: soft fibres + tooth
       float pn = vnoise(vUv * res / 3.0) * 0.6 + vnoise(vUv * res / 40.0) * 0.4;
       c *= mix(1.0, 0.94 + 0.1 * pn, paper);
@@ -127,6 +128,48 @@ const InkShader = {
       c = mix(c, inkCol, e);
       gl_FragColor = vec4(c, 1.0);
       if (debug > 0.5) gl_FragColor = vec4(debug > 1.5 ? vec3(fract(dc * 0.1)) : nc * 0.5 + 0.5, 1.0);
+    }`,
+};
+
+// ---- soft people (createWorld({ look: 'flat', soft: true })): faces and clothes shaded like a painted film frame. A clean
+// edge between light and shade instead of hard steps, a light along the far edge of the body (the "rim"), dark cloth that
+// keeps its folds, and the background gently out of focus. How much is shaded softly travels in the alpha channel:
+// 0.6 = skin, 0.8 = hair and clothes, 1 = everything else
+const rimU = { rimDir: { value: new THREE.Vector3(0.7, 0.5, -0.5) }, rimCol: { value: new THREE.Color(0xfff2e0) }, rimK: { value: 1 } };
+function softGradient() {
+  const N = 256, d = new Uint8Array(N), s = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let i = 0; i < N; i++) { const x = i / (N - 1); d[i] = Math.round(66 + 52 * s(0.2, 0.55, x) + 100 * s(0.55, 0.66, x) + 37 * s(0.68, 1, x)); }
+  const t = new THREE.DataTexture(d, N, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
+const SKIN = /^(head|body|arm_|hand_|fist_|wrist_)/;
+function softMaterial(t, skin) {
+  t.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, rimU);
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 rimDir, rimCol; uniform float rimK;\nvoid main() {')
+      .replace('#include <lights_toon_fragment>', skin ? `
+        { float sl = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); float dk = 1.0 - smoothstep(0.08, 0.4, sl); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sl) * vec3(1.42, 0.93, 0.7), 0.62 * dk) * (1.0 + 0.35 * dk); }
+        #include <lights_toon_fragment>` : `
+        { float sl = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); diffuseColor.rgb += (vec3(0.011, 0.013, 0.018) + diffuseColor.rgb * 0.5) * (1.0 - smoothstep(0.0, 0.09, sl)); }
+        #include <lights_toon_fragment>`)
+      .replace('#include <opaque_fragment>', `
+        { vec3 vd = normalize(vViewPosition); float fr = 1.0 - clamp(dot(normal, vd), 0.0, 1.0); float r = smoothstep(${skin ? '0.52, 0.8' : '0.56, 0.84'}, fr) * smoothstep(0.05, 0.5, dot(normal, rimDir)); outgoingLight += rimCol * r * rimK * (diffuseColor.rgb * 1.5 + ${skin ? '0.05' : '0.07'}); }
+        #include <opaque_fragment>
+        gl_FragColor.a = ${skin ? '0.6' : '0.8'};`);
+  };
+  t.customProgramCacheKey = () => 'soft' + (skin ? 's' : 'c'); return t;
+}
+const BlurShader = {
+  uniforms: { tDiffuse: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 }, focus: { value: 1e6 }, amount: { value: 1 } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+  fragmentShader: `
+    uniform sampler2D tDiffuse, tDepth; uniform vec2 res; uniform float near, far, focus, amount; varying vec2 vUv;
+    float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
+    float coc(float d){ return d > focus ? clamp((d - focus * 1.18 - 0.25) / d, 0.0, 1.0) : clamp((focus * 0.62 - d) / focus, 0.0, 0.5) * 1.5; }
+    void main(){
+      float d0 = lin(vUv), c0 = coc(d0); vec4 a = texture2D(tDiffuse, vUv); float w = 1.0; vec3 s = a.rgb; float R = res.y * 0.011 * amount;
+      for (int i = 0; i < 40; i++) { float k = float(i) + 0.5, r = sqrt(k / 40.0), th = k * 2.39996; vec2 o = vec2(cos(th), sin(th)) * r * R; vec2 uv = vUv + o / res; float d = lin(uv), c = coc(d);
+        float reach = d < d0 ? c : min(c, c0); float g = smoothstep(r - 0.12, r + 0.12, reach); s += texture2D(tDiffuse, uv).rgb * g; w += g; }
+      gl_FragColor = vec4(s / w, 1.0);
     }`,
 };
 
@@ -150,19 +193,19 @@ function avgColour(t) {
 const isNoise = (t) => t && t.isCanvasTexture && t.wrapS === THREE.RepeatWrapping && !t.userData.keep;   // (keep: a real texture drawn on a canvas, e.g. a recoloured garment)
 
 /** swap lit materials for cel-shaded ones (once per material); emissive/basic (screens, holograms) are kept */
-function flatten(scene, grad) {
+function flatten(scene, grad, softG = null) {
   const cache = new Map();
-  const conv = (m) => {
+  const conv = (m, o) => {
     if (!m || m.userData.flat || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial)) return m;
     if (cache.has(m)) return cache.get(m);
     const t = new THREE.MeshToonMaterial({
-      color: isNoise(m.map) ? m.color.clone().multiply(avgColour(m.map)) : m.color, map: isNoise(m.map) ? null : m.map, gradientMap: grad, transparent: m.transparent, opacity: m.opacity, side: m.side,
+      color: isNoise(m.map) ? m.color.clone().multiply(avgColour(m.map)) : m.color, map: isNoise(m.map) ? null : m.map, gradientMap: softG && o.isSkinnedMesh ? softG : grad, transparent: m.transparent, opacity: m.opacity, side: m.side,
       emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, alphaTest: m.alphaTest,
       vertexColors: m.vertexColors, fog: m.fog,
     });
-    t.userData.flat = true; cache.set(m, t); return t;
+    t.userData.flat = true; cache.set(m, t); if (softG && o.isSkinnedMesh && !m.transparent) softMaterial(t, SKIN.test(o.name)); return t;
   };
-  scene.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial) o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); });
+  scene.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial) o.material = Array.isArray(o.material) ? o.material.map((m) => conv(m, o)) : conv(o.material, o); });
 }
 
 const GradeShader = {
@@ -266,7 +309,7 @@ export function createWorld(opts = {}) {
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(w, h), s, r, t));
   }
   composer.addPass(new OutputPass());
-  let ink = null, inkRT = null, normalMat = null;
+  let blur = null, ink = null, inkRT = null, normalMat = null;
   if (flat) {
     inkRT = new THREE.WebGLRenderTarget(w, h, { depthTexture: new THREE.DepthTexture(w, h) });
     normalMat = new THREE.MeshNormalMaterial();
@@ -276,6 +319,9 @@ export function createWorld(opts = {}) {
     ink.uniforms.debug.value = +(new URLSearchParams(location.search).get('inkdebug') || 0);
     ink.uniforms.near.value = camera.near; ink.uniforms.far.value = camera.far;
     composer.addPass(ink);
+    if (opts.soft) {
+      ink.uniforms.soft.value = 1; blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
+    }
     // labels marked userData.overlay go on after the ink, so no line from the things behind is drawn across the letters
     composer.addPass({ enabled: true, needsSwap: false, clear: false, renderToScreen: false, setSize() {}, dispose() {}, render(r, write, read) {
       const labels = []; scene.traverse((o) => { if (o.userData.overlay && o.isMesh) { o.layers.set(5); labels.push(o); const m = o.material; if (m.map && m.map.colorSpace !== THREE.NoColorSpace) { m.map.colorSpace = THREE.NoColorSpace; m.map.needsUpdate = true; m.needsUpdate = true; } } });
@@ -284,7 +330,7 @@ export function createWorld(opts = {}) {
       r.setRenderTarget(read); r.render(scene, camera); scene.background = bg; r.autoClear = ac; r.shadowMap.autoUpdate = su; camera.layers.mask = mask;
     } });
   }
-  const grad = flat ? toonGradient(3) : null;
+  const grad = flat ? toonGradient(3) : null, softG = flat && opts.soft ? softGradient() : null;
   let flatLit = false;
   // geometry-only pass for the ink lines: normals into colour, depth into the depth texture.
   // Glows (basic materials, points, lines: holograms, screens, rotor blur, city lights) are left out.
@@ -319,12 +365,14 @@ export function createWorld(opts = {}) {
     THREE, scene, camera, renderer, style, key, hemi, grade, w, h,
     /** focus distance in world units (camera → subject). Call each frame for racks. */
     setFocus(dist, aperture) {
+      if (blur) { blur.uniforms.focus.value = dist; if (aperture !== undefined) blur.uniforms.amount.value = aperture; }
       if (!bokeh) return;
       bokeh.uniforms.focus.value = dist;
       if (aperture !== undefined) bokeh.uniforms.aperture.value = aperture;
     },
     /** point the key light's shadow box at a target */
     aimKey(x, y, z) { key.target.position.set(x, y, z); key.position.set(x + kp[0], y + kp[1], z + kp[2]); },
-    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad); ink.uniforms.near.value = camera.near; if (style.inkFog) ink.uniforms.fogInk.value = scene.fog ? scene.fog.density : 0; inkPass(); } grade.uniforms.time.value = t; composer.render(); },
+    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad, softG); ink.uniforms.near.value = camera.near; if (softG) ink.uniforms.far.value = camera.far;
+      if (softG) { blur.uniforms.near.value = camera.near; blur.uniforms.far.value = camera.far; camera.updateMatrixWorld(); const k = key.position.clone().sub(key.target.position).transformDirection(camera.matrixWorldInverse); rimU.rimDir.value.set(k.x > 0 ? -0.8 : 0.8, 0.42, -0.35).normalize(); rimU.rimK.value = opts.rim ?? 1; if (opts.rimColor) rimU.rimCol.value.set(opts.rimColor); } if (style.inkFog) ink.uniforms.fogInk.value = scene.fog ? scene.fog.density : 0; inkPass(); } grade.uniforms.time.value = t; composer.render(); },
   };
 }

@@ -11,3 +11,4 @@ export * as life from './life.js';
 export * as cam from './camera.js';
 export * as face from './face.js';
 export * as motion from './motion.js';
+export * as grasp from './grasp.js';

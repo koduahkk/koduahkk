@@ -66,7 +66,7 @@ export async function actor(man, segs, opts = {}) {
     if (fl != null) for (const sd of ['l', 'r']) {   // no foot goes through the floor
       const f = bones[`foot_${sd}`], A = f.getWorldPosition(V()), B = bones[`ball_${sd}`].getWorldPosition(V()), base = root.getWorldPosition(V()).y + fl, low = Math.min(A.y - ankle0 - base, B.y - ball0 - base); if (low < -0.001) { const k = f.getWorldQuaternion(Q()); reach(bones, sd, A.clone().add(V(0, -low, 0)), k); }
     }
-    for (const h of opts.hands || []) { const k = h.k ? h.k(t) : 1; if (k < 0.001) continue; const sd = h.side; reach(bones, sd, val(h.to, t), h.keep ? bones[`hand_${sd}`].getWorldQuaternion(Q()) : null, [`upperarm_${sd}`, `lowerarm_${sd}`, `hand_${sd}`], h.pole ? V(...val(h.pole, t)) : null, k); if (h.palm) man.userData.palmTo(sd, h.palm, h.fingers, k); }
+    for (const h of opts.hands || []) { const k = h.k ? h.k(t) : 1; if (k < 0.001) continue; const sd = h.side; reach(bones, sd, val(h.to, t), h.keep ? bones[`hand_${sd}`].getWorldQuaternion(Q()) : null, [`upperarm_${sd}`, `lowerarm_${sd}`, `hand_${sd}`], h.pole ? V(...val(h.pole, t)) : null, k); if (h.palm) man.userData.palmTo(sd, val(h.palm, t), val(h.fingers, t), k); }
     const g = val(opts.grip ?? 0.28, t); man.userData.curl('l', typeof g === 'object' && 'l' in g ? g.l : g); man.userData.curl('r', typeof g === 'object' && 'r' in g ? g.r : g); opts.after?.(t);
   };
   man.userData.chestRest = R0.spine_03.q.clone().invert(); man.userData.headRest = R0.Head.q.clone().invert();

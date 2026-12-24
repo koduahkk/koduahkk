@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { faceRig } from './face.js';
+import { headWarp, skinMarks } from './shape.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = '/engine/assets/people/heads/';
@@ -57,7 +58,7 @@ async function source() {
 // per-vertex thickness (m) of each shell, from the vertex's place on the head. θ = angle round the head (0 = front).
 const hairline = (th, recede = 0) => {         // height of the hairline above the eyes, by angle round the head
   const a = Math.abs(th);
-  const pts = [[0, 0.06 + recede], [0.45, 0.057 + recede * 1.6], [0.8, 0.044 + recede * 1.2], [1.05, 0.012], [1.25, -0.03], [1.45, 0.008],
+  const pts = [[0, 0.06 + recede * (recede > 0.0105 ? 0.75 : 1)], [0.45, 0.057 + recede * 1.6], [0.8, 0.044 + recede * 1.2], [1.05, 0.012], [1.25, -0.03], [1.45, 0.008],
     [1.95, 0.0], [2.3, -0.06], [2.7, -0.09], [Math.PI, -0.095]];
   for (let k = 1; k < pts.length; k++) if (a <= pts[k][0]) { const [a0, h0] = pts[k - 1], [a1, h1] = pts[k]; return h0 + (h1 - h0) * (a - a0) / (a1 - a0); }
   return -0.095;
@@ -74,6 +75,11 @@ export const HAIR = {
   quiff: { top: 0.015, side: 0.006, front: 0.018 },                        // volume up at the front
   curly: { top: 0.026, side: 0.016, bumps: 0.008 },
   long: { top: 0.018, side: 0.013, nape: 0.05, napeT: 0.018 },          // over the ears to the collar
+  // women's (they need live: true): `fall` hangs behind and beside the face to that height above the base of the neck
+  bob: { top: 0.014, side: 0.011, part: 0.022, recede: 0.002, sweep: 0.004, fall: 0.108, tuck: 1 },
+  shoulder: { top: 0.013, side: 0.011, part: 0.02, recede: 0.002, sweep: 0.004, fall: 0.05 },
+  bun: { top: 0.009, side: 0.006, recede: 0.004, back: 0.002, bun: true },
+  ponytail: { top: 0.01, side: 0.006, recede: 0.004, back: 0.002, tail: true },
   receding: { top: 0.009, side: 0.006, recede: 0.022 },
   balding: { top: 0.007, side: 0.007, crown: true },                    // horseshoe: bald on top
 };
@@ -95,7 +101,7 @@ export const BEARD = {
 function hairT(p, n, st, seed) {
   if (!st) return 0;
   const dy = p.y - HEAD.eye, th = Math.atan2(p.x, p.z + 0.01), a = Math.abs(th);
-  let hl = hairline(th, st.recede || 0);
+  let hl = hairline(th, st.recede || 0); if (st.natural && a < 1.1) hl += 0.0075 * Math.exp(-(((a - 0.58) / 0.24) ** 2)) - 0.0025 * Math.exp(-((a / 0.2) ** 2));
   if (st.nape && a > 2.0) hl -= st.nape * ss(2.0, 2.8, a);
   if (dy < hl) return 0;
   // the ears stay bare (long hair covers their top)
@@ -112,13 +118,13 @@ function hairT(p, n, st, seed) {
   return t * ss(0, 0.008, dy - hl) + 0.0006;                         // soft hairline edge
 }
 
-function browT(p) {
+function browT(p, bh = 0, bt = 0) {
   const ax = Math.abs(p.x), dy = p.y - HEAD.eye;
   if (p.z < 0.05 || dy < -0.01 || dy > 0.035) return 0;
   // a smooth profile (negative outside), so the brow's edge is where it sinks under the skin: a clean line
   const axc = Math.min(Math.max(ax, 0.009), 0.058);
-  const yc = 0.0115 + 0.006 * Math.sin(Math.PI * (axc - 0.009) / 0.049) - 0.004 * ss(0.045, 0.058, axc);
-  const h = 0.0045 * (1 - 0.5 * ss(0.03, 0.058, axc));
+  const yc = 0.0115 + 0.006 * Math.sin(Math.PI * (axc - 0.009) / 0.049) - 0.004 * ss(0.045, 0.058, axc) + 0.0022 * bh + 0.0012 * Math.max(0, bh) * ss(0.02, 0.042, axc);
+  const h = 0.0045 * (1 + 0.3 * bt) * (1 - 0.5 * ss(0.03, 0.058, axc));
   const across = 1 - ((dy - yc) / h) ** 2, along = 1 - ((ax - 0.0335) / 0.0245) ** 6;
   return 0.0018 * Math.min(across, along);
 }
@@ -151,6 +157,24 @@ function beardT(p, st, seed) {
   if (st.lip && p.y > HEAD.mouth) t *= 0.8;
   return t * (0.85 + 0.15 * Math.sin(p.x * 400 + seed) * Math.sin(p.y * 380));
 }
+
+/** hair that hangs: a sheet with a thickness, from inside the scalp hair down past the ears, straight from the widest point */
+function fallHair(src, st) {
+  const P = src.geo.attributes.position, AX = -0.012, NA = 60, NY = 26, C = 48, y0 = 0.292, y1 = st.fall, ang = (x, z) => Math.atan2(x, z - AX), R = Array.from({ length: NY }, () => new Float32Array(NA));
+  for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y < 0.08 || y > 0.33) continue; const j = Math.min(NY - 1, Math.floor((y - 0.08) / 0.25 * NY)), a = Math.floor((ang(P.getX(i), P.getZ(i)) + Math.PI) / (2 * Math.PI) * NA) % NA; if (Math.abs(P.getX(i)) > 0.074 && Math.hypot(P.getY(i) - 0.208, P.getZ(i) + 0.017) < 0.036) continue; R[j][a] = Math.max(R[j][a], Math.hypot(P.getX(i), P.getZ(i) - AX)); }
+  const rad = (a, y) => { const f = ((a + Math.PI) / (2 * Math.PI) * NA + NA) % NA, j = Math.max(0, Math.min(NY - 1, Math.floor((y - 0.08) / 0.25 * NY))); let s = 0, w = 0; for (let d = -3; d <= 3; d++) for (let e = -1; e <= 1; e++) { const q = R[Math.max(0, Math.min(NY - 1, j + e))][(Math.floor(f) + d + NA) % NA]; if (q) { s += q; w++; } } return w ? s / w : 0.06; };
+  const rows = 26, pos = [], uv = [], ix = [], run = new Float32Array(C + 1);
+  for (let r = 0; r <= rows; r++) { const t = r / rows, y = y0 + (y1 - y0) * t, front = 1.32 - 0.24 * ss(0.05, 0.4, t) + 0.12 * ss(0.6, 1, t);
+    for (const layer of [0, 1]) for (let c = 0; c <= C; c++) {
+      const a = front + (2 * Math.PI - 2 * front) * c / C, aa = a > Math.PI ? a - 2 * Math.PI : a, back = ss(1.5, 2.6, Math.abs(aa)); if (!layer) run[c] = Math.max(rad(aa, y), run[c] * (0.992 - 0.006 * back));
+      const edge = Math.min(c, C - c) / 4, wave = 0.0022 * Math.sin(a * 23 + Math.sin(a * 9) * 2) + 0.0014 * Math.sin(a * 51 + y * 60), vol = 0.004 + 0.012 * ss(0.05, 0.45, t) + 0.004 * back, tuck = (st.tuck || 0) * 0.016 * ss(0.72, 1, t), th = (layer ? -0.004 : vol + wave) * Math.min(1, 0.35 + edge * 0.65);
+      const q = run[c] + th - tuck + (st.tuck ? 0 : 0.012 * ss(0.6, 1, t) * (1 - back)); pos.push(Math.sin(aa) * q, y + (r === rows ? 0.004 * Math.sin(a * 17) : 0), AX + Math.cos(aa) * q); uv.push(a * 0.85, t * 0.9);
+    } }
+  const W = C + 1, I = (r, l, c) => r * 2 * W + l * W + c; for (let r = 0; r < rows; r++) { for (let c = 0; c < C; c++) { ix.push(I(r, 0, c), I(r + 1, 0, c), I(r, 0, c + 1), I(r, 0, c + 1), I(r + 1, 0, c), I(r + 1, 0, c + 1), I(r, 1, c), I(r, 1, c + 1), I(r + 1, 1, c), I(r, 1, c + 1), I(r + 1, 1, c + 1), I(r + 1, 1, c)); } for (const [c, f] of [[0, 1], [C, 0]]) { const q = [I(r, 0, c), I(r, 1, c), I(r + 1, 0, c), I(r + 1, 1, c)]; ix.push(...(f ? [q[0], q[1], q[2], q[1], q[3], q[2]] : [q[0], q[2], q[1], q[1], q[2], q[3]])); } } for (let c = 0; c < C; c++) ix.push(I(rows, 0, c), I(rows, 1, c), I(rows, 0, c + 1), I(rows, 0, c + 1), I(rows, 1, c), I(rows, 1, c + 1));
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); return g;
+}
+const knot = (r, y, z) => { const g = new THREE.SphereGeometry(r, 28, 18); g.scale(1, 0.92, 0.82); const P = g.attributes.position; for (let i = 0; i < P.count; i++) { const a = Math.atan2(P.getX(i), P.getY(i)), k = 1 + 0.05 * Math.sin(a * 5 + P.getZ(i) * 60); P.setXYZ(i, P.getX(i) * k, P.getY(i) * k, P.getZ(i)); } g.translate(0, y, z); g.computeVertexNormals(); return g; };
+const ponytail = () => { const c = new THREE.CatmullRomCurve3([V(0, 0.279, -0.1), V(0, 0.277, -0.13), V(0, 0.24, -0.155), V(0.004, 0.17, -0.158), V(0.002, 0.11, -0.142), V(0, 0.082, -0.136)]), g = new THREE.TubeGeometry(c, 28, 1, 14), P = g.attributes.position, q = V(0, 0, 0); for (let i = 0; i < P.count; i++) { const t = Math.floor(i / 15) / 28, o = c.getPointAt(t), r = 0.007 + 0.019 * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.08)) ** 0.8; q.fromBufferAttribute(P, i).sub(o).multiplyScalar(r * (t > 0.99 ? 0.2 : 1)).add(o); P.setXYZ(i, q.x, q.y, q.z); } const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, U.getY(i), U.getX(i)); g.computeVertexNormals(); return g; };
 
 /** a shell: the head's triangles where every corner has thickness > 0, pushed out along the welded normal */
 function shell(src, thick, color, name, { drop = 0, roughness = 0.95 } = {}) {
@@ -201,11 +225,14 @@ export function randomLook(seed = 1, { era } = {}) {
 // living faces carry their brows, and a soft edge under the hair and beard, painted into the skin itself: they stretch
 // with the skin and have a clean line, where a shell of triangles would show a saw-tooth
 const painted = new Map();
-function paintSkin(src, { st, bst, seed, hairColor, browColor, beardColor }) {
-  const key = JSON.stringify([st, bst, hairColor, browColor, beardColor, st?.bumps ? seed : 0]); if (painted.has(key)) return painted.get(key);
+function paintSkin(src, { st, bst, seed, hairColor, browColor, beardColor, shape }) {
+  const marks = shape && skinMarks(shape);
+  const key = JSON.stringify([st, bst, hairColor, browColor, beardColor, st?.bumps ? seed : 0, shape && [shape.age, shape.sex, shape.browH, shape.browT]]); if (painted.has(key)) return painted.get(key);
   const img = src.map.image, S = 2048, cv = document.createElement('canvas'); cv.width = cv.height = S; const q = cv.getContext('2d', { willReadFrequently: true }); q.drawImage(img, 0, 0, S, S);
-  const D = q.getImageData(0, 0, S, S), P = src.geo.attributes.position, U = src.geo.attributes.uv, ix = src.geo.index.array, rgb = (h) => [(h >> 16) & 255, (h >> 8) & 255, h & 255];
+  const D = q.getImageData(0, 0, S, S); let soft = null; if (shape) { q.filter = 'blur(9px)'; q.drawImage(img, 0, 0, S, S); q.filter = 'none'; soft = q.getImageData(0, 0, S, S).data; }
+  const P = src.geo.attributes.position, U = src.geo.attributes.uv, ix = src.geo.index.array, rgb = (h) => [(h >> 16) & 255, (h >> 8) & 255, h & 255];
   const bc = rgb(browColor), hc = rgb(hairColor), fc = rgb(beardColor), p = V(0, 0, 0), flip = src.map.flipY, n0 = V(0, 0, 0);
+  let bare = null; if (soft) { const c = [0, 0, 0]; let k = 0; for (let i = 0; i < P.count; i++) if (P.getZ(i) > 0.05 && P.getY(i) > 0.258 && P.getY(i) < 0.27 && Math.abs(P.getX(i)) < 0.025) { const o = (Math.round((flip ? 1 - U.getY(i) : U.getY(i)) * S) * S + Math.round(U.getX(i) * S)) * 4; for (let e = 0; e < 3; e++) c[e] += soft[o + e]; k++; } bare = c.map((x) => x / Math.max(1, k)); }
   const wob = (x, y) => Math.sin(x * 2100 + y * 900) * Math.sin(x * 1300 - y * 1700);
   for (let t = 0; t < ix.length; t += 3) {
     const [a, b, c] = [ix[t], ix[t + 1], ix[t + 2]], ya = P.getY(a); if (ya < 0.09 || ((Math.abs(P.getX(a)) < 0.045 && Math.abs(ya - 0.2267) < 0.0068) && P.getZ(a) > 0.06)) continue;
@@ -214,9 +241,14 @@ function paintSkin(src, { st, bst, seed, hairColor, browColor, beardColor }) {
       const u = ((Y[1] - Y[2]) * (x - X[2]) + (X[2] - X[1]) * (y - Y[2])) / det, v = ((Y[2] - Y[0]) * (x - X[2]) + (X[0] - X[2]) * (y - Y[2])) / det, w = 1 - u - v; if (u < -0.02 || v < -0.02 || w < -0.02) continue;
       p.set(P.getX(a) * u + P.getX(b) * v + P.getX(c) * w, P.getY(a) * u + P.getY(b) * v + P.getY(c) * w, P.getZ(a) * u + P.getZ(b) * v + P.getZ(c) * w);
       const o = (y * S + x) * 4, put = (col, k) => { for (let e = 0; e < 3; e++) D.data[o + e] = D.data[o + e] * (1 - k) + col[e] * k; };
-      if (p.z > 0.05 && p.y > 0.232 && p.y < 0.262) { const ax = Math.abs(p.x), g = browT({ x: p.x, y: p.y + 0.0075, z: p.z }) / 0.0018, st2 = 0.5 + 0.5 * Math.sin((ax * 0.8 + (p.y - 0.24) * (ax < 0.03 ? 1.4 : 0.35)) * 5200); if (g > -0.25 && g !== 0) put(bc, ss(-0.25, 0.35, g) * (0.72 + 0.28 * st2)); }
+      if (soft) {   // clean skin: the scan's pores and speckles become blotches in a drawn look. Eyes, nostrils and lips stay sharp
+        const ax = Math.abs(p.x), eye = Math.hypot((ax - 0.03) / 1.7, p.y - 0.2262), nos = Math.hypot(ax - 0.007, p.y - 0.176) , ms = Math.hypot(ax / 2.4, p.y - 0.1605), k = p.z < 0.045 ? 0.9 : 0.92 * Math.min(ss(0.0085, 0.013, eye), ss(0.006, 0.011, nos), ss(0.0095, 0.0125, ms)); put([soft[o], soft[o + 1], soft[o + 2]], k);
+        if (p.z > 0.05 && p.y > 0.234 && p.y < 0.263) put(bare, 0.9 * ss(0.2335, 0.237, p.y) * ss(0.263, 0.256, p.y) * ss(0.066, 0.056, ax));   // the scan's own eyebrows go
+        const [dk, lip, bl] = marks(p); if (bl > 0.01) put([206, 120, 104], bl * (shape.sex === 'f' ? 0.26 : 0.12)); if (lip > 0.01) put(shape.sex === 'f' ? [172, 84, 80] : [168, 108, 94], lip * (shape.sex === 'f' ? 0.6 : 0.3)); if (dk > 0.01) for (let e = 0; e < 3; e++) D.data[o + e] *= 1 - dk * [0.55, 0.66, 0.68][e];
+      }
+      if (p.z > 0.05 && p.y > 0.232 && p.y < 0.262) { const ax = Math.abs(p.x), g = browT({ x: p.x, y: p.y + 0.0075, z: p.z }, shape?.browH, shape?.browT) / 0.0018, st2 = 0.5 + 0.5 * Math.sin((ax * 0.8 + (p.y - 0.24) * (ax < 0.03 ? 1.4 : 0.35)) * 5200); if (g > -0.25 && g !== 0) put(bc, ss(-0.25, 0.35, g) * (0.72 + 0.28 * st2) * (shape ? 0.3 + 0.62 * ss(0.01, 0.022, ax) : 1)); }
       if (st) { n0.copy(p); n0.y += 0.0026 + 0.0012 * wob(p.x + p.z, p.y); const h = hairT(n0, null, st, seed); if (h > 0) put(hc, ss(0.0005, 0.0028, h)); }
-      if (bst) { const h = beardT(p, bst, seed); if (h > 0) put(fc, bst.stubble ? 0.34 + 0.12 * wob(p.x, p.y) : 0.85); }
+      if (bst) { const h = beardT(p, bst, seed); if (h > 0) put(fc, bst.stubble ? 0.34 + 0.12 * wob(p.x, p.y) : shape ? 0.8 + 0.14 * Math.sin((Math.abs(p.x) * 0.7 + p.y * 0.2) * 5200) : 0.85); }
     }
   }
   q.putImageData(D, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; tx.flipY = flip; tx.channel = src.map.channel; painted.set(key, tx); return tx;
@@ -230,7 +262,7 @@ function strands() {
 }
 const bodyCuts = new WeakMap();
 /** replace the mannequin's blank head with the textured one. body = the skinned 'body' mesh (rest pose). */
-export async function fitHead(model, bones, body, eyes, { hair = 'short', beard = 'none', hairColor = 0x33241a, beardColor, browColor, skinTint = 0xffffff, seed = 1, hat = false, live = false } = {}) {
+export async function fitHead(model, bones, body, eyes, { hair = 'short', beard = 'none', hairColor = 0x33241a, beardColor, browColor, skinTint = 0xffffff, seed = 1, hat = false, live = false, shape = null } = {}) {
   const src = await source();
   model.updateWorldMatrix(true, true);
   // size: true to life, not to the scanned mannequin's oversized skull. Eye height is ~0.936 of stature and a man is
@@ -268,24 +300,31 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
   body.geometry = cut;
   body.material.color.set(HEAD.neckColor).multiply(new THREE.Color(skinTint)).multiplyScalar(0.92);
 
+  // his own face (lib/shape.js): every part of the head goes through the same warp
+  const warp = shape && headWarp(shape); let wNorm = null;
+  if (warp) {
+    const A = src.geo.attributes.position, a = new THREE.Vector3(), g = new THREE.BufferGeometry(), F = new Float32Array(A.count * 3); for (let i = 0; i < A.count; i++) { warp(a.fromBufferAttribute(A, i)); a.toArray(F, i * 3); }
+    g.setAttribute('position', new THREE.BufferAttribute(F, 3)); g.setIndex(src.geo.index); g.computeVertexNormals(); const N = g.attributes.normal, m = new Map(), key = (i) => `${Math.round(A.getX(i) * 1e4)}_${Math.round(A.getY(i) * 1e4)}_${Math.round(A.getZ(i) * 1e4)}`;
+    for (let i = 0; i < A.count; i++) { const k = key(i), q = m.get(k) || [0, 0, 0]; q[0] += N.getX(i); q[1] += N.getY(i); q[2] += N.getZ(i); m.set(k, q); } for (let i = 0; i < A.count; i++) { const q = m.get(key(i)), l = Math.hypot(...q) || 1; N.setXYZ(i, q[0] / l, q[1] / l, q[2] / l); } wNorm = N;
+  }
   // skinning: head bone above the jaw, neck bone below, blended through the neck
   const names = body.skeleton.bones.map((b) => b.name);
   const iHead = names.indexOf('Head'), iNeck = Math.max(0, names.indexOf('neck_01'));
   const iSpine = Math.max(0, names.indexOf('spine_03'));
-  const skinned = (geo, name, material, wfn) => {
+  const skinned = (geo, name, material, wfn, rigid = false) => {
     const P = geo.attributes.position, n = P.count, si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
     const g = geo.clone(), v = new THREE.Vector3();
     for (let i = 0; i < n; i++) {
       v.fromBufferAttribute(P, i);
-      let wh = ss(0.085, 0.125, v.y); if (v.z > 0.04 && v.y > 0.105) wh = 1;
+      let wh = rigid ? 1 : ss(0.085, 0.125, v.y); if (v.z > 0.04 && v.y > 0.105) wh = 1;
       const wf = wfn && wfn(v.y);
       if (wf) { si.set([wf[0], wf[1], 0, 0], i * 4); sw.set([1 - wf[2], wf[2], 0, 0], i * 4); }
       else { si.set([iHead, iNeck, 0, 0], i * 4); sw.set([wh, 1 - wh, 0, 0], i * 4); }
-      v.applyMatrix4(toLocal); g.attributes.position.setXYZ(i, v.x, v.y, v.z);
+      if (warp && !wfn) warp(v); v.applyMatrix4(toLocal); g.attributes.position.setXYZ(i, v.x, v.y, v.z);
     }
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
-    const nm = new THREE.Matrix3().getNormalMatrix(toLocal), NA = g.attributes.normal;
-    for (let i = 0; i < n; i++) { v.fromBufferAttribute(NA, i).applyMatrix3(nm).normalize(); NA.setXYZ(i, v.x, v.y, v.z); }
+    const nm = new THREE.Matrix3().getNormalMatrix(toLocal), NA = g.attributes.normal, NS = wNorm && n === wNorm.count ? wNorm : NA;
+    for (let i = 0; i < n; i++) { v.fromBufferAttribute(NS, i).applyMatrix3(nm).normalize(); NA.setXYZ(i, v.x, v.y, v.z); }
     const m = new THREE.SkinnedMesh(g, material); m.name = name;
     m.position.copy(body.position); m.quaternion.copy(body.quaternion); m.scale.copy(body.scale);
     m.castShadow = m.receiveShadow = true; m.frustumCulled = false;
@@ -297,7 +336,8 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
 
   // shells
   const P = src.geo.attributes.position, n = P.count, p = new THREE.Vector3(), nn = new THREE.Vector3();
-  const st = HAIR[hat && !['none', 'buzz', 'cropped', 'balding'].includes(hair) ? (hair === 'long' ? 'long' : 'cropped') : hair];   // under a hat: flattened
+  let st = HAIR[hat && !['none', 'buzz', 'cropped', 'balding'].includes(hair) ? (hair === 'long' ? 'long' : 'cropped') : hair];   // under a hat: flattened
+  if (shape && st) st = { ...st, natural: true };
   const bst = BEARD[beard];
   const th = new Float32Array(n), tb = new Float32Array(n), tw = new Float32Array(n);
   for (let i = 0; i < n; i++) {
@@ -312,11 +352,12 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); hairM.material.map = strands(); hairM.material.color.multiplyScalar(2.6);
   }
   if (hairM) out.hair = skinned(hairM.geometry, 'hair', hairM.material);
+  if (st && live && (st.fall != null || st.bun || st.tail)) { const hm = hairM.material, add = (g, rigid) => { const q = skinned(g, 'hair_fall', hm, null, rigid); (out.locks ??= []).push(q); }; if (st.fall != null) add(fallHair(src, st), false); if (st.bun) add(knot(0.036, 0.283, -0.108), true); if (st.tail) { add(knot(0.017, 0.279, -0.106), true); add(ponytail(), true); } }
   const bc = browColor ?? new THREE.Color(hairColor).lerp(new THREE.Color(0x2a2018), 0.25).getHex();
-  if (live) { skinMat.map = paintSkin(src, { st, bst, seed, hairColor, browColor: bc, beardColor: beardColor ?? hairColor }); skinMat.needsUpdate = true; }
+  if (live) { skinMat.map = paintSkin(src, { st, bst, seed, hairColor, browColor: bc, beardColor: beardColor ?? hairColor, shape }); skinMat.needsUpdate = true; }
   const brows = !live && shell(src, tb, bc, 'brows');
   if (brows) out.brows = skinned(brows.geometry, 'brows', brows.material);
-  if (bst && !(live && bst.stubble)) {
+  if (bst && !(live && bst.stubble) && !(shape && !bst.under && bst.t < 0.0061 && beard !== 'handlebar')) {   // (a short beard on a shaped face is painted: no saw-tooth edge)
     const col = beardColor ?? hairColor;
     const c = bst.stubble ? new THREE.Color(HEAD.neckColor).multiply(new THREE.Color(skinTint)).lerp(new THREE.Color(col), 0.8).getHex() : col;
     const b = shell(src, tw, c, 'beard', { drop: bst.drop || 0 });
@@ -330,7 +371,7 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
     arch(0.1636, 0.0084, 0.024, 0xa89f90); const low = arch(0.1535, 0.007, 0.0225, 0x8f8676);
     const L0 = low.geometry.attributes.position.array.slice(), inv = lin.clone().invert(), q = new THREE.Vector3();
     const onJaw = (a) => { const A = low.geometry.attributes.position; for (let i = 0; i < A.count; i++) { q.fromArray(L0, i * 3).applyMatrix4(inv); const dy = q.y - 0.19, dz = q.z, c = Math.cos(a), sn = Math.sin(a); q.y = 0.19 + dy * c - dz * sn; q.z = dy * sn + dz * c; q.applyMatrix4(lin); A.setXYZ(i, q.x, q.y, q.z); } A.needsUpdate = true; };
-    out.face = faceRig(src, toLocal, { head, brows: out.brows, beard: out.beard }); const s0 = out.face.set; let la = -1; out.face.set = (c) => { s0(c); const a = Math.max(0, c.jaw || 0) * 0.3; if (a !== la) { onJaw(a); la = a; } }; out.face.set({});
+    out.face = faceRig(src, toLocal, { head, brows: out.brows, beard: out.beard }, wNorm); const s0 = out.face.set; let la = -1; const lid = 0.16 * (shape?.lid || 0), wd = shape?.sex === 'f' ? 0.16 : 0; out.face.set = (c) => { if (lid || wd) c = { ...c, blinkL: Math.max(c.blinkL || 0, 0) * (1 - lid) + lid, blinkR: Math.max(c.blinkR || 0, 0) * (1 - lid) + lid, wide: (c.wide || 0) + wd }; s0(c); const a = Math.max(0, c.jaw || 0) * 0.3; if (a !== la) { onJaw(a); la = a; } }; out.face.set({});
   }
   // the neckline: a fitted collar tube round the neck, measured ring by ring from the head's neck and the body's
   // neck and shoulders below it. Its bottom sits just under the shirt, its top hugs the neck, so the join of head

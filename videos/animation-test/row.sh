@@ -1,0 +1,2 @@
+# row.sh name params1 params2 … : people.js once per parameter set, side by side processes, stacked in one picture
+n=$1; shift; i=0; rm -f out/$n-*; for p in "$@"; do S=people bash r.sh $n-$i ${T:-0} "$p" ${SZ:-1500x620} & i=$((i+1)); done; wait; a=(); for ((k=0;k<i;k++)); do a+=(-i out/$n-${k}_0.jpg); done; if [ $i -gt 1 ]; then ffmpeg -y -v error "${a[@]}" -filter_complex vstack=$i out/$n.jpg; else cp out/$n-0_0.jpg out/$n.jpg; fi

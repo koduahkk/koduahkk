@@ -64,6 +64,7 @@ function folds(kind, M, seed) {
 const baseCache = new WeakMap();
 function cloth(R, kind, seed = 1) {
   const g0 = R.body.geometry; let C = baseCache.get(g0); if (!C) baseCache.set(g0, (C = {})); if (C[kind + seed]) return { ...C[kind + seed], R };   // (the cloth is shared, the skeleton is his own)
+  let gir = R.body; while (gir && !gir.userData.build) gir = gir.parent; gir = gir?.userData.build.girth || { arm: 1, leg: 1 };
   const M = measure(R), u = M.u, L = LET[kind], legs = !!L.leg, pos = g0.attributes.position, nor = g0.attributes.normal, si = g0.attributes.skinIndex, sw = g0.attributes.skinWeight, src = g0.index.array;
   // 1. weld and refine
   const map = new Map(), P = [], N = [], W = [], id = new Int32Array(R.n), nb = R.sk.bones.length, names = R.sk.bones.map((b) => b.name);
@@ -73,7 +74,7 @@ function cloth(R, kind, seed = 1) {
     N[v].add(V(nor.getX(i), nor.getY(i), nor.getZ(i))); id[i] = v;
   }
   N.forEach((n) => n.normalize());
-  const keepY0 = kind === 'boots' ? -1e9 : legs ? M.ankle - 0.03 * u : M.crotch - 0.1 * u, keepY1 = legs ? M.waist + 0.08 * u : 1e9, keep = P.map((p) => p.y > keepY0 && p.y < keepY1 && (!legs || Math.abs(p.x) < M.sh * 1.05) && Math.abs(p.x) < M.wr + 0.06 * u);
+  const keepY0 = kind === 'boots' ? -1e9 : legs ? M.ankle - 0.03 * u : M.crotch - 0.1 * u, keepY1 = legs ? M.waist + 0.08 * u : 1e9, keep = P.map((p) => p.y > keepY0 && p.y < keepY1 && (!legs || Math.abs(p.x) < M.sh * 1.6) && Math.abs(p.x) < M.wr + 0.06 * u);
   let T = []; for (let t = 0; t < src.length; t += 3) { const a = id[src[t]], b = id[src[t + 1]], c = id[src[t + 2]]; if (a !== b && b !== c && a !== c && keep[a] && keep[b] && keep[c]) T.push(a, b, c); }
   for (let pass = 0; pass < 2; pass++) {
     const mid = new Map(), Q = [], m = (a, b) => { const k = a < b ? a * 1e6 + b : b * 1e6 + a; let v = mid.get(k); if (v === undefined) { v = P.length; mid.set(k, v); P.push(P[a].clone().add(P[b]).multiplyScalar(0.5)); N.push(N[a].clone().add(N[b]).normalize()); const w = new Map(); for (const [s, W0] of [[0.5, W[a]], [0.5, W[b]]]) for (const [i, x] of W0) w.set(i, (w.get(i) || 0) + x * s); W.push(w); } return v; };
@@ -92,8 +93,8 @@ function cloth(R, kind, seed = 1) {
   const zone = P.map((p, i) => { const [ay, az] = arm(p), [lx, lz] = leg(p); return { arm: legs ? 0 : ss(M.sh - 0.02 * u, M.sh + 0.09 * u, Math.abs(p.x)), leg: legs ? ss(M.crotch + 0.13 * u, M.crotch - 0.02 * u, p.y) * (kind === 'boots' ? ss(M.ankle + 0.01 * u, M.ankle + 0.06 * u, p.y) : 1) : 0, torso: legs ? 0 : 1 - ss(M.sh - 0.02 * u, M.sh + 0.04 * u, Math.abs(p.x)), ay, az, lx, lz }; });
   const X = P.map((p, i) => {
     const q = p.clone().addScaledVector(N[i], L.lin * u), z = zone[i];
-    if (z.arm > 0) { const s = (Math.abs(p.x) - M.sh) / (M.wr - M.sh), dy = q.y - z.ay, dz = q.z - z.az, r = Math.hypot(dy, dz) || 1e-6, R1 = Math.max(r, table(L.sleeve, s) * u); const k = lerp(1, R1 / r, z.arm); q.y = z.ay + dy * k - (R1 - r) * 0.12 * z.arm; q.z = z.az + dz * k; }
-    if (z.leg > 0) { const s = (M.crotch + 0.08 * u - p.y) / (M.crotch + 0.08 * u - M.ankle), dx = q.x - z.lx, dz = q.z - z.lz, r = Math.hypot(dx, dz) || 1e-6, k = lerp(1, Math.max(r, table(L.leg, s) * u) / r, z.leg); q.x = z.lx + dx * k; q.z = z.lz + dz * k; }
+    if (z.arm > 0) { const s = (Math.abs(p.x) - M.sh) / (M.wr - M.sh), dy = q.y - z.ay, dz = q.z - z.az, r = Math.hypot(dy, dz) || 1e-6, R1 = Math.max(r, table(L.sleeve, s) * u * gir.arm); const k = lerp(1, R1 / r, z.arm); q.y = z.ay + dy * k - (R1 - r) * 0.12 * z.arm; q.z = z.az + dz * k; }
+    if (z.leg > 0) { const s = (M.crotch + 0.08 * u - p.y) / (M.crotch + 0.08 * u - M.ankle), dx = q.x - z.lx, dz = q.z - z.lz, r = Math.hypot(dx, dz) || 1e-6, k = lerp(1, Math.max(r, table(L.leg, s) * u * gir.leg) / r, z.leg); q.x = z.lx + dx * k; q.z = z.lz + dz * k; }
     if (z.torso > 0 && p.y < M.armY - 0.09 * u) {   // the body: a barrel from the chest down
       const t = ss(M.chest, M.belt, p.y), h = ss(M.waist, M.hip, p.y), zc = lerp(M.secChest.zc, M.secHip.zc, t), rx = lerp(lerp(M.secChest.x * 0.9, Math.max(M.secWaist.x, M.secChest.x * 0.8), t), M.secHip.x, h) * lerp(L.chest, lerp(L.waist, L.hem || L.waist, h), t), rz = lerp(lerp(M.secChest.zr * 0.93, Math.max(M.secWaist.zr, M.secChest.zr * 0.92), t), M.secHip.zr, h) * lerp(L.chest, lerp(L.waist, L.hem || L.waist, h), t);
       const dx = q.x, dz = q.z - zc, r = Math.hypot(dx / rx, dz / rz) || 1e-6; if (r < 1) { const k = lerp(1, 1 / r, z.torso * ss(M.armY - 0.09 * u, M.armY - 0.16 * u, p.y)); q.x = dx * k; q.z = zc + dz * k; }
@@ -163,10 +164,10 @@ function neckRing(R, y, NB = 48) {
   return { r: (a) => { const t = ((a / (2 * Math.PI) * NB) % NB + NB) % NB, i = Math.floor(t); return lerp(s[i], s[(i + 1) % NB], t - i); }, zc, x: c.x };
 }
 /** a turned-down shirt collar with points. gap: half-angle of the opening at the front (0.06 buttoned, 0.45 open) */
-function leafCollar(R, M, { color, gap = 0.07, drop = 0.045, point = 0.075, stand = 0.036, off = 0.006 }) {
+function leafCollar(R, M, { color, gap = 0.07, drop = 0.045, point = 0.075, stand = 0.036, off = 0.006, slim = 0 }) {
   const u = R.unit, y0 = M.neck - 0.004 * u, y1 = y0 + stand * u, K = neckRing(R, y1), iN = R.idx.neck_01, iS = R.idx.spine_03, p = [], I = [], S = [], tri = [], NA = 60, rows = 9;
-  for (let k = 0; k <= NA; k++) { const f = k / NA, a = lerp(gap, 2 * Math.PI - gap, f), b = Math.min(a, 2 * Math.PI - a), back = ss(0.5, 2.6, b), pt = ss(0.95, 0.12, b), rr = K.r(a) + off * u, ly = y1 + 0.016 * u * back - 0.004 * u * (1 - back), dp = (lerp(drop, 0.05, back) + (point - drop) * pt) * u, sweep = 0.34 * pt * (a < Math.PI ? 1 : -1);
-    const prof = [[0, y0 - 0.012 * u], [0.0, lerp(y0, ly, 0.5)], [0.001, ly - 0.003 * u], [0.004, ly], [0.0085, ly - 0.004 * u]]; for (let q = 1; q <= rows - 4; q++) { const t = q / (rows - 4); prof.push([0.0085 + t * (0.009 + 0.017 * pt) + 0.003 * Math.sin(t * Math.PI), ly - 0.004 * u - dp * t]); }
+  for (let k = 0; k <= NA; k++) { const f = k / NA, a = lerp(gap, 2 * Math.PI - gap, f), b = Math.min(a, 2 * Math.PI - a), back = ss(0.5, 2.6, b), pt = ss(0.95, 0.12, b), rr = K.r(a) + off * u, ly = lerp(y0, y1 + 0.016 * u * back - 0.004 * u * (1 - back), lerp(0.42, 1, ss(0, 0.42, b - gap))), dp = (lerp(drop, 0.05, back) + (point - drop) * pt) * u, sweep = 0.34 * pt * (a < Math.PI ? 1 : -1);
+    const prof = [[0, y0 - 0.012 * u], [0.0, lerp(y0, ly, 0.5)], [0.001, ly - 0.003 * u], [0.004, ly], [0.0085, ly - 0.004 * u]]; for (let q = 1; q <= rows - 4; q++) { const t = q / (rows - 4); prof.push([(0.0085 + t * (0.009 + 0.017 * pt) + 0.003 * Math.sin(t * Math.PI)) * (1 - slim * 0.55 * ss(0.4, 0.9, b)), ly - 0.004 * u - dp * t]); }
     prof.forEach(([o, y], q) => { const t = Math.max(0, (q - 4) / (rows - 4)), aa = a + sweep * t, r = rr + o * u; p.push(K.x + Math.sin(aa) * r, y, K.zc + Math.cos(aa) * r); const wn = q < 5 ? 0.42 : lerp(0.42, 0.2, t); I.push(iS, iN, 0, 0); S.push(1 - wn, wn, 0, 0); }); }
   const C = rows + 1; for (let k = 0; k < NA; k++) for (let q = 0; q < rows; q++) { const a = k * C + q; tri.push(a, a + 1, a + C, a + 1, a + C + 1, a + C); } return skin(R, p, null, I, S, tri, color);
 }
@@ -184,13 +185,13 @@ export function t_shirt(R, { color = 0xd9dde0, sleeves = 'long', pockets = false
   if (patch) for (const s of [1, -1]) O.push(...sewn(B, (p) => Math.min(0.036 * u - Math.hypot((p.x * s - M.sh - 0.075 * u) * 0.86, (p.z - R.P.upperarm_l.z)), p.y - M.armY), patch, { out: 0.0035 }), ...sewn(B, (p) => Math.min(0.027 * u - Math.hypot((p.x * s - M.sh - 0.075 * u) * 0.86, (p.z - R.P.upperarm_l.z)), p.y - M.armY), tone(patch, 0.45), { out: 0.005 }));
   if (badge) O.push(pin(B, 0.082 * u, M.chest + 0.1 * u, shield(0.021), tone(badge, 0.55), 0.004), pin(B, 0.082 * u, M.chest + 0.1 * u, shield(0.0175), badge, 0.0065));
   if (tape) { const g = new THREE.PlaneGeometry(0.098, 0.021); g.userData.map = label(tape, '#22262c', '#d8d2bf', 512, 110); O.push(pin(B, -0.08 * u, M.chest + 0.082 * u, g, 0xffffff, 0.008)); }
-  if (collar) O.push(leafCollar(R, M, { color, gap: tie ? 0.17 : collar === 'button' ? 0.04 : 0.4, point: collar === 'open' ? 0.08 : 0.07 }));
-  if (collar === 'open') O.push(cut(B, (p) => Math.min(p.z - M.secChest.zc, M.neck + 0.03 * u - p.y, (p.y - M.neck + 0.05 * u) * 0.32 - Math.abs(p.x)), 0xd8a585, { out: 0.0034 }));
+  if (collar) O.push(leafCollar(R, M, { color, gap: tie ? 0.17 : collar === 'button' ? 0.04 : 0.4, point: collar === 'open' ? 0.08 : 0.07, slim: under ? 1 : 0 }));
+  if (collar === 'open') O.push(cut(B, (p) => Math.min(p.z - M.secChest.zc, M.neck + 0.03 * u - p.y, (p.y - M.neck + 0.05 * u) * 0.32 - Math.abs(p.x)), 0xd8a585, { out: 0.0034 })), O[O.length - 1] && (O[O.length - 1].name = 'body_v');
   return O;
 }
 /** a tie: a knot under the collar and a blade that lies on the shirt */
 export function t_tie(R, { color = 0x7a2a30, stripe = null, under = false, seed = 1 } = {}) {
-  const B = cloth(R, under ? 'under' : 'shirt', seed), M = B.M, u = M.u, ky = M.neck + 0.0 * u, K = neckRing(R, M.neck + 0.02 * u), p = [], I = [], S = [], tri = [], U = [], y1 = under ? M.belt + 0.09 * u : M.belt, N = 26, zk = K.zc + K.r(0) + 0.013 * u, lift = (under ? 0.0055 : 0.008) * u;
+  const B = cloth(R, under ? 'under' : 'shirt', seed), M = B.M, u = M.u, ky = M.neck + 0.014 * u, K = neckRing(R, M.neck + 0.02 * u), p = [], I = [], S = [], tri = [], U = [], y1 = under ? M.belt + 0.09 * u : M.belt, N = 26, zk = K.zc + K.r(0) + 0.013 * u, lift = (under ? 0.0055 : 0.008) * u;
   const rows = []; for (let k = 0; k <= N; k++) { const t = k / N, y = lerp(ky, y1, t), w = t < 0.055 ? lerp(0.021, 0.0135, t / 0.055) : lerp(0.0135, 0.036, ss(0.05, 0.9, t)), f = front(B, 0, Math.min(y, M.neck - 0.03 * u)), z = t < 0.055 ? zk + 0.004 * u : Math.max(lerp(zk, f.p.z + lift, ss(0.03, 0.16, t)), y < M.neck - 0.03 * u ? f.p.z + lift : 0); rows.push({ y, w: w * u, z, e: f.w }); }
   rows.push({ ...rows[N], y: y1 - 0.034 * u, w: 0.0006 * u });
   rows.forEach((r, k) => { for (const c of [-1, -0.5, 0, 0.5, 1]) { p.push(c * r.w, r.y, r.z + (1 - c * c) * (k < 3 ? 0.009 : 0.0045) * u); U.push(c * r.w / (0.05 * u), r.y / (0.05 * u)); const e = [...r.e].sort((a, b) => b[1] - a[1]).slice(0, 4), s = e.reduce((a, b) => a + b[1], 0); for (let q = 0; q < 4; q++) { I.push(e[q]?.[0] ?? 0); S.push((e[q]?.[1] ?? 0) / s); } } });
@@ -235,7 +236,9 @@ export function t_jacket(R, { color = 0x2f3644, lapel = 'notch', buttons = 0x151
   if (square) O.push(cut(B, (p) => { const x = (p.x - 0.09 * u) / u, y = (p.y - M.chest - 0.04 * u) / u - x * 0.12; return !isF(p) ? -1 : Math.min(0.03 - Math.abs(x), 0.009 - Math.abs(y)); }, square, { out: 0.003 }));
   const ys = []; for (let k = 0; k < count; k++) ys.push(by - 0.012 * u - k * 0.1 * u); O.push(buttonRow(B, 0.006 * u, ys, buttons, 0.0045, 0.0085));
   // the collar round the back of the neck
-  { const K = neckRing(R, M.neck + 0.016 * u), iN = R.idx.neck_01, iS = R.idx.spine_03, p = [], I = [], S = [], tri = [], NA = 44, prof = [[0.011, 0.004], [0.012, 0.026], [0.017, 0.03], [0.022, 0.024], [0.034, 0.0], [0.045, -0.02]]; for (let k = 0; k <= NA; k++) { const a = lerp(0.62, 2 * Math.PI - 0.62, k / NA), b = Math.min(a, 2 * Math.PI - a), h = ss(0.62, 1.5, b); prof.forEach(([o, y], q) => { const r = K.r(a) + (o + (1 - h) * 0.004) * u; p.push(K.x + Math.sin(a) * r, M.neck + (y * lerp(0.62, 1, h) + 0.006 * h - (1 - h) * 0.004) * u, K.zc + Math.cos(a) * r); I.push(iS, iN, 0, 0); const w = 0.18; S.push(1 - w, w, 0, 0); }); } const C = prof.length; for (let k = 0; k < NA; k++) for (let q = 0; q < C - 1; q++) { const a = k * C + q; tri.push(a, a + 1, a + C, a + 1, a + C + 1, a + C); } O.push(skin(R, p, null, I, S, tri, tone(color, 1.0))); }
+  { const K = neckRing(R, M.neck + 0.016 * u), iN = R.idx.neck_01, iS = R.idx.spine_03, p = [], I = [], S = [], tri = [], NA = 52, A0 = 0.6, prof = [[0.0155, -0.012, 0], [0.0165, 0.018, 0.2], [0.021, 0.0265, 0.3], [0.0265, 0.021, 0.35], [0.036, 0.0, 0.6], [0.05, -0.024, 1]];
+    for (let k = 0; k <= NA; k++) { const a = lerp(A0, 2 * Math.PI - A0, k / NA), b = Math.min(a, 2 * Math.PI - a), h = ss(A0, 1.75, b), lie = 1 - h; prof.forEach(([o, y, q]) => { const r = K.r(a) + (o + lie * 0.012 * q) * u; p.push(K.x + Math.sin(a) * r, M.neck + (lerp(y * 0.35 - 0.02 - 0.02 * q, y + 0.004, h)) * u, K.zc + Math.cos(a) * r); I.push(iS, iN, 0, 0); const w = 0.3 * h; S.push(1 - w, w, 0, 0); }); }
+    const C = prof.length; for (let k = 0; k < NA; k++) for (let q = 0; q < C - 1; q++) { const a = k * C + q; tri.push(a, a + 1, a + C, a + 1, a + C + 1, a + C); } O.push(skin(R, p, null, I, S, tri, color)); }
   return O;
 }
 /** a field jacket: worn over the trousers, stand collar, slanted chest pockets, sleeve pockets, zip flap, cuffs */
