@@ -1,0 +1,3 @@
+# hs.sh name:seconds:view … : stills of several holds in one sheet, three at a time (size 640x480)
+i=0; rm -f out/h_*.jpg; for a in "$@"; do IFS=: read w t v <<< "$a"; (S=holds C=1 bash r.sh h_$(printf %02d $i)_$w $t "{\"what\":\"$w\",\"view\":\"${v:-full}\"}" ${SZ:-640x480} 2>&1 | grep -v "GL\|^$" | cut -c1-240) & i=$((i+1)); [ $((i%3)) = 0 ] && wait; done; wait
+rm -f out/h_*s.jpg; mkdir -p out/hsheet; rm -f out/hsheet/*; n=0; for f in out/h_*_0.jpg; do cp $f out/hsheet/$(printf %03d $n).jpg; n=$((n+1)); done; ffmpeg -nostdin -v error -y -i out/hsheet/%03d.jpg -vf "tile=${C:-4}x$(( (n+${C:-4}-1)/${C:-4} ))" -frames:v 1 out/hsheet.jpg

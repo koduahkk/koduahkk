@@ -20,7 +20,7 @@ loader.register((parser) => ({
   },
 }));
 const cache = {};
-const url = (src) => (src.startsWith('/') && !src.startsWith('/fs/') ? '/fs' + src : src);
+const url = (src) => (src.startsWith('/') && !src.startsWith('/fs/') && !src.startsWith('/engine/') ? '/fs' + src : src);
 
 /**
  * model(src, opts) -> THREE.Group (async)

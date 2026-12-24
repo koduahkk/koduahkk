@@ -27,3 +27,9 @@ office also the old way (`{"old":true}`). `parts.js` is a shelf to look at found
 How to use them: `references/acting.md` in the skill. Scenes here: `phone.js` ("The call", 12 s), `envelope.js` ("The envelope", 14 s, two people, planned
 edit), `touching.js` (`{"what": "carry|shake|door|grab|gestures|react"}`), `period.js` (clothes line-up). Film one with check and sound:
 `bash film3.sh scenes/phone.js 12 out/call`. Recordings: `assets/foley/CREDITS.md` in the skill (all CC0). Clothes are generic, not yet researched.
+
+## Holding and using things
+
+`scenes/holds.js` shows every hold of `lib/hold.js` (`{"what": "garand", "view": "close"}`; names and views are at the top of the scene).
+`bash hs.sh garand:5:close key:3:lock …` stills in one sheet, `bash hcheck.sh garand key …` the movement check, `bash holdsfilm.sh` the reel.
+`propview.js` looks at found objects from all sides.

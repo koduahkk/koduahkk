@@ -21,7 +21,7 @@ SOUNDS = {"step_wood": (164315, "hits"), "step_gravel": (750797, "hits"), "step_
 FLOOR = {"concrete": "step_concrete", "wood": "step_wood", "gravel": "step_gravel", "wet": "step_wet", "sand": "step_gravel", "grass": "step_gravel", "carpet": "step_wood", "metal": "step_concrete"}
 SOFT = {"sand": 1600, "grass": 1300, "carpet": 650}             # floors that swallow the high sounds
 ROOMS = {"street": (1.6, 0.16, 3500), "room": (0.5, 0.16, 5000), "hall": (2.6, 0.3, 4200), "cell": (0.9, 0.32, 3800), "open": (0.3, 0.02, 3000)}
-SYNTH = {"handle": lambda: K.bolt(0.35) * 0.5, "switch": lambda: K.tick(0.1, 2300), "pick": lambda: K.tick(0.09, 900) * 0.6, "boom": lambda: K.boom(3.0), "whoosh": lambda: K.whoosh(1.0), "riser": lambda: K.riser(2.5)}
+SYNTH = {"handle": lambda: K.bolt(0.4) * 0.5, "switch": lambda: K.tick(0.1, 2300), "pick": lambda: K.tick(0.09, 900) * 0.6, "boom": lambda: K.boom(3.0), "whoosh": lambda: K.whoosh(1.0), "riser": lambda: K.riser(2.5)}
 _c = {}
 
 

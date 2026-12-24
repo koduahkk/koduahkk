@@ -31,3 +31,14 @@
 - people: Character models: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License
 
 Restore the models with `python3 .claude/skills/3d-history-explainer/scripts/find_models.py restore`.
+
+## Things to hold (lib/hold.js, `engine/assets/props/`)
+
+- "Flashlight" by donnichols (https://sketchfab.com/donnichols), CC-BY-4.0, https://sketchfab.com/3d-models/flashlight-98f0519806ff4c4bbfcb9c1c7a922896
+- "Restored Vintage Leather Suitcase" by Agata Wilczek (https://sketchfab.com/a_wilczek), CC-BY-4.0, https://sketchfab.com/3d-models/restored-vintage-leather-suitcase-1a4529c7afa64f97b670b4f2728468fb
+- "Realistic M1 Garand" by Raymond (https://sketchfab.com/rookieray), CC-BY-4.0, https://sketchfab.com/3d-models/realistic-m1-garand-8d639aed01a94c8bb6e8cb58070a71f3
+- "Lee Enfield SMLE MKIII" by skaveria (https://sketchfab.com/skaveria), CC-BY-4.0, https://sketchfab.com/3d-models/lee-enfield-smle-mkiii-7c35777ac96f4c6693b21a145a6dd7d5
+- "Wooden Crate" by YadroGames (https://sketchfab.com/yadrogames), CC-BY-4.0, https://sketchfab.com/3d-models/wooden-crate-e12fde1101b84b6da40056336a7b309d
+- "1940s Fountain Pen" by HossamElrayes (https://sketchfab.com/HossamElrayes), CC-BY-4.0, https://sketchfab.com/3d-models/1940s-fountain-pen-fd21f4b935954da3aa9bfe242d3f92d6
+- "Zeiss6x30 Binoculars - GameAsset" by David Falke (https://sketchfab.com/davidfalke), CC-BY-4.0, https://sketchfab.com/3d-models/zeiss6x30-binoculars-gameasset-6592de15286149de97b171c1fc74e3c6
+- "Makarov Pistol Handgun Free" by Danya (https://sketchfab.com/dsamuta), CC-BY-4.0, https://sketchfab.com/3d-models/makarov-pistol-handgun-free-fc8763e751234b80a4ab9168576ec658
