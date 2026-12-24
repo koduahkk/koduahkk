@@ -10,6 +10,7 @@
 // Everything is built in the mesh's bind space (the MakeHuman body is stored in a T-pose), so the garments follow
 // any pose or the walk cycle exactly like the skin does. Used by humans.human({ clothes }) — see PRESETS.
 import * as THREE from 'three';
+import { TAILOR, OUTFIT } from './tailor.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -316,6 +317,8 @@ export const PRESETS = {
   dress: [['shirt', { color: 0x5a3a3a, sleeves: 'long' }], ['skirt', { color: 0x5a3a3a, length: 'shin', flare: 0.12, off: 0.02 }]],
 };
 
+Object.assign(PRESETS, OUTFIT);
+
 /** body vertices with no garment vertex within r metres (the skin the garment leaves bare) */
 function uncovered(B, G, r) {
   const cell = r * G.unit, key = (x, y, z) => `${Math.floor(x / cell)},${Math.floor(y / cell)},${Math.floor(z / cell)}`;
@@ -331,7 +334,7 @@ function uncovered(B, G, r) {
   return out;
 }
 
-const MAKERS = { shirt, jacket, waistcoat, trousers, collar, skirt, buttons, shoes, hair };
+const MAKERS = { shirt, jacket, waistcoat, trousers, collar, skirt, buttons, shoes, hair, ...TAILOR };
 
 /**
  * dress a loaded human. clothes = preset name or [[garment, opts], ...]; colours = { garmentName: colour } overrides.
@@ -358,7 +361,7 @@ export function wear(model, clothes, { colours = {}, shoes = 0x2a2420 } = {}) {
   for (const [name, o = {}] of list) {
     const opts = { ...o }; if (colours[name] != null) opts.color = colours[name];
     for (const k of Object.keys(opts)) if (opts[k] === null) delete opts[k];
-    const shellish = !/^(skirt|buttons)$/.test(name);
+    const shellish = !/^(skirt|buttons|t_\w+)$/.test(name);
     for (const S of shellish ? srcs : [R]) {
       const r = MAKERS[name](S, opts);
       out.push(...(Array.isArray(r) ? r : [r]).filter(Boolean));

@@ -15,6 +15,7 @@ import { wear, PRESETS as CLOTHES } from './wardrobe.js';
 import { wearPerson, personDef, library as peopleLibrary } from './people.js';
 import { fitHead, randomLook } from './heads.js';
 import { fitArms } from './arms.js';
+import { makeLife } from './life.js';
 import { wearGarment, garmentDef, cover } from './garments.js';
 export { randomLook };
 export { peopleLibrary };
@@ -517,7 +518,7 @@ function addCivilianDetails(root, bones, s) {
  * group.userData: { update(t), bones, setPose(name), rifle, cycle (walk-cycle length in s), groundSpeed (m/s) }
  */
 export async function human({ body = 'man', outfit = 'casual', pose = 'stand', walk = false, speed = 1, seed = 1, upper, skinTint,
-  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair, beard, beardColor, face, arms } = {}) {
+  rifle: rifleKind, hat, hatColor = 0x3a3632, coatColor = 0x2e2c2c, clothes, colours = {}, shoes, facial, hairColor, person, height, debugMatch, hair, beard, beardColor, face, arms, live = false } = {}) {
   let def = BODIES[body] || BODIES.man;
   const pdef = person ? await personDef(person) : null;
   if (pdef) { def = { ...BODIES[pdef.sex === 'f' ? 'woman2' : 'mh_man'], height: height ?? pdef.height }; outfit = 'casual'; clothes = null; facial = null; }
@@ -553,7 +554,7 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
     // the face: the textured head (lib/heads.js) replaces the blank one, with hair, brows and facial hair grown on it
     if (face !== 'blank') {
       const FAC = { beard: 'full', moustache: 'moustache', handlebar: 'handlebar' };
-      const look = { hair: hair || (hat ? 'cropped' : 'short'), beard: beard ?? FAC[facial] ?? facial ?? 'none', hairColor: hairColor ?? 0x2e2620, skinTint: skinTint ?? 0xffffff, seed, hat: !!hat, beardColor };
+      const look = { hair: hair || (hat ? 'cropped' : 'short'), beard: beard ?? FAC[facial] ?? facial ?? 'none', hairColor: hairColor ?? 0x2e2620, skinTint: skinTint ?? 0xffffff, seed, hat: !!hat, beardColor, live: !!live };
       model.userData.head = await fitHead(model, bones, res.body, headInfo(model).eyes, look);
       model.userData.newFace = true; model.userData.bodyMesh = res.body;
     } else {
@@ -607,7 +608,7 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   if (model.userData.newFace && dressList) {
     const cols = outfit === 'coat' && !clothes ? { jacket: coatColor, skirt: coatColor, ...colours } : colours;
     const pick = (n) => { const e = dressList.find(([g]) => g === n); return e && (cols[n] ?? e[1]?.color ?? { shirt: 0xd9d4c8, collar: 0xe2ded4, jacket: 0x2d2b2c }[n]); };
-    const c = pick('collar') ?? pick('shirt') ?? pick('jacket');
+    const c = dressList.some(([g]) => /^t_/.test(g)) ? null : pick('collar') ?? pick('shirt') ?? pick('jacket');
     if (c != null && !realMeshes.length) model.userData.head.neckband(c, pick('collar') != null ? 'collar' : 'crew');
   }
   // the scanned arms (lib/arms.js) replace the mannequin's arms and hands; after wear(), whose sleeves are built
@@ -674,6 +675,9 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   const upperPose = POSES[upper ?? (outfit === 'operator' ? 'lowready' : '')] || null;
   const phase = (seed * 0.37) % 1;
 
+  const life = live ? makeLife({ root, model, bones, face: model.userData.head?.face ?? null, seed }) : null; if (life && walk) life.set({ weight: 0, sway: 0.4 }); if (life && pose === 'sit') life.set({ weight: 0 });
+  let motion = null;   // lib/motion.js: a recorded movement takes the place of pose and walk
+
   // idempotent per frame: a scene may call update(t) itself (to read bone positions for props) before the engine's
   // automatic call with the same t; re-running the mixer at an unchanged time would leave the rest (T) pose.
   let lastT = NaN, lastPose = null;
@@ -682,7 +686,8 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
     lastT = t; lastPose = current;
     for (const [k, q] of Object.entries(rest)) bones[k].quaternion.copy(q);
     bones.pelvis.position.copy(restPelvis);
-    if (mixer) {
+    if (motion) { motion(t); }
+    else if (mixer) {
       const p = (((t * speed) / gait.T + phase) % 1 + 1) % 1;
       // pelvis height first (lowest in double support), then the legs reach for their feet
       root.updateWorldMatrix(true, true);
@@ -701,9 +706,9 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
       const g = current.grip ?? 0.3;
       curl(model, bones, 'l', gripOf(g, 'l')); curl(model, bones, 'r', gripOf(g, 'r'));
       // breathing + tiny weight shift so held poses never freeze
-      const br = Math.sin(t * 1.6 + phase * 6) * 0.012;
-      bones.spine_02.rotateX(br); bones.neck_01.rotateX(-br * 0.5);
+      if (!life) { const br = Math.sin(t * 1.6 + phase * 6) * 0.012; bones.spine_02.rotateX(br); bones.neck_01.rotateX(-br * 0.5); }
     }
+    if (life) life.apply(t);
     if (rifle) { // pistol grip in the right palm, barrel laid along the line to the left palm
       model.updateWorldMatrix(true, true);
       const palm = (side) => {
@@ -727,7 +732,16 @@ export async function human({ body = 'man', outfit = 'casual', pose = 'stand', w
   };
   if (pose === 'sit') model.position.y = -0.46 * def.height / 1.77;
   update(0);
-  root.userData = { update, bones, rifle, setPose: (p) => { current = (typeof p === 'object' ? p : POSES[p]) || current; },
+  root.userData = { update, bones, rifle, face: model.userData.head?.face ?? null, live: life, restWorld: () => {   // every bone in the bind pose, in the group's frame (used by lib/motion.js)
+      const keep = Object.entries(bones).map(([k, b]) => [b, b.quaternion.clone()]), pp = bones.pelvis.position.clone(); for (const [k, q] of Object.entries(rest)) bones[k].quaternion.copy(q); bones.pelvis.position.copy(restPelvis); root.updateWorldMatrix(true, true);
+      const iq = root.getWorldQuaternion(new THREE.Quaternion()).invert(), o = {}; for (const [k, b] of Object.entries(bones)) o[k] = { q: iq.clone().multiply(b.getWorldQuaternion(new THREE.Quaternion())), p: root.worldToLocal(b.getWorldPosition(V(0, 0, 0))) };
+      for (const [b, q] of keep) b.quaternion.copy(q); bones.pelvis.position.copy(pp); root.updateWorldMatrix(true, true); return o; },
+    /** turn a hand: the palm faces `palm`, the fingers point along `fingers` (world directions) */
+    palmTo: (side, palm, fingers, k = 1) => {
+      const P = (n) => bones[`${n}_${side}`].getWorldPosition(V(0, 0, 0)), h = bones[`hand_${side}`], al = P('middle_01').sub(P('hand')).normalize(), n = V(0, 0, 0).crossVectors(P('index_01').sub(P('pinky_01')).normalize(), al).multiplyScalar(side === 'r' ? 1 : -1).normalize();
+      const f1 = V(...(fingers || al.toArray())).normalize(), n1 = V(...palm); n1.addScaledVector(f1, -n1.dot(f1)).normalize(); const M = (a, b) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(a, b, V(0, 0, 0).crossVectors(a, b))); n.addScaledVector(al, -n.dot(al)).normalize();
+      const q = new THREE.Quaternion().slerp(M(f1, n1).multiply(M(al, n).invert()), k); h.quaternion.copy(h.parent.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q.multiply(h.getWorldQuaternion(new THREE.Quaternion())))); h.updateWorldMatrix(false, true); },
+    setMotion: (f) => { motion = f; lastT = NaN; }, curl: (side, g) => curl(model, bones, side, g), setPose: (p) => { current = (typeof p === 'object' ? p : POSES[p]) || current; },
     cycle: walk ? gait.T / speed : 0, groundSpeed: walk ? groundSpeed : 0 };  // walk-cycle length (s); speed to move the group (m/s)
   return root;
 }

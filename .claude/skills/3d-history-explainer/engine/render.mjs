@@ -65,7 +65,9 @@ const meta = await page.evaluate('window.meta');
 const dur = +opt('--dur', meta.dur);
 
 const grab = async (t) => Buffer.from((await page.evaluate((t) => window.renderFrame(t), clock(t))).split(',')[1], 'base64');
-if (still !== undefined) {
+if (args.includes('--stills')) {   // --stills 0.5,1,2 -o name.jpg  →  name_0.jpg, name_1.jpg … (one page load)
+  let i = 0; for (const t of opt('--stills').split(',')) { const f = out.replace(/\.jpg$/, `_${i++}.jpg`); fs.writeFileSync(f, await grab(+t)); console.log('wrote', f); }
+} else if (still !== undefined) {
   fs.writeFileSync(out, await grab(+still)); console.log('wrote', out);
 } else {
   const n = Math.round(dur * fps);

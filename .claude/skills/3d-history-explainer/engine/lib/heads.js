@@ -6,6 +6,7 @@
 //   fitHead(model, bones, bodyMesh, { hair: 'side', beard: 'full', hairColor: 0x3a281c, skinTint: 0xffffff })
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { faceRig } from './face.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const BASE = '/engine/assets/people/heads/';
@@ -197,9 +198,39 @@ export function randomLook(seed = 1, { era } = {}) {
 }
 
 // ---------------------------------------------------------------- fitting
+// living faces carry their brows, and a soft edge under the hair and beard, painted into the skin itself: they stretch
+// with the skin and have a clean line, where a shell of triangles would show a saw-tooth
+const painted = new Map();
+function paintSkin(src, { st, bst, seed, hairColor, browColor, beardColor }) {
+  const key = JSON.stringify([st, bst, hairColor, browColor, beardColor, st?.bumps ? seed : 0]); if (painted.has(key)) return painted.get(key);
+  const img = src.map.image, S = 2048, cv = document.createElement('canvas'); cv.width = cv.height = S; const q = cv.getContext('2d', { willReadFrequently: true }); q.drawImage(img, 0, 0, S, S);
+  const D = q.getImageData(0, 0, S, S), P = src.geo.attributes.position, U = src.geo.attributes.uv, ix = src.geo.index.array, rgb = (h) => [(h >> 16) & 255, (h >> 8) & 255, h & 255];
+  const bc = rgb(browColor), hc = rgb(hairColor), fc = rgb(beardColor), p = V(0, 0, 0), flip = src.map.flipY, n0 = V(0, 0, 0);
+  const wob = (x, y) => Math.sin(x * 2100 + y * 900) * Math.sin(x * 1300 - y * 1700);
+  for (let t = 0; t < ix.length; t += 3) {
+    const [a, b, c] = [ix[t], ix[t + 1], ix[t + 2]], ya = P.getY(a); if (ya < 0.09 || ((Math.abs(P.getX(a)) < 0.045 && Math.abs(ya - 0.2267) < 0.0068) && P.getZ(a) > 0.06)) continue;
+    const X = [a, b, c].map((i) => U.getX(i) * S), Y = [a, b, c].map((i) => (flip ? 1 - U.getY(i) : U.getY(i)) * S), det = (Y[1] - Y[2]) * (X[0] - X[2]) + (X[2] - X[1]) * (Y[0] - Y[2]); if (Math.abs(det) < 1e-6) continue;
+    for (let y = Math.max(0, Math.floor(Math.min(...Y))); y <= Math.min(S - 1, Math.ceil(Math.max(...Y))); y++) for (let x = Math.max(0, Math.floor(Math.min(...X))); x <= Math.min(S - 1, Math.ceil(Math.max(...X))); x++) {
+      const u = ((Y[1] - Y[2]) * (x - X[2]) + (X[2] - X[1]) * (y - Y[2])) / det, v = ((Y[2] - Y[0]) * (x - X[2]) + (X[0] - X[2]) * (y - Y[2])) / det, w = 1 - u - v; if (u < -0.02 || v < -0.02 || w < -0.02) continue;
+      p.set(P.getX(a) * u + P.getX(b) * v + P.getX(c) * w, P.getY(a) * u + P.getY(b) * v + P.getY(c) * w, P.getZ(a) * u + P.getZ(b) * v + P.getZ(c) * w);
+      const o = (y * S + x) * 4, put = (col, k) => { for (let e = 0; e < 3; e++) D.data[o + e] = D.data[o + e] * (1 - k) + col[e] * k; };
+      if (p.z > 0.05 && p.y > 0.232 && p.y < 0.262) { const ax = Math.abs(p.x), g = browT({ x: p.x, y: p.y + 0.0075, z: p.z }) / 0.0018, st2 = 0.5 + 0.5 * Math.sin((ax * 0.8 + (p.y - 0.24) * (ax < 0.03 ? 1.4 : 0.35)) * 5200); if (g > -0.25 && g !== 0) put(bc, ss(-0.25, 0.35, g) * (0.72 + 0.28 * st2)); }
+      if (st) { n0.copy(p); n0.y += 0.0026 + 0.0012 * wob(p.x + p.z, p.y); const h = hairT(n0, null, st, seed); if (h > 0) put(hc, ss(0.0005, 0.0028, h)); }
+      if (bst) { const h = beardT(p, bst, seed); if (h > 0) put(fc, bst.stubble ? 0.34 + 0.12 * wob(p.x, p.y) : 0.85); }
+    }
+  }
+  q.putImageData(D, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; tx.flipY = flip; tx.channel = src.map.channel; painted.set(key, tx); return tx;
+}
+/** strands: a streaked map for the hair shell, laid from the crown outwards */
+let strandTex = null;
+function strands() {
+  if (strandTex) return strandTex; const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 256; const q = cv.getContext('2d'); q.fillStyle = '#6a6a6a'; q.fillRect(0, 0, 1024, 256); let s = 7; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 900; i++) { const x = r() * 1024, k = r(); q.strokeStyle = k > 0.55 ? `rgba(255,255,255,${0.15 + r() * 0.5})` : `rgba(40,40,40,${0.15 + r() * 0.4})`; q.lineWidth = 0.8 + r() * 3.4; const y0 = r() * 200 - 30, l = 60 + r() * 180, d = (r() - 0.5) * 30; q.beginPath(); q.moveTo(x, y0); q.quadraticCurveTo(x + d, y0 + l / 2, x + d * 0.6, y0 + l); q.stroke(); }
+  strandTex = new THREE.CanvasTexture(cv); strandTex.wrapS = strandTex.wrapT = THREE.RepeatWrapping; strandTex.colorSpace = THREE.SRGBColorSpace; strandTex.anisotropy = 4; strandTex.userData.keep = true; return strandTex;
+}
 const bodyCuts = new WeakMap();
 /** replace the mannequin's blank head with the textured one. body = the skinned 'body' mesh (rest pose). */
-export async function fitHead(model, bones, body, eyes, { hair = 'short', beard = 'none', hairColor = 0x33241a, beardColor, browColor, skinTint = 0xffffff, seed = 1, hat = false } = {}) {
+export async function fitHead(model, bones, body, eyes, { hair = 'short', beard = 'none', hairColor = 0x33241a, beardColor, browColor, skinTint = 0xffffff, seed = 1, hat = false, live = false } = {}) {
   const src = await source();
   model.updateWorldMatrix(true, true);
   // size: true to life, not to the scanned mannequin's oversized skull. Eye height is ~0.936 of stature and a man is
@@ -275,15 +306,31 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
   }
   const out = { head, fit: { k, neckZ, eyes: eyes.toArray(), cutY } };
   const hairM = st && shell(src, th, hairColor, 'hair');
+  if (hairM && live) {   // strands run from the crown down; the seam of the map is at the back
+    const g = hairM.geometry, A = g.attributes.position, uv = new Float32Array(A.count * 2);
+    for (let i = 0; i < A.count; i++) { const x = A.getX(i), y = A.getY(i) - HEAD.eye, z = A.getZ(i) + 0.02; uv.set([Math.atan2(x, z + (st.part || st.back ? 0.05 : 0)) / (2 * Math.PI) * 3, Math.acos(Math.min(1, Math.max(-1, y / Math.hypot(x, y, z)))) * 1.1], i * 2); }
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); hairM.material.map = strands(); hairM.material.color.multiplyScalar(2.6);
+  }
   if (hairM) out.hair = skinned(hairM.geometry, 'hair', hairM.material);
   const bc = browColor ?? new THREE.Color(hairColor).lerp(new THREE.Color(0x2a2018), 0.25).getHex();
-  const brows = shell(src, tb, bc, 'brows');
+  if (live) { skinMat.map = paintSkin(src, { st, bst, seed, hairColor, browColor: bc, beardColor: beardColor ?? hairColor }); skinMat.needsUpdate = true; }
+  const brows = !live && shell(src, tb, bc, 'brows');
   if (brows) out.brows = skinned(brows.geometry, 'brows', brows.material);
-  if (bst) {
+  if (bst && !(live && bst.stubble)) {
     const col = beardColor ?? hairColor;
     const c = bst.stubble ? new THREE.Color(HEAD.neckColor).multiply(new THREE.Color(skinTint)).lerp(new THREE.Color(col), 0.8).getHex() : col;
     const b = shell(src, tw, c, 'beard', { drop: bst.drop || 0 });
     if (b) out.beard = skinned(b.geometry, 'beard', b.material);
+  }
+  // a living face (lib/face.js): blinking, gaze, speech. Behind the lips: a dark mouth with teeth, the lower row on the jaw
+  if (live) {
+    const lin = new THREE.Matrix4().copy(toLocal), add = (geo, name, color, o = {}) => { geo.computeVertexNormals(); for (const a of ['uv']) geo.deleteAttribute(a); return skinned(geo, name, new THREE.MeshStandardMaterial({ color, roughness: 0.6, side: THREE.DoubleSide, ...o })); };
+    const bag = new THREE.SphereGeometry(1, 24, 16).scale(0.027, 0.021, 0.03).translate(0, 0.1585, 0.0585); add(bag, 'mouthbag', 0x3a1212, { side: THREE.BackSide });
+    const arch = (y, h, r, col) => { const g = new THREE.CylinderGeometry(r, r * 0.97, h, 24, 1, true, -1.05, 2.1); g.scale(0.92, 1, 1.0); g.translate(0, y, 0.0855 - r); return add(g, 'teeth', col); };
+    arch(0.1636, 0.0084, 0.024, 0xa89f90); const low = arch(0.1535, 0.007, 0.0225, 0x8f8676);
+    const L0 = low.geometry.attributes.position.array.slice(), inv = lin.clone().invert(), q = new THREE.Vector3();
+    const onJaw = (a) => { const A = low.geometry.attributes.position; for (let i = 0; i < A.count; i++) { q.fromArray(L0, i * 3).applyMatrix4(inv); const dy = q.y - 0.19, dz = q.z, c = Math.cos(a), sn = Math.sin(a); q.y = 0.19 + dy * c - dz * sn; q.z = dy * sn + dz * c; q.applyMatrix4(lin); A.setXYZ(i, q.x, q.y, q.z); } A.needsUpdate = true; };
+    out.face = faceRig(src, toLocal, { head, brows: out.brows, beard: out.beard }); const s0 = out.face.set; let la = -1; out.face.set = (c) => { s0(c); const a = Math.max(0, c.jaw || 0) * 0.3; if (a !== la) { onJaw(a); la = a; } }; out.face.set({});
   }
   // the neckline: a fitted collar tube round the neck, measured ring by ring from the head's neck and the body's
   // neck and shoulders below it. Its bottom sits just under the shirt, its top hugs the neck, so the join of head
