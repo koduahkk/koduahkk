@@ -17,7 +17,9 @@ import audio_kit as K
 SR, KIT = K.SR, os.path.join(HERE, "..", "assets", "foley")
 # name: (freesound id, how it is used). hits: a long take cut into single sounds; bed: goes on; one: as it is
 SOUNDS = {"step_wood": (164315, "hits"), "step_gravel": (750797, "hits"), "step_concrete": (244310, "hits"), "step_wet": (334457, "hits"), "cloth": (481075, "hits"), "paper": (450043, "hits"), "put": (404922, "one"), "door": (407307, "hits"),
-          "rain": (470484, "bed"), "city": (723696, "bed"), "office": (203304, "bed"), "desert": (697217, "bed"), "neon": (871465, "bed"), "clock": (830193, "bed")}
+          "rain": (470484, "bed"), "city": (723696, "bed"), "office": (203304, "bed"), "desert": (697217, "bed"), "neon": (871465, "bed"), "clock": (830193, "bed"),
+          "dawnbirds": (466242, "bed"), "waves": (517945, "bed"), "breeze": (181801, "bed"), "crickets": (522299, "bed"), "jungle": (417635, "bed"), "oldcar": (505816, "bed")}
+CUT = {"oldcar": (0.8, 7.2)}                 # only this part of the take is used (the engine is switched off after it)
 FLOOR = {"concrete": "step_concrete", "wood": "step_wood", "gravel": "step_gravel", "wet": "step_wet", "sand": "step_gravel", "grass": "step_gravel", "carpet": "step_wood", "metal": "step_concrete"}
 SOFT = {"sand": 1600, "grass": 1300, "carpet": 650}             # floors that swallow the high sounds
 ROOMS = {"street": (1.6, 0.16, 3500), "room": (0.5, 0.16, 5000), "hall": (2.6, 0.3, 4200), "cell": (0.9, 0.32, 3800), "open": (0.3, 0.02, 3000)}
@@ -31,6 +33,7 @@ def load(name):
         if not os.path.exists(p): sys.exit(f"foley: {name} is missing, run: python3 {os.path.relpath(__file__)} kit")
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", p, "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
         _c[name] = np.frombuffer(raw, np.float32).reshape(-1, 2).copy()
+        if name in CUT: _c[name] = _c[name][int(CUT[name][0] * SR):int(CUT[name][1] * SR)]
     return _c[name]
 
 
@@ -79,9 +82,10 @@ def make(a):
         else: print(f"  no sound called '{w}' (at {c['at']} s): left out"); continue
         y = place(np.asarray(x, np.float32), c["dist"], c["pan"]) * 10 ** (db / 20); put(dry, y, c["at"]); put(wet, y, c["at"], min(1.6, 0.6 + c["dist"] / 8))
     for b in J["beds"]:
-        x = load(b["what"]); t0, t1 = b.get("from") or 0, b.get("to") or dur; need = int((t1 - t0) * SR); s0 = int(b.get("start", 3) * SR) % max(1, len(x) - SR); x = x[s0:]; f = int(0.8 * SR)
+        raw = load(b["what"]); q = np.arange(0, len(raw) - 1, b.get("rate") or 1); raw = raw if (b.get("rate") or 1) == 1 else np.stack([np.interp(q, np.arange(len(raw)), raw[:, k]) for k in (0, 1)], 1).astype(np.float32)   # rate 1.4: an engine that runs faster
+        x = raw; t0, t1 = b.get("from") or 0, b.get("to") or dur; need = int((t1 - t0) * SR); s0 = int(b.get("start", 3) * SR) % max(1, len(x) - SR); x = x[s0:]; f = int(0.8 * SR)
         while len(x) < need + f:      # looped with a soft seam
-            r = load(b["what"]); u = np.linspace(0, 1, f)[:, None]; x = np.concatenate([x[:-f], x[-f:] * np.sqrt(1 - u) + r[:f] * np.sqrt(u), r[f:]])
+            r = raw; u = np.linspace(0, 1, f)[:, None]; x = np.concatenate([x[:-f], x[-f:] * np.sqrt(1 - u) + r[:f] * np.sqrt(u), r[f:]])
         x = x[:need].copy(); x *= 0.1 / max(1e-4, np.sqrt((x ** 2).mean())); k = min(int(0.25 * SR), need // 3); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]; g = np.full(need, 10 ** ((b.get("gain") or 0) / 20), np.float32)
         for t, db in b.get("curve", []): pass
         if b.get("curve"): g = 10 ** (np.interp(np.arange(need) / SR + t0, [q[0] for q in b["curve"]], [q[1] for q in b["curve"]]) / 20).astype(np.float32)

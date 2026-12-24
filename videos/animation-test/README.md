@@ -40,3 +40,8 @@ edit), `touching.js` (`{"what": "carry|shake|door|grab|gestures|react"}`), `peri
 (style, view front/three/close/door, light, options). `scenes/street.js`: a London street in 1943, up the steps and into the room in one shot;
 `bash film3.sh scenes/street.js 17.4 out/street_walk`. Guide: `references/buildings.md` in the skill.
 Get the surfaces back in a new session: `find_models.py restore .claude/skills/3d-history-explainer/engine/assets/surfaces`.
+
+## Outdoors
+
+`scenes/outdoors.js` shows one landscape of the kit (`lib/outdoors.js`), `bash os.sh 'english_country|6|day|{"man":[1.2,1,170]}' …` several in one sheet (style, month, sky, settings).
+`scenes/country_road.js`: a car at dawn, England 1943; `scenes/beach.js`: a man at the tide line near Huelva. `bash film3.sh scenes/beach.js 7 out/tide_line`. Guide: `references/outdoors.md` in the skill.

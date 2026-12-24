@@ -1,0 +1,31 @@
+{
+ "id": "dawn_road_1943",
+ "name": "A country road in England",
+ "real": false,
+ "style": "english_country",
+ "country": "GB",
+ "utc": "1943-05-04T05:20",
+ "year": 1943,
+ "lat": 51.7,
+ "lon": 0.6,
+ "sun": {
+  "az": 73.6,
+  "el": 7.1
+ },
+ "sky": "dawn",
+ "weather": "",
+ "weather_source": "",
+ "horizon": "low hills and field trees in the haze",
+ "opts": {},
+ "facts": [],
+ "changed_since": [],
+ "unknown": [],
+ "avoid": [
+  "bright yellow rapeseed fields before the 1970s",
+  "round or plastic-wrapped bales before the 1970s",
+  "pylons and wind turbines",
+  "white lines on lanes",
+  "full-grown elms after about 1980"
+ ],
+ "approved": false
+}

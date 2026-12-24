@@ -78,11 +78,11 @@ const InkShader = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null },
     res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 },
     width: { value: 1.0 }, levels: { value: 5 }, halftone: { value: 0.35 }, paper: { value: 1 }, debug: { value: 0 },
-    soft: { value: 0 }, band: { value: 1 }, fogInk: { value: 0 }, inkFar: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
+    soft: { value: 0 }, band: { value: 1 }, fogInk: { value: 0 }, inkFar: { value: 0 }, plants: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
     inkCol: { value: new THREE.Vector3(0.035, 0.04, 0.06) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft, band, inkFar; uniform vec3 inkCol;
+    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft, band, inkFar, plants; uniform vec3 inkCol;
     varying vec2 vUv;
     float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
     float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -126,6 +126,9 @@ const InkShader = {
       { vec2 q = 0.25 / res; e = 0.25 * (lineAt(vUv + q, skin, bg) + lineAt(vUv - q, skin, bg) + lineAt(vUv + vec2(q.x, -q.y), skin, bg) + lineAt(vUv + vec2(-q.x, q.y), skin, bg)); vec2 q2 = 0.5 / res; ce = 0.25 * (colourAt(vUv + q2, bg) + colourAt(vUv - q2, bg) + colourAt(vUv + vec2(q2.x, -q2.y), bg) + colourAt(vUv + vec2(-q2.x, q2.y), bg)); ce *= 1.0 - 0.75 * smoothstep(5.0, 16.0, dc); }   // far brick and paper: no black specks
       #endif
       e = max(e, smoothstep(mix(0.16, 0.24, person), mix(0.30, 0.42, person), ce) * mix(0.6, 0.45, skin));
+      if (plants > 0.5) { // lib/outdoors.js: grass has no lines and gives none to what is next to it, a tree has only its outline
+        float pl = texture2D(tNormal, vUv).a, gr = 0.0, lf = step(0.4, pl) * step(pl, 0.9); for (int i = 0; i < 8; i++) { float q = texture2D(tNormal, vUv + o[i] * px * 1.3).a, q2 = texture2D(tNormal, vUv + o[i] * px * 2.9).a; gr = max(gr, max(step(0.1, q) * step(q, 0.4), step(0.1, q2) * step(q2, 0.4))); lf = max(lf, 0.7 * step(0.4, q) * step(q, 0.9)); }
+        if (gr > 0.5 || (pl > 0.1 && pl < 0.4)) e = 0.0; else if (pl > 0.4 && pl < 0.9) e = 0.55 * smoothstep(0.35, 0.9, de); else e *= 1.0 - max(gr, lf); }
       e *= 1.0 - soft * step(c4.a, 0.5);   // no ink inside a mouth
       // brightness posterise, hue preserved
       float l = lum(c), q = pow(floor(pow(l, 0.5) * levels + 0.6) / levels, 2.0);
@@ -199,7 +202,7 @@ const BlurShader = {
 };
 
 // places (createWorld({ place: true }), lib/place.js): light falls off softly over walls and floors instead of in three steps, so lamps can glow
-function placeGradient() {
+export function placeGradient() {
   const N = 256, d = new Uint8Array(N); for (let i = 0; i < N; i++) { const x = i / (N - 1); d[i] = Math.round(255 * (x < 0.5 ? 0.04 : 0.04 + 0.96 * Math.pow((x - 0.5) * 2, 0.7))); }
   const t = new THREE.DataTexture(d, N, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 }
@@ -352,7 +355,7 @@ export function createWorld(opts = {}) {
     ink.uniforms.near.value = camera.near; ink.uniforms.far.value = camera.far;
     composer.addPass(ink);
     if (opts.soft) {
-      ink.uniforms.soft.value = 1; ink.uniforms.inkFar.value = opts.inkFar ?? 0; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
+      ink.uniforms.soft.value = 1; ink.uniforms.inkFar.value = opts.inkFar ?? 0; ink.uniforms.paper.value = opts.paper ?? 1; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
     }
     // labels marked userData.overlay go on after the ink, so no line from the things behind is drawn across the letters
     composer.addPass({ enabled: true, needsSwap: false, clear: false, renderToScreen: false, setSize() {}, dispose() {}, render(r, write, read) {
@@ -371,9 +374,10 @@ export function createWorld(opts = {}) {
       scene.traverse((o) => { if ((o.isPointLight || o.isSpotLight) && !o.userData.raw) o.intensity *= style.flat?.point ?? 0.45; });
       if (!hemi.userData.raw) hemi.intensity *= style.flat?.hemi ?? 1.5; flatLit = true;
     }
-    const hidden = [];
+    const hidden = [], plants = [];
     scene.traverse((o) => {
       if (!o.visible) return;
+      if (o.userData.inkMaterial) { plants.push(o); o.visible = false; hidden.push(o); return; }
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
       if (o.isPoints || o.isLine || o.isSprite || o.userData.noInk || (o.isMesh && !(m && m.isMeshToonMaterial))) { o.visible = false; hidden.push(o); }
     });
@@ -381,6 +385,11 @@ export function createWorld(opts = {}) {
     scene.background = null; scene.fog = null; scene.overrideMaterial = normalMat;
     renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(inkRT); renderer.setClearColor(0x8080ff, 0); renderer.clear(); renderer.render(scene, camera);
+    ink.uniforms.plants.value = plants.length ? 1 : 0; if (plants.length) { // cut-out leaves that move in the wind bring their own material for this picture
+      const mask = camera.layers.mask, ac = renderer.autoClear; scene.overrideMaterial = null; renderer.autoClear = false; camera.layers.set(6);
+      const keep = plants.map((o) => { const k = [o, o.material, o.layers.mask]; let v = true; for (let q = o.parent; q; q = q.parent) v = v && q.visible; o.visible = v; o.material = o.userData.inkMaterial; o.layers.set(6); return k; });
+      renderer.render(scene, camera); keep.forEach(([o, m, l]) => { o.material = m; o.layers.mask = l; }); camera.layers.mask = mask; renderer.autoClear = ac;
+    }
     renderer.setRenderTarget(null); renderer.shadowMap.autoUpdate = true;
     scene.background = bgSave; scene.fog = fogSave; scene.overrideMaterial = null;
     hidden.forEach((o) => (o.visible = true));

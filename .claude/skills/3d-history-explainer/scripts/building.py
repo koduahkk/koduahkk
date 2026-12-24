@@ -90,7 +90,7 @@ def board(path, shots, out):
                 else: line = (line + ' ' + word) if line else word
             d.text((x, y), line, font=font(23), fill='#e8e4da'); y += 38
         return y + 14
-    mark = lambda f: f['fact'] + ('' if f.get('sure', True) else ' (not certain)'); a = col(40, y, 'The real building' if c['real'] else 'An invented building of its kind', [mark(f) for f in c['facts'] + s['facts']]); b = col(990, y, 'Not known, our choice', c['unknown']); b = col(990, b, 'Changed since then', c['changed_since']); b = col(990, b, 'Must not be in the picture', c['avoid']); im.crop((0, 0, W, max(a, b) + 10)).save(out, quality=90); print('wrote', out)
+    mark = lambda f: f['fact'] + ('' if f.get('sure', True) else ' (not certain)'); a = col(40, y, ('The real place' if c['real'] else 'An invented place of its kind') if 'horizon' in c else 'The real building' if c['real'] else 'An invented building of its kind', [mark(f) for f in c['facts'] + s['facts']]); b = col(990, y, 'Not known, our choice', c['unknown']); b = col(990, b, 'Changed since then', c['changed_since']); b = col(990, b, 'Must not be in the picture', c['avoid']); im.crop((0, 0, W, max(a, b) + 10)).save(out, quality=90); print('wrote', out)
 
 if __name__ == '__main__':
     P = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); S = P.add_subparsers(dest='cmd', required=True)

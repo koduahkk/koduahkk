@@ -1,0 +1,927 @@
+{
+ "english_country": {
+  "name": "English farmland",
+  "where": [
+   "GB"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "Before the 1970s elms stood in the hedgerows all over lowland England; Dutch elm disease then killed some 20 of about 30 million",
+    "source": "https://api.parliament.uk/historic-hansard/written_answers/1982/feb/10/elms",
+    "sure": false,
+    "note": "seen in a search extract only"
+   },
+   {
+    "fact": "Small fields with hedges and hedgerow trees",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "avoid": [
+   "bright yellow rapeseed fields before the 1970s",
+   "round or plastic-wrapped bales before the 1970s",
+   "pylons and wind turbines",
+   "white lines on lanes",
+   "full-grown elms after about 1980"
+  ],
+  "until": {
+   "elm": 1978
+  },
+  "relief": [
+   7,
+   170
+  ],
+  "rough": 0.07,
+  "ground": [
+   "grass",
+   "#767948"
+  ],
+  "second": [
+   "drygrass",
+   "#8b8158",
+   0.3,
+   11
+  ],
+  "fields": {
+   "size": 135,
+   "from": 42,
+   "colors": [
+    "#7e814e",
+    "#717646",
+    "#868355",
+    "#9f9364",
+    "#797156",
+    "#757d4e",
+    "#878955"
+   ],
+   "hedge": "#3c432b",
+   "edge": 2.6
+  },
+  "lane": {
+   "kind": "gravel",
+   "width": 3.6,
+   "middle": 0.5,
+   "ruts": 0.6,
+   "color": "#a39678",
+   "hedge": true,
+   "hedgeH": 1.5,
+   "standards": 26,
+   "ditch": 0.2
+  },
+  "wood": [
+   [
+    "elm",
+    5
+   ],
+   [
+    "oak",
+    4
+   ],
+   [
+    "beech",
+    1
+   ]
+  ],
+  "under": [
+   [
+    "bush",
+    1
+   ]
+  ],
+  "scatter": {
+   "edge": 420,
+   "wood": 0
+  },
+  "grasses": [
+   {
+    "kind": "meadow",
+    "n": 15000,
+    "color": "#7f834a",
+    "foot": "#4a5030",
+    "flowers": [
+     "#e8e4d3",
+     0.03
+    ],
+    "falloff": 13
+   },
+   {
+    "kind": "rough",
+    "n": 5200,
+    "color": "#858953",
+    "foot": "#4c5131",
+    "verge": 2.6,
+    "falloff": 17,
+    "dry": 0.35
+   }
+  ],
+  "hills": {
+   "from": 560,
+   "layers": 2,
+   "step": 170,
+   "h": 26,
+   "color": "#6f8076"
+  },
+  "months": {
+   "12,1,2": {
+    "ground": [
+     "grass",
+     "#737050"
+    ],
+    "fields": {
+     "from": 42,
+     "size": 135,
+     "colors": [
+      "#757454",
+      "#6f5d44",
+      "#7c7b5f",
+      "#6a5a45",
+      "#727050"
+     ],
+     "hedge": "#4a4130",
+     "edge": 2.6
+    },
+    "grasses": [
+     {
+      "kind": "short",
+      "n": 12000,
+      "color": "#7d7c55",
+      "foot": "#504f34",
+      "falloff": 13,
+      "dry": 0.5
+     }
+    ]
+   },
+   "3,4": {
+    "grasses": [
+     {
+      "kind": "short",
+      "n": 15000,
+      "color": "#82894e",
+      "foot": "#4d5431",
+      "falloff": 13,
+      "flowers": [
+       "#d5c66b",
+       0.02
+      ]
+     }
+    ]
+   },
+   "8,9": {
+    "ground": [
+     "grass",
+     "#7d7b4e"
+    ],
+    "fields": {
+     "from": 42,
+     "size": 135,
+     "colors": [
+      "#c0a864",
+      "#b59d5c",
+      "#828454",
+      "#7f7f4e",
+      "#c9b272",
+      "#94824f"
+     ],
+     "hedge": "#43482e",
+     "edge": 2.6
+    }
+   },
+   "10,11": {
+    "ground": [
+     "grass",
+     "#77754d"
+    ],
+    "fields": {
+     "from": 42,
+     "size": 135,
+     "colors": [
+      "#7d6a4c",
+      "#7c7b53",
+      "#8f8150",
+      "#74603f",
+      "#76744c"
+     ],
+     "hedge": "#5a4a2c",
+     "edge": 2.6
+    }
+   }
+  }
+ },
+ "normandy_bocage": {
+  "name": "Normandy bocage",
+  "where": [
+   "FR"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "Small fields and winding lanes sunk between narrow low ridges and banks, topped by tall thick hedgerows",
+    "source": "https://www.wikipedia.org/wiki/Bocage",
+    "sure": true
+   },
+   {
+    "fact": "Hedgerows between 3 and 12 feet high (0.9 to 3.7 m) and 1 to 4 feet thick; sources disagree",
+    "source": "https://warfarehistorynetwork.com/article/combat-in-normandys-hedgerows/",
+    "sure": false,
+    "note": "seen in a search extract only"
+   },
+   {
+    "fact": "Earth banks with stumpy trees and hedges on top, centuries old, kept dense by cutting for firewood",
+    "source": "https://www.ibiblio.org/hyperwar/USA/CSI/CSI-Bocage/",
+    "sure": false,
+    "note": "seen in a search extract only"
+   }
+  ],
+  "avoid": [
+   "wide open fields",
+   "wire fences instead of hedges",
+   "maize fields in 1944"
+  ],
+  "relief": [
+   6,
+   120
+  ],
+  "rough": 0.08,
+  "ground": [
+   "grass",
+   "#737b49"
+  ],
+  "second": [
+   "sparsegrass",
+   "#75744f",
+   0.3,
+   8
+  ],
+  "fields": {
+   "size": 78,
+   "from": 40,
+   "colors": [
+    "#76814b",
+    "#808751",
+    "#6e7745",
+    "#898858",
+    "#999362"
+   ],
+   "hedge": "#363e26",
+   "edge": 3.6
+  },
+  "lane": {
+   "kind": "track",
+   "width": 2.9,
+   "sunk": 1.0,
+   "bank": 0.7,
+   "ruts": 0.9,
+   "middle": 0.7,
+   "color": "#99805c",
+   "ditch": 0,
+   "hedge": true,
+   "hedgeH": 2.7,
+   "hedgeW": 1.7,
+   "standards": 13,
+   "wild": 0.4
+  },
+  "wood": [
+   [
+    "oak",
+    5
+   ],
+   [
+    "beech",
+    2
+   ],
+   [
+    "elm",
+    3
+   ]
+  ],
+  "under": [
+   [
+    "bush",
+    1
+   ]
+  ],
+  "until": {
+   "elm": 1978
+  },
+  "scatter": {
+   "edge": 560,
+   "wood": 0
+  },
+  "grasses": [
+   {
+    "kind": "meadow",
+    "n": 15000,
+    "color": "#7d864a",
+    "foot": "#474f2c",
+    "falloff": 12,
+    "flowers": [
+     "#f0ead6",
+     0.025
+    ]
+   },
+   {
+    "kind": "rough",
+    "n": 7500,
+    "color": "#828a50",
+    "foot": "#474f2e",
+    "verge": 3.4,
+    "falloff": 16,
+    "dry": 0.2
+   },
+   {
+    "kind": "fern",
+    "n": 900,
+    "offRoad": 0.3,
+    "color": "#748046",
+    "foot": "#424a2a",
+    "verge": 2.6,
+    "falloff": 16,
+    "clump": 0.5,
+    "dry": 0.05
+   }
+  ],
+  "hills": {
+   "from": 520,
+   "layers": 2,
+   "step": 170,
+   "h": 22,
+   "color": "#68766b"
+  },
+  "months": {
+   "11,12,1,2,3": {
+    "ground": [
+     "grass",
+     "#727050"
+    ],
+    "grasses": [
+     {
+      "kind": "short",
+      "n": 12000,
+      "color": "#7a7c53",
+      "foot": "#4c4d33",
+      "falloff": 13,
+      "dry": 0.45
+     },
+     {
+      "kind": "rough",
+      "n": 4500,
+      "color": "#94875a",
+      "foot": "#5a5034",
+      "verge": 3.4,
+      "falloff": 16,
+      "dry": 0.7
+     }
+    ]
+   }
+  }
+ },
+ "spanish_coast": {
+  "name": "Atlantic coast of Andalusia (Huelva)",
+  "where": [
+   "ES",
+   "PT"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "Punta Umbria: dunes with juniper, one of the few such woods left on the Andalusian coast, and stone pines with broom, thyme and rosemary",
+    "source": "https://andalucia.org/en/punta-umbria-natural-spaces-enebrales-de-punta-umbria",
+    "sure": false,
+    "note": "seen in a search extract only"
+   },
+   {
+    "fact": "The dunes there were fixed by planting pines",
+    "source": "https://www.juntadeandalucia.es/medioambiente/portal/documents/20151/387342/ES6150002.pdf",
+    "sure": false,
+    "note": "seen in a search extract only"
+   },
+   {
+    "fact": "Flat, wide sand beach, low dunes, no cliffs at Punta Umbria itself",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "avoid": [
+   "hotels and holiday flats",
+   "palm avenues on the beach",
+   "breakwaters and marinas",
+   "coconut palms",
+   "lifeguard towers"
+  ],
+  "relief": [
+   2.4,
+   70
+  ],
+  "rough": 0.1,
+  "ground": [
+   "sand",
+   "#bfb79b"
+  ],
+  "second": [
+   "drygrass",
+   "#a09770",
+   0.22,
+   12
+  ],
+  "shore": {
+   "n": [
+    0,
+    1
+   ],
+   "d": -9,
+   "dune": 3.4
+  },
+  "wood": [
+   [
+    "stone_pine",
+    1
+   ]
+  ],
+  "under": [
+   [
+    "juniper",
+    3
+   ],
+   [
+    "bush",
+    1
+   ]
+  ],
+  "scatter": {
+   "from": 34,
+   "wood": 170,
+   "to": 330,
+   "under": 150,
+   "underFrom": 20,
+   "underTo": 130,
+   "clump": 0.45,
+   "space": 5.5
+  },
+  "grasses": [
+   {
+    "kind": "marram",
+    "n": 5200,
+    "color": "#999971",
+    "foot": "#76724f",
+    "falloff": 26,
+    "clump": 0.5,
+    "dry": 0.3,
+    "shoreFrom": 19
+   },
+   {
+    "kind": "dry",
+    "n": 1500,
+    "color": "#b8a66c",
+    "foot": "#92804f",
+    "falloff": 20,
+    "clump": 0.7,
+    "shoreFrom": 24
+   }
+  ],
+  "stones": [],
+  "hills": null,
+  "waves": 0.6,
+  "water": {
+   "deep": "#2a5b69",
+   "shallow": "#8fb7a2"
+  },
+  "months": {}
+ },
+ "pine_forest": {
+  "name": "Pine forest on sand (Silesia, Brandenburg)",
+  "where": [
+   "DE",
+   "PL"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "Stalag Luft III stood on very sandy ground: dark grey surface soil, bright yellow sand below it, so dug-out sand showed at once",
+    "source": "https://en.wikipedia.org/wiki/Stalag_Luft_III",
+    "sure": true
+   },
+   {
+    "fact": "The country round the camp was flat farmland or dense pine forest",
+    "source": "https://www.worldhistory.org/article/3044/the-great-escape-from-stalag-luft-iii/",
+    "sure": false,
+    "note": "seen in a search extract only"
+   },
+   {
+    "fact": "Scots pine: bare trunk, orange-brown bark in the upper part",
+    "source": "",
+    "sure": false,
+    "note": "general knowledge; the species at the camp itself is not named in the sources found"
+   }
+  ],
+  "avoid": [
+   "green lawns under the trees",
+   "mixed summer woodland right at the camp",
+   "mountains"
+  ],
+  "relief": [
+   1.6,
+   80
+  ],
+  "rough": 0.1,
+  "ground": [
+   "needles",
+   "#7a6448"
+  ],
+  "second": [
+   "sparsegrass",
+   "#686746",
+   0.36,
+   7
+  ],
+  "lane": {
+   "kind": "sand",
+   "width": 3,
+   "color": "#b5a27c",
+   "ruts": 0.8,
+   "middle": 0.45,
+   "ditch": 0
+  },
+  "wood": [
+   [
+    "scots_pine",
+    12
+   ],
+   [
+    "birch",
+    1
+   ]
+  ],
+  "under": [
+   [
+    "bush",
+    1
+   ],
+   [
+    "juniper",
+    2
+   ]
+  ],
+  "scatter": {
+   "from": 5,
+   "wood": 620,
+   "to": 170,
+   "under": 60,
+   "space": 3.0,
+   "clump": 0.05
+  },
+  "grasses": [
+   {
+    "kind": "short",
+    "n": 6500,
+    "color": "#7a784e",
+    "foot": "#4f4e33",
+    "falloff": 13,
+    "clump": 0.55,
+    "dry": 0.5
+   },
+   {
+    "kind": "fern",
+    "n": 700,
+    "color": "#78814b",
+    "foot": "#484e2e",
+    "falloff": 17,
+    "clump": 0.6,
+    "offRoad": 1.2,
+    "dry": 0.1
+   }
+  ],
+  "hills": null,
+  "months": {
+   "10,11": {
+    "grasses": [
+     {
+      "kind": "short",
+      "n": 6500,
+      "color": "#877f58",
+      "foot": "#5c5030",
+      "falloff": 13,
+      "clump": 0.55,
+      "dry": 0.7
+     },
+     {
+      "kind": "fern",
+      "n": 700,
+      "color": "#a5733a",
+      "foot": "#5f4526",
+      "falloff": 17,
+      "clump": 0.6,
+      "offRoad": 1.2,
+      "dry": 0.4
+     }
+    ]
+   },
+   "12,1,2,3": {
+    "grasses": [
+     {
+      "kind": "dry",
+      "n": 2600,
+      "color": "#a8925c",
+      "foot": "#6d5a38",
+      "falloff": 13,
+      "clump": 0.6,
+      "dry": 0.6
+     }
+    ]
+   }
+  }
+ },
+ "desert": {
+  "name": "Stony desert (North Africa)",
+  "where": [
+   "LY",
+   "EG",
+   "TN",
+   "IQ"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "Most of the Western Desert is gravel and hard sand with low scrub, not dunes",
+    "source": "",
+    "sure": false,
+    "note": "general knowledge, look it up for the place in the film"
+   }
+  ],
+  "avoid": [
+   "endless golden dunes unless the place has them",
+   "cactuses (American plants)",
+   "green grass"
+  ],
+  "relief": [
+   5,
+   150
+  ],
+  "rough": 0.12,
+  "ground": [
+   "dry",
+   "#b09a78"
+  ],
+  "second": [
+   "rocky",
+   "#a08a6c",
+   0.3,
+   14
+  ],
+  "lane": {
+   "kind": "sand",
+   "width": 4,
+   "color": "#bfa883",
+   "ruts": 1,
+   "middle": 0.1,
+   "ditch": 0
+  },
+  "wood": [
+   [
+    "acacia",
+    1
+   ]
+  ],
+  "under": [
+   [
+    "bush",
+    1
+   ]
+  ],
+  "scatter": {
+   "from": 40,
+   "wood": 9,
+   "to": 300,
+   "under": 0,
+   "clump": 0
+  },
+  "grasses": [
+   {
+    "kind": "dry",
+    "n": 1300,
+    "color": "#b79c62",
+    "foot": "#8b7044",
+    "falloff": 26,
+    "clump": 0.62,
+    "dry": 0.6,
+    "offRoad": 0.6
+   }
+  ],
+  "stones": [
+   {
+    "n": 260,
+    "size": [
+     0.06,
+     0.42
+    ],
+    "tint": "0xd9c2a0"
+   },
+   {
+    "n": 26,
+    "size": [
+     0.5,
+     1.3
+    ],
+    "tint": "0xd9c2a0",
+    "clump": 0.8
+   }
+  ],
+  "hills": {
+   "from": 330,
+   "layers": 4,
+   "step": 140,
+   "h": 20,
+   "color": "#a5835e"
+  },
+  "tropic": true,
+  "months": {}
+ },
+ "jungle_edge": {
+  "name": "Edge of the jungle (South-East Asia)",
+  "where": [
+   "PH",
+   "MM",
+   "MY",
+   "ID",
+   "VN"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "Dense many-layered green up to the edge of the track, palms and big-leaved plants at the light",
+    "source": "",
+    "sure": false,
+    "note": "general knowledge, look it up for the island in the film"
+   }
+  ],
+  "avoid": [
+   "pines and oaks",
+   "autumn leaves",
+   "short lawns"
+  ],
+  "relief": [
+   7,
+   90
+  ],
+  "rough": 0.12,
+  "ground": [
+   "mud",
+   "#6d6040"
+  ],
+  "second": [
+   "sparsegrass",
+   "#5e633b",
+   0.5,
+   7
+  ],
+  "lane": {
+   "kind": "mud",
+   "width": 2.6,
+   "color": "#76603f",
+   "ruts": 0.8,
+   "middle": 0.35,
+   "ditch": 0
+  },
+  "wood": [
+   [
+    "jungle",
+    5
+   ],
+   [
+    "palm",
+    3
+   ]
+  ],
+  "under": [
+   [
+    "undergrowth",
+    4
+   ],
+   [
+    "bush",
+    1
+   ]
+  ],
+  "scatter": {
+   "from": 9,
+   "wood": 300,
+   "to": 120,
+   "under": 420,
+   "underFrom": 4.5,
+   "underTo": 70,
+   "space": 2.4,
+   "clump": 0
+  },
+  "grasses": [
+   {
+    "kind": "rough",
+    "n": 7000,
+    "color": "#748247",
+    "foot": "#3f4a28",
+    "falloff": 13,
+    "dry": 0.08,
+    "offRoad": 0.2
+   },
+   {
+    "kind": "fern",
+    "n": 1500,
+    "color": "#677c40",
+    "foot": "#374323",
+    "falloff": 16,
+    "dry": 0.02,
+    "offRoad": 0.3,
+    "size": [
+     0.9,
+     1.9
+    ]
+   }
+  ],
+  "hills": {
+   "from": 260,
+   "layers": 3,
+   "step": 90,
+   "h": 34,
+   "color": "#526651"
+  },
+  "tropic": true,
+  "months": {}
+ }
+}

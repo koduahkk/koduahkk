@@ -110,5 +110,53 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/Filmscore/sounds/830193/",
   "duration": 31.5
+ },
+ "dawnbirds": {
+  "id": 466242,
+  "title": "Dawn chorus - Hampshire countryside Springtime",
+  "author": "richwise",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/richwise/sounds/466242/",
+  "duration": 592.8
+ },
+ "waves": {
+  "id": 517945,
+  "title": "Ocean gentle waves on beach fizzing bubbles.wav",
+  "author": "jackmichaelking",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/jackmichaelking/sounds/517945/",
+  "duration": 39.6
+ },
+ "breeze": {
+  "id": 181801,
+  "title": "breeze.wav",
+  "author": "keweldog",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/keweldog/sounds/181801/",
+  "duration": 64.8
+ },
+ "crickets": {
+  "id": 522299,
+  "title": "Crickets At Night - Raw sound",
+  "author": "Defelozedd94",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Defelozedd94/sounds/522299/",
+  "duration": 222.6
+ },
+ "jungle": {
+  "id": 417635,
+  "title": "Village jungle morning.wav",
+  "author": "aurelien.leveque",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/aurelien.leveque/sounds/417635/",
+  "duration": 104.8
+ },
+ "oldcar": {
+  "id": 505816,
+  "title": "Car idle and turn off vintage MG convertable.wav",
+  "author": "jedg",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/jedg/sounds/505816/",
+  "duration": 22.0
  }
 }

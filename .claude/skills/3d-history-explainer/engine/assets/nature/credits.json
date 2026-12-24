@@ -1,0 +1,20 @@
+{
+ "rock_a": {
+  "source": "polyhaven:rock_07",
+  "licence": "CC0-1.0",
+  "credit": "Rock 07 by Jenelle van Heerden, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/rock_07"
+ },
+ "rock_b": {
+  "source": "polyhaven:rock_09",
+  "licence": "CC0-1.0",
+  "credit": "Rock 09 by Jenelle van Heerden, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/rock_09"
+ },
+ "stone": {
+  "source": "polyhaven:stone_01",
+  "licence": "CC0-1.0",
+  "credit": "Stone 01 by Dario Barresi, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/stone_01"
+ }
+}

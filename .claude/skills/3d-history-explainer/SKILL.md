@@ -54,6 +54,7 @@ sound and the full render come only after that.
 2. Before the scenes of a quarter, plan its places: a card per place, build it, check it and send the approval
    board (`references/places.md`, `scripts/place.py`). No scene is filmed in a place the user has not approved.
    Buildings seen from outside get a card too (`references/buildings.md`, `scripts/building.py`).
+   Land, plants, sky, sea and weather: `references/outdoors.md`, `scripts/outdoors.py` (country, month, hour, sun).
    Then work one quarter at a time: find the models, build its scenes and 2D graphics, render its stills, send
    `review_part<N>.jpg` and wait for approval. Fix what the user asks, re-send, then start the next quarter.
    Reuse models, scene templates and graphics from earlier quarters so the look stays the same.

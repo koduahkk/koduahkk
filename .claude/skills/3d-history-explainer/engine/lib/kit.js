@@ -15,6 +15,7 @@ export * as grasp from './grasp.js';
 export * as cast from './cast.js';
 export * as place from './place.js';
 export * as building from './building.js';
+export * as outdoors from './outdoors.js';
 export * as act from './act.js';
 export * as touch from './touch.js';
 export * as hold from './hold.js';

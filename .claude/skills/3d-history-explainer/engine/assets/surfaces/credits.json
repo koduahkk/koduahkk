@@ -82,5 +82,101 @@
   "licence": "CC0-1.0",
   "credit": "Asphalt 02 by Rob Tuytel, Poly Haven (CC0)",
   "url": "https://polyhaven.com/a/asphalt_02"
+ },
+ "grass": {
+  "source": "polyhaven:leafy_grass",
+  "licence": "CC0-1.0",
+  "credit": "Leafy Grass by Charlotte Baglioni, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/leafy_grass"
+ },
+ "sparsegrass": {
+  "source": "polyhaven:sparse_grass",
+  "licence": "CC0-1.0",
+  "credit": "Sparse Grass by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/sparse_grass"
+ },
+ "drygrass": {
+  "source": "polyhaven:withered_grass",
+  "licence": "CC0-1.0",
+  "credit": "Withered Grass by Charlotte Baglioni, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/withered_grass"
+ },
+ "needles": {
+  "source": "polyhaven:forest_ground_04",
+  "licence": "CC0-1.0",
+  "credit": "Forest Ground 04 by Rob Tuytel, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/forest_ground_04"
+ },
+ "leaves": {
+  "source": "polyhaven:forest_leaves_02",
+  "licence": "CC0-1.0",
+  "credit": "Forest Leaves 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/forest_leaves_02"
+ },
+ "sand": {
+  "source": "polyhaven:coast_sand_01",
+  "licence": "CC0-1.0",
+  "credit": "Coast Sand 01 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/coast_sand_01"
+ },
+ "wetsand": {
+  "source": "polyhaven:damp_beach_sand",
+  "licence": "CC0-1.0",
+  "credit": "Damp Beach Sand by Dimitrios Savva, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/damp_beach_sand"
+ },
+ "gravelroad": {
+  "source": "polyhaven:gravel_road",
+  "licence": "CC0-1.0",
+  "credit": "Gravel Road by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/gravel_road"
+ },
+ "dryground": {
+  "source": "polyhaven:dry_ground_01",
+  "licence": "CC0-1.0",
+  "credit": "Dry Ground 01 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/dry_ground_01"
+ },
+ "soil": {
+  "source": "polyhaven:farm_soil",
+  "licence": "CC0-1.0",
+  "credit": "Farm Soil by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/farm_soil"
+ },
+ "snow": {
+  "source": "polyhaven:snow_02",
+  "licence": "CC0-1.0",
+  "credit": "Snow 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/snow_02"
+ },
+ "bark": {
+  "source": "polyhaven:bark_brown_02",
+  "licence": "CC0-1.0",
+  "credit": "Bark Brown 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/bark_brown_02"
+ },
+ "pinebark": {
+  "source": "polyhaven:pine_bark",
+  "licence": "CC0-1.0",
+  "credit": "Pine Bark by Dimitrios Savva, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/pine_bark"
+ },
+ "palmbark": {
+  "source": "polyhaven:palm_bark",
+  "licence": "CC0-1.0",
+  "credit": "Palm Bark by Charlotte Baglioni, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/palm_bark"
+ },
+ "rocky": {
+  "source": "polyhaven:rocky_terrain_02",
+  "licence": "CC0-1.0",
+  "credit": "Rocky Terrain 02 by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/rocky_terrain_02"
+ },
+ "mud": {
+  "source": "polyhaven:brown_mud_dry",
+  "licence": "CC0-1.0",
+  "credit": "Brown Mud Dry by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/brown_mud_dry"
  }
 }

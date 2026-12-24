@@ -59,3 +59,28 @@ Restore the models with `python3 .claude/skills/3d-history-explainer/scripts/fin
 - Weathered Plank Siding by Dimitrios Savva, Poly Haven (CC0), https://polyhaven.com/a/weathered_plank_siding
 - Old Wooden Floor 02 by Charlotte Baglioni, Jenelle van Heerden, Poly Haven (CC0), https://polyhaven.com/a/old_wooden_floor_02
 - Asphalt 02 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/asphalt_02
+
+## Outdoors (lib/outdoors.js)
+
+- Leafy Grass by Charlotte Baglioni, Poly Haven (CC0), https://polyhaven.com/a/leafy_grass
+- Sparse Grass by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/sparse_grass
+- Withered Grass by Charlotte Baglioni, Poly Haven (CC0), https://polyhaven.com/a/withered_grass
+- Forest Ground 04 by Rob Tuytel, Rico Cilliers, Poly Haven (CC0), https://polyhaven.com/a/forest_ground_04
+- Forest Leaves 02 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/forest_leaves_02
+- Coast Sand 01 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/coast_sand_01
+- Damp Beach Sand by Dimitrios Savva, Poly Haven (CC0), https://polyhaven.com/a/damp_beach_sand
+- Gravel Road by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/gravel_road
+- Dry Ground 01 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/dry_ground_01
+- Farm Soil by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/farm_soil
+- Snow 02 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/snow_02
+- Bark Brown 02 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/bark_brown_02
+- Pine Bark by Dimitrios Savva, Poly Haven (CC0), https://polyhaven.com/a/pine_bark
+- Palm Bark by Charlotte Baglioni, Poly Haven (CC0), https://polyhaven.com/a/palm_bark
+- Rocky Terrain 02 by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/rocky_terrain_02
+- Brown Mud Dry by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/brown_mud_dry
+- Rock 07 by Jenelle van Heerden, Poly Haven (CC0), https://polyhaven.com/a/rock_07
+- Rock 09 by Jenelle van Heerden, Poly Haven (CC0), https://polyhaven.com/a/rock_09
+- Stone 01 by Dario Barresi, Rico Cilliers, Poly Haven (CC0), https://polyhaven.com/a/stone_01
+- "FREE 1938/39 Vairogs v.2 (new version)" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0, https://sketchfab.com/3d-models/free-193839-vairogs-v2-new-version-e3a9b187643c4bbb84c485b1dd2a53a3 (recoloured, plates removed, mirrored to right-hand drive)
+
+Sounds, Freesound, CC0: https://freesound.org/s/466242/, https://freesound.org/s/517945/, https://freesound.org/s/181801/, https://freesound.org/s/522299/, https://freesound.org/s/417635/, https://freesound.org/s/505816/
