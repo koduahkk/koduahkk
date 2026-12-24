@@ -110,6 +110,7 @@ const InkShader = {
       if (fogInk > 0.0) de *= mix(1.0, clamp(nc.z * 5.0, 0.0, 1.0), 1.0 - bg);
       float e = max(smoothstep(mix(0.03, 0.05, skin), mix(0.08, 0.1, skin), de), (1.0 - bg) * smoothstep(mix(0.2, 0.55, skin), mix(0.45, 1.1, skin), ne) * (1.0 - 0.45 * skin));
       e = max(e, smoothstep(mix(0.16, 0.24, person), mix(0.30, 0.42, person), ce) * mix(0.6, 0.45, skin));
+      e *= 1.0 - soft * step(c4.a, 0.5);   // no ink inside a mouth
       // brightness posterise, hue preserved
       float l = lum(c), q = pow(floor(pow(l, 0.5) * levels + 0.6) / levels, 2.0);
       // full banding up close, none on the sky or in distant haze (else fogged hills and sky band apart)
@@ -143,7 +144,8 @@ function softGradient() {
   const t = new THREE.DataTexture(d, N, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 }
 const SKIN = /^(head|body|arm_|hand_|fist_|wrist_)/;
-function softMaterial(t, skin, rim = true) {
+// inner: a cast head (lib/cast.js): mouth, teeth and eyes sit in the bottom left of its picture and get their own light, or they go black
+function softMaterial(t, skin, rim = true, inner = false) {
   t.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, rimU);
     sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 rimDir, rimCol; uniform float rimK;\nvoid main() {')
@@ -154,10 +156,13 @@ function softMaterial(t, skin, rim = true) {
         #include <lights_toon_fragment>`)
       .replace('#include <opaque_fragment>', `
         { vec3 vd = normalize(vViewPosition); float fr = 1.0 - clamp(dot(normal, vd), 0.0, 1.0); float r = smoothstep(${skin ? '0.52, 0.8' : '0.56, 0.84'}, fr) * smoothstep(0.05, 0.5, dot(normal, rimDir)); outgoingLight += rimCol * r * rimK * ${rim ? '1.0' : '0.2'} * (diffuseColor.rgb * 1.5 + ${skin ? '0.05' : '0.07'}); }
+        ${inner ? `vec2 mq = vec2(vMapUv.x, 1.0 - vMapUv.y); bool mou = (mq.x < 0.125 && mq.y > 0.65) || (mq.x < 0.196 && mq.y > 0.8), eyeb = !mou && mq.x < 0.36 && mq.y > 0.835;
+        if (mou) { float tl = dot(texture2D(map, vMapUv).rgb, vec3(0.2, 0.5, 0.3)), th = smoothstep(0.09, 0.3, tl); outgoingLight = mix(diffuseColor.rgb * 1.5 + vec3(0.035, 0.006, 0.006), vec3(0.62, 0.58, 0.52) * (0.55 + tl), th); }
+        if (eyeb) outgoingLight = max(outgoingLight, texture2D(map, vMapUv).rgb * 0.85);` : ''}
         #include <opaque_fragment>
-        gl_FragColor.a = ${skin ? '0.6' : '0.8'};`);
+        gl_FragColor.a = ${inner ? 'mou ? 0.4 : ' : ''}${skin ? '0.6' : '0.8'};`);
   };
-  t.customProgramCacheKey = () => 'soft' + (skin ? 's' : 'c') + (rim ? 'r' : ''); return t;
+  t.customProgramCacheKey = () => 'soft' + (inner ? 'i' : '') + (skin ? 's' : 'c') + (rim ? 'r' : ''); return t;
 }
 const BlurShader = {
   uniforms: { tDiffuse: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 }, focus: { value: 1e6 }, amount: { value: 1 } },
@@ -204,7 +209,7 @@ function flatten(scene, grad, softG = null) {
       emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, alphaTest: m.alphaTest,
       vertexColors: m.vertexColors, fog: m.fog,
     });
-    t.userData.flat = true; cache.set(m, t); if (softG && o.isSkinnedMesh && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name)); return t;
+    t.userData.flat = true; cache.set(m, t); if (softG && o.isSkinnedMesh && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name), !!m.userData.inner); return t;
   };
   scene.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial) o.material = Array.isArray(o.material) ? o.material.map((m) => conv(m, o)) : conv(o.material, o); });
 }

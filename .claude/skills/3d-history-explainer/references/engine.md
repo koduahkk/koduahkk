@@ -272,12 +272,16 @@ video**; `humans.human` stays for the finished films and for period dress. Needs
   `without: ['hat', 'pistol']`, `height` (m), `tint` (multiplied into the clothes). In one shot give each person another head.
 - Same handles as living people below: `userData.live.set`, `userData.hands`, `motion.actor`, `cam.*`. `userData.face.raw({ CheekPuff: 1 })`
   reaches the 52 shapes directly.
-- 80 movements with recorded fingers: `m_…` and `f_…` in `engine/assets/motion/index.json` (walk, run, talk in six moods, listen, phone,
+- Feelings by name, for face **and** body: `userData.live.set({ mood: [[0, 'calm'], [2, 'afraid', 0.3], [5, 'relief']] })`: calm happy laugh
+  proud surprised shocked worried afraid terrified sad crying angry furious disgusted doubt thinking determined tired pain relief (`cast.FEEL`:
+  face, posture, trembling, fists, breath; add new ones there). `cast.clipFor('afraid', 'f')` is a movement that goes with it. The posture
+  is added on top of any movement: somebody can run afraid or sit crying. Never leave a person on screen without a mood.
+- about 125 movements with recorded fingers: `m_…` and `f_…` in `engine/assets/motion/index.json` (walk, run, talk in six moods, listen, phone,
   drink, papers, sit, get up, crouch, knock, turn, photograph …). The older clips (climb, stumble, hang, crouch_walk) work too.
   Setting `opts.grip` or `hands.set` replaces the recorded fingers. Walks and runs move forward by themselves; `still: true` stops that.
 - More people: `tools/cast_bake.mjs`, then `tools/cast_textures.py`. More movements: `tools/cast_motion.mjs`. Take flags, unit patches and
   names off uniforms. Credit line: `engine/assets/cast/CREDITS.md`, in every description.
-- Test scenes: `videos/animation-test/scenes/reel.js` (movement), `parade.js` (outfits, close-ups).
+- Test scenes: `videos/animation-test/scenes/reel.js` (movement), `acting.js` (every feeling), `actions.js` (props, climbing, falling), `parade.js` (outfits, close-ups); `film.sh` joins them.
 
 ## Living people (`live: true`): faces, life, recorded movement, tailored clothes, camera
 
