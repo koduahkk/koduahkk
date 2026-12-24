@@ -11,6 +11,11 @@ bodies, women, soft light. `--params '{"old":1}'` shows the same scene without t
 `actions.js` (physical actions); `faces.sh` shows the faces close up; `parade.js` shows outfits and close-ups, `cast.js` and
 `cast_sheet.py` made the approval sheets (they need the downloaded library in `cand/`, not kept in git).
 
+`library.sh` films every recorded movement as a 4 s clip with its name (`captions.json` for the wording).
+
+`scenes/office.js` and `scenes/desert.js` are the tests for places (lib/place.js, cards in `places/`): `bash places.sh` films both, the
+office also the old way (`{"old":true}`). `parts.js` is a shelf to look at found objects. Credits: `CREDITS.md`.
+
 - `sheet.sh name t1,t2,…` stills in one sheet · `probe.sh` looks for jerks · `draft.sh name 640x360 4` renders the moving scene
   (`S=briefing N=600 PR='{"old":1}'` for another scene, length and parameters)
 - `scenes/clip.js` shows one recorded clip on one man; `close.js`, `face.js`, `two.js` are the clothes, face and dialogue tests

@@ -1,0 +1,6 @@
+# the two test places as films: bash places.sh  ->  out/places.mp4 (office before, office with lib/place.js, desert track)
+R=../../.claude/skills/3d-history-explainer/engine/render.mjs; mkdir -p out/places
+go() { [ -s out/places/$1.mp4 ] || { node $R scenes/$2.js --size 1280x720 --look flat --params "$3" --dur $4 -o out/places/$1.tmp.mp4 > out/places/$1.log 2>&1 && mv out/places/$1.tmp.mp4 out/places/$1.mp4; }; }
+go before office '{"old":true}' 5; go wide office '{}' 5; go close office '{"shot":"close"}' 4; go window office '{"shot":"window"}' 4; go desert desert '{}' 6; go feet desert '{"shot":"feet"}' 4
+i=0; : > out/places/list; for x in "before|BEFORE" "wide|NOW: THE SAME ROOM" "close|LAMP, BLINDS, PAPERS, STEAM" "window|A CAR PASSES OUTSIDE" "desert|OUTDOORS: SUNRISE IN THE DESERT" "feet|FOOTPRINTS AND DUST"; do n=${x%%|*}; ffmpeg -nostdin -y -v error -i out/places/$n.mp4 -vf "drawtext=fontfile=/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf:text='${x#*|}':fontsize=h/24:fontcolor=white:box=1:boxcolor=0x14181f@0.82:boxborderw=12:x=36:y=h-h/10" -r 30 -c:v libx264 -crf 18 -pix_fmt yuv420p out/places/$n.cap.mp4; echo "file '$n.cap.mp4'" >> out/places/list; done
+ffmpeg -nostdin -y -v error -f concat -safe 0 -i out/places/list -c copy -movflags +faststart out/places.mp4; ls -la out/places.mp4

@@ -1,0 +1,32 @@
+{
+ "wall": {
+  "source": "polyhaven:beige_wall_001",
+  "licence": "CC0-1.0",
+  "credit": "Beige Wall 001 by Dimitrios Savva, Rico Cilliers, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/beige_wall_001"
+ },
+ "carpet": {
+  "source": "polyhaven:dirty_carpet",
+  "licence": "CC0-1.0",
+  "credit": "Dirty Carpet by Rohit Seervi, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/dirty_carpet"
+ },
+ "floor": {
+  "source": "polyhaven:laminate_floor_02",
+  "licence": "CC0-1.0",
+  "credit": "Laminate Floor 02 by Dario Barresi, Charlotte Baglioni, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/laminate_floor_02"
+ },
+ "sand": {
+  "source": "polyhaven:sandy_gravel",
+  "licence": "CC0-1.0",
+  "credit": "Sandy Gravel by Charlotte Baglioni, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/sandy_gravel"
+ },
+ "gravel": {
+  "source": "polyhaven:gravelly_sand",
+  "licence": "CC0-1.0",
+  "credit": "Gravelly Sand by Dario Barresi, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/gravelly_sand"
+ }
+}

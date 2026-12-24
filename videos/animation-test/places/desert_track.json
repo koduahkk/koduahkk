@@ -1,0 +1,110 @@
+{
+ "id": "desert_track",
+ "name": "A track in the desert, just after sunrise",
+ "real": false,
+ "inside": false,
+ "lat": 34.9,
+ "lon": -116.8,
+ "when": "2003-10-12T08:10",
+ "zone": "America/Los_Angeles",
+ "weather": "clear, light wind, dust in the air",
+ "size_m": [
+  120,
+  20,
+  120
+ ],
+ "facts": [],
+ "unknown": [
+  "An invented track, no real place is meant"
+ ],
+ "light": {
+  "preset": "morning",
+  "sources": [
+   "low sun, long shadows",
+   "warm dust near the horizon"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "loose sand",
+   "texture": "assets/textures/sand"
+  },
+  {
+   "what": "gravel patches",
+   "texture": "assets/textures/gravel"
+  },
+  {
+   "what": "hills in haze",
+   "texture": "code:ridges()"
+  }
+ ],
+ "things": [
+  {
+   "what": "stones",
+   "n": 130,
+   "model": "assets/models/rocks",
+   "why": "washed together in clumps"
+  },
+  {
+   "what": "rocks",
+   "n": 62,
+   "model": "assets/models/rocks",
+   "why": "break the flat ground"
+  },
+  {
+   "what": "dry grass, two kinds",
+   "n": 430,
+   "model": "code:tuft()",
+   "why": "grows beside the track, not on it"
+  },
+  {
+   "what": "desert shrubs",
+   "n": 60,
+   "model": "code:tuft()",
+   "why": "a line where water runs"
+  },
+  {
+   "what": "dead branches",
+   "n": 7,
+   "model": "assets/models/branch",
+   "why": "fallen"
+  },
+  {
+   "what": "telegraph poles and wires",
+   "n": 9,
+   "model": "code:poles",
+   "why": "the only sign of people, and the scale"
+  },
+  {
+   "what": "wheel ruts",
+   "n": 2,
+   "model": "code:ground colour",
+   "why": "cars come here"
+  },
+  {
+   "what": "far hills",
+   "n": 3,
+   "model": "code:ridges()",
+   "why": "depth"
+  }
+ ],
+ "wear": [
+  "wheel ruts pressed into the track",
+  "poles lean a little",
+  "sand darker where it is trodden"
+ ],
+ "life": [
+  "grass bends in the wind",
+  "dust drifts past"
+ ],
+ "contact": [
+  "footprints that appear with each step",
+  "dust under the shoes",
+  "long shadow from the feet"
+ ],
+ "avoid": [
+  "green plants",
+  "cactus of the wrong region"
+ ],
+ "approved": false
+}

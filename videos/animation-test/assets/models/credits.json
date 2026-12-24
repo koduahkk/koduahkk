@@ -1,0 +1,86 @@
+{
+ "officepack": {
+  "source": "sketchfab:dadca97505214b9481d35e22c48e18df",
+  "licence": "CC-BY-4.0",
+  "credit": "\"90s Retro Office Pack\" by MadeByYeshe (https://sketchfab.com/MadeByYeshe), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/90s-retro-office-pack-dadca97505214b9481d35e22c48e18df"
+ },
+ "paperstack": {
+  "source": "sketchfab:e8b337d31a5a44eaa7265c2dbc63fc1c",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Paper Stack\" by Vivify Productions (https://sketchfab.com/vivifyproductions.co), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/paper-stack-e8b337d31a5a44eaa7265c2dbc63fc1c"
+ },
+ "folders": {
+  "source": "sketchfab:1a493b49ef954985ab8057ca66c387d5",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Several Folders\" by janexx (looking for work) (https://sketchfab.com/janexx), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/several-folders-1a493b49ef954985ab8057ca66c387d5"
+ },
+ "boxes": {
+  "source": "sketchfab:bf3efede2d1d434db05955ed0661984e",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Cardboard Boxes - set Of 3\" by POLYTRICITY (https://sketchfab.com/PolytricityLtd), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/cardboard-boxes-set-of-3-bf3efede2d1d434db05955ed0661984e"
+ },
+ "books": {
+  "source": "sketchfab:9ecd80af3b7e4cd59efb4c141511a55b",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Variety of Books\" by Spookyghostboo (https://sketchfab.com/spookyghostboo), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/variety-of-books-9ecd80af3b7e4cd59efb4c141511a55b"
+ },
+ "coatrack": {
+  "source": "sketchfab:72e821fc75d9473183a63d548959693b",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Coat Rack\" by Whostea (https://sketchfab.com/Whostea), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/coat-rack-72e821fc75d9473183a63d548959693b"
+ },
+ "plant": {
+  "source": "sketchfab:85c03c01a73a45de9bd9f92e0f48c942",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Office Plant\" by Gumiie (https://sketchfab.com/Gumiie), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/office-plant-85c03c01a73a45de9bd9f92e0f48c942"
+ },
+ "clock": {
+  "source": "sketchfab:2e964ac0242e4b1789adfd9549c653dc",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Wall Clock\" by FelipeMSX (https://sketchfab.com/felipeprodev), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/wall-clock-2e964ac0242e4b1789adfd9549c653dc"
+ },
+ "mug": {
+  "source": "sketchfab:19c8fe5702b544d0a1409d3dac1cf90e",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Plain Mug\" by LightSwitch (https://sketchfab.com/edwardlewis450), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/plain-mug-19c8fe5702b544d0a1409d3dac1cf90e"
+ },
+ "outlets": {
+  "source": "sketchfab:2bb10b5967624d659c83e5ee1701fe56",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Free Wall outlets and switches pack\" by denniswoo1993 (https://sketchfab.com/denniswoo1993), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/free-wall-outlets-and-switches-pack-2bb10b5967624d659c83e5ee1701fe56"
+ },
+ "ceilinglight": {
+  "source": "sketchfab:2b6d420e03764c75af48863bd762c2c9",
+  "licence": "CC-BY-4.0",
+  "credit": "\"long office ceiling light\" by Headcrap (https://sketchfab.com/Headcraps), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/long-office-ceiling-light-2b6d420e03764c75af48863bd762c2c9"
+ },
+ "bookshelf": {
+  "source": "sketchfab:3a1109b74f4a485bbe4a54ebdf23957e",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Bookshelf\" by kaigalinski (https://sketchfab.com/kaigalinski), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/bookshelf-3a1109b74f4a485bbe4a54ebdf23957e"
+ },
+ "branch": {
+  "source": "polyhaven:dead_quiver_branch_01",
+  "licence": "CC0-1.0",
+  "credit": "Dead Quiver Branch 01 by Greg Zaal, Jenelle van Heerden, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/dead_quiver_branch_01"
+ },
+ "rocks": {
+  "source": "sketchfab:c2208f5ccc004f1681d27de67fe75799",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Desert | Rocks | Stones | Pack\" by YadroGames (https://sketchfab.com/yadrogames), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/desert-rocks-stones-pack-c2208f5ccc004f1681d27de67fe75799"
+ }
+}

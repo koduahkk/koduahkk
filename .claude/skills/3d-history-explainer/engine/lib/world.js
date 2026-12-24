@@ -78,11 +78,11 @@ const InkShader = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null },
     res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 },
     width: { value: 1.0 }, levels: { value: 5 }, halftone: { value: 0.35 }, paper: { value: 1 }, debug: { value: 0 },
-    soft: { value: 0 }, fogInk: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
+    soft: { value: 0 }, band: { value: 1 }, fogInk: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
     inkCol: { value: new THREE.Vector3(0.035, 0.04, 0.06) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft; uniform vec3 inkCol;
+    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft, band; uniform vec3 inkCol;
     varying vec2 vUv;
     float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
     float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -115,7 +115,7 @@ const InkShader = {
       float l = lum(c), q = pow(floor(pow(l, 0.5) * levels + 0.6) / levels, 2.0);
       // full banding up close, none on the sky or in distant haze (else fogged hills and sky band apart)
       float pw = 0.8 * (1.0 - bg) * (1.0 - smoothstep(60.0, 450.0, dc));
-      c = mix(c, c * (q / max(l, 1e-4)), pw * (1.0 - person * 0.8 - skin * 0.12) * mix(1.0, 0.7, soft));
+      c = mix(c, c * (q / max(l, 1e-4)), pw * (1.0 - person * 0.8 - skin * 0.12) * mix(1.0, 0.7, soft) * band);
       c = mix(c, vec3(lum(c)), 0.16 * skin);
       if (soft > 0.5) c *= mix(vec3(0.93, 0.98, 1.1), vec3(1.035, 1.0, 0.955), smoothstep(0.03, 0.45, l));   // cool shade, warm light
       // halftone dots in the shadows (45 degree screen, ~7 px cells at 1080p)
@@ -179,6 +179,11 @@ const BlurShader = {
     }`,
 };
 
+// places (createWorld({ place: true }), lib/place.js): light falls off softly over walls and floors instead of in three steps, so lamps can glow
+function placeGradient() {
+  const N = 256, d = new Uint8Array(N); for (let i = 0; i < N; i++) { const x = i / (N - 1); d[i] = Math.round(255 * (x < 0.5 ? 0.04 : 0.04 + 0.96 * Math.pow((x - 0.5) * 2, 0.7))); }
+  const t = new THREE.DataTexture(d, N, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
+}
 function toonGradient(steps) {
   const d = new Uint8Array(steps); for (let i = 0; i < steps; i++) d[i] = Math.round(95 + (160 * i) / (steps - 1));
   const t = new THREE.DataTexture(d, steps, 1, THREE.RedFormat);
@@ -326,7 +331,7 @@ export function createWorld(opts = {}) {
     ink.uniforms.near.value = camera.near; ink.uniforms.far.value = camera.far;
     composer.addPass(ink);
     if (opts.soft) {
-      ink.uniforms.soft.value = 1; blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
+      ink.uniforms.soft.value = 1; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
     }
     // labels marked userData.overlay go on after the ink, so no line from the things behind is drawn across the letters
     composer.addPass({ enabled: true, needsSwap: false, clear: false, renderToScreen: false, setSize() {}, dispose() {}, render(r, write, read) {
@@ -336,7 +341,7 @@ export function createWorld(opts = {}) {
       r.setRenderTarget(read); r.render(scene, camera); scene.background = bg; r.autoClear = ac; r.shadowMap.autoUpdate = su; camera.layers.mask = mask;
     } });
   }
-  const grad = flat ? toonGradient(3) : null, softG = flat && opts.soft ? softGradient() : null;
+  const grad = flat ? (opts.place ? placeGradient() : toonGradient(3)) : null, softG = flat && opts.soft ? softGradient() : null;
   let flatLit = false;
   // geometry-only pass for the ink lines: normals into colour, depth into the depth texture.
   // Glows (basic materials, points, lines: holograms, screens, rotor blur, city lights) are left out.

@@ -1,0 +1,158 @@
+{
+ "id": "night_office",
+ "name": "An office late in the evening, 1995",
+ "real": false,
+ "inside": true,
+ "lat": 38.9,
+ "lon": -77.04,
+ "when": "1995-11-14T21:41",
+ "zone": "America/New_York",
+ "weather": "clear, cold",
+ "size_m": [
+  5.4,
+  2.85,
+  4.7
+ ],
+ "facts": [],
+ "unknown": [
+  "This is a made-up test room, no real office is meant",
+  "Papers show lines only, never readable words"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "desk lamp (warm)",
+   "street light through the blinds (blue)",
+   "lit corridor behind the frosted door",
+   "headlights of passing cars"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "assets/textures/floor"
+  },
+  {
+   "what": "walls, painted plaster with a rail",
+   "texture": "assets/textures/wall"
+  },
+  {
+   "what": "ceiling, yellowed paint",
+   "texture": "code:colour and stains"
+  },
+  {
+   "what": "rug under the desk",
+   "texture": "assets/textures/carpet"
+  }
+ ],
+ "things": [
+  {
+   "what": "steel desk",
+   "n": 1,
+   "model": "code:desk()",
+   "why": "his work place"
+  },
+  {
+   "what": "office chair",
+   "n": 1,
+   "model": "assets/models/officepack",
+   "why": "he has sat here for hours"
+  },
+  {
+   "what": "desk lamp",
+   "n": 1,
+   "model": "assets/models/officepack",
+   "why": "the only light he has left on"
+  },
+  {
+   "what": "push-button telephone",
+   "n": 1,
+   "model": "assets/models/officepack",
+   "why": "he may be waiting for a call"
+  },
+  {
+   "what": "coffee mug",
+   "n": 1,
+   "model": "assets/models/officepack",
+   "why": "still steaming"
+  },
+  {
+   "what": "filing cabinets",
+   "n": 2,
+   "model": "code:cab()",
+   "why": "old cases"
+  },
+  {
+   "what": "cardboard boxes",
+   "n": 3,
+   "model": "assets/models/boxes",
+   "why": "not yet unpacked"
+  },
+  {
+   "what": "coat stand",
+   "n": 1,
+   "model": "assets/models/coatrack",
+   "why": "he came in from the cold"
+  },
+  {
+   "what": "plant",
+   "n": 1,
+   "model": "assets/models/plant",
+   "why": "somebody waters it"
+  },
+  {
+   "what": "folder",
+   "n": 1,
+   "model": "assets/models/folders",
+   "why": "taken out tonight"
+  },
+  {
+   "what": "paper stack",
+   "n": 1,
+   "model": "assets/models/paperstack",
+   "why": "still to read"
+  },
+  {
+   "what": "waste basket",
+   "n": 1,
+   "model": "assets/models/officepack",
+   "why": "pages missed it"
+  },
+  {
+   "what": "pin board with photos and string",
+   "n": 1,
+   "model": "code:pinned()",
+   "why": "what he is working on"
+  },
+  {
+   "what": "wall clock",
+   "n": 1,
+   "model": "code:clock",
+   "why": "runs, shows 21:41"
+  }
+ ],
+ "wear": [
+  "scuffs and stains low on the walls",
+  "runs of damp from the ceiling",
+  "scratched floor boards",
+  "dirt along the window sill"
+ ],
+ "life": [
+  "a shadow passes behind the frosted door",
+  "headlights slide over the wall",
+  "second hand of the clock",
+  "steam over the mug, dust in the light",
+  "blinds stir, a red light blinks on a far roof"
+ ],
+ "contact": [
+  "his arms rest on the papers",
+  "dark patches under everything that stands",
+  "thrown pages beside the basket",
+  "cables run from desk to wall"
+ ],
+ "avoid": [
+  "flat screens, mobile phones",
+  "brand names, seals"
+ ],
+ "approved": false
+}

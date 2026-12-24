@@ -359,6 +359,11 @@ light: `scenes/briefing.js`. All of it is opt-in, so older films keep their look
 | `evidence_desk.js` | S10 | desk with old computer, drives, papers; push-in |
 | `briefing_room.js` | decision | officials round a desk in a dark office; push-in |
 
+## Places (`place.*`, lib/place.js)
+
+For new videos. Rooms, windows, lamps, dirt, clutter, background life and outdoor ground; needs `soft: true, place: true`
+in `meta`. Process, table of functions and pitfalls: `references/places.md`.
+
 ## Making a new location
 Build it from `house`/`annex`/`wall`/`tree` at real-world scale (look up the real layout:
 wall heights, floors, distances), keep the camera high and far with a long lens (fov 28–35)

@@ -51,7 +51,9 @@ sound and the full render come only after that.
    into **4 quarters** at story turns (e.g. setup · the plan · the operation · the aftermath), each ~2.5–3 min.
    Mark them in `script.md` (`## Part 1 …`) and tag every shot in `shots.json` with `"part": 1…4`. Send the
    whole script for approval.
-2. Work one quarter at a time: find the models, build its scenes and 2D graphics, render its stills, send
+2. Before the scenes of a quarter, plan its places: a card per place, build it, check it and send the approval
+   board (`references/places.md`, `scripts/place.py`). No scene is filmed in a place the user has not approved.
+   Then work one quarter at a time: find the models, build its scenes and 2D graphics, render its stills, send
    `review_part<N>.jpg` and wait for approval. Fix what the user asks, re-send, then start the next quarter.
    Reuse models, scene templates and graphics from earlier quarters so the look stays the same.
 3. When all four quarters are approved: voiceover for the whole script, one continuous music and effects mix,

@@ -13,3 +13,4 @@ export * as face from './face.js';
 export * as motion from './motion.js';
 export * as grasp from './grasp.js';
 export * as cast from './cast.js';
+export * as place from './place.js';
