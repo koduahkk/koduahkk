@@ -127,7 +127,7 @@ def board(path, shots, out):
                 else: line = (line + ' ' + word).strip() if line.strip() else word
             d.text((x, y), line, font=font(23), fill='#e8e4da'); y += 38
         return y + 14
-    when = [f"{c['when'].replace('T', ', ')} ({c['zone']})", c['weather'], f"{c['size_m'][0]} × {c['size_m'][1]} × {c['size_m'][2]} m (wide, high, deep)"] + ([f"sun {s['el']}° {'above' if s['el'] > 0 else 'below'} the horizon"] if s else [])
+    when = [f"{c['when'].replace('T', ', ')} ({c['zone']})", c['weather'], f"{c['size_m'][0]} × {c['size_m'][1]} × {c['size_m'][2]} m (wide, high, deep)"] + ([f"sun {abs(s['el'])}° {'above' if s['el'] > 0 else 'below'} the horizon"] if s else [])
     cw = 580; a = col(40, y, cw, 'When and how big', [w for w in when if w]); a = col(40, a, cw, 'Light comes from', c['light']['sources']); b = col(670, y, cw, 'What we know' if c['real'] else 'An invented place', [f"{f['fact']}{'' if f.get('sure', True) else ' (not certain)'}" for f in c['facts']] or ['no real room is meant']); b = col(670, b, cw, 'Not known, our choice', c['unknown']); e = col(1300, y, cw, 'Wear and dirt', c['wear']); e = col(1300, e, cw, 'What moves', c['life']); e = col(1300, e, cw, 'What people touch', c['contact'])
     im.crop((0, 0, W, max(a, b, e) + 10)).save(out, quality=90); print('wrote', out)
 
