@@ -3,6 +3,10 @@
 For every new film (the finished ones stay as they are). A place is planned, built, checked and **approved by the
 user before any scene is filmed in it**. Four steps:
 
+**The look is approved** (2026-12-24, after `office.js`, `desert.js` and `phone.js`): use it for the places of all new videos. Each
+new place still needs its own board and its own yes. Learned from those tests: keep lamps weak near faces (they burn out to white),
+let people react with the body when something happens, and let the rain show in close-ups too.
+
 ## 1. The place card – `scripts/place.py new videos/<slug> <id> "<name>"`
 
 One JSON per place in `videos/<slug>/places/`. Fill it from real sources before building anything:
