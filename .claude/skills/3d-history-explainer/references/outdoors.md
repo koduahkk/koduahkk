@@ -3,6 +3,9 @@
 The land tells the viewer country, month and hour before a word is said. Tools: `scripts/outdoors.py` (card, sun, check, sheet),
 `engine/lib/outdoors.js` (the kit), landscapes in `engine/assets/nature/landscapes.json`.
 
+The look (sheet of nine places, car at dawn, tide line) was approved by the user on 2026-12-24. Keep it; each film's own
+landscapes still get a card and an approval sheet.
+
 ## The steps
 
 1. **Where, which day, which hour.** `outdoors.py new videos/<slug> <id> "<place>" --style … --utc … --lat … --lon …` works out the sun and
