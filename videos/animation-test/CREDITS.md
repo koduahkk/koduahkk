@@ -105,3 +105,5 @@ All were taken apart so that wheels, propellers, rotors, forks, doors and rods c
 - car: "FREE 1938/39 Vairogs v.2 (new version)" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0, https://sketchfab.com/3d-models/free-193839-vairogs-v2-new-version-e3a9b187643c4bbb84c485b1dd2a53a3 (recoloured, plates hidden)
 
 Sounds, Freesound, CC0: https://freesound.org/people/Jofae/sounds/368176/, https://freesound.org/people/Taniyatsu/sounds/163596/, https://freesound.org/people/gladkiy/sounds/332383/, https://freesound.org/people/straget/sounds/403316/, https://freesound.org/people/thegreatbelow/sounds/548340/, https://freesound.org/people/FunWithSound/sounds/591923/, https://freesound.org/people/mrmayo/sounds/74914/, https://freesound.org/people/keng-wai-chane-chick-te/sounds/441152/
+
+- coastlines of the rough maps: Natural Earth (public domain), as packed in world-atlas 2.0.2, (c) 2013-2019 Michael Bostock, ISC licence https://github.com/topojson/world-atlas

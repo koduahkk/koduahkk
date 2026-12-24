@@ -50,3 +50,9 @@ Get the surfaces back in a new session: `find_models.py restore .claude/skills/3
 
 `scenes/vehicle.js` shows one vehicle of the fleet (`lib/vehicles.js`); `bash vs.sh '{"name":"van"}' …` several in one sheet, `bash vt.sh '{"shot":"heli"}' 1,3,5` moments of a shot.
 `scenes/drives.js`: eight shots, one for each way of moving; `bash drives.sh` renders and joins them -> `out/on_the_move.mp4`, `bash fleet.sh` the sheet of the fleet. Guide: `references/vehicles.md` in the skill.
+
+## Directing
+
+`directing/plan.json`: a 54-second test of the directing step (a reason, a question and a light for each of 13 shots), on the story of Operation Mincemeat.
+Not a film script. `python3 .claude/skills/3d-history-explainer/scripts/direct.py voice|check|rough|sheet videos/animation-test/directing/plan.json` makes `out/rough.mp4` and `out/plan.jpg`.
+Guide: `references/directing.md` in the skill. Facts used: https://www.nationalww2museum.org/war/articles/secret-agents-secret-armies-operation-mincemeat, https://www.iwm.org.uk/history/the-war-on-paper-operation-mincemeat, https://www.history.com/articles/what-was-operation-mincemeat

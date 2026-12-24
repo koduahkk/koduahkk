@@ -44,13 +44,18 @@ Work in `videos/<slug>/` with `script.md`, `shots.json`, `scenes/`, `assets/`, `
 **Approval gates (every video).** Nothing is rendered to video until the user has approved the stills. Show the
 script (with the title card's title and date line) before building scenes; after the scenes, send a labelled
 review sheet (first and last frame of every shot, with its on-screen text) and wait for approval. Voiceover,
-sound and the full render come only after that.
+sound and the full render come only after that. New videos also get the directing step between script and scenes:
+the narration of the approved script is recorded there, and the rough film is approved before the first scene is built.
 
 **Long videos (8 minutes and up, e.g. 10–12 min): one project, reviewed in quarters.**
 1. Research and write the **full** script first (130–150 wpm: 10–12 min ≈ 1,400–1,700 words), then split it
    into **4 quarters** at story turns (e.g. setup · the plan · the operation · the aftermath), each ~2.5–3 min.
    Mark them in `script.md` (`## Part 1 …`) and tag every shot in `shots.json` with `"part": 1…4`. Send the
    whole script for approval.
+   **Then direct it, before any real picture is made** (`references/directing.md`, `scripts/direct.py`): a reason for
+   every shot (what they feel, what they look at, what they ask next), a light and colour for every part, and the
+   whole film as a rough moving version with the real voice. Send `rough.mp4` and `plan.jpg`, change what is slow or
+   unclear while it costs minutes, and wait for approval. Its voice and shot times are the ones the film uses.
 2. Before the scenes of a quarter, plan its places: a card per place, build it, check it and send the approval
    board (`references/places.md`, `scripts/place.py`). No scene is filmed in a place the user has not approved.
    Buildings seen from outside get a card too (`references/buildings.md`, `scripts/building.py`).
@@ -59,7 +64,7 @@ sound and the full render come only after that.
    Then work one quarter at a time: find the models, build its scenes and 2D graphics, render its stills, send
    `review_part<N>.jpg` and wait for approval. Fix what the user asks, re-send, then start the next quarter.
    Reuse models, scene templates and graphics from earlier quarters so the look stays the same.
-3. When all four quarters are approved: voiceover for the whole script, one continuous music and effects mix,
+3. When all four quarters are approved: the voice from the directing step (record again only lines that changed), one continuous music and effects mix,
    then **one** full render of the whole `shots.json` (scenes are cached per shot, so this is a single pass).
    Tell the user the expected render time before starting (~0.8 s per frame per job; 10–12 min ≈ 2–3 h with
    3 jobs) and run it in the background. Don't render quarters as separate videos to join later: one mix and
