@@ -7,6 +7,9 @@
 bodies, women, soft light. `--params '{"old":1}'` shows the same scene without them. `people.js` is a row of different people,
 `hands.js` the hand shapes.
 
+`scenes/reel.js` (27 s, no sound) is the movement test of the cast (lib/cast.js): `parade.js` shows outfits and close-ups, `cast.js` and
+`cast_sheet.py` made the approval sheets (they need the downloaded library in `cand/`, not kept in git).
+
 - `sheet.sh name t1,t2,…` stills in one sheet · `probe.sh` looks for jerks · `draft.sh name 640x360 4` renders the moving scene
   (`S=briefing N=600 PR='{"old":1}'` for another scene, length and parameters)
 - `scenes/clip.js` shows one recorded clip on one man; `close.js`, `face.js`, `two.js` are the clothes, face and dialogue tests

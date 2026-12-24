@@ -12,3 +12,6 @@ Put this line in the credits of any video that uses them:
 
 Clips marked `"credit": "quaternius"` come from the Universal Animation Library by Quaternius (CC0, hand-animated, not
 recorded): https://quaternius.com/packs/universalanimationlibrary.html
+
+Clips marked `"credit": "rocketbox"` in `index.json`: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License
+(full text: `../cast/LICENSE.md`).

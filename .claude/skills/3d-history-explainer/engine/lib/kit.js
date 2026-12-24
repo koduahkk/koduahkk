@@ -12,3 +12,4 @@ export * as cam from './camera.js';
 export * as face from './face.js';
 export * as motion from './motion.js';
 export * as grasp from './grasp.js';
+export * as cast from './cast.js';

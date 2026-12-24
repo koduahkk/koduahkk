@@ -56,6 +56,9 @@ export async function actor(man, segs, opts = {}) {
       const O = G.map((g, n) => b.D[n].clone().multiply(g)), loc = (A, n) => (PAR[n] < 0 ? A[n].clone() : A[PAR[n]].clone().invert().multiply(A[n])), M = []; F.forEach((q, n) => { const m = loc(O, n).slerp(loc(F, n), k); M.push(PAR[n] < 0 ? m : M[PAR[n]].clone().multiply(m)); }); F = M; } if (opts.upright) { const [k, turn, lean = 0] = opts.upright(t); if (k > 0) { const now = F[3].clone().multiply(R0.spine_03.q.clone().invert()), want = Q().setFromEuler(new THREE.Euler(lean, turn, 0, 'YXZ')), fix = Q().slerp(want.multiply(now.invert()), k); F = F.map((q) => fix.clone().multiply(q)); } }
     if (opts.hips) a.p = opts.hips(t, a.p.clone()) || a.p; return { p: a.p, F };
   };
+  // clips recorded with fingers (credit rocketbox): 30 turns from the open hand, blended like the rest
+  const fing = (s, t) => { const c = s.c; if (!c.fingers) return null; const f = cl(time(s, t), 0, c.dur) * c.fps, i = Math.min(c.n - 1, Math.floor(f)), j = Math.min(c.n - 1, i + 1), o = c.n * NB * 4, G = (k, b) => { const e = o + (k * 30 + b) * 4; return new THREE.Quaternion(c.rot[e], c.rot[e + 1], c.rot[e + 2], c.rot[e + 3]).normalize(); }; return Array.from({ length: 30 }, (_, b) => G(i, b).slerp(G(j, b), f - i)); };
+  const fingersAt = (t) => { let i = 0; while (i < L.length - 1 && t >= L[i + 1].at) i++; const F = fing(L[i], t); if (!F) return null; if (i && t < L[i].at + L[i].blend) { const O = fing(L[i - 1], t), u = cl((t - L[i].at) / L[i].blend, 0, 1), k = u * u * (3 - 2 * u); if (O) return F.map((q, b) => O[b].slerp(q, k)); } return F; };
   const val = (x, t) => (typeof x === 'function' ? x(t) : x);
   const drive = (t) => {
     const { p, F } = pose(t); root.updateWorldMatrix(true, false); const rw = root.getWorldQuaternion(Q());
@@ -67,6 +70,7 @@ export async function actor(man, segs, opts = {}) {
       const f = bones[`foot_${sd}`], A = f.getWorldPosition(V()), B = bones[`ball_${sd}`].getWorldPosition(V()), base = root.getWorldPosition(V()).y + fl, low = Math.min(A.y - ankle0 - base, B.y - ball0 - base); if (low < -0.001) { const k = f.getWorldQuaternion(Q()); reach(bones, sd, A.clone().add(V(0, -low, 0)), k); }
     }
     for (const h of opts.hands || []) { const k = h.k ? h.k(t) : 1; if (k < 0.001) continue; const sd = h.side; reach(bones, sd, val(h.to, t), h.keep ? bones[`hand_${sd}`].getWorldQuaternion(Q()) : null, [`upperarm_${sd}`, `lowerarm_${sd}`, `hand_${sd}`], h.pole ? V(...val(h.pole, t)) : null, k); if (h.palm) man.userData.palmTo(sd, val(h.palm, t), val(h.fingers, t), k); }
+    const fi = opts.grip === undefined && man.userData.fingers ? fingersAt(t) : null; if (fi) { man.userData.fingers(fi); opts.after?.(t); return; }
     const g = val(opts.grip ?? 0.28, t); man.userData.curl('l', typeof g === 'object' && 'l' in g ? g.l : g); man.userData.curl('r', typeof g === 'object' && 'r' in g ? g.r : g); opts.after?.(t);
   };
   man.userData.chestRest = R0.spine_03.q.clone().invert(); man.userData.headRest = R0.Head.q.clone().invert();

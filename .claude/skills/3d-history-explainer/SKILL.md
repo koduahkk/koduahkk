@@ -219,6 +219,7 @@ sound and the full render come only after that.
 - People are generic library people (`person:`), the mannequin man or MakeHuman bodies; never model or texture a real person's likeness. Real names can be
   narrated and shown as text. Don't invent quotes; flag reconstructions as reconstructions.
 - Don't reuse the reference video's footage, music, channel name or logo.
+- New videos: people come from `cast.person` (see "The cast" in `references/engine.md`), not from `humans.human`.
 - New videos: `meta.soft: true`; every person gets their own `sex/who/age/weight`; anything held goes through `userData.hands.hold`
   (see "Living people" in `references/engine.md`).
 - New videos: people the camera is near get `live: true` (faces, breath, gaze), tailored clothes and recorded movement, and

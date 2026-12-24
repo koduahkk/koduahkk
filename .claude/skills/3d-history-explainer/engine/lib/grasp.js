@@ -50,6 +50,6 @@ export function makeHands({ bones, seed = 1, curl, restFingers }) {
     wrist: (s, point, { palm, fingers, by = 'palm', r = 0.03 }) => { const M = measure(s), al = V(...fingers).normalize(), n = V(...palm); n.addScaledVector(al, -n.dot(al)).normalize(); const c = V().crossVectors(al, n), k = by === 'index' ? M.index : by === 'tips' ? M.tips : [M.palm[0], M.palm[1] + (by === 'grip' ? r + 0.011 : 0.012), 0]; return point.clone().addScaledVector(al, -k[0]).addScaledVector(n, -k[1]).addScaledVector(c, -k[2]); },
     /** (humans.js) the finger curl for this frame, or what the pose asked for */
     value: (s, t, g) => { for (const q in held) held[q].group.visible = t >= held[q].from && t <= held[q].to; return keys[s] ? at(s, t) : g; },
-    active: () => !!(keys.l || keys.r), close,
+    active: () => !!(keys.l || keys.r), asked: (s) => !!keys[s], close,
   };
 }
