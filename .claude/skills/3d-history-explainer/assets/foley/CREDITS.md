@@ -1,0 +1,14 @@
+- **Footsteps on wooden flooring.wav** by Rickmk2 (CC0-1.0): https://freesound.org/people/Rickmk2/sounds/164315/
+- **Gravel Footsteps 1** by simonjeffery13 (CC0-1.0): https://freesound.org/people/simonjeffery13/sounds/750797/
+- **Walking on pavement.wav** by JohnsonBrandEditing (CC0-1.0): https://freesound.org/people/JohnsonBrandEditing/sounds/244310/
+- **Two people's footsteps walking on a wet cement sidewalk.mp3** by evsecrets (CC0-1.0): https://freesound.org/people/evsecrets/sounds/334457/
+- **Foley - Cotton clothes rustling - Fabric movement sound.wav** by khenshom (CC0-1.0): https://freesound.org/people/khenshom/sounds/481075/
+- **paper sheets handling flapping grab pick up.wav** by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/450043/
+- **putting down a mug on a table.wav** by squidge316 (CC0-1.0): https://freesound.org/people/squidge316/sounds/404922/
+- **door wood large solid with deadbolt open close turn handle spring lock roomy on offmic.wav** by kyles (CC0-1.0): https://freesound.org/people/kyles/sounds/407307/
+- **Rain on street 3** by Biavone (CC0-1.0): https://freesound.org/people/Biavone/sounds/470484/
+- **City Ambience, Night** by HECKFRICKER (CC0-1.0): https://freesound.org/people/HECKFRICKER/sounds/723696/
+- **Room Tone Office 12** by mzui (CC0-1.0): https://freesound.org/people/mzui/sounds/203304/
+- **Looping Gentle Wind Ambience on an Open Desert Plain.wav** by dhallcomposer (CC0-1.0): https://freesound.org/people/dhallcomposer/sounds/697217/
+- **ELECBuzz_Neon Fluorescent Light Hum with Pops and Crackles** by harrisonlace (CC0-1.0): https://freesound.org/people/harrisonlace/sounds/871465/
+- **Wall Clock Ticking** by Filmscore (CC0-1.0): https://freesound.org/people/Filmscore/sounds/830193/

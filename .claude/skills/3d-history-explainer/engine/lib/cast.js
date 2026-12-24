@@ -126,8 +126,9 @@ export async function person({ who = 'dan', wear, height, without = [], tint, se
   const driven = {}; const curl = (s, g) => { if (hands.asked(s)) curlRaw(s, hands.value(s, lastT, g)); else { hands.value(s, lastT, g); if (!driven[s]) curlRaw(s, g); } };
   const stand = () => { for (const n in rest) bones[n].quaternion.copy(rest[n]); bones.pelvis.position.copy(restPelvis); root.updateWorldMatrix(true, true); const f = V(0, 0, 1).applyQuaternion(root.getWorldQuaternion(Q()));   // no movement given: arms down
     for (const s of ['l', 'r']) { const b = bones['upperarm_' + s], q = Q().setFromAxisAngle(f, (s === 'l' ? -1 : 1) * 0.72); b.quaternion.copy(b.parent.getWorldQuaternion(Q()).invert().multiply(q.multiply(b.getWorldQuaternion(Q())))); b.updateWorldMatrix(false, true); } curl('l', 0.24); curl('r', 0.24); };
-  const update = (t) => { lastT = t; driven.l = driven.r = false; if (motion) motion(t); else stand(); const br = posture(t), e0 = life.options.effort; if (br > e0) lifeSet({ effort: br }); life.apply(t); if (br > e0) lifeSet({ effort: e0 }); };
-  root.userData = { update, bones, face, live, hands, model, height: tall * size, sex, curl, palmRest: rest,
+  const stages = { time: [], before: [], after: [] };   // (lib/act.js, lib/touch.js) time: (t) => seconds the recorded movement lags; before: under feelings, breath and gaze; after: the last word on the bones
+  const update = (t) => { lastT = t; driven.l = driven.r = false; if (motion) motion(stages.time.reduce((q, f) => q - f(t), t)); else stand(); for (const f of stages.before) f(t); const br = posture(t), e0 = life.options.effort; if (br > e0) lifeSet({ effort: br }); life.apply(t); if (br > e0) lifeSet({ effort: e0 }); for (const f of stages.after) f(t); };
+  root.userData = { update, stages, turn, bones, face, live, hands, model, height: tall * size, sex, curl, palmRest: rest,
     /** fingers as recorded: 30 turns from the rest pose (motion.js) */
     fingers: (F) => { FINGERS.forEach((n, i) => bones[n].quaternion.copy(rest[n]).multiply(F[i])); driven.l = driven.r = true; for (const s of ['l', 'r']) if (hands.asked(s)) curlRaw(s, hands.value(s, lastT, 0.25)); else hands.value(s, lastT, 0.25); },
     setMotion: (f) => { motion = f; },

@@ -4,7 +4,7 @@ export const meta = { dur: 10, style: 'interior', fov: 34, look: 'flat', shadowS
 const A = '/home/user/koduahkk/videos/animation-test/assets/', M = (n) => `${A}models/${n}/scene.gltf`, P = M('officepack'), ANY = /Sketchfab|root|Root/;
 export async function build({ THREE, world, cast, motion, place, params }) {
   const { scene, camera } = world, V = (...a) => new THREE.Vector3(...a), { box, part, put } = place;
-  const man = await cast.person({ who: 'dan', wear: 'shirt' }), pz = -0.35; scene.add(man); await motion.actor(man, [{ clip: 'm_sit_table', at: -1 }, { clip: 'm_sit_table_think', at: 2.6, from: 0.2, blend: 0.6 }], { pos: [0, 0, pz], turn: 0 });
+  const man = await cast.person({ who: 'dan', wear: 'shirt' }), pz = -0.35; man.visible = !params.guest; scene.add(man); await motion.actor(man, [{ clip: 'm_sit_table', at: -1 }, { clip: 'm_sit_table_think', at: 2.6, from: 0.2, blend: 0.6 }], { pos: [0, 0, pz], turn: 0 });
   man.userData.live.set({ weight: 0, sway: 0.3, mood: [[-1, 'tired'], [3.4, 'thinking', 0.8]] });
   const shots = { wide: [[1.0, 1.75, 4.3], [0.15, 1.12, -0.6], 34], close: [[0.95, 1.3, 1.75], [-0.05, 1.05, -0.4], 32], window: [[1.6, 1.35, 1.2], [-1.4, 1.2, -1.9], 38], door: [[-1.5, 1.45, 1.6], [1.5, 1.2, -1.9], 36] };
   const cam = (t) => { const [p, a, f] = shots[params.shot || 'wide'], u = params.lock ? 0 : t / 10; camera.fov = f; camera.updateProjectionMatrix(); camera.position.set(p[0] - 0.35 * u, p[1], p[2] - 0.45 * u); camera.lookAt(...a); return camera.position.distanceTo(V(0, 1.2, pz)); };

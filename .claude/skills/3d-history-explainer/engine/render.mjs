@@ -4,6 +4,7 @@
 //        [--params '{"key":1}']  (passed to the scene's build() as `params`)
 //        [--look flat]  (2D illustrated look: cel shading + ink outlines)
 //        [--warp '[[0,0],[4,3.1]]']  (time map: film second -> scene second, to land moments on the narration)
+//        [--check]  (no pictures: finds sliding feet, hands in walls, frozen people … ; --cues out.json also writes what can be heard)
 //        [--preview]  (960x540, 15 fps)   [--still 2.5 -o frame.jpg]  (one frame at t=2.5 s)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -63,6 +64,13 @@ await page.goto(`http://localhost:${port}/engine/page.html?scene=/fs${scene}&w=$
 await page.waitForFunction('window.ready === true', null, { timeout: 600000 });
 const meta = await page.evaluate('window.meta');
 const dur = +opt('--dur', meta.dur);
+
+if (args.includes('--check')) {   // the movement check (lib/check.js)
+  const N = Math.round(dur * 30); for (let i = 0; i < N; i += 30) await page.evaluate(([a, b]) => { const c = window.checker(); for (let i = a; i < b; i++) c.step(i / 30); }, [i, Math.min(N, i + 30)]);
+  const r = await page.evaluate(() => window.checker().result()); for (const q of r.notes) console.log(`  ${q.from.toFixed(1)}${q.to - q.from > 0.1 ? '-' + q.to.toFixed(1) : ''} s  ${q.who}: ${q.what}${q.by ? ` (${q.by})` : ''}`); console.log(r.notes.length ? `${r.notes.length} things to look at` : `clean: ${r.people} people, ${dur} s`);
+  if (opt('--cues')) { fs.writeFileSync(opt('--cues'), JSON.stringify(await page.evaluate(() => window.checker().cues()), null, 1)); console.log('wrote', opt('--cues')); }
+  await browser.close(); server.close(); process.exit(0);
+}
 
 const grab = async (t) => Buffer.from((await page.evaluate((t) => window.renderFrame(t), clock(t))).split(',')[1], 'base64');
 if (args.includes('--stills')) {   // --stills 0.5,1,2 -o name.jpg  →  name_0.jpg, name_1.jpg … (one page load)

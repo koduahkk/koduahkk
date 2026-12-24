@@ -1,0 +1,114 @@
+{
+ "step_wood": {
+  "id": 164315,
+  "title": "Footsteps on wooden flooring.wav",
+  "author": "Rickmk2",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Rickmk2/sounds/164315/",
+  "duration": 48.2
+ },
+ "step_gravel": {
+  "id": 750797,
+  "title": "Gravel Footsteps 1",
+  "author": "simonjeffery13",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/simonjeffery13/sounds/750797/",
+  "duration": 37.3
+ },
+ "step_concrete": {
+  "id": 244310,
+  "title": "Walking on pavement.wav",
+  "author": "JohnsonBrandEditing",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/JohnsonBrandEditing/sounds/244310/",
+  "duration": 53.0
+ },
+ "step_wet": {
+  "id": 334457,
+  "title": "Two people's footsteps walking on a wet cement sidewalk.mp3",
+  "author": "evsecrets",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/evsecrets/sounds/334457/",
+  "duration": 38.5
+ },
+ "cloth": {
+  "id": 481075,
+  "title": "Foley - Cotton clothes rustling - Fabric movement sound.wav",
+  "author": "khenshom",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/khenshom/sounds/481075/",
+  "duration": 38.5
+ },
+ "paper": {
+  "id": 450043,
+  "title": "paper sheets handling flapping grab pick up.wav",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/450043/",
+  "duration": 24.2
+ },
+ "put": {
+  "id": 404922,
+  "title": "putting down a mug on a table.wav",
+  "author": "squidge316",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/squidge316/sounds/404922/",
+  "duration": 0.9
+ },
+ "door": {
+  "id": 407307,
+  "title": "door wood large solid with deadbolt open close turn handle spring lock roomy on offmic.wav",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/407307/",
+  "duration": 22.0
+ },
+ "rain": {
+  "id": 470484,
+  "title": "Rain on street 3",
+  "author": "Biavone",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Biavone/sounds/470484/",
+  "duration": 45.0
+ },
+ "city": {
+  "id": 723696,
+  "title": "City Ambience, Night",
+  "author": "HECKFRICKER",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/HECKFRICKER/sounds/723696/",
+  "duration": 176.1
+ },
+ "office": {
+  "id": 203304,
+  "title": "Room Tone Office 12",
+  "author": "mzui",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mzui/sounds/203304/",
+  "duration": 134.7
+ },
+ "desert": {
+  "id": 697217,
+  "title": "Looping Gentle Wind Ambience on an Open Desert Plain.wav",
+  "author": "dhallcomposer",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/dhallcomposer/sounds/697217/",
+  "duration": 41.1
+ },
+ "neon": {
+  "id": 871465,
+  "title": "ELECBuzz_Neon Fluorescent Light Hum with Pops and Crackles",
+  "author": "harrisonlace",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/harrisonlace/sounds/871465/",
+  "duration": 23.0
+ },
+ "clock": {
+  "id": 830193,
+  "title": "Wall Clock Ticking",
+  "author": "Filmscore",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Filmscore/sounds/830193/",
+  "duration": 31.5
+ }
+}

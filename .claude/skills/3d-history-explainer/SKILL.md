@@ -216,6 +216,11 @@ sound and the full render come only after that.
     "scope": true, "readout": {"value": 45, "unit": "MPH", "arrows": true}}`.
   `progress.at` may be fractional (a yellow dot between stages).
 
+## Quality of the animation (new videos): read `references/acting.md` first
+
+Every new scene with people uses all of it: `crisp: true`, `act.*` (notice, stop, react), `touch.*` (hands that really hold), `dress.*` (clothes of the
+time), `cam.plan` (cuts with a reason), `sound.*` (steps and hands heard), and passes `render.mjs scene.js --check` before the user sees stills.
+
 ## Rules
 
 - People are generic library people (`person:`), the mannequin man or MakeHuman bodies; never model or texture a real person's likeness. Real names can be

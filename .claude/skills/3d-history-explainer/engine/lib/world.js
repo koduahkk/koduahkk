@@ -89,6 +89,19 @@ const InkShader = {
     float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
       return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+    #ifdef CRISP
+    // geometry lines looked up at four places inside the pixel, on a depth and normal picture twice as fine: smooth, unbroken lines
+    float lineAt(vec2 uv0, float skin, float bg0){
+      vec2 px = width * 0.85 / res; float dc = lin(uv0), de = 0.0, ne = 0.0; vec4 n0 = texture2D(tNormal, uv0); vec3 nc = n0.xyz * 2.0 - 1.0;
+      for (int i = 0; i < 8; i++) { float a = float(i) * 0.7854; vec2 uv = uv0 + vec2(cos(a), sin(a)) * px; vec4 nn = texture2D(tNormal, uv); float d = lin(uv); de = max(de, (d - dc) / dc);
+        if (nn.a > 0.5 && n0.a > 0.5) ne = max(ne, 1.0 - dot(nc, nn.xyz * 2.0 - 1.0)); }
+      float graze = clamp(1.0 - abs(nc.z) * 5.0, 0.0, 1.0) * n0.a;   // a floor seen edge-on is no silhouette
+      return max(smoothstep(mix(0.03, 0.05, skin) + 0.08 * graze, mix(0.07, 0.1, skin) + 0.12 * graze, de), n0.a * smoothstep(mix(0.22, 0.55, skin), mix(0.5, 1.1, skin), ne) * (1.0 - 0.45 * skin));
+    }
+    // edges between colours, the same way: averaged over four places, so a slanting edge gives a line and not a row of dashes
+    float colourAt(vec2 uv0, float bg){ vec2 px = width / res; float lc = sqrt(lum(texture2D(tDiffuse, uv0).rgb)), ce = 0.0;
+      for (int i = 0; i < 8; i++) { float a = float(i) * 0.7854; float dl = sqrt(lum(texture2D(tDiffuse, uv0 + vec2(cos(a), sin(a)) * px).rgb)) - lc; ce = max(ce, bg > 0.5 ? max(dl, 0.0) : abs(dl)); } return ce; }
+    #endif
     void main(){
       vec2 px = width / res;
       vec4 c4 = texture2D(tDiffuse, vUv); vec3 c = c4.rgb; float person = soft * step(c4.a, 0.9), skin = soft * step(c4.a, 0.7);
@@ -109,6 +122,9 @@ const InkShader = {
       float bg = 1.0 - texture2D(tNormal, vUv).a;     // nothing drawn here (sky / glows): no crease lines
       if (fogInk > 0.0) de *= mix(1.0, clamp(nc.z * 5.0, 0.0, 1.0), 1.0 - bg);
       float e = max(smoothstep(mix(0.03, 0.05, skin), mix(0.08, 0.1, skin), de), (1.0 - bg) * smoothstep(mix(0.2, 0.55, skin), mix(0.45, 1.1, skin), ne) * (1.0 - 0.45 * skin));
+      #ifdef CRISP
+      { vec2 q = 0.25 / res; e = 0.25 * (lineAt(vUv + q, skin, bg) + lineAt(vUv - q, skin, bg) + lineAt(vUv + vec2(q.x, -q.y), skin, bg) + lineAt(vUv + vec2(-q.x, q.y), skin, bg)); vec2 q2 = 0.5 / res; ce = 0.25 * (colourAt(vUv + q2, bg) + colourAt(vUv - q2, bg) + colourAt(vUv + vec2(q2.x, -q2.y), bg) + colourAt(vUv + vec2(-q2.x, q2.y), bg)); ce *= 1.0 - 0.75 * smoothstep(5.0, 16.0, dc); }   // far brick and paper: no black specks
+      #endif
       e = max(e, smoothstep(mix(0.16, 0.24, person), mix(0.30, 0.42, person), ce) * mix(0.6, 0.45, skin));
       e *= 1.0 - soft * step(c4.a, 0.5);   // no ink inside a mouth
       // brightness posterise, hue preserved
@@ -145,10 +161,11 @@ function softGradient() {
 }
 const SKIN = /^(head|body|arm_|hand_|fist_|wrist_)/;
 // inner: a cast head (lib/cast.js): mouth, teeth and eyes sit in the bottom left of its picture and get their own light, or they go black
+const skinMax = { value: 0 };   // > 0: how bright a face may get before it rolls off instead of burning out (createWorld({ crisp: true }))
 function softMaterial(t, skin, rim = true, inner = false) {
   t.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, rimU);
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 rimDir, rimCol; uniform float rimK;\nvoid main() {')
+    Object.assign(sh.uniforms, rimU, { skinMax });
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 rimDir, rimCol; uniform float rimK, skinMax;\nvoid main() {')
       .replace('#include <lights_toon_fragment>', skin ? `
         { float sl = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); float dk = 1.0 - smoothstep(0.08, 0.4, sl); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sl) * vec3(1.42, 0.93, 0.7), 0.62 * dk) * (1.0 + 0.35 * dk); }
         #include <lights_toon_fragment>` : `
@@ -156,6 +173,7 @@ function softMaterial(t, skin, rim = true, inner = false) {
         #include <lights_toon_fragment>`)
       .replace('#include <opaque_fragment>', `
         { vec3 vd = normalize(vViewPosition); float fr = 1.0 - clamp(dot(normal, vd), 0.0, 1.0); float r = smoothstep(${skin ? '0.52, 0.8' : '0.56, 0.84'}, fr) * smoothstep(0.05, 0.5, dot(normal, rimDir)); outgoingLight += rimCol * r * rimK * ${rim ? '1.0' : '0.2'} * (diffuseColor.rgb * 1.5 + ${skin ? '0.05' : '0.07'}); }
+        ${skin ? 'if (skinMax > 0.0) { float sl = dot(outgoingLight, vec3(0.3, 0.55, 0.15)), kn = skinMax * 0.55; if (sl > kn) { float to = kn + (skinMax - kn) * (1.0 - exp(-(sl - kn) / (skinMax - kn))); outgoingLight = mix(outgoingLight, diffuseColor.rgb * sl / max(dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)), 0.02), 0.35 * smoothstep(kn, skinMax * 2.0, sl)) * (to / sl); } }' : ''}
         ${inner ? `vec2 mq = vec2(vMapUv.x, 1.0 - vMapUv.y); bool mou = (mq.x < 0.125 && mq.y > 0.65) || (mq.x < 0.196 && mq.y > 0.8), eyeb = !mou && mq.x < 0.36 && mq.y > 0.835;
         if (mou) { float tl = dot(texture2D(map, vMapUv).rgb, vec3(0.2, 0.5, 0.3)), th = smoothstep(0.09, 0.3, tl); outgoingLight = mix(diffuseColor.rgb * 1.5 + vec3(0.035, 0.006, 0.006), vec3(0.62, 0.58, 0.52) * (0.55 + tl), th); }
         if (eyeb) outgoingLight = max(outgoingLight, texture2D(map, vMapUv).rgb * 0.85);` : ''}
@@ -306,7 +324,9 @@ export function createWorld(opts = {}) {
   key.shadow.normalBias = 0.02;
   scene.add(key, key.target);
 
-  const composer = new EffectComposer(renderer);
+  // crisp: smooth edges (4 samples a pixel), ink lines from a picture twice as fine, faces that never burn out. For new videos
+  const crisp = flat && !!opts.crisp; skinMax.value = crisp ? opts.skinMax ?? 0.3 : 0;
+  const composer = new EffectComposer(renderer, crisp ? new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }) : undefined);
   composer.setSize(w, h);
   composer.addPass(new RenderPass(scene, camera));
   let bokeh = null;
@@ -322,9 +342,9 @@ export function createWorld(opts = {}) {
   composer.addPass(new OutputPass());
   let blur = null, ink = null, inkRT = null, normalMat = null;
   if (flat) {
-    inkRT = new THREE.WebGLRenderTarget(w, h, { depthTexture: new THREE.DepthTexture(w, h) });
+    const ik = crisp ? 2 : 1; inkRT = new THREE.WebGLRenderTarget(w * ik, h * ik, { depthTexture: new THREE.DepthTexture(w * ik, h * ik) });
     normalMat = new THREE.MeshNormalMaterial();
-    ink = new ShaderPass(InkShader);
+    ink = new ShaderPass(crisp ? { ...InkShader, defines: { CRISP: 1 } } : InkShader);
     Object.assign(ink.uniforms, { tNormal: { value: inkRT.texture }, tDepth: { value: inkRT.depthTexture } });
     ink.uniforms.res.value.set(w, h); ink.uniforms.width.value = Math.max(1, w / 1920 * 1.6);
     ink.uniforms.debug.value = +(new URLSearchParams(location.search).get('inkdebug') || 0);

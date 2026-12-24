@@ -38,12 +38,57 @@ export function jolt(camera, t, t0, amt = 1) { const d = t - t0; if (d < 0 || d 
 export function cuts(camera, shots, { fov = 32, jolts = [], end = 1e9, warm = null } = {}) {
   // warm(t): puts everybody where they are at second t. Needed when a film is rendered in pieces: a close-up is framed
   // on where the head was when the shot began, also if this piece starts in the middle of it
-  const begun = new Set();
+  const begun = new Set(); camera.userData.shots = shots;
   return (t) => {
     let i = 0; while (i < shots.length - 1 && t >= shots[i + 1].at) i++; const S = shots[i], next = shots[i + 1]?.at ?? S.to ?? end, dur = Math.min(next, S.at + 30) - S.at, u = cl((t - S.at) / dur, 0, 1); if (!begun.has(i)) { begun.add(i); if (warm && t > S.at) { warm(S.at); S.shot(S.at, 0); warm(t); } } const q = S.shot(t, u);
     camera.up.set(0, 1, 0); camera.position.copy(q.eye); camera.lookAt(q.look); const f0 = q.fov ?? S.fov ?? fov, f = f0 * (1 - (S.push || 0) * ease(u)); if (Math.abs(camera.fov - f) > 1e-3) { camera.fov = f; camera.updateProjectionMatrix(); }
-    shake(camera, t, S.shake ?? 0.3, i + 1); if (S.roll) camera.rotateZ(S.roll); for (const [t0, a] of jolts) jolt(camera, t, t0, a); S.each?.(t, u); return q.eye.distanceTo(q.look);
+    shake(camera, t, S.shake ?? 0.3, i + 1); if (S.roll) camera.rotateZ(S.roll); for (const [t0, a] of jolts) jolt(camera, t, t0, a); S.each?.(t, u); return q.focus ?? q.eye.distanceTo(q.look);
   };
 }
 /** something passing close to the lens: wipes across the frame between t0 and t1. obj is moved; from/to: frame x (-1 … 1) */
 export function passBy(camera, obj, t, t0, t1, { dist = 0.45, from = -1.8, to = 1.8, y = 0 } = {}) { const u = (t - t0) / (t1 - t0); obj.visible = u > 0 && u < 1; if (!obj.visible) return; camera.updateMatrixWorld(); const h = Math.tan(camera.fov * Math.PI / 360) * dist; obj.position.set(lerp(from, to, u) * h * camera.aspect, y * h, -dist).applyMatrix4(camera.matrixWorld); obj.quaternion.copy(camera.quaternion); }
+
+// ---- the grammar: moves with a reason, and a planner that knows when to cut (new videos)
+/** half a circle round something */
+export const arc = (centre, { r = 3, from = 0, to = 0.6, y = 1.5, look = [0, 0, 0] } = {}) => (t, u) => { const c = v(centre, t, u), a = lerp(from, to, ease(u)), l = V(...look); return { eye: V(c.x + Math.sin(a) * r, y, c.z + Math.cos(a) * r), look: c.clone().add(l) }; };
+/** the focus goes from one thing to another: between u0 and u1 of the shot. Wrap any shot: rack(shot, a, b) */
+export const rack = (shot, a, b, u0 = 0.4, u1 = 0.6) => (t, u) => { const q = shot(t, u), k = ease((u - u0) / (u1 - u0)); return { ...q, focus: lerp(q.eye.distanceTo(v(a, t, u)), q.eye.distanceTo(v(b, t, u)), k) }; };
+/** two people (or more) in one frame, seen from side s of the line between them */
+export const two = (a, b, { side = 1, dist = null, up = 0, push = 0.05, angle = 0.25 } = {}) => { let P = null; return (t, u) => { P ??= [headOf(a), headOf(b)]; const [A, B] = P, m = A.clone().add(B).multiplyScalar(0.5), d = B.clone().sub(A).setY(0), L = d.length(), n = V(-d.z, 0, d.x).normalize().multiplyScalar(side).applyAxisAngle(V(0, 1, 0), angle), D = (dist ?? Math.max(1.9, L * 1.55 + 0.9)) * (1 - push * ease(u)); return { eye: m.clone().addScaledVector(n, D).add(V(0, up, 0)), look: m.add(V(0, -0.22, 0)) }; }; };
+
+// how big somebody is in the frame: name → what of the body is seen, metres high
+export const SIZES = { extreme: 0.24, close: 0.42, medium: 0.78, cowboy: 1.15, full: 2.05, wide: 4.2 };
+/** a shot of one person by size name. angle from straight in front (+ his left); place: where he stands in the frame, -1 left … 1 right (default: room in front of his eyes) */
+export const of = (m, size = 'medium', { angle = 0.5, up = 0, push = 0.05, fov = 32, place = null, move = 0 } = {}) => { let P = null; const H = SIZES[size]; return (t, u) => { const h = headOf(m), f = facing(m); P ??= { h, f }; const c = h.clone().lerp(P.h, size === 'extreme' || size === 'close' ? 0.35 : 0.75), D = H / 2 / Math.tan(fov * Math.PI / 360) * (1 - push * ease(u)), d = P.f.clone().applyAxisAngle(V(0, 1, 0), angle + move * (ease(u) - 0.5)), right = V(d.z, 0, -d.x), p = place ?? cl(angle, -0.9, 0.9) * 0.38;
+  const look = c.clone().add(V(0, 0.1 - H / 2 * 0.8, 0)).addScaledVector(right, -p * H * 0.8); return { eye: look.clone().addScaledVector(d, D).add(V(0, up + (H > 0.5 ? 0.12 * H : 0), 0)), look, fov, size, who: m }; }; };
+
+/**
+ * The edit from the story. beats: what happens and when; the planner chooses size, side and cutting point.
+ *   const shots = plan([
+ *     { at: 0,   what: 'where', shot: at([…], […]) },            // your own shot, or `wide: man`
+ *     { at: 2.2, what: 'talk', who: a, to: b },                   // over b's shoulder, closer each time he speaks again
+ *     { at: 5,   what: 'react', who: b, size: 0.9 },              // a face; the bigger the news the closer
+ *     { at: 7.1, what: 'do', who: a, on: cup },                   // hands and thing; cut a moment AFTER the movement began
+ *     { at: 9,   what: 'thing', on: letter } ], { side: 1, end: 11 });
+ *   return cuts(world.camera, shots)
+ * Rules built in: the camera stays on one side of the line between two people; a cut comes 0.16 s into a movement and 0.12 s before
+ * a reaction; no shot shorter than 1.1 s (beats closer together share one); every shot has a small move that fits its mood.
+ */
+export function plan(beats, { side = 1, end = 10, min = 1.1, shake: sh = 0.25 } = {}) {
+  const out = [], said = new Map(); let last = null;
+  for (const b of beats) { const what = b.what || (b.shot ? 'where' : 'talk'), a = Math.max(0, b.cut ?? (what === 'react' ? b.at - 0.12 : what === 'do' ? b.at + 0.16 : b.at)); if (out.length && a - out.at(-1).at < min && !b.must) continue; let S;
+    const third = side * 0.55; if (b.shot) S = { shot: b.shot, fov: b.fov, shake: b.shake ?? sh * 0.6, push: b.push ?? 0.03 };
+    else if (what === 'where') S = b.to ? { shot: two(b.who, b.to, { side, up: 0.25, push: 0.08 }), shake: sh * 0.5 } : { shot: of(b.who, 'wide', { angle: third, push: 0.1 }), shake: sh * 0.5 };
+    else if (what === 'talk') { const n = (said.get(b.who) || 0) + 1; said.set(b.who, n); S = b.to && n === 1 ? { shot: ots(b.to, b.who, { side: sideOf(b.to, b.who, side) }), shake: sh } : { shot: of(b.who, n > 2 ? 'close' : 'medium', { angle: angleTo(b.who, b.to, side), push: 0.07 }), shake: sh }; }
+    else if (what === 'react') { const k = b.size ?? 0.6; S = { shot: of(b.who, k > 0.85 ? 'close' : k > 0.4 ? 'medium' : 'cowboy', { angle: b.angle ?? angleTo(b.who, b.to, side) * 0.7, push: 0.06 + 0.16 * k }), shake: sh + 0.25 * k }; }
+    else if (what === 'do') S = b.on ? { shot: (t, u) => { const p = v(b.on, t, u), f = facing(b.who).applyAxisAngle(V(0, 1, 0), side * 0.75), D = b.dist ?? 1.15; return { eye: p.clone().addScaledVector(f, D * (1 - 0.06 * u)).add(V(0, 0.36, 0)), look: p, fov: 30 }; }, shake: sh } : { shot: of(b.who, 'cowboy', { angle: third }), shake: sh };
+    else if (what === 'thing') S = { shot: (t, u) => { const p = v(b.on, t, u), d = V(...(b.from || [0.35, 0.5, 0.8])).normalize(); return { eye: p.clone().addScaledVector(d, (b.dist ?? 0.7) * (1 - 0.1 * ease(u))), look: p, fov: 28 }; }, shake: sh * 0.4 };
+    else throw new Error(`camera.plan: what is "${what}"? (where talk react do thing)`);
+    out.push({ at: a, what, ...S, ...(b.also || {}) }); last = b; }
+  out[0].at = 0; out.end = end; return out;
+}
+// which way a face has to be seen so that he looks across the frame at the other one, camera on `side` of the line
+const angleTo = (m, o, side) => { if (!o) return side * 0.5; const A = headOf(m), B = v(o), d = B.sub(A).setY(0).normalize(), n = V(-d.z, 0, d.x).multiplyScalar(side), want = d.clone().multiplyScalar(0.82).addScaledVector(n, 0.57).normalize(), f = facing(m); return Math.atan2(f.z * want.x - f.x * want.z, f.dot(want)); };
+const sideOf = (a, b, side) => { const d = headOf(b).sub(headOf(a)).setY(0).normalize(), r = V(-d.z, 0, d.x), q = headOf(b).sub(headOf(a)).setY(0); return r.dot(V(-q.z, 0, q.x).multiplyScalar(side)) > 0 ? 'r' : 'l'; };
+/** what is wrong with an edit: list of sentences (render.mjs --check calls it for shots made with cuts()) */
+export function lint(shots, end) { const w = []; shots.forEach((s, i) => { const e = shots[i + 1]?.at ?? end ?? s.at + 3, d = e - s.at; if (d < 0.7) w.push(`shot ${i + 1} is only ${d.toFixed(1)} s long`); if (d > 7) w.push(`shot ${i + 1} stands for ${d.toFixed(1)} s: cut, or give it a strong move`); }); return w; }

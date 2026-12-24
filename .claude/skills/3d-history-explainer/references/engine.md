@@ -264,7 +264,7 @@ Rigged MakeHuman bodies (CC0) with fingers and 51 face expression controls.
 ## The cast (`cast.*`, lib/cast.js): the people for new videos
 
 Real-looking people (Microsoft Rocketbox, MIT) with 52 face shapes and full fingers. **Use these for anybody near the camera in a new
-video**; `humans.human` stays for the finished films and for period dress. Needs `meta.soft: true`.
+video**; `humans.human` stays for the finished films. Period dress for the cast: `dress.*`; acting, touching, camera plan, sound, check: `references/acting.md`. Needs `meta.soft: true`.
 
 - `const m = await cast.person({ who: 'dan', wear: 'suit' })`. `who`: `dan`, `rose` (the leads) or any head: `m_shirt m_suit m_casual
   m_police m_vest m_soldier m_doctor m_blue m_worker`, `f_cardigan f_suit f_soldier f_doctor f_police f_pilot f_casual`.

@@ -20,5 +20,6 @@ window.renderFrame = (t) => {
   world.render(t);
   return world.renderer.domElement.toDataURL('image/jpeg', 0.93);
 };
+window.checker = () => (window._ck ??= kit.check.make(world, update, meta));
 window.ready = true;
 </script></body></html>
