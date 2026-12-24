@@ -36,6 +36,11 @@ tie, buttons, pockets, cuffs, belt, coat, skirt, hat). These are **starting poin
 service, set the colours after them, and list what is a guess on the script page. No national signs or unit badges. Show the user a sheet
 (`videos/animation-test/scenes/period.js`) of everybody in the film before the scenes are built.
 
+**Soldiers, approved by the user on 2026-12-24** (`videos/animation-test/scenes/soldier.js`): `dress.person({ who, outfit: 'soldier_1940s' })` and
+`cast.person({ who: 'm_soldier', wear: 'soldier' })`. Before a film uses them: research country, year and unit; give them their gear. Known flaws: the 1940s
+jacket keeps a faint mark on the chest and the outline of the pack on the back (cover it with a pack or avoid close shots from behind); the
+modern cap is desert-coloured on a green-grey uniform.
+
 ## 4. Camera: `cam.plan(beats, { side, end })` → `cam.cuts(camera, shots, { warm })`
 Write what happens (`where`, `talk`, `react`, `do`, `thing`) and the planner picks size, side and cutting point; replace any shot by hand with
 `shot:`. Why it looks edited: it cuts to a face just *before* the news arrives, cuts *into* a movement, stays on one side of two people, comes closer
