@@ -3,6 +3,9 @@
 Viewers who know one vehicle check the whole film by it. Tools: `scripts/vehicle.py` (list, card, check, sheet), `engine/lib/vehicles.js`
 (the kit), the fleet in `engine/assets/vehicles/vehicles.json`.
 
+The look and movement (sheet of 14 vehicles, eight test shots) were approved by the user on 2026-12-24. Keep them; each film's own
+vehicles still get a card and an approval sheet.
+
 ## The steps
 
 1. **Which one was it really?** Type, year, colour, markings, who drove it, from a source. `vehicle.py list --country GB --year 1943` shows what the kit has.
