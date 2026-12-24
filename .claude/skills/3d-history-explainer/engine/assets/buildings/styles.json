@@ -1,0 +1,627 @@
+{
+ "london_terrace": {
+  "name": "London terraced house",
+  "where": ["GB"],
+  "years": [1770, 1960],
+  "facts": [
+   {
+    "fact": "House classes ('rates') were set by law by number of storeys, ceiling heights and wall thickness",
+    "source": "https://historicengland.org.uk/images-books/publications/dlsg-town-houses/heag102-domestic2-town-houses-lsg",
+    "sure": false,
+    "note": "seen in a search extract only, the page itself could not be opened"
+   },
+   {
+    "fact": "The third-rate house usually has two windows in the width of its front, and an attic storey",
+    "source": "https://www.british-history.ac.uk/node/40149",
+    "sure": false,
+    "note": "seen in a search extract only, the page itself could not be opened"
+   },
+   {
+    "fact": "Usual frontage in the larger Kensington streets 24 to 28 feet (7.3 to 8.5 m); two-bay fronts 22 feet (6.7 m) or less",
+    "source": "https://www.british-history.ac.uk/node/40149",
+    "sure": false,
+    "note": "seen in a search extract only, the page itself could not be opened"
+   },
+   {
+    "fact": "Yellow-brown stock brick, painted stucco ground floor, parapet that hides the roof, tallest windows on the first floor",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "size": {
+   "storeys": [3, 5],
+   "width": [4.8, 8.5],
+   "height": [10, 17]
+  },
+  "avoid": ["plastic windows", "satellite dishes", "house alarm boxes", "wheelie bins", "yellow road lines before the 1950s"],
+  "wall": ["stockbrick"],
+  "bay": 2.75,
+  "bays": 2,
+  "storeys": 4,
+  "depth": 9,
+  "trim": "0xd9d3c4",
+  "frame": "0xe6e2d6",
+  "door": "0x5a6e64",
+  "area": 1.5,
+  "steps": 3,
+  "floors": {
+   "ground": {
+    "h": 3.5,
+    "wall": "stucco",
+    "win": {
+     "type": "sash",
+     "w": 1.05,
+     "h": 2.05,
+     "sill": 0.75,
+     "panes": [2, 2]
+    },
+    "band": 0.28
+   },
+   "first": {
+    "h": 3.6,
+    "win": {
+     "type": "sash",
+     "w": 1.05,
+     "h": 2.3,
+     "sill": 0.45,
+     "panes": [3, 4],
+     "surround": 0.13,
+     "hood": true
+    },
+    "balconette": true
+   },
+   "typical": {
+    "h": 3.0,
+    "win": {
+     "type": "sash",
+     "w": 1.05,
+     "h": 1.75,
+     "sill": 0.75,
+     "panes": [3, 4],
+     "flat": true
+    }
+   },
+   "top": {
+    "h": 2.6,
+    "win": {
+     "type": "sash",
+     "w": 1.05,
+     "h": 1.25,
+     "sill": 0.8,
+     "panes": [3, 2],
+     "flat": true
+    }
+   }
+  },
+  "entry": {
+   "kind": "arch",
+   "w": 0.98,
+   "h": 2.15
+  },
+  "cornice": 0.28,
+  "roof": {
+   "kind": "parapet",
+   "h": 0.95
+  },
+  "chimneys": 1,
+  "pipe": true,
+  "roofmat": "slate"
+ },
+ "paris_block": {
+  "name": "Paris apartment block (Haussmann)",
+  "where": ["FR"],
+  "years": [1853, 1990],
+  "facts": [
+   {
+    "fact": "Height was tied to the width of the street: at most 20 m on a street 20 m wide",
+    "source": "https://en.wikipedia.org/wiki/Haussmann%27s_renovation_of_Paris",
+    "sure": false,
+    "note": "two search extracts say so; not found on the encyclopedia page"
+   },
+   {
+    "fact": "Balcony on the second floor and one long plain balcony on the fifth; about six storeys",
+    "source": "https://en.wikipedia.org/wiki/Haussmann%27s_renovation_of_Paris",
+    "sure": true
+   },
+   {
+    "fact": "Mansard roof at 45 degrees with garret rooms and dormers",
+    "source": "https://en.wikipedia.org/wiki/Haussmann%27s_renovation_of_Paris",
+    "sure": true
+   },
+   {
+    "fact": "Cream-coloured cut limestone",
+    "source": "https://haussmann.galerieslafayette.com/en/haussmannian-architecture/",
+    "sure": false,
+    "note": "seen in a search extract only, the page itself could not be opened"
+   }
+  ],
+  "size": {
+   "storeys": [5, 7],
+   "width": [12, 30],
+   "height": [17, 26]
+  },
+  "avoid": ["neon chain-store signs", "modern café umbrellas with brands"],
+  "wall": ["ashlar"],
+  "bay": 2.6,
+  "bays": 6,
+  "storeys": 6,
+  "depth": 12,
+  "trim": "0xe0d6bf",
+  "frame": "0xd8d6cc",
+  "door": "0x5c7065",
+  "steps": 0,
+  "floors": {
+   "ground": {
+    "h": 4.1,
+    "wall": "rustic",
+    "shops": true,
+    "band": 0.3
+   },
+   "first": {
+    "h": 2.7,
+    "wall": "rustic",
+    "win": {
+     "type": "casement",
+     "w": 1.15,
+     "h": 1.75,
+     "sill": 0.6,
+     "panes": [2, 2]
+    },
+    "band": 0.2
+   },
+   "second": {
+    "h": 3.5,
+    "win": {
+     "type": "casement",
+     "w": 1.2,
+     "h": 2.6,
+     "sill": 0.12,
+     "panes": [2, 4],
+     "surround": 0.18,
+     "hood": true
+    },
+    "balcony": "long"
+   },
+   "typical": {
+    "h": 3.2,
+    "win": {
+     "type": "casement",
+     "w": 1.15,
+     "h": 2.3,
+     "sill": 0.2,
+     "panes": [2, 3],
+     "surround": 0.14,
+     "shutters": "0x9a9c92"
+    },
+    "balconette": true
+   },
+   "top": {
+    "h": 2.9,
+    "win": {
+     "type": "casement",
+     "w": 1.1,
+     "h": 2.1,
+     "sill": 0.12,
+     "panes": [2, 3],
+     "surround": 0.12
+    },
+    "balcony": "long"
+   }
+  },
+  "entry": {
+   "kind": "carriage",
+   "w": 1.9,
+   "h": 3.1
+  },
+  "cornice": 0.55,
+  "dentils": true,
+  "roof": {
+   "kind": "mansard",
+   "h": 3.0,
+   "slope": 45
+  },
+  "chimneys": 2,
+  "roofmat": "zinc"
+ },
+ "government": {
+  "name": "Government building, classical",
+  "where": ["GB", "US", "FR", "DE", "IT"],
+  "years": [1860, 2030],
+  "facts": [
+   {
+    "fact": "Example: the Old War Office in Whitehall, neo-Baroque, finished in 1906, about 1,100 rooms on seven floors, four domes",
+    "source": "https://en.wikipedia.org/wiki/War_Office",
+    "sure": true
+   },
+   {
+    "fact": "Columns through two storeys, rough stone ground floor, balustrade on the roof: the usual pattern, check it for each real building",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "size": {
+   "storeys": [3, 6],
+   "width": [25, 120],
+   "height": [16, 32]
+  },
+  "avoid": ["real coats of arms and seals", "modern security bollards before the 1990s", "CCTV"],
+  "wall": ["portland"],
+  "bay": 3.7,
+  "bays": 9,
+  "storeys": 4,
+  "depth": 16,
+  "trim": "0xdcd8cc",
+  "frame": "0xd6d4cc",
+  "door": "0x75665a",
+  "steps": 5,
+  "plinth": 0.9,
+  "floors": {
+   "ground": {
+    "h": 4.4,
+    "wall": "rustic",
+    "win": {
+     "type": "sash",
+     "w": 1.35,
+     "h": 2.4,
+     "sill": 1.0,
+     "panes": [3, 4],
+     "key": true
+    },
+    "band": 0.4
+   },
+   "first": {
+    "h": 5.0,
+    "win": {
+     "type": "sash",
+     "w": 1.4,
+     "h": 3.0,
+     "sill": 0.75,
+     "panes": [3, 5],
+     "surround": 0.2,
+     "gable": true
+    }
+   },
+   "typical": {
+    "h": 4.0,
+    "win": {
+     "type": "sash",
+     "w": 1.35,
+     "h": 2.1,
+     "sill": 0.85,
+     "panes": [3, 4],
+     "surround": 0.17
+    }
+   },
+   "top": {
+    "h": 3.3,
+    "win": {
+     "type": "sash",
+     "w": 1.25,
+     "h": 1.5,
+     "sill": 0.85,
+     "panes": [3, 2],
+     "surround": 0.13
+    },
+    "ledge": true
+   }
+  },
+  "entry": {
+   "kind": "portico",
+   "w": 1.9,
+   "h": 3.2
+  },
+  "portico": {
+   "bays": 3,
+   "from": 1,
+   "to": 2
+  },
+  "cornice": 0.7,
+  "dentils": true,
+  "roof": {
+   "kind": "balustrade",
+   "h": 1.15
+  },
+  "quoins": true,
+  "chimneys": 2,
+  "roofmat": "slate"
+ },
+ "farmhouse": {
+  "name": "Stone farmhouse, Normandy",
+  "where": ["FR", "BE"],
+  "years": [1750, 2030],
+  "facts": [
+   {
+    "fact": "The longère: a long, narrow house along its ridge",
+    "source": "https://en.wikipedia.org/wiki/Long%C3%A8re",
+    "sure": true
+   },
+   {
+    "fact": "Roofs of thatch or slate in Normandy",
+    "source": "https://www.french-property.com/regions/basse_normandie/longere-houses/",
+    "sure": false,
+    "note": "seen in a search extract only, the page itself could not be opened"
+   },
+   {
+    "fact": "Roof pitch about 45 degrees, small windows with wooden shutters",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "size": {
+   "storeys": [1, 2],
+   "width": [9, 25],
+   "height": [2.5, 7]
+  },
+  "avoid": ["plastic windows", "solar panels", "swimming pools"],
+  "wall": ["fieldstone"],
+  "bay": 3.0,
+  "bays": 5,
+  "storeys": 2,
+  "depth": 7,
+  "trim": "0xb9ad96",
+  "frame": "0xcfc8b8",
+  "door": "0x5f7480",
+  "steps": 1,
+  "floors": {
+   "ground": {
+    "h": 2.8,
+    "win": {
+     "type": "casement",
+     "w": 1.0,
+     "h": 1.3,
+     "sill": 0.9,
+     "panes": [2, 3],
+     "surround": 0.16,
+     "shutters": "0x7b929c"
+    }
+   },
+   "top": {
+    "h": 2.1,
+    "win": {
+     "type": "casement",
+     "w": 0.85,
+     "h": 1.0,
+     "sill": 0.55,
+     "panes": [2, 2],
+     "surround": 0.14,
+     "shutters": "0x7b929c"
+    }
+   }
+  },
+  "entry": {
+   "kind": "plain",
+   "w": 1.0,
+   "h": 2.1
+  },
+  "quoins": true,
+  "roof": {
+   "kind": "gable",
+   "slope": 44,
+   "eave": 0.35
+  },
+  "chimneys": 2,
+  "roofmat": "slate"
+ },
+ "factory": {
+  "name": "Brick factory",
+  "where": ["GB", "DE", "US", "BE", "FR", "PL"],
+  "years": [1860, 1970],
+  "facts": [
+   {
+    "fact": "Sawtooth roofs were mostly built from the mid 19th to the mid 20th century; the steep side is glass and faces away from the equator",
+    "source": "https://en.wikipedia.org/wiki/Saw-tooth_roof",
+    "sure": true
+   },
+   {
+    "fact": "Weaving sheds: roofs pitched at 30 degrees, slate to the south, glass to the north",
+    "source": "https://en.wikipedia.org/wiki/Weaving_shed",
+    "sure": true
+   },
+   {
+    "fact": "Brick mills were commonly three to five storeys",
+    "source": "https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-1893-1/dissemination/pdf/englishh2-362537_1.pdf",
+    "sure": false,
+    "note": "seen in a search extract only, the page itself could not be opened"
+   },
+   {
+    "fact": "Low arched iron windows of many small panes, brick piers between them",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "size": {
+   "storeys": [1, 5],
+   "width": [15, 120],
+   "height": [6, 24]
+  },
+  "avoid": ["graffiti before the 1970s", "roller shutters of steel before the 1930s"],
+  "wall": ["redbrick"],
+  "bay": 3.9,
+  "bays": 7,
+  "storeys": 2,
+  "depth": 20,
+  "trim": "0x9c8f7c",
+  "frame": "0x3c4a48",
+  "door": "0x5f7a72",
+  "steps": 0,
+  "piers": 0.62,
+  "floors": {
+   "ground": {
+    "h": 4.6,
+    "win": {
+     "type": "iron",
+     "w": 2.3,
+     "h": 2.7,
+     "sill": 1.1,
+     "panes": [6, 7],
+     "arch": 0.32
+    },
+    "band": 0.22
+   },
+   "top": {
+    "h": 4.2,
+    "win": {
+     "type": "iron",
+     "w": 2.3,
+     "h": 2.4,
+     "sill": 0.9,
+     "panes": [6, 6],
+     "arch": 0.32
+    }
+   }
+  },
+  "entry": {
+   "kind": "gate",
+   "w": 3.0,
+   "h": 3.4
+  },
+  "cornice": 0.2,
+  "roof": {
+   "kind": "sawtooth",
+   "h": 2.6,
+   "teeth": 5
+  },
+  "chimneys": 0,
+  "stack": 24,
+  "pipe": true,
+  "roofmat": "slate"
+ },
+ "spanish_town": {
+  "name": "House in a Spanish coastal town",
+  "where": ["ES"],
+  "years": [1800, 1970],
+  "facts": [
+   {
+    "fact": "Lime-washed walls, clay tiles, iron balconies, slatted shutters",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "size": {
+   "storeys": [2, 4],
+   "width": [5, 12],
+   "height": [6, 14]
+  },
+  "avoid": ["air conditioners", "aluminium shutters", "beach bars with brands"],
+  "wall": ["limewash"],
+  "bay": 2.7,
+  "bays": 3,
+  "storeys": 3,
+  "depth": 9,
+  "trim": "0xd8c49a",
+  "frame": "0x5a4a36",
+  "door": "0x8a6444",
+  "steps": 0,
+  "dado": "0xb98c5a",
+  "floors": {
+   "ground": {
+    "h": 3.4,
+    "win": {
+     "type": "casement",
+     "w": 0.95,
+     "h": 1.5,
+     "sill": 1.1,
+     "panes": [2, 3],
+     "grille": true,
+     "surround": 0.12
+    }
+   },
+   "typical": {
+    "h": 3.2,
+    "win": {
+     "type": "casement",
+     "w": 1.05,
+     "h": 2.25,
+     "sill": 0.1,
+     "panes": [2, 3],
+     "surround": 0.12,
+     "shutters": "0x6a8a76"
+    },
+    "balcony": "each"
+   },
+   "top": {
+    "h": 2.8,
+    "win": {
+     "type": "casement",
+     "w": 0.95,
+     "h": 1.3,
+     "sill": 0.85,
+     "panes": [2, 2],
+     "surround": 0.1,
+     "shutters": "0x6a8a76"
+    }
+   }
+  },
+  "entry": {
+   "kind": "plain",
+   "w": 1.15,
+   "h": 2.4
+  },
+  "roof": {
+   "kind": "gable",
+   "slope": 22,
+   "eave": 0.4
+  },
+  "chimneys": 1,
+  "roofmat": "pantile"
+ },
+ "camp_hut": {
+  "name": "Wooden camp hut",
+  "where": ["DE", "PL", "GB"],
+  "years": [1914, 1950],
+  "facts": [
+   {
+    "fact": "The prisoners' huts at Stalag Luft III stood about 60 cm above the ground, so that guards could see digging",
+    "source": "https://en.wikipedia.org/wiki/Stalag_Luft_III",
+    "sure": true
+   },
+   {
+    "fact": "Windows, shutters and size vary: look up the camp in question",
+    "source": "",
+    "sure": false
+   }
+  ],
+  "size": {
+   "storeys": [1, 1],
+   "width": [15, 50],
+   "height": [2.5, 4.5]
+  },
+  "avoid": ["clean fresh paint", "green lawns between the huts"],
+  "wall": ["planks"],
+  "bay": 2.6,
+  "bays": 9,
+  "storeys": 1,
+  "depth": 10,
+  "raise": 0.6,
+  "trim": "0x7a6c5e",
+  "frame": "0xa9a498",
+  "door": "0x7a6a5c",
+  "steps": 4,
+  "floors": {
+   "ground": {
+    "h": 2.7,
+    "win": {
+     "type": "casement",
+     "w": 1.05,
+     "h": 1.15,
+     "sill": 0.95,
+     "panes": [2, 3],
+     "surround": 0.09,
+     "shutters": "0x7a6c5e"
+    }
+   }
+  },
+  "entry": {
+   "kind": "plain",
+   "w": 1.0,
+   "h": 2.05
+  },
+  "roof": {
+   "kind": "gable",
+   "slope": 24,
+   "eave": 0.45
+  },
+  "chimneys": 3,
+  "roofmat": "felt"
+ }
+}

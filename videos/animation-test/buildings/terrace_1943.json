@@ -1,0 +1,27 @@
+{
+ "id": "terrace_1943",
+ "name": "A house in London",
+ "real": false,
+ "style": "london_terrace",
+ "country": "GB",
+ "year": 1943,
+ "real_m": {
+  "width": null,
+  "height": null,
+  "storeys": null,
+  "bays": null
+ },
+ "opts": {},
+ "facts": [],
+ "changed_since": [],
+ "unknown": [],
+ "photos": [],
+ "avoid": [
+  "plastic windows",
+  "satellite dishes",
+  "house alarm boxes",
+  "wheelie bins",
+  "yellow road lines before the 1950s"
+ ],
+ "approved": false
+}

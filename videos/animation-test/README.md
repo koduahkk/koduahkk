@@ -33,3 +33,10 @@ edit), `touching.js` (`{"what": "carry|shake|door|grab|gestures|react"}`), `peri
 `scenes/holds.js` shows every hold of `lib/hold.js` (`{"what": "garand", "view": "close"}`; names and views are at the top of the scene).
 `bash hs.sh garand:5:close key:3:lock …` stills in one sheet, `bash hcheck.sh garand key …` the movement check, `bash holdsfilm.sh` the reel.
 `propview.js` looks at found objects from all sides.
+
+## Buildings
+
+`scenes/buildings.js` shows one building of the kit (`lib/building.js`), `bash bs.sh 'london_terrace|three|moon|{"lit":0.5}' …` several in one sheet
+(style, view front/three/close/door, light, options). `scenes/street.js`: a London street in 1943, up the steps and into the room in one shot;
+`bash film3.sh scenes/street.js 17.4 out/street_walk`. Guide: `references/buildings.md` in the skill.
+Get the surfaces back in a new session: `find_models.py restore .claude/skills/3d-history-explainer/engine/assets/surfaces`.

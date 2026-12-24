@@ -1,0 +1,3 @@
+# bs.sh name:style:view[:light][:optsjson] …   stills of single buildings, three at a time -> out/bs.jpg
+rm -f out/bs[0-9]*_0.jpg; i=0; F=(); for a in "$@"; do IFS="|" read -r st view li op ex <<< "$a"; P="{\"style\":\"$st\",\"view\":\"${view:-three}\",\"light\":\"${li:-morning}\",\"opts\":${op:-{\}}${ex:+,$ex}}"; (S=buildings C=1 bash r.sh bs$i 1 "$P" ${SZ:-1120x700} 2>&1 | grep -i "error\|no surface\|not " | head -5) & F+=(-i out/bs${i}_0.jpg); i=$((i+1)); [ $((i%3)) = 0 ] && wait; done; wait
+[ $i -gt 1 ] && ffmpeg -nostdin -y -v error "${F[@]}" -filter_complex "$(for ((k=0;k<i;k++)); do echo -n "[$k]"; done)concat=n=$i:v=1,tile=${COL:-2}x$(( (i+${COL:-2}-1)/${COL:-2} ))" -frames:v 1 out/bs.jpg || cp out/bs0_0.jpg out/bs.jpg

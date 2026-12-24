@@ -12,6 +12,9 @@
 //   hands: [{ side: 'l', to: Vector3 | (t) => Vector3, k: (t) => 0…1, palm }], after: (t) => {} (last word on the bones)
 //   hips: (t, p) => p  (move the hips by hand: pulled up, lifted, dropped; metres, in his own frame)
 //   upright: (t) => [k, turn, lean]  (k 0…1: the whole body is swung until the chest faces `turn`, leaning `lean`)
+//   along: path([[x, y, z], …], { r }) : he walks this line whatever way the clips go; the feet do not slide, corners are rounded, y may climb (stairs).
+//     The clips then start at pos 0, turn 0. After: P.arrive(await motion.actor(…), t) sets the start so that he stands on the last point at second t
+//   floorAt: (x, z) => height under a foot, in his own frame (steps, kerbs): building.floorAt(house) for a front door
 // The clip carries hips, back, limbs; lib/life.js still adds breath, gaze and the face on top.
 import * as THREE from 'three';
 import { reach } from './life.js';
@@ -56,8 +59,9 @@ export async function actor(man, segs, opts = {}) {
     let i = 0; while (i < L.length - 1 && t >= L[i + 1].at) i++; const s = L[i]; let a = put(s, raw(s, t)), F = fit(s.c).map((q, b) => a.D[b].clone().multiply(q));
     if (i && t < s.at + s.blend) { const z = L[i - 1], b = put(z, raw(z, t)), G = fit(z.c), u = cl((t - s.at) / s.blend, 0, 1), k = u * u * (3 - 2 * u); a.p.copy(b.p.lerp(a.p, k)); // blended joint by joint, each against its parent: an arm goes from up to down through the shoulder, not through the body
       const O = G.map((g, n) => b.D[n].clone().multiply(g)), loc = (A, n) => (PAR[n] < 0 ? A[n].clone() : A[PAR[n]].clone().invert().multiply(A[n])), M = []; F.forEach((q, n) => { const m = loc(O, n).slerp(loc(F, n), k); M.push(PAR[n] < 0 ? m : M[PAR[n]].clone().multiply(m)); }); F = M; } if (opts.upright) { const [k, turn, lean = 0] = opts.upright(t); if (k > 0) { const now = F[3].clone().multiply(R0.spine_03.q.clone().invert()), want = Q().setFromEuler(new THREE.Euler(lean, turn, 0, 'YXZ')), fix = Q().slerp(want.multiply(now.invert()), k); F = F.map((q) => fix.clone().multiply(q)); } }
+    if (opts.along) { travelled = a.p.z; const w = opts.along(a.p.z), q = Q().setFromAxisAngle(UP, w.yaw), y = a.p.y, k = V(a.p.x, 0, 0).applyQuaternion(q); a.p.set(w.x + k.x, w.y + y, w.z + k.z); F = F.map((f) => q.clone().multiply(f)); }
     if (opts.hips) a.p = opts.hips(t, a.p.clone()) || a.p; return { p: a.p, F };
-  };
+  }; let travelled = 0;
   // clips recorded with fingers (credit rocketbox): 30 turns from the open hand, blended like the rest
   const fing = (s, t) => { const c = s.c; if (!c.fingers) return null; const f = cl(time(s, t), 0, c.dur) * c.fps, i = Math.min(c.n - 1, Math.floor(f)), j = Math.min(c.n - 1, i + 1), o = c.n * NB * 4, G = (k, b) => { const e = o + (k * 30 + b) * 4; return new THREE.Quaternion(c.rot[e], c.rot[e + 1], c.rot[e + 2], c.rot[e + 3]).normalize(); }; return Array.from({ length: 30 }, (_, b) => G(i, b).slerp(G(j, b), f - i)); };
   const fingersAt = (t) => { let i = 0; while (i < L.length - 1 && t >= L[i + 1].at) i++; const F = fing(L[i], t); if (!F) return null; if (i && t < L[i].at + L[i].blend) { const O = fing(L[i - 1], t), u = cl((t - L[i].at) / L[i].blend, 0, 1), k = u * u * (3 - 2 * u); if (O) return F.map((q, b) => O[b].slerp(q, k)); } return F; };
@@ -67,7 +71,8 @@ export async function actor(man, segs, opts = {}) {
     bones.pelvis.parent.updateWorldMatrix(true, false); bones.pelvis.position.copy(bones.pelvis.parent.worldToLocal(root.localToWorld(p.clone())));
     BONES.forEach((n, b) => { const o = bones[n]; if (!o) return; const pw = o.parent.getWorldQuaternion(Q()); o.quaternion.copy(pw.invert().multiply(rw.clone().multiply(F[b]))); o.updateWorldMatrix(false, false); });
     root.updateWorldMatrix(true, true);
-    const fl = opts.ground === undefined ? place0y : val(opts.ground, t);
+    if (opts.floorAt) for (const sd of ['l', 'r']) { const f = bones[`foot_${sd}`], A = f.getWorldPosition(V()), B = bones[`ball_${sd}`].getWorldPosition(V()), h = (P) => { const q = root.worldToLocal(P.clone()); return opts.floorAt(q.x, q.z, t); }, y0 = root.getWorldPosition(V()).y, low = Math.min(A.y - ankle0 - y0 - h(A), B.y - ball0 - y0 - h(B)); if (low < -0.001) { const k = f.getWorldQuaternion(Q()); reach(bones, sd, A.clone().add(V(0, -low, 0)), k); } }
+    const fl = opts.floorAt ? null : opts.ground === undefined ? place0y : val(opts.ground, t);
     if (fl != null) for (const sd of ['l', 'r']) {   // no foot goes through the floor
       const f = bones[`foot_${sd}`], A = f.getWorldPosition(V()), B = bones[`ball_${sd}`].getWorldPosition(V()), base = root.getWorldPosition(V()).y + fl, low = Math.min(A.y - ankle0 - base, B.y - ball0 - base); if (low < -0.001) { const k = f.getWorldQuaternion(Q()); reach(bones, sd, A.clone().add(V(0, -low, 0)), k); }
     }
@@ -76,5 +81,15 @@ export async function actor(man, segs, opts = {}) {
     const g = val(opts.grip ?? 0.28, t); man.userData.curl('l', typeof g === 'object' && 'l' in g ? g.l : g); man.userData.curl('r', typeof g === 'object' && 'r' in g ? g.r : g); opts.after?.(t);
   };
   man.userData.chestRest = R0.spine_03.q.clone().invert(); man.userData.headRest = R0.Head.q.clone().invert();
-  const place0y = opts.pos ? opts.pos[1] : 0; man.userData.setMotion(drive); return { segs: L, pose, hip };
+  const place0y = opts.pos ? opts.pos[1] : 0; man.userData.setMotion(drive); return { segs: L, pose, hip, travel: (t) => { pose(t); return travelled; } };
+}
+
+/** a line to walk on: path([[x, y, z], …], { r: how round the corners are }). Heights are taken over between the points */
+export function path(pts, { r = 0.7 } = {}) {
+  const P = pts.map((p) => V(...p)), C = [], put = (v) => { const o = C[C.length - 1]; if (!o || o.distanceTo(v) > 1e-4) C.push(v); }; put(P[0].clone());
+  const bend = (i) => i > 0 && i < P.length - 1 && P[i - 1].clone().sub(P[i]).setY(0).normalize().dot(P[i + 1].clone().sub(P[i]).setY(0).normalize()) > -0.995;
+  for (let i = 1; i < P.length - 1; i++) { const a = P[i - 1], b = P[i], c = P[i + 1], u = a.clone().sub(b), w = c.clone().sub(b), k = Math.min(r, u.length() * (bend(i - 1) ? 0.5 : 0.98), w.length() * (bend(i + 1) ? 0.5 : 0.98)), A = b.clone().addScaledVector(u.normalize(), k), B = b.clone().addScaledVector(w.normalize(), k), flat = u.clone().setY(0).normalize().dot(w.clone().setY(0).normalize()) < -0.995; if (flat) { put(b.clone()); continue; } for (let j = 0; j <= 10; j++) { const q = j / 10; put(A.clone().multiplyScalar((1 - q) ** 2).addScaledVector(b, 2 * q * (1 - q)).addScaledVector(B, q * q)); } } put(P[P.length - 1].clone());
+  const D = [0], flatLen = (a, b) => Math.hypot(b.x - a.x, b.z - a.z); for (let i = 1; i < C.length; i++) D.push(D[i - 1] + flatLen(C[i - 1], C[i])); const len = D[D.length - 1]; let off = 0;
+  const at = (d) => { let i = 0; while (i < C.length - 2 && d > D[i + 1]) i++; const k = (d - D[i]) / Math.max(1e-6, D[i + 1] - D[i]); const p = C[i].clone().lerp(C[i + 1], Math.min(Math.max(k, -1e3), 1e3)); if (d > len || d < 0) p.y = C[d < 0 ? 0 : C.length - 1].y; return p; };
+  const f = (d) => { const e = d + off, p = at(e), a = at(e - 0.22), b = at(e + 0.22); return { x: p.x, y: p.y, z: p.z, yaw: Math.atan2(b.x - a.x, b.z - a.z) }; }; return Object.assign(f, { total: len, arrive: (actor, t, d = len) => { off = d - actor.travel(t); return actor; }, get start() { return off; } });
 }

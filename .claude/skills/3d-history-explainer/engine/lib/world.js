@@ -78,11 +78,11 @@ const InkShader = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null },
     res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 },
     width: { value: 1.0 }, levels: { value: 5 }, halftone: { value: 0.35 }, paper: { value: 1 }, debug: { value: 0 },
-    soft: { value: 0 }, band: { value: 1 }, fogInk: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
+    soft: { value: 0 }, band: { value: 1 }, fogInk: { value: 0 }, inkFar: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
     inkCol: { value: new THREE.Vector3(0.035, 0.04, 0.06) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft, band; uniform vec3 inkCol;
+    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft, band, inkFar; uniform vec3 inkCol;
     varying vec2 vUv;
     float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
     float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -143,6 +143,7 @@ const InkShader = {
       float pn = vnoise(vUv * res / 3.0) * 0.6 + vnoise(vUv * res / 40.0) * 0.4;
       c *= mix(1.0, 0.94 + 0.1 * pn, paper);
       if (fogInk > 0.0) e *= exp(-pow(fogInk * dn, 2.0));
+      if (inkFar > 0.0) e *= mix(1.0, 0.16, smoothstep(inkFar * 0.25, inkFar, dn));   // streets: thin lines go grey with distance, else every glazing bar is a black stroke
       c = mix(c, inkCol, e);
       gl_FragColor = vec4(c, 1.0);
       if (debug > 0.5) gl_FragColor = vec4(debug > 1.5 ? vec3(fract(dc * 0.1)) : nc * 0.5 + 0.5, 1.0);
@@ -351,7 +352,7 @@ export function createWorld(opts = {}) {
     ink.uniforms.near.value = camera.near; ink.uniforms.far.value = camera.far;
     composer.addPass(ink);
     if (opts.soft) {
-      ink.uniforms.soft.value = 1; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
+      ink.uniforms.soft.value = 1; ink.uniforms.inkFar.value = opts.inkFar ?? 0; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
     }
     // labels marked userData.overlay go on after the ink, so no line from the things behind is drawn across the letters
     composer.addPass({ enabled: true, needsSwap: false, clear: false, renderToScreen: false, setSize() {}, dispose() {}, render(r, write, read) {
@@ -374,7 +375,7 @@ export function createWorld(opts = {}) {
     scene.traverse((o) => {
       if (!o.visible) return;
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
-      if (o.isPoints || o.isLine || o.isSprite || (o.isMesh && !(m && m.isMeshToonMaterial))) { o.visible = false; hidden.push(o); }
+      if (o.isPoints || o.isLine || o.isSprite || o.userData.noInk || (o.isMesh && !(m && m.isMeshToonMaterial))) { o.visible = false; hidden.push(o); }
     });
     const bgSave = scene.background, fogSave = scene.fog;
     scene.background = null; scene.fog = null; scene.overrideMaterial = normalMat;

@@ -1,0 +1,15 @@
+// One building of a style alone on its ground, to judge it. params: { style, opts, view: 'front' | 'three' | 'close' | 'door', light }
+const N = typeof location === 'undefined' ? {} : JSON.parse(new URLSearchParams(location.search).get('params') || '{}'), dark = /dusk|moon|street|storm/.test(N.light || '');
+export const meta = { dur: 1, style: dark ? 'night' : 'day', fov: 30, look: 'flat', soft: true, place: true, crisp: true, inkFar: 34, blur: 0, shadowSize: 24, override: { sky: dark ? ['#141c34', '#4a4a68'] : ['#8fa9c4', '#e6e2d6'], grade: { tint: [1.01, 1.0, 0.98], sat: dark ? 0.6 : 0.72, lift: 0.01, gamma: 1.0, gain: 1.02, vig: 0.7, grain: 0.02 } } };
+export async function build({ place, building, world, params, THREE, cast, motion }) {
+  const { scene, camera } = world, P = params || {}, night = P.light && P.light !== 'golden' && P.light !== 'overcast' && P.light !== 'morning' && P.light !== 'noon', o = { time: night ? (P.light === 'dusk' ? 'dusk' : 'night') : 'day', ...P.opts };
+  place.light(world, P.light || 'morning', { sun: P.sun || { az: 145, el: 42 }, north: P.north ?? 0, fill: dark ? 2.2 : 1.7, key: P.light === 'dusk' ? 0.35 : P.light === 'golden' ? 0.75 : 0.9 });
+  const b = await building.make(P.style || 'london_terrace', o); scene.add(b); const U = b.userData, [w, h] = U.size, pit = U.pit;
+  const gm = await building.surface(P.ground || 'paving'), g = new THREE.Mesh(new THREE.PlaneGeometry(200, 120), gm), uv = g.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 200, uv.getY(i) * 120); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.004, 60 + pit); g.receiveShadow = true; scene.add(g);
+  const back = place.box(200, 0.1, 100, /^0x/.test(P.ground || '') ? parseInt(P.ground, 16) : 0x8d8a84, 0, -0.06, -50 - (pit ? 0 : 0)); if (!pit) scene.add(back); else for (const s of [-1, 1]) scene.add(place.box(90, 0.1, pit + 40, 0x8d8a84, s * (w / 2 + 45), -0.06, pit / 2 - 20 + pit / 2));
+  const man = await cast.person({ who: 'dan', wear: 'suit' }); await motion.actor(man, [{ clip: 'm_idle', at: -2, still: true }], { pos: [(U.doors[0]?.x ?? 0) + (P.manAt ?? 2.4), 0, pit + 1.8 + (U.steps ? 0.9 : 0) + (U.building === 'government' ? 1.6 : 0)], turn: -0.5 }); if (P.view !== 'close') scene.add(man);   // a person's size
+  const R = Math.max(w * 0.5, U.ridge * 0.86) * (P.near ?? 1), V = { front: [[0, 1.7 + h * 0.2, R * 2.7], [0, U.ridge * 0.47, 0]], three: [[-R * 1.15, 1.9 + h * 0.1, R * 2.3], [0, U.ridge * 0.44, -1.5]], close: [[1.5, U.base + 5.2, 5.4], [0.3, U.base + 5.6, 0]], door: [[(U.doors[0]?.x ?? 0) - 1.6, 1.7, pit + 5], [U.doors[0]?.x ?? 0, U.base + 1.3, 0]] }[P.view || 'three'];
+  if (P.cam) { V[0] = P.cam[0]; V[1] = P.cam[1]; } if (P.fov) { camera.fov = P.fov; camera.updateProjectionMatrix(); }
+  world.aimKey?.(0, h * 0.4, 0);
+  return (t) => { camera.position.set(...V[0]); camera.lookAt(...V[1]); U.update(t); man.userData.update?.(t); if (P.door) U.doors[0].open(P.door); return camera.position.distanceTo(new THREE.Vector3(...V[1])); };
+}

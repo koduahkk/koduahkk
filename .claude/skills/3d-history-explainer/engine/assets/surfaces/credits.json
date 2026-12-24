@@ -1,0 +1,86 @@
+{
+ "stockbrick": {
+  "source": "polyhaven:yellow_brick",
+  "licence": "CC0-1.0",
+  "credit": "Yellow Brick by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/yellow_brick"
+ },
+ "redbrick": {
+  "source": "polyhaven:red_brick",
+  "licence": "CC0-1.0",
+  "credit": "Red Brick by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/red_brick"
+ },
+ "plaster": {
+  "source": "polyhaven:white_plaster_02",
+  "licence": "CC0-1.0",
+  "credit": "White Plaster 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/white_plaster_02"
+ },
+ "fieldstone": {
+  "source": "polyhaven:white_sandstone_blocks_02",
+  "licence": "CC0-1.0",
+  "credit": "White Sandstone Blocks 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/white_sandstone_blocks_02"
+ },
+ "slate": {
+  "source": "polyhaven:roof_slates_03",
+  "licence": "CC0-1.0",
+  "credit": "Roof Slates 03 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/roof_slates_03"
+ },
+ "pantile": {
+  "source": "polyhaven:clay_roof_tiles_02",
+  "licence": "CC0-1.0",
+  "credit": "Clay Roof Tiles 02 by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/clay_roof_tiles_02"
+ },
+ "flattile": {
+  "source": "polyhaven:clay_roof_tiles_03",
+  "licence": "CC0-1.0",
+  "credit": "Clay Roof Tiles 03 by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/clay_roof_tiles_03"
+ },
+ "setts": {
+  "source": "polyhaven:square_cobblestone",
+  "licence": "CC0-1.0",
+  "credit": "Square Cobblestone by S\u01a1n Nguy\u1ec5n, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/square_cobblestone"
+ },
+ "paving": {
+  "source": "polyhaven:stone_pavers",
+  "licence": "CC0-1.0",
+  "credit": "Stone Pavers by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/stone_pavers"
+ },
+ "corrugated": {
+  "source": "polyhaven:corrugated_iron_02",
+  "licence": "CC0-1.0",
+  "credit": "Corrugated Iron 02 by Jenelle van Heerden, Sergej Majboroda, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/corrugated_iron_02"
+ },
+ "rubble": {
+  "source": "polyhaven:rubble",
+  "licence": "CC0-1.0",
+  "credit": "Rubble by Amal Kumar, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/rubble"
+ },
+ "planks": {
+  "source": "polyhaven:weathered_plank_siding",
+  "licence": "CC0-1.0",
+  "credit": "Weathered Plank Siding by Dimitrios Savva, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/weathered_plank_siding"
+ },
+ "boards": {
+  "source": "polyhaven:old_wooden_floor_02",
+  "licence": "CC0-1.0",
+  "credit": "Old Wooden Floor 02 by Charlotte Baglioni, Jenelle van Heerden, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/old_wooden_floor_02"
+ },
+ "asphalt": {
+  "source": "polyhaven:asphalt_02",
+  "licence": "CC0-1.0",
+  "credit": "Asphalt 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/asphalt_02"
+ }
+}

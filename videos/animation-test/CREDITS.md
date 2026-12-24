@@ -42,3 +42,20 @@ Restore the models with `python3 .claude/skills/3d-history-explainer/scripts/fin
 - "1940s Fountain Pen" by HossamElrayes (https://sketchfab.com/HossamElrayes), CC-BY-4.0, https://sketchfab.com/3d-models/1940s-fountain-pen-fd21f4b935954da3aa9bfe242d3f92d6
 - "Zeiss6x30 Binoculars - GameAsset" by David Falke (https://sketchfab.com/davidfalke), CC-BY-4.0, https://sketchfab.com/3d-models/zeiss6x30-binoculars-gameasset-6592de15286149de97b171c1fc74e3c6
 - "Makarov Pistol Handgun Free" by Danya (https://sketchfab.com/dsamuta), CC-BY-4.0, https://sketchfab.com/3d-models/makarov-pistol-handgun-free-fc8763e751234b80a4ab9168576ec658
+
+## Building surfaces (lib/building.js, `engine/assets/surfaces/`)
+
+- Yellow Brick by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/yellow_brick
+- Red Brick by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/red_brick
+- White Plaster 02 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/white_plaster_02
+- White Sandstone Blocks 02 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/white_sandstone_blocks_02
+- Roof Slates 03 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/roof_slates_03
+- Clay Roof Tiles 02 by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/clay_roof_tiles_02
+- Clay Roof Tiles 03 by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/clay_roof_tiles_03
+- Square Cobblestone by Sơn Nguyễn, Poly Haven (CC0), https://polyhaven.com/a/square_cobblestone
+- Stone Pavers by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/stone_pavers
+- Corrugated Iron 02 by Jenelle van Heerden, Sergej Majboroda, Poly Haven (CC0), https://polyhaven.com/a/corrugated_iron_02
+- Rubble by Amal Kumar, Poly Haven (CC0), https://polyhaven.com/a/rubble
+- Weathered Plank Siding by Dimitrios Savva, Poly Haven (CC0), https://polyhaven.com/a/weathered_plank_siding
+- Old Wooden Floor 02 by Charlotte Baglioni, Jenelle van Heerden, Poly Haven (CC0), https://polyhaven.com/a/old_wooden_floor_02
+- Asphalt 02 by Rob Tuytel, Poly Haven (CC0), https://polyhaven.com/a/asphalt_02
