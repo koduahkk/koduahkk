@@ -15,6 +15,8 @@
 // The clip carries hips, back, limbs; lib/life.js still adds breath, gaze and the face on top.
 import * as THREE from 'three';
 import { reach } from './life.js';
+// long runs leave the range of the stored numbers (8 hip heights) and come back in at the other end: put the path together again
+const unwrap = (a) => { const o = Int32Array.from(a); for (let i = 3; i < o.length; i++) { const d = o[i] - o[i - 3]; if (d > 32767) for (let j = i; j < o.length; j += 3) o[j] -= 65536; else if (d < -32767) for (let j = i; j < o.length; j += 3) o[j] += 65536; } return o; };
 const BASE = '/engine/assets/motion/', V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), cl = THREE.MathUtils.clamp;
 const BONES = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r', 'thigh_l', 'calf_l', 'foot_l', 'ball_l', 'thigh_r', 'calf_r', 'foot_r', 'ball_r'], NB = BONES.length;
 const LIMB = { upperarm_l: 'lowerarm_l', lowerarm_l: 'hand_l', upperarm_r: 'lowerarm_r', lowerarm_r: 'hand_r', thigh_l: 'calf_l', calf_l: 'foot_l', thigh_r: 'calf_r', calf_r: 'foot_r' };
@@ -23,7 +25,7 @@ let index = null; const cache = {};
 export const library = () => (index ??= fetch(BASE + 'index.json').then((r) => r.json()));
 export async function clip(name) {
   const ix = (await library())[name]; if (!ix) throw new Error(`motion: no clip "${name}" (see engine/assets/motion/index.json)`);
-  return (cache[name] ??= fetch(`${BASE}${name}.bin`).then((r) => r.arrayBuffer()).then((b) => { const a = new Int16Array(b), n = ix.frames; return { ...ix, name, n, path: a.subarray(0, n * 3), rot: a.subarray(n * 3) }; }));
+  return (cache[name] ??= fetch(`${BASE}${name}.bin`).then((r) => r.arrayBuffer()).then((b) => { const a = new Int16Array(b), n = ix.frames; return { ...ix, name, n, path: unwrap(a.subarray(0, n * 3)), rot: a.subarray(n * 3) }; }));
 }
 /** hips (in hip heights) and bone turns at clip second s */
 function sample(c, s) {

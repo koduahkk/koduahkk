@@ -1,0 +1,2 @@
+# stills of every library movement at second $1 of its 4 (default 2.2): bash lib_check.sh [t] -> out/lib_1.jpg … lib_4.jpg
+t=${1:-2.2}; for k in 0 1 2 3; do a=$((k*37)); T=$(python3 -c "print(','.join(str(i*4+$t) for i in range(37)))"); S=library C=7 bash r.sh lb$k $T "{\"a\":$a,\"b\":$((a+37))}" 380x214 > out/lb$k.log 2>&1 & done; wait; cat out/lb?.log | cut -c1-300; for k in 0 1 2 3; do mv out/lb${k}s.jpg out/lib_$((k+1)).jpg; done
