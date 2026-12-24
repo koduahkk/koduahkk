@@ -13,7 +13,7 @@
 
 **Pinned comment:** paste all of `pinned-comment.txt` (2891 of 10,000 characters), then pin it. The free licences ask for these model links and they do not all fit in the description, so do not skip it.
 
-**Thumbnails (real photos):** `thumbnail-1-zero-heard.jpg` (recommended), `thumbnail-2-open-roof.jpg`, `thumbnail-3-the-roof.jpg`, `thumbnail-4-watcher.jpg`.
+**Thumbnails (real photos):** `thumbnail-2-open-roof.jpg` (recommended), `thumbnail-1-zero-heard.jpg`, `thumbnail-3-the-roof.jpg`, `thumbnail-4-watcher.jpg`.
 
 **Photo rights:** all three are US government photos in the public domain, cropped and shaded with words added. No person is altered.
 - The roof: DHS Inspector General, report OIG-26-13, Figure 20. It was taken from the real roof at the 5 October 2024 return rally, so the trucks that close the gap are already there.
