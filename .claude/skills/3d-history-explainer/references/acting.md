@@ -52,4 +52,4 @@ face or wall, frozen people, jerks, necks, hands that do not arrive, bending too
 **Clean, or every line explained, before stills are sent.** It does not judge beauty: still look at a sheet of stills.
 
 Examples: `videos/animation-test/scenes/phone.js` ("The call"), `envelope.js` (two people, planned edit), `touching.js`, `period.js`. `film3.sh` there renders a
-scene in three parts at once with check and sound. Run nothing else beside it: 15 GB of memory is enough for four pages, not five.
+scene: check first, then three parts at once, then sound. Run nothing else beside it: a big place needs 3-4 GB for each page, and a fourth page crashed.
