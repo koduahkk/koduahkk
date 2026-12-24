@@ -1,5 +1,8 @@
 # Acting, touching, clothes, camera, sound, check (new videos)
 
+**Approved by the user on 2026-12-24 as the standard for every new video** (seen in "The call" and "The envelope"). Finished films stay as they are.
+The approval is for the look and movement; each film's clothes, places and stills still need their own yes.
+
 Set `crisp: true` beside `soft: true` in every new scene's `meta` (and `place: true` for places): smooth unbroken lines, faces that keep their
 colour under strong light (`skinMax`, 0.3). It draws about as fast as before. Finished films never get it.
 
