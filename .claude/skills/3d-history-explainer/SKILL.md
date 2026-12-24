@@ -219,6 +219,9 @@ sound and the full render come only after that.
 - People are generic library people (`person:`), the mannequin man or MakeHuman bodies; never model or texture a real person's likeness. Real names can be
   narrated and shown as text. Don't invent quotes; flag reconstructions as reconstructions.
 - Don't reuse the reference video's footage, music, channel name or logo.
+- New videos: people the camera is near get `live: true` (faces, breath, gaze), tailored clothes and recorded movement, and
+  tense moments get fast cuts (see "Living people" in `references/engine.md`). Recorded clips need the credit line in
+  `engine/assets/motion/CREDITS.md`.
 - Put the CC BY line from `engine/assets/humans/CREDITS.md` in the video description, and for every people pack
   used (`person:` ids) its `credit` line from `engine/assets/people/packs.json` (e.g. the citizen pack is CC BY:
   "Citizen NPC Pack 1 Character Lowpoly Mobile" by 00amza). Baked sprites of them carry the same credit.

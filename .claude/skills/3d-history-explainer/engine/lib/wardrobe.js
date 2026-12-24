@@ -10,7 +10,7 @@
 // Everything is built in the mesh's bind space (the MakeHuman body is stored in a T-pose), so the garments follow
 // any pose or the walk cycle exactly like the skin does. Used by humans.human({ clothes }) — see PRESETS.
 import * as THREE from 'three';
-import { TAILOR, OUTFIT } from './tailor.js';
+import { TAILOR, OUTFIT, hideSkin } from './tailor.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -367,5 +367,6 @@ export function wear(model, clothes, { colours = {}, shoes = 0x2a2420 } = {}) {
       out.push(...(Array.isArray(r) ? r : [r]).filter(Boolean));
     }
   }
+  if (list.some(([n]) => n.startsWith('t_'))) hideSkin(R, list);
   return out;
 }

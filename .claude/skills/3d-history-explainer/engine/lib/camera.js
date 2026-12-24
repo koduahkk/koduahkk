@@ -15,7 +15,7 @@ const v = (p, t, u) => { if (typeof p === 'function') p = p(t, u); return Array.
 export const ease = (u) => { u = cl(u, 0, 1); return u * u * (3 - 2 * u); };
 /** a man's eye level point; follows him wherever a clip takes him */
 export const headOf = (m, up = 0.07) => { const b = m.userData.bones?.Head; if (!b) return m.getWorldPosition(V()); m.updateWorldMatrix(true, true); return b.getWorldPosition(V()).add(V(0, up, 0)); };
-const facing = (m) => V(0, 0, 1).applyQuaternion(m.getWorldQuaternion(new THREE.Quaternion())).setY(0).normalize();
+const facing = (m) => { const q = m.getWorldQuaternion(new THREE.Quaternion()), c = m.userData.chestRest; if (c) m.userData.bones.spine_03.getWorldQuaternion(q).multiply(c); return V(0, 0, 1).applyQuaternion(q).setY(0).normalize(); };
 
 /** a move from one place to another: at(eye, look, eye2, look2) */
 export const at = (e0, l0, e1 = e0, l1 = l0, k = ease) => (t, u) => ({ eye: v(e0, t, u).lerp(v(e1, t, u), k(u)), look: v(l0, t, u).lerp(v(l1, t, u), k(u)) });

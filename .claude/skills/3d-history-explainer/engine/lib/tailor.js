@@ -116,10 +116,10 @@ function cloth(R, kind, seed = 1) {
 }
 
 /** cut a piece out of a cloth where field(p0) ≥ 0, lifted by `out` metres. uv(p0) → [u, v] for printed pieces */
-function cut(B, field, color, { out = 0, rough = 0.95, uv, map, shade = 1, band = 0, mask = null } = {}) {
-  const { P0, X, N, W, T, M, R } = B, n = P0.length, F = new Float32Array(n).fill(NaN), f = (i) => (Number.isNaN(F[i]) ? (F[i] = field(P0[i])) : F[i]);
+function cut(B, field, color, { out = 0, rough = 0.95, uv, map, shade = 1, band = 0, mask = null, stiff = false } = {}) {
+  const { P0, X, N, T, M, R } = B, W = stiff ? (B.WS ??= B.W.map((w) => { const o = new Map(), arm = ['upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r', 'clavicle_l', 'clavicle_r'].map((k) => R.idx[k]); let a = 0, b = 0; for (const [i, x] of w) if (arm.includes(i)) a += x; else { o.set(i, x); b += x; } if (a) o.set(R.idx.spine_03, (o.get(R.idx.spine_03) || 0) + a); return o; })) : B.W, n = P0.length, F = new Float32Array(n).fill(NaN), f = (i) => (Number.isNaN(F[i]) ? (F[i] = field(P0[i])) : F[i]);
   const p = [], nn = [], I = [], S = [], tri = [], U = [], ids = new Map(), d = out * M.u;
-  const push = (x, q, m, w) => { p.push(x.x + m.x * d, x.y + m.y * d, x.z + m.z * d); nn.push(m.x, m.y, m.z); if (uv) U.push(...uv(q)); const e = [...w].sort((a, b) => b[1] - a[1]).slice(0, 4), s = e.reduce((a, b) => a + b[1], 0) || 1; for (let k = 0; k < 4; k++) { I.push(e[k]?.[0] ?? 0); S.push((e[k]?.[1] ?? 0) / s); } return p.length / 3 - 1; };
+  const push = (x, q, m, w) => { p.push(x.x + m.x * d, x.y + m.y * d, x.z + m.z * d); nn.push(m.x, m.y, m.z); if (uv) U.push(...uv(q, x)); const e = [...w].sort((a, b) => b[1] - a[1]).slice(0, 4), s = e.reduce((a, b) => a + b[1], 0) || 1; for (let k = 0; k < 4; k++) { I.push(e[k]?.[0] ?? 0); S.push((e[k]?.[1] ?? 0) / s); } return p.length / 3 - 1; };
   const at = (i) => { let v = ids.get(i); if (v === undefined) ids.set(i, (v = push(X[i], P0[i], N[i], W[i]))); return v; }, em = new Map();
   const cross = (a, b) => { const k = a < b ? a * 1e6 + b : b * 1e6 + a; let v = em.get(k); if (v !== undefined) return v; const t = f(a) / (f(a) - f(b)), w = new Map(); for (const [i, x] of W[a]) w.set(i, x * (1 - t)); for (const [i, x] of W[b]) w.set(i, (w.get(i) || 0) + x * t); v = push(X[a].clone().lerp(X[b], t), P0[a].clone().lerp(P0[b], t), N[a].clone().lerp(N[b], t).normalize(), w); em.set(k, v); return v; };
   // band: only the strip within `band` metres of the edge (a seam), cut exactly even where it is finer than the triangles
@@ -252,18 +252,37 @@ export function t_field(R, { color = 0x5b5f49, tape = null, patch = null, seed =
   if (tape) { const g = new THREE.PlaneGeometry(0.105, 0.021); g.userData.map = label(tape, `#${new THREE.Color(tone(color, 0.8)).getHexString()}`, '#1c1d18', 512, 104); O.push(pin(B, 0.085 * u, M.chest + 0.098 * u, g, 0xffffff, 0.0125)); }
   O.push(leafCollar(R, M, { color, gap: 0.2, drop: 0.04, point: 0.066, off: 0.012, stand: 0.034 })); return O;
 }
+/** a load vest over the shirt: panels front and back, shoulder straps, webbing, pouches, a printed name on both sides */
+export function t_vest(R, { color = 0x3a4049, text = 'POLICE', ink = '#efece0', pouches = 0x444b55, seed = 1 } = {}) {
+  const B = cloth(R, 'shirt', seed), M = B.M, u = M.u, zc = M.secChest.zc, lo = M.belt + 0.05 * u, top = M.neck - 0.05 * u, arm = M.chest + 0.05 * u;
+  const F = (p) => { const x = Math.abs(p.x), scoop = p.z > zc ? 0.075 : 0.03, w = p.y > arm ? 0.128 * u - x - (p.y - arm) * 0.08 : 0.185 * u - x; return Math.min(p.y - lo, M.neck + 0.02 * u - p.y, w, Math.max(top - scoop * u * 0.4 - p.y, x - 0.062 * u)); };
+  const O = [cut(B, F, tone(color, 0.6), { stiff: true, out: 0.007 }), cut(B, F, tone(color, 0.75), { stiff: true, out: 0.013 }), ...sewn(B, F, color, { stiff: true, out: 0.019, line: 0.0022 })];
+  for (const back of [false, true]) {
+    const y = M.chest + 0.035 * u, w = back ? 0.105 : 0.082, h = back ? 0.034 : 0.026, r = rect(M, 0, y, w, h, back); O.push(cut(B, r, 0xffffff, { stiff: true, out: 0.0225, map: label(text, '#23272e', ink, 512, back ? 166 : 162), uv: (p, x) => [((back ? -x.x : x.x) / (w * u) + 1) / 2, ((x.y - y) / (h * u) + 1) / 2] }));
+    for (let k = 0; k < 3; k++) O.push(...sewn(B, rect(M, 0, M.chest - (0.035 + 0.042 * k) * u, 0.125, 0.0105, back), tone(color, 0.86), { stiff: true, out: 0.0215 }));
+  }
+  for (const [x, w] of [[-0.09, 0.034], [-0.01, 0.034], [0.07, 0.034]]) O.push(...sewn(B, rect(M, x * u, lo + 0.062 * u, w, 0.05), pouches, { stiff: true, out: 0.036, line: 0.0022 }), ...sewn(B, rect(M, x * u, lo + 0.097 * u, w + 0.002, 0.02), tone(pouches, 1.12), { stiff: true, out: 0.041, line: 0.002 }));
+  return O;
+}
 /** laced boots: over the ankle, a sole and a heel */
 export function t_boots(R, { color = 0x1d1a17, high = 0.16, sole = 0x0f0e0d } = {}) {
   const u = R.unit, A = R.body.geometry, P = A.attributes.position; let lo = 1e9; for (let i = 0; i < P.count; i++) lo = Math.min(lo, P.getY(i));
   const B = cloth(R, 'boots'), M = B.M, top = M.ankle + high * u;
   return [cut(B, (p) => top - p.y, color, { rough: 0.5 }), cut(B, (p) => Math.min(top - p.y, p.y - (top - 0.02 * u)), color, { out: 0.004, rough: 0.5 }), cut(B, (p) => lo + 0.026 * u - p.y, sole, { out: 0.006, rough: 0.9 })];
 }
-export const TAILOR = { t_shirt, t_tie, t_trousers, t_belt, t_jacket, t_field, t_boots };
+export const TAILOR = { t_shirt, t_tie, t_trousers, t_belt, t_jacket, t_field, t_vest, t_boots };
+/** take away the skin that the clothes cover, so it can't come through when an arm goes up */
+export function hideSkin(R, list) {
+  const names = list.map(([n]) => n), up = list.some(([n, o = {}]) => /^t_(shirt|jacket|field)$/.test(n) && o.sleeves !== 'short'), low = names.includes('t_trousers'); if (!up && !low) return;
+  const M = measure(R), u = M.u, g = R.body.geometry.clone(), P = g.attributes.position, I = g.index.array, out = [], cov = (i) => { const x = Math.abs(P.getX(i)), y = P.getY(i); return y > M.belt ? up && y < M.neck - 0.045 * u && x < M.wr - 0.03 * u : low && y > M.ankle + 0.07 * u && x < 0.3 * u; };
+  for (let t = 0; t < I.length; t += 3) if (!(cov(I[t]) && cov(I[t + 1]) && cov(I[t + 2]))) out.push(I[t], I[t + 1], I[t + 2]); g.setIndex(out); g.clearGroups(); R.body.geometry = g;
+}
 /** ready outfits: humans.human({ clothes: 'dress_suit', colours: { t_jacket, t_trousers, t_tie, t_shirt } }) */
 export const OUTFIT = {
   dress_suit: [['t_trousers', { color: 0x4a5464 }], ['t_shirt', { color: 0xdfe3e6, under: true, tie: true }], ['t_tie', { color: 0x7e2a32, stripe: 0xb58a4a, under: true }], ['t_jacket', { color: 0x4c5668 }]],
   shirt_trousers: [['t_trousers', { color: 0x565c66 }], ['t_shirt', { color: 0x93a7b8, collar: 'open' }], ['t_belt', {}]],
   shirt_tie: [['t_trousers', { color: 0x3c4048 }], ['t_shirt', { color: 0xd9dee2, tie: true }], ['t_tie', { color: 0x2f4468 }], ['t_belt', {}]],
   police_shirt: [['t_trousers', { color: 0x46536f }], ['t_shirt', { color: 0x5c7096, pockets: true, epaulettes: true, patch: 0xc9a13c, badge: 0xd9b23c, buttons: 0xcaa24a, collar: 'open' }], ['t_belt', { color: 0x15161a, wide: 0.027, out: 0.016 }]],
+  police_vest: [['t_trousers', { color: 0x46536f }], ['t_shirt', { color: 0x56698f, epaulettes: true, patch: 0xc9a13c, buttons: 0xcaa24a, collar: 'open' }], ['t_vest', {}], ['t_belt', { color: 0x15161a, wide: 0.027, out: 0.016 }], ['t_boots', { color: 0x2b2a2c }]],
   fatigues: [['t_trousers', { color: 0x5f634c, combat: true, bloused: true }], ['t_field', { color: 0x666a52, tape: 'U.S. ARMY' }], ['t_boots', { color: 0x5a4833 }]],
 };

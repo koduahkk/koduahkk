@@ -261,6 +261,27 @@ Rigged MakeHuman bodies (CC0) with fingers and 51 face expression controls.
   figures use the cheap `props.figure` instead.
 - Credits: see `engine/assets/humans/CREDITS.md` (one CC BY line to put in the description).
 
+## Living people (`live: true`): faces, life, recorded movement, tailored clothes, camera
+
+Test scene with everything in use: `videos/animation-test/scenes/rooffall.js`. All of it is opt-in, so older films keep their look.
+
+- **Life** (`lib/life.js`): `const m = await humans.human({ clothes: 'police_vest', live: true })`, then
+  `m.userData.live.set({ look: [[0, 'ahead'], [1.2, otherMan], [3, V(5, 2, 0)]], mood: [[0, 'calm'], [2, 'shocked', 0.15]],
+  say: [{ at: 4, dur: 1.3, text: 'Someone is up there', loud: 1.2 }], effort: 0.6 })`. Blinking, breath, weight shifts and
+  small eye jumps come by themselves. Moods: calm worried shocked afraid angry effort focus sad smile, or your own channels.
+  Look at things in front of him: a target behind is let go of.
+- **Recorded movement** (`lib/motion.js`): `await motion.actor(m, [{ clip: 'run_stop', at: 0, to: 1.6 }, { clip: 'wait', at: 1.6,
+  blend: 0.4 }], { turn, ground: 0 })`. Clips and what each shows: `engine/assets/motion/index.json` (walk, run, stop, sit, stand
+  up, ladder, hang and drop, stumble, cower, explain, phone, wait ...). `hips`, `upright`, `hands`, `warp`, `still` bend a clip to
+  the set. More clips: `tools/mocap_bake.py sheet` to look, `bake` to add. Credit line: `engine/assets/motion/CREDITS.md`.
+  Prefer this to hand-made poses for anything that moves.
+- **Clothes** (`lib/tailor.js`): presets `dress_suit shirt_trousers shirt_tie police_shirt police_vest fatigues`, or a list of
+  `t_shirt t_tie t_trousers t_belt t_jacket t_field t_vest t_boots`. Mid-tone colours: dark ones go black in the comic look.
+- **Camera** (`lib/camera.js`): `cam.cuts(camera, [{ at, shot, fov, shake, push }], { jolts: [[t, 1.2]] })` with `cam.at`, `cam.ots`
+  (over the shoulder), `cam.close`, `cam.follow`, `cam.passBy`. Tense scene: a cut every 1 to 2.5 s; let a fall play in one shot.
+- **Check for jerks** before rendering: `--params '{"probe":1}'` in the test scene lists the biggest frame-to-frame jumps of every
+  joint (metres per frame squared); above about 0.2 is a visible snap.
+
 ## period (1930s–40s, `period.*`; generic: no badges, flags are plain colour)
 - `vintageCar({kind: 'limo'|'open'|'truck'|'jeep', flags, passengers, speed})` — nose +x; wheels turn at `speed` m/s
   (move the car yourself). Very dark paint vanishes in the comic look, so "black" cars are painted blue-grey.

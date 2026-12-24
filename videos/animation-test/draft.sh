@@ -1,0 +1,3 @@
+# draft.sh out size parts : renders the scene in parts side by side and joins them
+E=../../.claude/skills/3d-history-explainer/engine; N=665; P=$3; rm -f out/$1.part*; for ((k=0;k<P;k++)); do a=$((N*k/P)); b=$((N*(k+1)/P)); A=$(python3 -c "print($a/30)"); D=$(python3 -c "print(($b-$a)/30)"); node $E/render.mjs scenes/${S:-rooffall}.js --size $2 --look flat --dur $D --warp "[[0,$A],[1,$(python3 -c "print($a/30+1)")]]" -o out/$1.part$k.mp4 > out/$1.part$k.log 2>&1 & done; wait
+for ((k=0;k<P;k++)); do echo "file '$1.part$k.mp4'"; done > out/$1.list; ffmpeg -y -v error -f concat -i out/$1.list -c copy out/$1.mp4; ffprobe -v error -show_entries stream=nb_frames,width -of csv out/$1.mp4; tail -qn1 out/$1.part*.log

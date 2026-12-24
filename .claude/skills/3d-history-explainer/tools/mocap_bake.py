@@ -73,7 +73,7 @@ def bake(spec, outdir):
     os.makedirs(outdir, exist_ok=True); C = json.load(open(spec)); base = os.path.dirname(os.path.abspath(spec)); ixf = os.path.join(outdir,'index.json'); idx = json.load(open(ixf)) if os.path.exists(ixf) else {}
     for name, c in C.items():
         f = os.path.join(base, c['src']); dur = world(f,[0],c.get('anim'))[4]; t0, t1 = c.get('t0',0), min(c.get('t1',dur),dur); n = int(round((t1-t0)*30))+1; T = t0+np.arange(n)/30; q, p, q0, p0, _ = world(f, T, c.get('anim')); hip = p0['pelvis'][0][1]-min(p0['ball_l'][0][1],p0['ball_r'][0][1])
-        D = np.stack([qm(q[b], np.tile(q0[b]*np.array([-1,-1,-1,1]),(n,1))) for b in BONES],1); D *= np.sign((D*D[:1]).sum(-1,keepdims=True)+1e-9)
+        D = np.stack([qm(q[b], np.tile(q0[b]*np.array([-1,-1,-1,1]),(n,1))) for b in BONES],1); sg = np.sign((D[1:]*D[:-1]).sum(-1,keepdims=True)+1e-9); D[1:] *= np.cumprod(sg,0)   # no sign flips from frame to frame
         # the clip starts at the origin facing +z
         f0 = qr(D[0,0], np.array([0,0,1.])); yaw = np.arctan2(f0[0], f0[2]) if c.get('face', True) else 0; qy = np.array([0,np.sin(-yaw/2),0,np.cos(-yaw/2)]); D = qm(np.broadcast_to(qy, D.shape), D)
         R = p['pelvis'].copy(); R[:,[0,2]] -= R[0,[0,2]]; R = qr(np.tile(qy,(n,1)), R); R /= hip

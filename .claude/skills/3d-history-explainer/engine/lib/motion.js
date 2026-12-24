@@ -10,12 +10,15 @@
 //   still: true (feet stay on the spot: the path along the ground is dropped), pos / turn (start again from here).
 // opts: grip (finger curl, number or (t) => number | {l, r}), ground (height of the floor, or null in the air),
 //   hands: [{ side: 'l', to: Vector3 | (t) => Vector3, k: (t) => 0…1, palm }], after: (t) => {} (last word on the bones)
+//   hips: (t, p) => p  (move the hips by hand: pulled up, lifted, dropped; metres, in his own frame)
+//   upright: (t) => [k, turn, lean]  (k 0…1: the whole body is swung until the chest faces `turn`, leaning `lean`)
 // The clip carries hips, back, limbs; lib/life.js still adds breath, gaze and the face on top.
 import * as THREE from 'three';
 import { reach } from './life.js';
 const BASE = '/engine/assets/motion/', V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), cl = THREE.MathUtils.clamp;
 const BONES = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head', 'clavicle_l', 'upperarm_l', 'lowerarm_l', 'hand_l', 'clavicle_r', 'upperarm_r', 'lowerarm_r', 'hand_r', 'thigh_l', 'calf_l', 'foot_l', 'ball_l', 'thigh_r', 'calf_r', 'foot_r', 'ball_r'], NB = BONES.length;
 const LIMB = { upperarm_l: 'lowerarm_l', lowerarm_l: 'hand_l', upperarm_r: 'lowerarm_r', lowerarm_r: 'hand_r', thigh_l: 'calf_l', calf_l: 'foot_l', thigh_r: 'calf_r', calf_r: 'foot_r' };
+const PAR = BONES.map((n, i) => (i === 0 ? -1 : n.startsWith('clavicle') ? 3 : n.startsWith('thigh') ? 0 : i - 1));
 let index = null; const cache = {};
 export const library = () => (index ??= fetch(BASE + 'index.json').then((r) => r.json()));
 export async function clip(name) {
@@ -42,13 +45,16 @@ export async function actor(man, segs, opts = {}) {
   // each clip starts where, and facing the way, the one before left him
   let place = { p: V(...(opts.pos || [0, 0, 0])), y: opts.turn || 0 };
   // a real neck: the turn is shared between neck and head, tilted less than turned, and never past what a neck can do
-  const neck = (D) => { const S = D[3], r = S.clone().invert().multiply(D[5]); if (r.w < 0) r.set(-r.x, -r.y, -r.z, -r.w); const e = new THREE.Euler().setFromQuaternion(r, 'YXZ'); r.setFromEuler(new THREE.Euler(cl(e.x, -0.5, 0.45), cl(e.y, -0.95, 0.95), cl(e.z * 0.5, -0.16, 0.16), 'YXZ')); D[4] = S.clone().multiply(Q().slerp(r, 0.35)); D[5] = S.clone().multiply(r); };
+  const neck = (D) => { const free = man.userData.live?.options.look ? 0.3 : 1, S = D[3], r = S.clone().invert().multiply(D[5]); if (r.w < 0) r.set(-r.x, -r.y, -r.z, -r.w); const e = new THREE.Euler().setFromQuaternion(r, 'YXZ'); r.setFromEuler(new THREE.Euler(cl(e.x, -0.5, 0.45), cl(e.y, -0.95, 0.95), cl(e.z * 0.5, -0.16, 0.16), 'YXZ')); r.slerp(Q(), 1 - free);   // with a gaze set, lib/life.js turns the head
+    D[4] = S.clone().multiply(Q().slerp(r, 0.35)); D[5] = S.clone().multiply(r); };
   const raw = (s, t) => { const a = sample(s.c, time(s, t)); neck(a.D); a.p.multiplyScalar(hip); if (s.still) { a.p.x = a.p.z = 0; } a.p.y += ball0 + (s.lift ? s.lift(t) : 0); return a; };
   const put = (s, a) => { const q = Q().setFromAxisAngle(UP, s.y0), p = a.p.clone().sub(s.o).applyQuaternion(q).add(s.p0); p.y = a.p.y + s.p0.y; return { p, D: a.D.map((d) => q.clone().multiply(d)) }; };
   L.forEach((s, i) => { const a = raw(s, s.at); s.o = V(a.p.x, 0, a.p.z); if (i && !s.pos) { const e = put(L[i - 1], raw(L[i - 1], s.at)); place = { p: V(e.p.x, place.p.y, e.p.z), y: s.turn ?? yawOf(e.D[0]) }; } else if (s.pos) place = { p: V(...s.pos), y: s.turn ?? 0 }; s.p0 = place.p.clone(); s.y0 = place.y - (i || s.pos ? yawOf(a.D[0]) * (s.turn == null || !i ? 1 : 1) : 0); });
   const pose = (t) => {
     let i = 0; while (i < L.length - 1 && t >= L[i + 1].at) i++; const s = L[i]; let a = put(s, raw(s, t)), F = fit(s.c).map((q, b) => a.D[b].clone().multiply(q));
-    if (i && t < s.at + s.blend) { const z = L[i - 1], b = put(z, raw(z, t)), G = fit(z.c), u = cl((t - s.at) / s.blend, 0, 1), k = u * u * (3 - 2 * u); a.p.copy(b.p.lerp(a.p, k)); F = F.map((q, n) => b.D[n].clone().multiply(G[n]).slerp(q, k)); } return { p: a.p, F };
+    if (i && t < s.at + s.blend) { const z = L[i - 1], b = put(z, raw(z, t)), G = fit(z.c), u = cl((t - s.at) / s.blend, 0, 1), k = u * u * (3 - 2 * u); a.p.copy(b.p.lerp(a.p, k)); // blended joint by joint, each against its parent: an arm goes from up to down through the shoulder, not through the body
+      const O = G.map((g, n) => b.D[n].clone().multiply(g)), loc = (A, n) => (PAR[n] < 0 ? A[n].clone() : A[PAR[n]].clone().invert().multiply(A[n])), M = []; F.forEach((q, n) => { const m = loc(O, n).slerp(loc(F, n), k); M.push(PAR[n] < 0 ? m : M[PAR[n]].clone().multiply(m)); }); F = M; } if (opts.upright) { const [k, turn, lean = 0] = opts.upright(t); if (k > 0) { const now = F[3].clone().multiply(R0.spine_03.q.clone().invert()), want = Q().setFromEuler(new THREE.Euler(lean, turn, 0, 'YXZ')), fix = Q().slerp(want.multiply(now.invert()), k); F = F.map((q) => fix.clone().multiply(q)); } }
+    if (opts.hips) a.p = opts.hips(t, a.p.clone()) || a.p; return { p: a.p, F };
   };
   const val = (x, t) => (typeof x === 'function' ? x(t) : x);
   const drive = (t) => {
@@ -60,8 +66,9 @@ export async function actor(man, segs, opts = {}) {
     if (fl != null) for (const sd of ['l', 'r']) {   // no foot goes through the floor
       const f = bones[`foot_${sd}`], A = f.getWorldPosition(V()), B = bones[`ball_${sd}`].getWorldPosition(V()), base = root.getWorldPosition(V()).y + fl, low = Math.min(A.y - ankle0 - base, B.y - ball0 - base); if (low < -0.001) { const k = f.getWorldQuaternion(Q()); reach(bones, sd, A.clone().add(V(0, -low, 0)), k); }
     }
-    for (const h of opts.hands || []) { const k = h.k ? h.k(t) : 1; if (k < 0.001) continue; const sd = h.side; reach(bones, sd, val(h.to, t), h.keep ? bones[`hand_${sd}`].getWorldQuaternion(Q()) : null, [`upperarm_${sd}`, `lowerarm_${sd}`, `hand_${sd}`], h.pole ? V(...h.pole) : null, k); if (h.palm) man.userData.palmTo(sd, h.palm, h.fingers, k); }
+    for (const h of opts.hands || []) { const k = h.k ? h.k(t) : 1; if (k < 0.001) continue; const sd = h.side; reach(bones, sd, val(h.to, t), h.keep ? bones[`hand_${sd}`].getWorldQuaternion(Q()) : null, [`upperarm_${sd}`, `lowerarm_${sd}`, `hand_${sd}`], h.pole ? V(...val(h.pole, t)) : null, k); if (h.palm) man.userData.palmTo(sd, h.palm, h.fingers, k); }
     const g = val(opts.grip ?? 0.28, t); man.userData.curl('l', typeof g === 'object' && 'l' in g ? g.l : g); man.userData.curl('r', typeof g === 'object' && 'r' in g ? g.r : g); opts.after?.(t);
   };
+  man.userData.chestRest = R0.spine_03.q.clone().invert(); man.userData.headRest = R0.Head.q.clone().invert();
   const place0y = opts.pos ? opts.pos[1] : 0; man.userData.setMotion(drive); return { segs: L, pose, hip };
 }

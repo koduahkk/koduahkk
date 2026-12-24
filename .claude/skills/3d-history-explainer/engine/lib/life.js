@@ -37,13 +37,13 @@ export function makeLife({ root, model, bones, face, seed = 1 }) {
   const aim = (target, t, eye, inv) => {
     if (target == null || target === 'ahead') return [0, 0]; if (Array.isArray(target)) return target;
     let p = typeof target === 'function' ? target(t) : target; if (p.isObject3D) { const b = p.userData.bones?.Head; p = b ? W(b).add(V(0, 0.07, 0)) : p.getWorldPosition(V()); }
-    const d = p.clone().sub(eye).applyQuaternion(inv); return [Math.atan2(d.x, d.z), Math.atan2(d.y, Math.hypot(d.x, d.z))];
+    const d = p.clone().sub(eye).applyQuaternion(inv); const yaw = Math.atan2(d.x, d.z); return [yaw * (1 - ease((Math.abs(yaw) - 1.75) / 1.1)), Math.atan2(d.y, Math.hypot(d.x, d.z))];   // what is behind him he lets go of, so he never flips from one shoulder to the other
   };
 
   /** after the pose (or clip) has been set on the bones */
   const apply = (t) => {
     root.updateWorldMatrix(true, true);
-    const wq = root.getWorldQuaternion(new THREE.Quaternion()), inv = wq.clone().invert(), X = V(1, 0, 0).applyQuaternion(wq), Y = V(0, 1, 0).applyQuaternion(wq), Z = V(0, 0, 1).applyQuaternion(wq), ph = hash(seed * 1.7) * 20;
+    const wq = root.userData.chestRest ? bones.spine_03.getWorldQuaternion(new THREE.Quaternion()).multiply(root.userData.chestRest) : root.getWorldQuaternion(new THREE.Quaternion()), inv = wq.clone().invert(), X = V(1, 0, 0).applyQuaternion(wq), Y = V(0, 1, 0).applyQuaternion(wq), Z = V(0, 0, 1).applyQuaternion(wq), ph = hash(seed * 1.7) * 20;
     // ---- standing: the weight goes from one leg to the other, the feet stay where they are
     if (o.weight > 0) {
       const s = noise(t * 0.17 + ph, 1), k = Math.sign(s) * ease(Math.min(1, Math.abs(s) * 2.2)) * o.weight, dx = 0.024 * k + 0.004 * noise(t * 0.6 + ph, 2) * o.weight, dz = 0.007 * noise(t * 0.31 + ph, 3) * o.weight, dy = -0.007 * Math.abs(k);
