@@ -53,7 +53,7 @@ export function headWarp(s) {
     const wing = g3((ax - 0.013) * 0.9, y - 0.181, (z - 0.095) * 0.7, 0.014); dx += S * ss(0, 0.008, ax) * wing * 0.0048 * v('noseW'); dy += wing * 0.001 * v('noseW');
     const br = g3(x * 1.3, (y - 0.208) * 0.85, (z - 0.1) * 0.6, 0.0145); dz += br * (0.0048 * v('hump') + 0.002 * v('nose'));
     // cheekbones, brow ridge
-    const cb = g3(ax - 0.052, y - 0.197, (z - 0.066) * 0.7, 0.024); dx += S * cb * 0.0055 * v('cheek'); dz += cb * 0.0025 * v('cheek'); const hol = g3(ax - 0.05, y - 0.165, (z - 0.055) * 0.7, 0.02); dx -= S * hol * 0.0035 * Math.max(0, v('cheek'));
+    const cb = g3(ax - 0.052, y - 0.197, (z - 0.066) * 0.7, 0.024); dx += S * cb * 0.0055 * v('cheek'); dz += cb * 0.0025 * v('cheek'); const hol = g3(ax - 0.05, y - 0.165, (z - 0.055) * 0.7, 0.02); dx -= S * hol * (v('eyes') ? 0.0006 : 0.0035) * Math.max(0, v('cheek'));
     const rg = G(y - 0.2455, 0.011) * ss(0.055, 0.085, z) * ss(0.062, 0.045, ax); dz += rg * 0.0042 * v('brow'); const fh = ss(0.25, 0.28, y) * ss(0.02, 0.08, z); dz += fh * 0.003 * -Math.min(0, v('brow')) - fh * 0.0035 * Math.max(0, v('brow'));
     // lips and mouth
     const lipY = y - 0.1605, lp = G(lipY, 0.0095) * ss(0.029, 0.017, ax) * ss(0.075, 0.088, z); dz += lp * 0.0028 * v('lips'); dy += lp * Math.sign(lipY) * ss(0, 0.004, Math.abs(lipY)) * 0.0021 * v('lips');
@@ -63,7 +63,7 @@ export function headWarp(s) {
     // flesh: cheeks, jowls, a full underchin; or hollow
     const fa = v('fat'), ck = g3((ax - 0.05) * 0.8, (y - 0.163) * 0.9, (z - 0.05) * 0.6, 0.034), un = G(y - 0.112, 0.02) * ss(-0.02, 0.03, z) * ss(0.075, 0.05, z); dx += S * ss(0.01, 0.035, ax) * ck * 0.0088 * fa; dz += ck * 0.0035 * Math.max(0, fa); dy -= un * 0.0075 * Math.max(0, fa); dx += S * un * ss(0, 0.03, ax) * 0.006 * Math.max(0, fa);
     const jl = ss(0.5, 1, v('age')) * g3(ax - 0.04, y - 0.138, (z - 0.06) * 0.6, 0.016); dx += S * jl * 0.003; dy -= jl * 0.0045;
-    const nk = neck * (0.09 * Math.max(-0.5, fa) + 0.07 * Math.min(0, v('neck'))); dx += x * nk; dz += (z + 0.035) * nk; if (v('neck') < 0) dz -= G(y - 0.098, 0.014) * ss(0.02, 0.0, ax) * ss(0, 0.03, z) * 0.003;   // no Adam's apple
+    const nk = neck * ss(0.084, 0.104, y) * (0.09 * Math.max(-0.5, fa) + 0.07 * Math.min(0, v('neck'))); dx += x * nk; dz += (z + 0.035) * nk; if (v('neck') < 0) dz -= G(y - 0.098, 0.014) * ss(0.02, 0.0, ax) * ss(0, 0.03, z) * 0.003;   // no Adam's apple
     p.set((x + dx * free) * wx, 0.2267 + (y + dy * free - 0.2267) * wy, z + dz * free); return p;
   };
 }

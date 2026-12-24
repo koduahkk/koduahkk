@@ -164,25 +164,25 @@ function neckRing(R, y, NB = 48) {
   return { r: (a) => { const t = ((a / (2 * Math.PI) * NB) % NB + NB) % NB, i = Math.floor(t); return lerp(s[i], s[(i + 1) % NB], t - i); }, zc, x: c.x };
 }
 /** a turned-down shirt collar with points. gap: half-angle of the opening at the front (0.06 buttoned, 0.45 open) */
-function leafCollar(R, M, { color, gap = 0.07, drop = 0.045, point = 0.075, stand = 0.036, off = 0.006, slim = 0 }) {
+function leafCollar(R, M, { color, gap = 0.07, drop = 0.045, point = 0.075, stand = 0.042, off = 0.008, slim = 0 }) {
   const u = R.unit, y0 = M.neck - 0.004 * u, y1 = y0 + stand * u, K = neckRing(R, y1), iN = R.idx.neck_01, iS = R.idx.spine_03, p = [], I = [], S = [], tri = [], NA = 60, rows = 9;
   for (let k = 0; k <= NA; k++) { const f = k / NA, a = lerp(gap, 2 * Math.PI - gap, f), b = Math.min(a, 2 * Math.PI - a), back = ss(0.5, 2.6, b), pt = ss(0.95, 0.12, b), rr = K.r(a) + off * u, ly = lerp(y0, y1 + 0.016 * u * back - 0.004 * u * (1 - back), lerp(0.42, 1, ss(0, 0.42, b - gap))), dp = (lerp(drop, 0.05, back) + (point - drop) * pt) * u, sweep = 0.34 * pt * (a < Math.PI ? 1 : -1);
-    const prof = [[0, y0 - 0.012 * u], [0.0, lerp(y0, ly, 0.5)], [0.001, ly - 0.003 * u], [0.004, ly], [0.0085, ly - 0.004 * u]]; for (let q = 1; q <= rows - 4; q++) { const t = q / (rows - 4); prof.push([(0.0085 + t * (0.009 + 0.017 * pt) + 0.003 * Math.sin(t * Math.PI)) * (1 - slim * 0.55 * ss(0.4, 0.9, b)), ly - 0.004 * u - dp * t]); }
-    prof.forEach(([o, y], q) => { const t = Math.max(0, (q - 4) / (rows - 4)), aa = a + sweep * t, r = rr + o * u; p.push(K.x + Math.sin(aa) * r, y, K.zc + Math.cos(aa) * r); const wn = q < 5 ? 0.42 : lerp(0.42, 0.2, t); I.push(iS, iN, 0, 0); S.push(1 - wn, wn, 0, 0); }); }
+    const prof = [[0.02 * ss(0.3, 0.8, b), y0 - 0.03 * u], [0.0, lerp(y0, ly, 0.5)], [0.001, ly - 0.003 * u], [0.004, ly], [0.0085, ly - 0.004 * u]]; for (let q = 1; q <= rows - 4; q++) { const t = q / (rows - 4); prof.push([(0.0085 + t * (0.009 + 0.017 * pt) + 0.003 * Math.sin(t * Math.PI)) * (1 - slim * 0.55 * ss(0.4, 0.9, b)), ly - 0.004 * u - dp * t]); }
+    prof.forEach(([o, y], q) => { const t = Math.max(0, (q - 4) / (rows - 4)), aa = a + sweep * t, r = rr + o * u; p.push(K.x + Math.sin(aa) * r, y, K.zc + Math.cos(aa) * r); const wn = q === 0 ? 0 : q < 5 ? 0.3 : lerp(0.3, 0.12, t); I.push(iS, iN, 0, 0); S.push(1 - wn, wn, 0, 0); }); }
   const C = rows + 1; for (let k = 0; k < NA; k++) for (let q = 0; q < rows; q++) { const a = k * C + q; tri.push(a, a + 1, a + C, a + 1, a + C + 1, a + C); } return skin(R, p, null, I, S, tri, color);
 }
 const label = (txt, bg, fg, w = 512, h = 128) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d'); q.fillStyle = bg; q.fillRect(0, 0, w, h); q.fillStyle = fg; q.font = `700 ${h * 0.72}px Oswald, sans-serif`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(txt, w / 2, h * 0.54, w * 0.92); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData.keep = true; t.anisotropy = 8; return t; };
 
 export function t_shirt(R, { color = 0xd9dde0, sleeves = 'long', pockets = false, collar = 'button', tucked = true, epaulettes = false, tie = false, under = false, buttons = 0xb9b6ac, patch = null, badge = null, tape = null, seed = 1 } = {}) {
-  const B = cloth(R, under ? 'under' : 'shirt', seed), M = B.M, u = M.u, cx = sleeves === 'short' ? lerp(M.sh, M.el, 0.72) : M.wr - 0.002 * u, hem = tucked ? M.belt - 0.03 * u : M.hip - 0.02 * u, O = [];
+  const B = cloth(R, under ? 'under' : 'shirt', seed), M = B.M, u = M.u, cx = sleeves === 'short' ? lerp(M.sh, M.el, 0.72) : M.wr - 0.002 * u, hem = tucked ? M.belt - 0.006 * u : M.hip - 0.02 * u, O = [];
   // under a jacket only the front and the cuffs show
   const body = (p) => Math.min(M.neck + 0.012 * u - p.y, p.y - hem, cx - Math.abs(p.x)); O.push(cut(B, under ? (p) => Math.min(body(p), Math.max(Math.min(0.1 * u - Math.abs(p.x), p.z - M.secChest.zc), Math.abs(p.x) - lerp(M.el, M.wr, 0.7))) : body, color));
   O.push(...sewn(B, (p) => Math.min(0.0165 * u - Math.abs(p.x), p.z - M.secChest.zc, M.neck + 0.012 * u - p.y, p.y - hem), tone(color, 1.0), { out: 0.0022 }));   // the placket
   if (sleeves === 'long') for (const s of [1, -1]) O.push(...sewn(B, (p) => Math.min(M.wr + 0.004 * u - p.x * s, p.x * s - (M.wr - 0.062 * u)), color, { out: 0.003 })); else for (const s of [1, -1]) O.push(...sewn(B, (p) => Math.min(cx + 0.001 * u - p.x * s, p.x * s - (cx - 0.022 * u)), color, { out: 0.0025 }));
   if (!tie) { const ys = []; for (let y = M.neck - 0.045 * u; y > hem + 0.05 * u; y -= 0.082 * u) ys.push(y); O.push(buttonRow(B, 0, ys, buttons)); }
   if (pockets) for (const s of [1, -1]) { const x = s * 0.078 * u, y = M.chest + 0.012 * u; O.push(...sewn(B, rect(M, x, y - 0.02 * u, 0.052, 0.062, false, 0.018), color, { out: 0.003 }), ...sewn(B, rect(M, x, y + 0.034 * u, 0.055, 0.021, false, 0.01), tone(color, 0.93), { out: 0.0065 }), buttonRow(B, x, [y + 0.024 * u], buttons, 0.0068)); }
-  if (epaulettes) for (const s of [1, -1]) O.push(...sewn(B, (p) => Math.min(0.021 * u - Math.abs(p.z - R.P.upperarm_l.z - 0.004 * u), p.x * s - 0.075 * u, M.sh + 0.012 * u - p.x * s, p.y - M.armY), tone(color, 0.92), { out: 0.006 }));
-  if (patch) for (const s of [1, -1]) O.push(...sewn(B, (p) => Math.min(0.036 * u - Math.hypot((p.x * s - M.sh - 0.075 * u) * 0.86, (p.z - R.P.upperarm_l.z)), p.y - M.armY), patch, { out: 0.0035 }), ...sewn(B, (p) => Math.min(0.027 * u - Math.hypot((p.x * s - M.sh - 0.075 * u) * 0.86, (p.z - R.P.upperarm_l.z)), p.y - M.armY), tone(patch, 0.45), { out: 0.005 }));
+  if (epaulettes) for (const s of [1, -1]) O.push(...sewn(B, (p) => Math.min(0.021 * u - Math.abs(p.z - R.P.upperarm_l.z - 0.004 * u), p.x * s - 0.075 * u, M.sh + 0.012 * u - p.x * s, p.y - M.armY), tone(color, 0.92), { out: 0.0085 }));
+  if (patch) for (const s of [1, -1]) O.push(...sewn(B, (p) => Math.min(0.036 * u - Math.hypot((p.x * s - M.sh - 0.075 * u) * 0.86, (p.z - R.P.upperarm_l.z)), p.y - M.armY + 0.022 * u), patch, { out: 0.0035 }), ...sewn(B, (p) => Math.min(0.027 * u - Math.hypot((p.x * s - M.sh - 0.075 * u) * 0.86, (p.z - R.P.upperarm_l.z)), p.y - M.armY + 0.022 * u), tone(patch, 0.45), { out: 0.005 }));
   if (badge) O.push(pin(B, 0.082 * u, M.chest + 0.1 * u, shield(0.021), tone(badge, 0.55), 0.004), pin(B, 0.082 * u, M.chest + 0.1 * u, shield(0.0175), badge, 0.0065));
   if (tape) { const g = new THREE.PlaneGeometry(0.098, 0.021); g.userData.map = label(tape, '#22262c', '#d8d2bf', 512, 110); O.push(pin(B, -0.08 * u, M.chest + 0.082 * u, g, 0xffffff, 0.008)); }
   if (collar) O.push(leafCollar(R, M, { color, gap: tie ? 0.17 : collar === 'button' ? 0.04 : 0.4, point: collar === 'open' ? 0.08 : 0.07, slim: under ? 1 : 0 }));
@@ -213,7 +213,7 @@ export function t_trousers(R, { color = 0x2e323b, combat = false, crease = true,
   }
   return O;
 }
-export function t_belt(R, { color = 0x1a1714, buckle = 0xb9b4a4, wide = 0.019, out = 0.012, on = 'trousers', seed = 1 } = {}) {
+export function t_belt(R, { color = 0x1a1714, buckle = 0xb9b4a4, wide = 0.019, out = 0.017, on = 'trousers', seed = 1 } = {}) {
   const B = cloth(R, on, seed), M = B.M, u = M.u, y = M.belt + 0.008 * u; return [cut(B, (p) => wide * u - Math.abs(p.y - y), color, { out, rough: 0.5 }), ...sewn(B, (p) => Math.min((wide + 0.004) * u - Math.abs(p.y - y), 0.026 * u - Math.abs(p.x), p.z - M.secHip.zc), buckle, { out: out + 0.004, rough: 0.35 })];
 }
 /** a tailored jacket: lapels with a notch, breast and flap pockets, two buttons, cuffs, the fronts cut away at the hem */
@@ -277,15 +277,15 @@ export const TAILOR = { t_shirt, t_tie, t_trousers, t_belt, t_jacket, t_field, t
 /** take away the skin that the clothes cover, so it can't come through when an arm goes up */
 export function hideSkin(R, list) {
   const names = list.map(([n]) => n), up = list.some(([n, o = {}]) => /^t_(shirt|jacket|field)$/.test(n) && o.sleeves !== 'short'), low = names.includes('t_trousers'); if (!up && !low) return;
-  const M = measure(R), u = M.u, g = R.body.geometry.clone(), P = g.attributes.position, I = g.index.array, out = [], cov = (i) => { const x = Math.abs(P.getX(i)), y = P.getY(i); return y > M.belt ? up && y < M.neck - 0.045 * u && x < M.wr - 0.03 * u : low && y > M.ankle + 0.07 * u && x < 0.3 * u; };
-  for (let t = 0; t < I.length; t += 3) if (!(cov(I[t]) && cov(I[t + 1]) && cov(I[t + 2]))) out.push(I[t], I[t + 1], I[t + 2]); g.setIndex(out); g.clearGroups(); R.body.geometry = g;
+  const M = measure(R), u = M.u, g = R.body.geometry.clone(), P = g.attributes.position, I = g.index.array, out = [], cov = (i) => { const x = Math.abs(P.getX(i)), y = P.getY(i); return y > M.belt ? up && (y < M.neck - 0.045 * u || x > 0.05 * u || (y < M.neck + 0.05 * u && P.getZ(i) < R.P.neck_01.z + 0.035 * u)) && x < M.wr - 0.03 * u : low && y > M.ankle + 0.07 * u && x < 0.3 * u; };
+  for (let t = 0; t < I.length; t += 3) if (!(cov(I[t]) && cov(I[t + 1]) && cov(I[t + 2])) && !(up && [0, 1, 2].some((k) => P.getY(I[t + k]) > M.chest && P.getZ(I[t + k]) < R.P.neck_01.z + 0.01 * u && Math.abs(P.getX(I[t + k])) < M.sh))) out.push(I[t], I[t + 1], I[t + 2]); g.setIndex(out); g.clearGroups(); R.body.geometry = g;
 }
 /** ready outfits: humans.human({ clothes: 'dress_suit', colours: { t_jacket, t_trousers, t_tie, t_shirt } }) */
 export const OUTFIT = {
   dress_suit: [['t_trousers', { color: 0x4a5464 }], ['t_shirt', { color: 0xdfe3e6, under: true, tie: true }], ['t_tie', { color: 0x7e2a32, stripe: 0xb58a4a, under: true }], ['t_jacket', { color: 0x4c5668 }]],
   shirt_trousers: [['t_trousers', { color: 0x565c66 }], ['t_shirt', { color: 0x93a7b8, collar: 'open' }], ['t_belt', {}]],
   shirt_tie: [['t_trousers', { color: 0x3c4048 }], ['t_shirt', { color: 0xd9dee2, tie: true }], ['t_tie', { color: 0x2f4468 }], ['t_belt', {}]],
-  police_shirt: [['t_trousers', { color: 0x46536f }], ['t_shirt', { color: 0x5c7096, pockets: true, epaulettes: true, patch: 0xc9a13c, badge: 0xd9b23c, buttons: 0xcaa24a, collar: 'open' }], ['t_belt', { color: 0x15161a, wide: 0.027, out: 0.016 }]],
-  police_vest: [['t_trousers', { color: 0x46536f }], ['t_shirt', { color: 0x56698f, epaulettes: true, patch: 0xc9a13c, buttons: 0xcaa24a, collar: 'open' }], ['t_vest', {}], ['t_belt', { color: 0x15161a, wide: 0.027, out: 0.016 }], ['t_boots', { color: 0x2b2a2c }]],
+  police_shirt: [['t_trousers', { color: 0x46536f }], ['t_shirt', { color: 0x5c7096, pockets: true, epaulettes: true, patch: 0xc9a13c, badge: 0xd9b23c, buttons: 0xcaa24a, collar: 'open' }], ['t_belt', { color: 0x15161a, wide: 0.027, out: 0.019 }]],
+  police_vest: [['t_trousers', { color: 0x46536f }], ['t_shirt', { color: 0x56698f, epaulettes: true, patch: 0xc9a13c, buttons: 0xcaa24a, collar: 'open' }], ['t_vest', {}], ['t_belt', { color: 0x15161a, wide: 0.027, out: 0.019 }], ['t_boots', { color: 0x2b2a2c }]],
   fatigues: [['t_trousers', { color: 0x5f634c, combat: true, bloused: true }], ['t_field', { color: 0x666a52, tape: 'U.S. ARMY' }], ['t_boots', { color: 0x5a4833 }]],
 };

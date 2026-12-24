@@ -78,8 +78,8 @@ export const HAIR = {
   // women's (they need live: true): `fall` hangs behind and beside the face to that height above the base of the neck
   bob: { top: 0.014, side: 0.011, part: 0.022, recede: 0.002, sweep: 0.004, fall: 0.108, tuck: 1 },
   shoulder: { top: 0.013, side: 0.011, part: 0.02, recede: 0.002, sweep: 0.004, fall: 0.05 },
-  bun: { top: 0.009, side: 0.006, recede: 0.004, back: 0.002, bun: true },
-  ponytail: { top: 0.01, side: 0.006, recede: 0.004, back: 0.002, tail: true },
+  bun: { top: 0.0125, side: 0.0075, recede: 0.004, back: 0.002, bun: true },
+  ponytail: { top: 0.0135, side: 0.0075, recede: 0.004, back: 0.002, tail: true },
   receding: { top: 0.009, side: 0.006, recede: 0.022 },
   balding: { top: 0.007, side: 0.007, crown: true },                    // horseshoe: bald on top
 };
@@ -248,7 +248,7 @@ function paintSkin(src, { st, bst, seed, hairColor, browColor, beardColor, shape
       }
       if (p.z > 0.05 && p.y > 0.232 && p.y < 0.262) { const ax = Math.abs(p.x), g = browT({ x: p.x, y: p.y + 0.0075, z: p.z }, shape?.browH, shape?.browT) / 0.0018, st2 = 0.5 + 0.5 * Math.sin((ax * 0.8 + (p.y - 0.24) * (ax < 0.03 ? 1.4 : 0.35)) * 5200); if (g > -0.25 && g !== 0) put(bc, ss(-0.25, 0.35, g) * (0.72 + 0.28 * st2) * (shape ? 0.3 + 0.62 * ss(0.01, 0.022, ax) : 1)); }
       if (st) { n0.copy(p); n0.y += 0.0026 + 0.0012 * wob(p.x + p.z, p.y); const h = hairT(n0, null, st, seed); if (h > 0) put(hc, ss(0.0005, 0.0028, h)); }
-      if (bst) { const h = beardT(p, bst, seed); if (h > 0) put(fc, bst.stubble ? 0.34 + 0.12 * wob(p.x, p.y) : shape ? 0.8 + 0.14 * Math.sin((Math.abs(p.x) * 0.7 + p.y * 0.2) * 5200) : 0.85); }
+      if (bst) { const h = beardT(p, bst, seed); if (h > 0) put(fc, bst.stubble ? (shape ? 0.2 : 0.34) + 0.12 * wob(p.x, p.y) : shape ? 0.8 + 0.14 * Math.sin((Math.abs(p.x) * 0.7 + p.y * 0.2) * 5200) : 0.85); }
     }
   }
   q.putImageData(D, 0, 0); const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; tx.flipY = flip; tx.channel = src.map.channel; painted.set(key, tx); return tx;
@@ -349,7 +349,7 @@ export async function fitHead(model, bones, body, eyes, { hair = 'short', beard 
   if (hairM && live) {   // strands run from the crown down; the seam of the map is at the back
     const g = hairM.geometry, A = g.attributes.position, uv = new Float32Array(A.count * 2);
     for (let i = 0; i < A.count; i++) { const x = A.getX(i), y = A.getY(i) - HEAD.eye, z = A.getZ(i) + 0.02; uv.set([Math.atan2(x, z + (st.part || st.back ? 0.05 : 0)) / (2 * Math.PI) * 3, Math.acos(Math.min(1, Math.max(-1, y / Math.hypot(x, y, z)))) * 1.1], i * 2); }
-    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); hairM.material.map = strands(); hairM.material.color.multiplyScalar(2.6);
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); hairM.material.map = strands(); hairM.material.color.multiplyScalar(2.6); if (shape) { const h = {}; hairM.material.color.getHSL(h); hairM.material.color.setHSL(h.h, h.s * 0.62, h.l); }
   }
   if (hairM) out.hair = skinned(hairM.geometry, 'hair', hairM.material);
   if (st && live && (st.fall != null || st.bun || st.tail)) { const hm = hairM.material, add = (g, rigid) => { const q = skinned(g, 'hair_fall', hm, null, rigid); (out.locks ??= []).push(q); }; if (st.fall != null) add(fallHair(src, st), false); if (st.bun) add(knot(0.036, 0.283, -0.108), true); if (st.tail) { add(knot(0.017, 0.279, -0.106), true); add(ponytail(), true); } }

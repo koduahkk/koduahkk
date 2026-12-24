@@ -35,9 +35,12 @@ export function shake(camera, t, amt = 0.4, seed = 1) {
 export function jolt(camera, t, t0, amt = 1) { const d = t - t0; if (d < 0 || d > 0.7) return; const k = Math.exp(-d * 7.5) * amt; camera.position.y -= 0.05 * k * Math.cos(d * 38); camera.rotateZ(0.02 * k * Math.sin(d * 33)); camera.rotateX(0.016 * k * Math.cos(d * 41)); }
 
 /** the edit inside one scene. shots: [{ at, shot, fov, shake, push (lens pushes in, share), roll, enter() }] */
-export function cuts(camera, shots, { fov = 32, jolts = [], end = 1e9 } = {}) {
+export function cuts(camera, shots, { fov = 32, jolts = [], end = 1e9, warm = null } = {}) {
+  // warm(t): puts everybody where they are at second t. Needed when a film is rendered in pieces: a close-up is framed
+  // on where the head was when the shot began, also if this piece starts in the middle of it
+  const begun = new Set();
   return (t) => {
-    let i = 0; while (i < shots.length - 1 && t >= shots[i + 1].at) i++; const S = shots[i], next = shots[i + 1]?.at ?? S.to ?? end, dur = Math.min(next, S.at + 30) - S.at, u = cl((t - S.at) / dur, 0, 1), q = S.shot(t, u);
+    let i = 0; while (i < shots.length - 1 && t >= shots[i + 1].at) i++; const S = shots[i], next = shots[i + 1]?.at ?? S.to ?? end, dur = Math.min(next, S.at + 30) - S.at, u = cl((t - S.at) / dur, 0, 1); if (!begun.has(i)) { begun.add(i); if (warm && t > S.at) { warm(S.at); S.shot(S.at, 0); warm(t); } } const q = S.shot(t, u);
     camera.up.set(0, 1, 0); camera.position.copy(q.eye); camera.lookAt(q.look); const f0 = q.fov ?? S.fov ?? fov, f = f0 * (1 - (S.push || 0) * ease(u)); if (Math.abs(camera.fov - f) > 1e-3) { camera.fov = f; camera.updateProjectionMatrix(); }
     shake(camera, t, S.shake ?? 0.3, i + 1); if (S.roll) camera.rotateZ(S.roll); for (const [t0, a] of jolts) jolt(camera, t, t0, a); S.each?.(t, u); return q.eye.distanceTo(q.look);
   };
