@@ -37,7 +37,9 @@ missing. Then build with `lib/place.js` (`place.*` in the scene kit). The scene 
 | outside the window | `cityNight()`, `carPasses(shaft)`, `frosted(door.glass)` (somebody walks past behind it) |
 | outdoors | `land()` (relief, two textures), `ridges()` (hills in haze), `strew()` (stones, grass in clumps, `sway` for wind), `tuft()` (dry grass, shrub), `steps(person)` → `prints()` and `puffs()` |
 
-Worked examples: `videos/animation-test/scenes/office.js` (night, indoors) and `desert.js` (sunrise, outdoors).
+| rain | `fx.rain()`, `splashes()`, `wet(camera, lights)` (long broken reflections on a wet road; call `.userData.show(t)` after the camera is set) |
+
+Worked examples in `videos/animation-test/scenes/`: `office.js` (night, indoors), `desert.js` (sunrise, outdoors), `phone.js` (street in the rain).
 
 What went wrong while making them, so look for it:
 - A night room needs a weak lamp behind the camera (`shadow: false`, no halo), or the lower half of the picture is black.
@@ -45,6 +47,9 @@ What went wrong while making them, so look for it:
 - Stones under 10 cm become black blobs in the ink pass: use few, or let the texture carry them.
 - Poly Haven plants lose their cut-out (JPG without alpha) and turn into black cards: use `tuft()` or a Sketchfab plant.
 - Each lamp with a shadow costs time; two or three per scene, the rest `shadow: false`.
+- Too dark at night is often a black surface, not weak light: repaint the car, brighten the asphalt, then add a soft lamp from the camera side.
+- A street front is a `room()` with only the back wall and no ceiling.
+- A phone at the ear: fix the handset to the head bone, not to the recorded hand (`phone.js`, `seat()`).
 - These scenes are heavier in memory: at most two renders at once next to other work.
 
 ## 3. Check

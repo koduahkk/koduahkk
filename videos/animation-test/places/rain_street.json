@@ -1,0 +1,130 @@
+{
+ "id": "rain_street",
+ "name": "The call: a side street in the rain, 1989",
+ "real": false,
+ "inside": false,
+ "lat": 40.7,
+ "lon": -74.0,
+ "when": "1989-11-08T23:20",
+ "zone": "America/New_York",
+ "weather": "steady rain, light wind",
+ "size_m": [
+  30,
+  7.4,
+  11
+ ],
+ "facts": [],
+ "unknown": [
+  "An invented street and an invented story, nobody real is meant"
+ ],
+ "light": {
+  "preset": "street",
+  "sources": [
+   "one street lamp (warm)",
+   "light in the payphone hood (white)",
+   "red hotel sign, one letter is dying",
+   "lit windows",
+   "headlights that come on at 4.6 s"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "brick front",
+   "texture": "assets/textures/brick"
+  },
+  {
+   "what": "pavement slabs",
+   "texture": "assets/textures/pavement"
+  },
+  {
+   "what": "cracked wet asphalt with puddles",
+   "texture": "assets/textures/asphalt"
+  }
+ ],
+ "things": [
+  {
+   "what": "payphone",
+   "n": 1,
+   "model": "assets/models/booth_b",
+   "why": "he cannot call from home"
+  },
+  {
+   "what": "street lamp",
+   "n": 1,
+   "model": "assets/models/streetlight",
+   "why": "the only real light here"
+  },
+  {
+   "what": "parked car",
+   "n": 1,
+   "model": "videos/102-warnings/assets/models/sedan",
+   "why": "somebody waits in it, smoking"
+  },
+  {
+   "what": "hotel sign",
+   "n": 1,
+   "model": "code:neon",
+   "why": "he may be staying here"
+  },
+  {
+   "what": "bins",
+   "n": 3,
+   "model": "assets/models/trashcans",
+   "why": "collection is tomorrow"
+  },
+  {
+   "what": "rubbish bags",
+   "n": 3,
+   "model": "videos/bin-laden-raid/assets/models/trashbag",
+   "why": "beside the bins"
+  },
+  {
+   "what": "hydrant",
+   "n": 1,
+   "model": "assets/models/hydrant",
+   "why": "American street"
+  },
+  {
+   "what": "notices on the wall",
+   "n": 7,
+   "model": "code:pinned()",
+   "why": "layers of old paper"
+  },
+  {
+   "what": "drain pipe",
+   "n": 1,
+   "model": "code:box",
+   "why": "brings the roof water down"
+  },
+  {
+   "what": "cardboard box",
+   "n": 1,
+   "model": "assets/models/boxes",
+   "why": "left out, getting wet"
+  }
+ ],
+ "wear": [
+  "brick stained dark near the ground",
+  "scratches all over the payphone",
+  "cracks in the road",
+  "loose pages trodden on the pavement"
+ ],
+ "life": [
+  "rain and splashes",
+  "a shadow passes behind the door",
+  "the letter E flickers",
+  "a cigarette glows in the car",
+  "steam from a manhole"
+ ],
+ "contact": [
+  "cord from handset to phone moves with his hand",
+  "dark patches under everything",
+  "streaks of light on the wet road"
+ ],
+ "avoid": [
+  "mobile phones",
+  "modern LED light",
+  "brand names on car or phone"
+ ],
+ "approved": false
+}

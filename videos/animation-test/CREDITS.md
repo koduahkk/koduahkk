@@ -14,11 +14,20 @@
 - bookshelf: "Bookshelf" by kaigalinski (https://sketchfab.com/kaigalinski), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/bookshelf-3a1109b74f4a485bbe4a54ebdf23957e
 - branch: Dead Quiver Branch 01 by Greg Zaal, Jenelle van Heerden, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/dead_quiver_branch_01
 - rocks: "Desert | Rocks | Stones | Pack" by YadroGames (https://sketchfab.com/yadrogames), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/desert-rocks-stones-pack-c2208f5ccc004f1681d27de67fe75799
+- streetlight: "Street Light" by Vaughan.Staehr (https://sketchfab.com/Vaughan.Staehr), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/street-light-04a47d898e704e1a809d24433c409bf5
+- booth_b: "Public Phone Booth" by tribhuvantechnoart (https://sketchfab.com/tribhuvantechnoart), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/public-phone-booth-d86b8632da384514965b9d920815334e
+- trashcans: "Trash cans (low poly)" by AndreyUEDev (https://sketchfab.com/AndreyUEDev), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/trash-cans-low-poly-69400e2f969f4c44882a398ef583334c
+- hydrant: "American fire hydrant" by Fayruso (https://sketchfab.com/Fayruso), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/american-fire-hydrant-d021f42ea8c44afe9c90655beaa36d89
 - wall: Beige Wall 001 by Dimitrios Savva, Rico Cilliers, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/beige_wall_001
 - carpet: Dirty Carpet by Rohit Seervi, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/dirty_carpet
 - floor: Laminate Floor 02 by Dario Barresi, Charlotte Baglioni, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/laminate_floor_02
 - sand: Sandy Gravel by Charlotte Baglioni, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/sandy_gravel
 - gravel: Gravelly Sand by Dario Barresi, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/gravelly_sand
+- brick: Brick Wall 006 by Jan Burghardt, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/brick_wall_006
+- asphalt: Asphalt 02 by Rob Tuytel, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/asphalt_02
+- pavement: Concrete Pavement by Charlotte Baglioni, Poly Haven (CC0) (CC0-1.0) https://polyhaven.com/a/concrete_pavement
+- sedan (from ../102-warnings): "Murphy '92 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/DanielZhabotinsky), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/murphy-92-low-poly-model-bae7fbb58bc04de1ab2d62cd056a4652
+- trashbag (from ../bin-laden-raid): "Trash Bag" by bikravnis (https://sketchfab.com/bikravnis), CC-BY-4.0 (CC-BY-4.0) https://sketchfab.com/3d-models/trash-bag-f0c68a0742904c0abaac94e8cd427023
 - people: Character models: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License
 
 Restore the models with `python3 .claude/skills/3d-history-explainer/scripts/find_models.py restore`.

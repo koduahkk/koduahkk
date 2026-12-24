@@ -28,5 +28,23 @@
   "licence": "CC0-1.0",
   "credit": "Gravelly Sand by Dario Barresi, Poly Haven (CC0)",
   "url": "https://polyhaven.com/a/gravelly_sand"
+ },
+ "brick": {
+  "source": "polyhaven:brick_wall_006",
+  "licence": "CC0-1.0",
+  "credit": "Brick Wall 006 by Jan Burghardt, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/brick_wall_006"
+ },
+ "asphalt": {
+  "source": "polyhaven:asphalt_02",
+  "licence": "CC0-1.0",
+  "credit": "Asphalt 02 by Rob Tuytel, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/asphalt_02"
+ },
+ "pavement": {
+  "source": "polyhaven:concrete_pavement",
+  "licence": "CC0-1.0",
+  "credit": "Concrete Pavement by Charlotte Baglioni, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/concrete_pavement"
  }
 }
