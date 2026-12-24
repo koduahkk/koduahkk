@@ -1,0 +1,3 @@
+# vt.sh '{params}' 'seconds,…' …   moments of a shot side by side, pairs at the same time -> out/vt.jpg (SC scene, SZ size)
+i=0; F=(); while [ $# -gt 0 ]; do rm -f out/vt${i}_*.jpg; n=$(tr , '\n' <<< "$2" | wc -l); (timeout 280 node ../../.claude/skills/3d-history-explainer/engine/render.mjs ${SC:-scenes/drives.js} --stills "$2" --size ${SZ:-720x406} --look flat -o out/vt$i.jpg --params "$1" 2>&1 | grep -iv "GL Driver\|wrote" | cut -c1-500 | head -6) & for ((k=0;k<n;k++)); do F+=(-i out/vt${i}_$k.jpg); done; i=$((i+1)); [ $((i%3)) = 0 ] && wait; shift 2; done; wait
+m=$(( ${#F[@]}/2 )); ffmpeg -nostdin -y -v error "${F[@]}" -filter_complex "$(for ((k=0;k<m;k++)); do echo -n "[$k]"; done)concat=n=$m:v=1,tile=${n}x$(( (m+n-1)/n ))" -frames:v 1 out/vt.jpg

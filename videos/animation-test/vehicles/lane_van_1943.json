@@ -1,0 +1,31 @@
+{
+ "id": "lane_van_1943",
+ "name": "A van on an English lane",
+ "real": false,
+ "vehicle": "van",
+ "stand_in": "an American-type Ford AA; a British wartime van was usually a Fordson, Bedford or Austin",
+ "country": "GB",
+ "year": 1943,
+ "opts": {
+  "mirror": true,
+  "dirt": 0.45,
+  "paint": "#84907f"
+ },
+ "speed_kmh": 46,
+ "markings": "none",
+ "facts": [
+  {
+   "fact": "The Ford Model A ran from 1927 to 1931 with a 103.5 inch wheelbase; the AA was its lorry version, longer and with twin back wheels",
+   "source": "https://wikiwand.com/en/Ford_Model_A_(1927)",
+   "sure": false
+  }
+ ],
+ "unknown": [
+  "number plate: left off"
+ ],
+ "avoid": [
+  "it is left-hand drive: mirror it for Britain",
+  "not the Fordson van of Operation Mincemeat itself"
+ ],
+ "approved": false
+}

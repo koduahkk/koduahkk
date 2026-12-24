@@ -1,0 +1,86 @@
+{
+ "van": {
+  "source": "sketchfab:a1c2373a25654117a731a1861403f372",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Model A Ambulance\" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/model-a-ambulance-a1c2373a25654117a731a1861403f372"
+ },
+ "truck": {
+  "source": "sketchfab:64b864efd81b4ddd8840bc547726402a",
+  "licence": "CC-BY-4.0",
+  "credit": "\"FREE WW2 Canopy Truck (Based on Opel)\" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/free-ww2-canopy-truck-based-on-opel-64b864efd81b4ddd8840bc547726402a"
+ },
+ "jeep": {
+  "source": "sketchfab:b635f6d5a7a045cf9bae3cc71952cd23",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Willy Jeep\" by AnilG (https://sketchfab.com/AnilkumarG), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/willy-jeep-b635f6d5a7a045cf9bae3cc71952cd23"
+ },
+ "bicycle": {
+  "source": "sketchfab:17ab00cb733443a2b552a2b620a68087",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Old Bicycle\" by Tidominer (https://sketchfab.com/tidominer), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/old-bicycle-17ab00cb733443a2b552a2b620a68087"
+ },
+ "motorbike": {
+  "source": "sketchfab:b0d453e026b24d8496b14a2fa046f457",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Old motorcycle\" by Silversem (https://sketchfab.com/Silversem), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/old-motorcycle-b0d453e026b24d8496b14a2fa046f457"
+ },
+ "dakota": {
+  "source": "sketchfab:35da2958566f421593bcc2dac9c3b762",
+  "licence": "CC0-1.0",
+  "credit": "\"Douglas C-47B Dakota IV — KN645\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
+  "url": "https://sketchfab.com/3d-models/douglas-c-47b-dakota-iv-kn645-35da2958566f421593bcc2dac9c3b762"
+ },
+ "lysander": {
+  "source": "sketchfab:73f6f0853bfa4eada27988a026bab086",
+  "licence": "CC0-1.0",
+  "credit": "\"Westland Lysander Mk IIIA\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
+  "url": "https://sketchfab.com/3d-models/westland-lysander-mk-iiia-73f6f0853bfa4eada27988a026bab086"
+ },
+ "huey": {
+  "source": "sketchfab:9cd1ffd586f248839bce6b11345bdec3",
+  "licence": "CC0-1.0",
+  "credit": "\"Bell UH-1H Huey / Iroquois — US Army\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
+  "url": "https://sketchfab.com/3d-models/bell-uh-1h-huey-iroquois-us-army-9cd1ffd586f248839bce6b11345bdec3"
+ },
+ "uboat": {
+  "source": "sketchfab:da8cc9fafbb7440d9b9203349302eb35",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Type VII D U-boat\" by martyn169 (https://sketchfab.com/martyn169), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/type-vii-d-u-boat-da8cc9fafbb7440d9b9203349302eb35"
+ },
+ "cargo_ship": {
+  "source": "sketchfab:a1db8e8414464c5d8b11383e202fcf26",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Liberty ship\" by AlanTinka (https://sketchfab.com/AlanTinka), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/liberty-ship-a1db8e8414464c5d8b11383e202fcf26"
+ },
+ "fishing_boat": {
+  "source": "sketchfab:2f894eb760ca49eca14c38c2d49058a1",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Fishing boat\" by Aurélien Duval (https://sketchfab.com/aurelien.d), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/fishing-boat-2f894eb760ca49eca14c38c2d49058a1"
+ },
+ "sail_boat": {
+  "source": "sketchfab:4eedc7ec7bac481f957474ecd89f5ba2",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Rowing Boat\" by carlcapu9 (https://sketchfab.com/carlcapu9), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/rowing-boat-4eedc7ec7bac481f957474ecd89f5ba2"
+ },
+ "locomotive": {
+  "source": "sketchfab:cdf7e415aa75441897c0b5dfb384302f",
+  "licence": "CC-BY-4.0",
+  "credit": "\"BR 01 german steam locomotive\" by Tom Zimmermann (https://sketchfab.com/tomm8), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/br-01-german-steam-locomotive-cdf7e415aa75441897c0b5dfb384302f"
+ },
+ "car": {
+  "source": "sketchfab:e3a9b187643c4bbb84c485b1dd2a53a3",
+  "licence": "CC-BY-4.0",
+  "credit": "\"FREE 1938/39 Vairogs v.2 (new version)\" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/free-193839-vairogs-v2-new-version-e3a9b187643c4bbb84c485b1dd2a53a3"
+ }
+}

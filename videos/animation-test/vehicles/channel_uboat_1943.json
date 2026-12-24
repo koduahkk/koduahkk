@@ -1,0 +1,36 @@
+{
+ "id": "channel_uboat_1943",
+ "name": "A German submarine at sea",
+ "real": false,
+ "vehicle": "uboat",
+ "stand_in": "",
+ "country": "DE",
+ "year": 1943,
+ "opts": {},
+ "speed_kmh": 27,
+ "markings": "none",
+ "facts": [
+  {
+   "fact": "Only six Type VII D minelayers were built, U-213 to U-218",
+   "source": "https://naval-encyclopedia.com/ww2/germany/type-viid.php",
+   "sure": false
+  },
+  {
+   "fact": "A trained crew took a Type VII to periscope depth in about 30 seconds",
+   "source": "https://uboatarchive.net/KTB/KTBNotesDivingCumulativeEdition.htm",
+   "sure": false
+  },
+  {
+   "fact": "About 16 knots on the surface, 7.3 under water",
+   "source": "https://weaponsparade.com/weapon/u-boot-type-vii/",
+   "sure": false
+  }
+ ],
+ "unknown": [
+  "which boat: no number shown"
+ ],
+ "avoid": [
+  "never as HMS Seraph: a British S class boat was 217 ft long, with another tower and bow"
+ ],
+ "approved": false
+}

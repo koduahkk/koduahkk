@@ -55,6 +55,7 @@ sound and the full render come only after that.
    board (`references/places.md`, `scripts/place.py`). No scene is filmed in a place the user has not approved.
    Buildings seen from outside get a card too (`references/buildings.md`, `scripts/building.py`).
    Land, plants, sky, sea and weather: `references/outdoors.md`, `scripts/outdoors.py` (country, month, hour, sun).
+   Cars, bicycles, trains, planes, ships: `references/vehicles.md`, `scripts/vehicle.py` (type, year, country, side of the road, markings).
    Then work one quarter at a time: find the models, build its scenes and 2D graphics, render its stills, send
    `review_part<N>.jpg` and wait for approval. Fix what the user asks, re-send, then start the next quarter.
    Reuse models, scene templates and graphics from earlier quarters so the look stays the same.

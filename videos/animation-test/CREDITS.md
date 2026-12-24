@@ -84,3 +84,24 @@ Restore the models with `python3 .claude/skills/3d-history-explainer/scripts/fin
 - "FREE 1938/39 Vairogs v.2 (new version)" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0, https://sketchfab.com/3d-models/free-193839-vairogs-v2-new-version-e3a9b187643c4bbb84c485b1dd2a53a3 (recoloured, plates removed, mirrored to right-hand drive)
 
 Sounds, Freesound, CC0: https://freesound.org/s/466242/, https://freesound.org/s/517945/, https://freesound.org/s/181801/, https://freesound.org/s/522299/, https://freesound.org/s/417635/, https://freesound.org/s/505816/
+
+## Vehicles (lib/vehicles.js)
+
+All were taken apart so that wheels, propellers, rotors, forks, doors and rods can move.
+
+- van: "Model A Ambulance" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0, https://sketchfab.com/3d-models/model-a-ambulance-a1c2373a25654117a731a1861403f372 (recoloured, ambulance signs removed)
+- truck: "FREE WW2 Canopy Truck (Based on Opel)" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0, https://sketchfab.com/3d-models/free-ww2-canopy-truck-based-on-opel-64b864efd81b4ddd8840bc547726402a (recoloured, unit signs removed)
+- jeep: "Willy Jeep" by AnilG (https://sketchfab.com/AnilkumarG), CC-BY-4.0, https://sketchfab.com/3d-models/willy-jeep-b635f6d5a7a045cf9bae3cc71952cd23
+- bicycle: "Old Bicycle" by Tidominer (https://sketchfab.com/tidominer), CC-BY-4.0, https://sketchfab.com/3d-models/old-bicycle-17ab00cb733443a2b552a2b620a68087
+- motorbike: "Old motorcycle" by Silversem (https://sketchfab.com/Silversem), CC-BY-4.0, https://sketchfab.com/3d-models/old-motorcycle-b0d453e026b24d8496b14a2fa046f457 (repainted)
+- dakota: "Douglas C-47B Dakota IV — KN645" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0, https://sketchfab.com/3d-models/douglas-c-47b-dakota-iv-kn645-35da2958566f421593bcc2dac9c3b762 (recoloured)
+- lysander: "Westland Lysander Mk IIIA" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0, https://sketchfab.com/3d-models/westland-lysander-mk-iiia-73f6f0853bfa4eada27988a026bab086
+- huey: "Bell UH-1H Huey / Iroquois — US Army" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0, https://sketchfab.com/3d-models/bell-uh-1h-huey-iroquois-us-army-9cd1ffd586f248839bce6b11345bdec3
+- uboat: "Type VII D U-boat" by martyn169 (https://sketchfab.com/martyn169), CC-BY-4.0, https://sketchfab.com/3d-models/type-vii-d-u-boat-da8cc9fafbb7440d9b9203349302eb35 (recoloured)
+- cargo_ship: "Liberty ship" by AlanTinka (https://sketchfab.com/AlanTinka), CC-BY-4.0, https://sketchfab.com/3d-models/liberty-ship-a1db8e8414464c5d8b11383e202fcf26
+- fishing_boat: "Fishing boat" by Aurélien Duval (https://sketchfab.com/aurelien.d), CC-BY-4.0, https://sketchfab.com/3d-models/fishing-boat-2f894eb760ca49eca14c38c2d49058a1
+- sail_boat: "Rowing Boat" by carlcapu9 (https://sketchfab.com/carlcapu9), CC-BY-4.0, https://sketchfab.com/3d-models/rowing-boat-4eedc7ec7bac481f957474ecd89f5ba2
+- locomotive: "BR 01 german steam locomotive" by Tom Zimmermann (https://sketchfab.com/tomm8), CC-BY-4.0, https://sketchfab.com/3d-models/br-01-german-steam-locomotive-cdf7e415aa75441897c0b5dfb384302f (track removed)
+- car: "FREE 1938/39 Vairogs v.2 (new version)" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0, https://sketchfab.com/3d-models/free-193839-vairogs-v2-new-version-e3a9b187643c4bbb84c485b1dd2a53a3 (recoloured, plates hidden)
+
+Sounds, Freesound, CC0: https://freesound.org/people/Jofae/sounds/368176/, https://freesound.org/people/Taniyatsu/sounds/163596/, https://freesound.org/people/gladkiy/sounds/332383/, https://freesound.org/people/straget/sounds/403316/, https://freesound.org/people/thegreatbelow/sounds/548340/, https://freesound.org/people/FunWithSound/sounds/591923/, https://freesound.org/people/mrmayo/sounds/74914/, https://freesound.org/people/keng-wai-chane-chick-te/sounds/441152/

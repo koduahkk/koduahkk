@@ -45,3 +45,8 @@ Get the surfaces back in a new session: `find_models.py restore .claude/skills/3
 
 `scenes/outdoors.js` shows one landscape of the kit (`lib/outdoors.js`), `bash os.sh 'english_country|6|day|{"man":[1.2,1,170]}' …` several in one sheet (style, month, sky, settings).
 `scenes/country_road.js`: a car at dawn, England 1943; `scenes/beach.js`: a man at the tide line near Huelva. `bash film3.sh scenes/beach.js 7 out/tide_line`. Guide: `references/outdoors.md` in the skill.
+
+## Vehicles
+
+`scenes/vehicle.js` shows one vehicle of the fleet (`lib/vehicles.js`); `bash vs.sh '{"name":"van"}' …` several in one sheet, `bash vt.sh '{"shot":"heli"}' 1,3,5` moments of a shot.
+`scenes/drives.js`: eight shots, one for each way of moving; `bash drives.sh` renders and joins them -> `out/drives/on_the_move.mp4`. Guide: `references/vehicles.md` in the skill.

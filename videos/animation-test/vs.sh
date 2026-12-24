@@ -1,0 +1,3 @@
+# vs.sh '{params}' …   stills of vehicles, two at a time -> out/vs.jpg (COL columns, SZ size, T second, SC scene)
+rm -f out/vs[0-9]*_0.jpg; i=0; F=(); for a in "$@"; do (timeout 200 node ../../.claude/skills/3d-history-explainer/engine/render.mjs ${SC:-scenes/vehicle.js} --stills ${T:-1} --size ${SZ:-960x540} --look flat -o out/vs$i.jpg --params "$a" 2>&1 | grep -iv "GL Driver\|wrote" | cut -c1-600 | head -6) & F+=(-i out/vs${i}_0.jpg); i=$((i+1)); [ $((i%2)) = 0 ] && wait; done; wait
+[ $i -gt 1 ] && ffmpeg -nostdin -y -v error "${F[@]}" -filter_complex "$(for ((k=0;k<i;k++)); do echo -n "[$k]"; done)concat=n=$i:v=1,tile=${COL:-2}x$(( (i+${COL:-2}-1)/${COL:-2} ))" -frames:v 1 out/vs.jpg || cp out/vs0_0.jpg out/vs.jpg

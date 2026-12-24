@@ -158,5 +158,69 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/jedg/sounds/505816/",
   "duration": 22.0
+ },
+ "bicycle": {
+  "id": 368176,
+  "title": "Riding a Bike",
+  "author": "Jofae",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Jofae/sounds/368176/",
+  "duration": 15.2
+ },
+ "motorbike": {
+  "id": 163596,
+  "title": "Motorcycle SFX.mp3",
+  "author": "Taniyatsu",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Taniyatsu/sounds/163596/",
+  "duration": 16.0
+ },
+ "lorry": {
+  "id": 332383,
+  "title": "idle_mitsubishi_canter_lorry_truck_in_traffic_jam.wav",
+  "author": "gladkiy",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/gladkiy/sounds/332383/",
+  "duration": 87.5
+ },
+ "propplane": {
+  "id": 403316,
+  "title": "A small propeller plane.wav",
+  "author": "straget",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/straget/sounds/403316/",
+  "duration": 22.9
+ },
+ "helicopter": {
+  "id": 548340,
+  "title": "helicopter hovering (close)",
+  "author": "thegreatbelow",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/thegreatbelow/sounds/548340/",
+  "duration": 60.6
+ },
+ "steam": {
+  "id": 591923,
+  "title": "Train Passing By 36 with Steam Hissing.mp3",
+  "author": "FunWithSound",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/FunWithSound/sounds/591923/",
+  "duration": 20.6
+ },
+ "ship": {
+  "id": 74914,
+  "title": "ferry engine room1.wav",
+  "author": "mrmayo",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mrmayo/sounds/74914/",
+  "duration": 31.5
+ },
+ "dive": {
+  "id": 441152,
+  "title": "GEYSER_SOLDEMANANA_BOLIVIA.wav",
+  "author": "keng-wai-chane-chick-te",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/keng-wai-chane-chick-te/sounds/441152/",
+  "duration": 83.3
  }
 }
