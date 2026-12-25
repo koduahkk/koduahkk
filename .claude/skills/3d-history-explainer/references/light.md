@@ -67,3 +67,5 @@ burnt out, colours too strong, flat. Do it before stills go to the user. A silho
 - A floor plane needs its texture in metres (multiply the uv by the size), else cobbles turn into blotches that look like bad light.
 - For the war room the paper itself lights the faces (`bounce` in `table_lamp`).
 - `power.fill` up is the cure for a dead black corner, not a lamp in the corner.
+- People who walk into the shadow of a tree at night get too dark by the end: keep the path in the moonlight, or cut before. The meter follows only slowly inside a shot.
+- A man who stands in the shadow of others by candle light turns brown: move `from` so that the light reaches every face that matters.

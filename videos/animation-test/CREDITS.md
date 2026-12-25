@@ -162,3 +162,7 @@ Pictures: all made in code; people, places, vehicles and recorded movement as cr
 - Cheers!.wav by dazza007: https://freesound.org/people/dazza007/sounds/433721/
 - keys-ring-catch.wav by anational: https://freesound.org/people/anational/sounds/443957/
 - Low Thud by Qvantor: https://freesound.org/people/Qvantor/sounds/879272/
+
+## Light and colour (scenes/light.js, scenes/lighttest.js)
+
+All light made in code; people, places, movement and sounds as credited above.
