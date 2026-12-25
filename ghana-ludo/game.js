@@ -12,7 +12,7 @@
 
   /* ---------- saved state ---------- */
   const fresh = () => ({
-    n: 2, first: 'red', sound: true, fast: false, fierce: false, secs: 10, own: [],
+    n: 2, first: 'red', sound: true, fast: false, fierce: false, own: [],
     seats: { red: { name: 'Kofi', cpu: false }, yellow: { name: 'Ama', cpu: true }, green: { name: 'Akosua', cpu: true }, blue: { name: 'Kwame', cpu: true } },
     pics: Object.assign({}, DEFAULT_PICS), g: null, log: []
   });
@@ -113,7 +113,6 @@
     $('seats').innerHTML = line().map((c, i) => `<div class="seat" data-c="${c}"><i></i><input id="name-${c}" aria-label="Player ${i + 1} name, ${c}" maxlength="14" autocomplete="off" value="${esc(S.seats[c].name)}"><button type="button" data-cpu="${c}">${S.seats[c].cpu ? 'Computer' : 'Person'}</button></div>`).join('');
     $('cpu-box').hidden = !line().some(c => S.seats[c].cpu);
     $('style').innerHTML = sg(['friendly', 'fierce'], S.fierce ? 'fierce' : 'friendly', v => v === 'fierce' ? 'Fierce, always kicking' : 'Friendly, quicker games');
-    $('secs').innerHTML = sg([10, 20, 0], S.secs, v => v ? v + ' seconds' : 'No limit');
     $('frames').innerHTML = ['green', 'blue', 'centre', 'yellow', 'red'].map(c => `<button type="button" data-slot="${c}" data-c="${c === 'centre' ? 'none' : c}"${c === 'centre' ? ' style="background:#231510"' : ''} aria-label="Change ${esc(star(S.pics[c]).name)}"><img alt="" src="${esc(star(S.pics[c]).src)}"></button>`).join('');
   }
   function show() {
@@ -131,7 +130,6 @@
   $('seats').oninput = e => { S.seats[e.target.id.slice(5)].name = e.target.value; save(); };
   $('seats').onclick = e => { const c = e.target.dataset.cpu; if (c) { S.seats[c].cpu = !S.seats[c].cpu; save(); drawSetup(); document.querySelector(`[data-cpu=${c}]`).focus(); } };
   $('style').onclick = e => { const v = e.target.dataset.v; if (v) { S.fierce = v === 'fierce'; save(); drawSetup(); } };
-  $('secs').onclick = e => { const v = e.target.dataset.v; if (v) { S.secs = +v; save(); drawSetup(); } };
   $('b-shuffle').onclick = () => {
     const ids = people().map(s => s.id);
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
@@ -181,7 +179,7 @@
   const say = t => { $('msg').textContent = t; };
   const note = t => { S.log.unshift(t); S.log.length = Math.min(S.log.length, 5); $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join(''); };
   const human = () => !S.seats[L.mover(S.g)].cpu;
-  let clock = 0;
+  let clock = 0, dieOpen = false;
 
   function drawPlay() {
     const g = S.g, c = L.mover(g);
@@ -197,7 +195,7 @@
   }
   const drawSpeed = () => { $('speed-box').hidden = !S.g.order.some(c => S.seats[c].cpu); $('b-fast').textContent = S.fast ? 'Computer turns: fast' : 'Computer turns: normal speed'; $('b-fast').setAttribute('aria-pressed', S.fast); };
   function clearMoves() {
-    clearInterval(clock); $('timer').hidden = true;
+    clearInterval(clock); $('timer').hidden = true; dieOpen = false;
     picked = null; $('choices').innerHTML = ''; $('dests').innerHTML = '';
     document.querySelectorAll('.pc.can').forEach(e => { e.classList.remove('can'); e.onclick = null; e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); });
   }
@@ -250,18 +248,29 @@
       const fit = mine().filter(m => L.cellKey(c, m.to) === L.cellKey(c, d.to));
       if (fit.length === 1) pick(fit[0]); else say('Two pieces can go there. Choose one from the list.');
     };
-    if (count && S.secs) {                                 // Rule 11: count in time or it is forgotten
-      let left = S.secs * 1000, last = Date.now();
-      const bar = $('timer').firstElementChild, ep = epoch;
-      bar.style.width = '100%'; $('timer').hidden = false;
-      clock = setInterval(() => {
-        const now = Date.now(), gone = now - last; last = now;
-        if (ep !== epoch) return clearInterval(clock);
-        if (document.hidden || document.querySelector('dialog[open]')) return;   // the clock waits
-        left -= Math.min(gone, 400); bar.style.width = Math.max(0, left / S.secs / 10) + '%';
-        if (left <= 0) forgot();
-      }, 100);
-    }
+    if (count) hold();
+  }
+
+  /* Rule 11: the next player's roll is held for 10 seconds so the Owner can count.
+     After that the Owner may still count, but only until the next player rolls. */
+  const HOLD = 10000;
+  function hold() {
+    const g = S.g, ep = epoch, nxt = g.order[(g.turn + 1) % g.order.length], bar = $('timer').firstElementChild;
+    let left = HOLD, last = Date.now();
+    bar.style.width = '100%'; $('timer').hidden = false;
+    clock = setInterval(() => {
+      const now = Date.now(), gone = now - last; last = now;
+      if (ep !== epoch) return clearInterval(clock);
+      if (document.hidden || document.querySelector('dialog[open]')) return;     // the clock waits
+      left -= Math.min(gone, 400); bar.style.width = Math.max(0, left / HOLD * 100) + '%';
+      if (left > 0) return;
+      clearInterval(clock); $('timer').hidden = true;
+      if (S.seats[nxt].cpu) return forgot();               // the computer rolls as soon as it may
+      dieOpen = true; $('die').disabled = false; $('die').classList.add('ready');
+      const own = nxt === L.mover(g);
+      say(S.seats[L.mover(g)].cpu ? `${who(L.mover(g))} has not counted. ${who(nxt)}, roll now to catch them!`
+        : own ? `Count ${who(L.current(g))}'s ${g.die} before you roll!` : `${who(nxt)} may roll now. Count the ${g.die} first!`);
+    }, 100);
   }
 
   /* Rule 11: the Owner forgot. The Laborer picks one of the Owner's pieces to kick, or lets it go. */
@@ -331,7 +340,7 @@
     if (count) { busy = true; drawPlay(); }
     if (S.seats[c].cpu) {
       busy = true; say(count ? `${who(L.current(S.g))}, the Laborer, rolled ${S.g.die}.` : `${TWI[S.g.die]}! Rolled ${S.g.die}.`); await wait(count ? 1000 : 500); if (ep !== epoch) return;
-      if (count && Math.random() < (S.fierce ? 0.04 : 0.1)) return forgot();   // even the computer forgets
+      if (count && Math.random() < (S.fierce ? 0.04 : 0.1)) return hold();   // even the computer forgets
       const m = L.chooseMove(S.g, S.fierce); if (m) return play(m, ep);
       L.skipMove(S.g); note(`${who(c)} left the kick.`); save(); return next();
     }
@@ -368,7 +377,7 @@
   function start() { epoch++; busy = false; S.g = L.newGame(line()); S.log = []; save(); show(); next(); scrollTo(0, 0); }
   function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); show(); }
 
-  $('die').onclick = () => rollNow(epoch);
+  $('die').onclick = () => (dieOpen ? forgot() : rollNow(epoch));   // rolling before the Owner has counted catches them
   $('b-start').onclick = start;
   $('b-again').onclick = () => { $('d-win').close(); start(); };
   $('b-change').onclick = () => { $('d-win').close(); stop(); };
