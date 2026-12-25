@@ -45,6 +45,9 @@ Table: `await atlas.desk(world, { w: 2.05, d: 1.45 })`, map with `{ width: 1.45,
 A hand that pushes a piece: `const way = map.route(…, { thing })`, then `touch.goal(man, { side: 'r', point: (t) => way.at(t).add(…) })`. The man stands at the edge
 where the way begins, at most 60 cm from everything he touches; his idle hands lean on the table.
 
+Ways over mountains ride on the peaks; a flight gets `{ air: 0.2 }`: an arc with its shadow on the land. Give a way another colour than the borders (white).
+Ships on the living map: `map.token('sub', { base: false, size: 2 })` is a small real submarine with a wake that stops when it stops. Judge its size in the finished frame.
+
 **Colours mean something, all film long:** one side red `#a33a2c`, one blue `#2f6fa8`, gold `#d0a53a` = what somebody believes or wants. No green or yellow (that is land).
 An arrow across red land: nearly black. Camera: `tilt` 0 to 35 for whole countries, 45 to 62 near the ground; never under 200 km span without an `inside` map.
 
@@ -62,3 +65,4 @@ An arrow across red land: nearly black. Camera: `tilt` 0 to 35 for whole countri
 `render.mjs scene.js --check` finds letters that are too small for a phone, too near the edge, over each other, gone before they can be read, and figures without a source.
 Then stills at the beginning, at the fullest moment and at the end, seen at the size of a phone. Ask: could one tell the story from this without sound? Is any
 neighbour mistaken for sea? Is every place where it really is? Credits (always): Natural Earth; the height data as in `videos/animation-test/CREDITS.md`.
+Time: about 2.5 s a picture at 1080p alone, 3 to 4 s with two or three renders side by side; 8 seconds of map take about 10 minutes.
