@@ -3,7 +3,7 @@
 `engine/lib/effects.js`. One system for everything that splashes, burns, blows up or breaks, drawn with the same light, haze and ink line as
 the set. Finished films keep their older effects (`fx.js`, `sea.js`, `raid_set.js`).
 
-Not yet approved by the user. Examples: `videos/animation-test/scenes/effects.js` (eight shots with sound), `fxtest.js` (each effect alone).
+**Approved by the user (2026-12-25)** as the look for new films. Examples: `videos/animation-test/scenes/effects.js` (eight shots with sound), `fxtest.js` (each effect alone).
 
 ## In a scene
 
