@@ -1,0 +1,2 @@
+# crowdshots.sh outdir times shot…: still pictures of scenes/crowds.js, two at a time
+O=$1; T=$2; shift 2; mkdir -p $O; i=0; for s in "$@"; do timeout 280 node ../../.claude/skills/3d-history-explainer/engine/render.mjs scenes/crowds.js --look flat --size ${SIZE:-1280x720} --stills $T -o $O/$s.jpg --params "{\"shot\":\"$s\"}" 2>&1 | grep -v "GPU stall\|wrote" | sed "s/^/$s /" & i=$((i+1)); [ $((i%2)) = 0 ] && wait; done; wait

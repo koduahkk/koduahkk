@@ -19,8 +19,8 @@ SR, KIT = K.SR, os.path.join(HERE, "..", "assets", "foley")
 SOUNDS = {"step_wood": (164315, "hits"), "step_gravel": (750797, "hits"), "step_concrete": (244310, "hits"), "step_wet": (334457, "hits"), "cloth": (481075, "hits"), "paper": (450043, "hits"), "put": (404922, "one"), "door": (407307, "hits"),
           "rain": (470484, "bed"), "city": (723696, "bed"), "office": (203304, "bed"), "desert": (697217, "bed"), "neon": (871465, "bed"), "clock": (830193, "bed"),
           "dawnbirds": (466242, "bed"), "waves": (517945, "bed"), "breeze": (181801, "bed"), "crickets": (522299, "bed"), "jungle": (417635, "bed"), "oldcar": (505816, "bed"),
-          "bicycle": (368176, "bed"), "motorbike": (163596, "bed"), "lorry": (332383, "bed"), "propplane": (403316, "bed"), "helicopter": (548340, "bed"), "steam": (591923, "bed"), "ship": (74914, "bed"), "dive": (441152, "bed")}
-CUT = {"oldcar": (0.8, 7.2), "bicycle": (1, 11), "motorbike": (1, 14), "propplane": (1, 13), "steam": (4, 19)}                 # only this part of the take is used (the engine is switched off after it)
+          "bicycle": (368176, "bed"), "motorbike": (163596, "bed"), "lorry": (332383, "bed"), "propplane": (403316, "bed"), "helicopter": (548340, "bed"), "steam": (591923, "bed"), "ship": (74914, "bed"), "dive": (441152, "bed"), "murmur": (634880, "bed"), "cheer": (324892, "bed"), "applause": (845594, "bed"), "market": (252696, "bed")}
+CUT = {"oldcar": (0.8, 7.2), "bicycle": (1, 11), "motorbike": (1, 14), "propplane": (1, 13), "steam": (4, 19), "applause": (1, 11), "cheer": (3, 55)}                 # only this part of the take is used (the engine is switched off after it)
 FLOOR = {"concrete": "step_concrete", "wood": "step_wood", "gravel": "step_gravel", "wet": "step_wet", "sand": "step_gravel", "grass": "step_gravel", "carpet": "step_wood", "metal": "step_concrete"}
 SOFT = {"sand": 1600, "grass": 1300, "carpet": 650}             # floors that swallow the high sounds
 ROOMS = {"street": (1.6, 0.16, 3500), "room": (0.5, 0.16, 5000), "hall": (2.6, 0.3, 4200), "cell": (0.9, 0.32, 3800), "open": (0.3, 0.02, 3000)}

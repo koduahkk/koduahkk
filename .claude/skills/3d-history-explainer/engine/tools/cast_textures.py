@@ -50,12 +50,12 @@ for id_,b in (('m_doctor',(405,573,447,598)),('f_doctor',(337,6,381,31))):
     f=f'{out}/{id_}_body.jpg'
     if os.path.exists(f) and (not only or id_ in only):
         im=Image.open(f); k=im.width/600; c=region(b,k); q=im.crop(c); im.paste(q.filter(ImageFilter.GaussianBlur(5*k)),c[:2]); im.save(f,quality=90)
-if not only or 'f_police' in only:
+if (not only or 'f_police' in only) and os.path.exists(f'{out}/m_police_body.jpg') and os.path.exists(f'{out}/f_police_body.jpg'):
     a=Image.open(f'{out}/m_police_body.jpg'); f=f'{out}/f_police_body.jpg'; im=Image.open(f); k=im.width/600
     t=a.crop(region((258,112,341,146),k)); im.paste(t.resize(region((88,30),k),Image.LANCZOS),region((256,137),k)); im.paste(a.crop(region((353,331,380,346),k)).rotate(-12,Image.BICUBIC,expand=True,fillcolor=(26,26,28)).resize(region((36,24),k),Image.LANCZOS),region((226,279),k)); im.save(f,quality=90)
 # the dark top at the bottom of her neck becomes skin, for clothes that are open there
 f=f'{out}/f_cardigan.json'
-if not only or 'f_cardigan' in only:
+if (not only or 'f_cardigan' in only) and os.path.exists(f):
     J=json.load(open(f)); B=open(f[:-4]+'bin','rb').read(); p=[q for q in J['parts'] if q['part']=='head'][0]; n=p['n']; uv=np.frombuffer(B,'<f4',n*2,p['uv']).reshape(-1,2); y=np.frombuffer(B,'<i2',n*3,p['pos']).reshape(-1,3)[:,1]/150; ix=np.frombuffer(B,'<u2',p['tris']*3,p['idx']).reshape(-1,3)
     a=np.asarray(Image.open(f"{out}/{p['tex']}").convert('RGB')).astype(float)/255; S=a.shape[0]; m=Image.new('L',(S,S)); d=ImageDraw.Draw(m)
     for t in ix[(y[ix]<147).all(1)]: d.polygon([(float(uv[v,0]%1.0001)*S,(1-float(uv[v,1]%1.0001))*S) for v in t],fill=255)

@@ -222,5 +222,37 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/keng-wai-chane-chick-te/sounds/441152/",
   "duration": 83.3
+ },
+ "murmur": {
+  "id": 634880,
+  "title": "Generic Exterior Walla",
+  "author": "brunoboselli",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/brunoboselli/sounds/634880/",
+  "duration": 31.0
+ },
+ "cheer": {
+  "id": 324892,
+  "title": "Crowd Cheer.wav",
+  "author": "deleted_user_2104797",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/deleted_user_2104797/sounds/324892/",
+  "duration": 66.5
+ },
+ "applause": {
+  "id": 845594,
+  "title": "50 People Cheering and Applauding Then Trailing Off and Stopping - 37 Seconds",
+  "author": "3to1video",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/3to1video/sounds/845594/",
+  "duration": 17.3
+ },
+ "market": {
+  "id": 252696,
+  "title": "140802_Greenwich_FoodMarket_R.wav",
+  "author": "blaukreuz",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/blaukreuz/sounds/252696/",
+  "duration": 106.6
  }
 }

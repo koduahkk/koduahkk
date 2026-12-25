@@ -14,6 +14,8 @@ const BASE = '/engine/assets/cast/', V = (x = 0, y = 0, z = 0) => new THREE.Vect
 export const LEADS = { dan: 'm_shirt', rose: 'f_cardigan' };
 export const WEAR = { m: ['shirt', 'suit', 'casual', 'police', 'vest', 'soldier', 'doctor', 'blue', 'worker'], f: ['cardigan', 'suit', 'soldier', 'doctor', 'police', 'pilot', 'casual'] };
 export const HEADS = [...WEAR.m.map((w) => 'm_' + w), ...WEAR.f.map((w) => 'f_' + w)];
+// more people, for crowds and small parts (pictures half as fine). Their clothes: wear the same names. blue overalls: m_blueman, robe: m_kurta, f_abaya, f_shawl
+export const MORE = ['grey', 'curly', 'waistcoat', 'red', 'denim', 'bald', 'kurta', 'sport', 'elder', 'white', 'blueman', 'check', 'beige'].map((w) => 'm_' + w).concat(['pink', 'skirt', 'shawl', 'tee', 'long', 'dress', 'short', 'boots', 'dark', 'grey', 'abaya'].map((w) => 'f_' + w));
 const HAIR = /^(opacity|glasses)$/;
 const NAME = { Pelvis: 'pelvis', Spine: 'spine_01', Spine1: 'spine_02', Spine2: 'spine_03', Neck: 'neck_01', Head: 'Head', Clavicle: 'clavicle', UpperArm: 'upperarm', Forearm: 'lowerarm', Hand: 'hand', Thigh: 'thigh', Calf: 'calf', Foot: 'foot', Toe0: 'ball' };
 const FING = ['thumb', 'index', 'middle', 'ring', 'pinky'];
@@ -90,7 +92,7 @@ const smooth = (u) => { u = cl(u, 0, 1); return u * u * u * (u * (u * 6 - 15) + 
 
 let seeds = 0;
 export async function person({ who = 'dan', wear, height, without = [], tint, seed = ++seeds, extra = {} } = {}) {
-  const headId = LEADS[who] || who, sex = headId[0], bodyId = wear ? `${sex}_${wear}` : headId; if (!HEADS.includes(headId) || !HEADS.includes(bodyId)) throw new Error(`cast: no "${who}" wearing "${wear}" (heads: ${HEADS.join(' ')}; or dan, rose)`);
+  const headId = LEADS[who] || who, sex = headId[0], bodyId = wear ? `${sex}_${wear}` : headId; const known = (n) => HEADS.includes(n) || MORE.includes(n); if (!known(headId) || !known(bodyId)) throw new Error(`cast: no "${who}" wearing "${wear}" (heads: ${[...HEADS, ...MORE].join(' ')}; or dan, rose)`);
   const [rig, H, B] = await Promise.all([json(sex + '_rig.json'), geometry(headId), geometry(bodyId)]);
   const root = new THREE.Group(), model = new THREE.Group(); root.add(model); root.name = who; const tall = sex === 'm' ? 1.81 : 1.735, size = (height || tall) / tall; model.scale.setScalar(0.01 * size);
   const list = rig.map((b) => { const o = new THREE.Bone(); o.name = b.n; o.position.set(...b.pos); o.quaternion.set(...b.q); return o; }), bones = {}, rest = {}; rig.forEach((b, i) => { (b.p < 0 ? model : list[b.p]).add(list[i]); const n = alias(b.n); bones[n] = list[i]; rest[n] = list[i].quaternion.clone(); }); const restPelvis = bones.pelvis.position.clone();

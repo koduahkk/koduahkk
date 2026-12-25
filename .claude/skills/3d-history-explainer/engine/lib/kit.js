@@ -24,4 +24,5 @@ export * as touch from './touch.js';
 export * as hold from './hold.js';
 export * as dress from './dress.js';
 export * as sound from './sound.js';
+export * as crowd from './crowd.js';
 export * as check from './check.js';

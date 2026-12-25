@@ -78,11 +78,11 @@ const InkShader = {
   uniforms: { tDiffuse: { value: null }, tNormal: { value: null }, tDepth: { value: null },
     res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 },
     width: { value: 1.0 }, levels: { value: 5 }, halftone: { value: 0.35 }, paper: { value: 1 }, debug: { value: 0 },
-    soft: { value: 0 }, band: { value: 1 }, fogInk: { value: 0 }, inkFar: { value: 0 }, plants: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
+    soft: { value: 0 }, band: { value: 1 }, fogInk: { value: 0 }, inkFar: { value: 0 }, plants: { value: 0 }, crowd: { value: 0 },   // fog density: ink fades with distance into the fog, and flat water seen edge-on draws no band (styles with inkFog)
     inkCol: { value: new THREE.Vector3(0.035, 0.04, 0.06) } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
-    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft, band, inkFar, plants; uniform vec3 inkCol;
+    uniform sampler2D tDiffuse, tNormal, tDepth; uniform vec2 res; uniform float near, far, width, levels, halftone, paper, debug, fogInk, soft, band, inkFar, plants, crowd; uniform vec3 inkCol;
     varying vec2 vUv;
     float lin(vec2 uv){ float z = texture2D(tDepth, uv).x * 2.0 - 1.0; return 2.0 * near * far / (far + near - z * (far - near)); }
     float lum(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
@@ -145,6 +145,7 @@ const InkShader = {
       // paper: soft fibres + tooth
       float pn = vnoise(vUv * res / 3.0) * 0.6 + vnoise(vUv * res / 40.0) * 0.4;
       c *= mix(1.0, 0.94 + 0.1 * pn, paper);
+      if (crowd > 0.5) { float a1 = texture2D(tNormal, vUv).a, h = 0.0; vec2 q1 = width * 0.85 / res; for (int i = 0; i < 8; i++) { float w = float(i) * 0.7854, q = i == 0 ? a1 : texture2D(tNormal, vUv + vec2(cos(w), sin(w)) * q1 * 1.4).a; h = max(h, q > 0.9 && q < 0.945 ? 0.45 : q > 0.945 && q < 0.98 ? 1.0 : 0.0); } e *= 1.0 - 0.8 * h; }   // lib/crowd.js: small far people keep their faces
       if (fogInk > 0.0) e *= exp(-pow(fogInk * dn, 2.0));
       if (inkFar > 0.0) e *= mix(1.0, 0.16, smoothstep(inkFar * 0.25, inkFar, dn));   // streets: thin lines go grey with distance, else every glazing bar is a black stroke
       c = mix(c, inkCol, e);
@@ -232,11 +233,11 @@ function flatten(scene, grad, softG = null) {
     if (!m || m.userData.flat || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial)) return m;
     if (cache.has(m)) return cache.get(m);
     const t = new THREE.MeshToonMaterial({
-      color: isNoise(m.map) ? m.color.clone().multiply(avgColour(m.map)) : m.color, map: isNoise(m.map) ? null : m.map, gradientMap: softG && o.isSkinnedMesh ? softG : grad, transparent: m.transparent, opacity: m.opacity, side: m.side,
+      color: isNoise(m.map) ? m.color.clone().multiply(avgColour(m.map)) : m.color, map: isNoise(m.map) ? null : m.map, gradientMap: softG && (o.isSkinnedMesh || o.userData.crowd) ? softG : grad, transparent: m.transparent, opacity: m.opacity, side: m.side,
       emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, alphaTest: m.alphaTest,
       vertexColors: m.vertexColors, fog: m.fog,
     });
-    t.userData.flat = true; if (m.shadowSide != null) t.shadowSide = m.shadowSide; cache.set(m, t); if (softG && o.isSkinnedMesh && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name), !!m.userData.inner); return t;
+    t.userData.flat = true; if (m.shadowSide != null) t.shadowSide = m.shadowSide; cache.set(m, t); if (softG && (o.isSkinnedMesh || o.userData.crowd) && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name), !!m.userData.inner); o.userData.onToon?.(t); return t;
   };
   scene.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial) o.material = Array.isArray(o.material) ? o.material.map((m) => conv(m, o)) : conv(o.material, o); });
 }
@@ -385,7 +386,7 @@ export function createWorld(opts = {}) {
     scene.background = null; scene.fog = null; scene.overrideMaterial = normalMat;
     renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(inkRT); renderer.setClearColor(0x8080ff, 0); renderer.clear(); renderer.render(scene, camera);
-    ink.uniforms.plants.value = plants.length ? 1 : 0; if (plants.length) { // cut-out leaves that move in the wind bring their own material for this picture
+    ink.uniforms.plants.value = plants.length ? 1 : 0; ink.uniforms.crowd.value = plants.some((o) => o.userData.crowd) ? 1 : 0; if (plants.length) { // cut-out leaves that move in the wind bring their own material for this picture
       const mask = camera.layers.mask, ac = renderer.autoClear; scene.overrideMaterial = null; renderer.autoClear = false; camera.layers.set(6);
       const keep = plants.map((o) => { const k = [o, o.material, o.layers.mask]; let v = true; for (let q = o.parent; q; q = q.parent) v = v && q.visible; o.visible = v; o.material = o.userData.inkMaterial; o.layers.set(6); return k; });
       renderer.render(scene, camera); keep.forEach(([o, m, l]) => { o.material = m; o.layers.mask = l; }); camera.layers.mask = mask; renderer.autoClear = ac;
