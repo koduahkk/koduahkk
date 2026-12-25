@@ -1,0 +1,7465 @@
+{
+ "title": "The Impossible Vault",
+ "question": "They beat a vault nobody could beat. So how were they caught within a week?",
+ "parts": [
+  {
+   "n": 1,
+   "mood": "plain_day"
+  },
+  {
+   "n": 2,
+   "mood": "enemy"
+  },
+  {
+   "n": 3,
+   "mood": "first_light"
+  },
+  {
+   "n": 4,
+   "mood": "table"
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "part": 1,
+   "say": "",
+   "feel": "wonder",
+   "see": "wall",
+   "want": "Where are we?",
+   "tension": 4,
+   "set": "vault",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "wall",
+     "name": "hundreds of little doors, all torn open",
+     "at": [
+      0,
+      -2.9
+     ],
+     "size": [
+      4,
+      2.2
+     ],
+     "open": 0.8
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0.3
+     ],
+     "n": 110,
+     "w": 4.5
+    }
+   ],
+   "secs": 3.4,
+   "mood": "still_night",
+   "open": 0.7
+  },
+  {
+   "id": 2,
+   "part": 1,
+   "say": "There is so much on the floor that they cannot carry it all.",
+   "feel": "wonder",
+   "see": "gems",
+   "want": "What is all this?",
+   "tension": 5,
+   "set": "vault",
+   "size": "close",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "gems",
+     "id": "gems",
+     "name": "the floor glitters",
+     "at": [
+      0,
+      0.4
+     ],
+     "n": 60,
+     "w": 1.3
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 90,
+     "w": 4
+    },
+    {
+     "is": "bag",
+     "at": [
+      -1.2,
+      -0.6
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.7,
+   "up": 20
+  },
+  {
+   "id": 3,
+   "part": 1,
+   "say": "Diamonds. Gold. Bundles of cash.",
+   "feel": "wonder",
+   "see": "gold",
+   "want": "Whose is it?",
+   "tension": 5,
+   "set": "vault",
+   "size": "medium",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "gold",
+     "id": "gold",
+     "name": "bars of gold among papers",
+     "at": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "is": "gems",
+     "at": [
+      0.7,
+      0.7
+     ],
+     "n": 30
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 60,
+     "w": 4
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.7,
+   "up": 24,
+   "air": 0.5
+  },
+  {
+   "id": 4,
+   "part": 1,
+   "say": "They are two floors under the city of Antwerp, in the dark,",
+   "feel": "dread",
+   "see": "fl",
+   "want": "Where exactly?",
+   "tension": 6,
+   "set": "vault",
+   "size": "close",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "flash",
+     "id": "fl",
+     "name": "one torch on the floor",
+     "at": [
+      0,
+      0.6
+     ],
+     "turn": 30
+    },
+    {
+     "is": "gems",
+     "at": [
+      0.35,
+      0.8
+     ],
+     "n": 20,
+     "w": 0.5
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 70,
+     "w": 4
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.6,
+   "up": 16,
+   "air": 0.4
+  },
+  {
+   "id": 5,
+   "part": 1,
+   "say": "in a vault that was supposed to be impossible to rob.",
+   "feel": "dread",
+   "see": "a",
+   "want": "How did they get in?",
+   "tension": 7,
+   "set": "vault",
+   "size": "full",
+   "from": "back",
+   "move": "orbit",
+   "things": [
+    {
+     "is": "man",
+     "id": "a",
+     "name": "men in the dark with a torch",
+     "at": [
+      -0.3,
+      0.2
+     ],
+     "turn": 170,
+     "pose": "hold"
+    },
+    {
+     "is": "man",
+     "at": [
+      1.5,
+      -1.4
+     ],
+     "turn": 200,
+     "pose": "bend"
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.9,
+      -1.7
+     ],
+     "turn": 160,
+     "pose": "bend"
+    },
+    {
+     "is": "man",
+     "at": [
+      1.2,
+      1.1
+     ],
+     "turn": 230,
+     "pose": "kneel"
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 70,
+     "w": 4
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.6,
+   "must": true
+  },
+  {
+   "id": 6,
+   "part": 1,
+   "say": "Nobody has been hurt. No alarm has rung.",
+   "feel": "wonder",
+   "see": "cam",
+   "want": "Why did nothing ring?",
+   "tension": 5,
+   "set": "vault",
+   "size": "close",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "cover",
+     "id": "cam",
+     "name": "a camera with a rubbish bag over it",
+     "at": [
+      1.6,
+      -2.3
+     ],
+     "y": 2.05
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.4,
+   "up": -6,
+   "air": 0.5,
+   "must": true
+  },
+  {
+   "id": 7,
+   "part": 1,
+   "say": "By morning, four men will walk away with around a hundred million dollars.",
+   "feel": "wonder",
+   "see": "bags",
+   "want": "Will they get away with it?",
+   "tension": 6,
+   "set": "corridor",
+   "size": "full",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "bags",
+     "name": "four men walk away",
+     "at": [
+      0.1,
+      0
+     ],
+     "to": [
+      0.1,
+      -4.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.6,
+      -1.1
+     ],
+     "to": [
+      -0.6,
+      -5.6
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.65,
+      -1.6
+     ],
+     "to": [
+      0.65,
+      -6.1
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.1,
+      -2.7
+     ],
+     "to": [
+      -0.1,
+      -7.2
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "place": 0,
+   "up": 10,
+   "air": 0.3,
+   "must": true
+  },
+  {
+   "id": 8,
+   "part": 1,
+   "say": "It is almost the perfect crime.",
+   "feel": "dread",
+   "see": "bag",
+   "want": "Almost?",
+   "tension": 6,
+   "set": "vault",
+   "size": "medium",
+   "from": "half",
+   "move": "push",
+   "things": [
+    {
+     "is": "bag",
+     "id": "bag",
+     "name": "one black rubbish bag",
+     "at": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.55,
+      0.1
+     ],
+     "turn": 60,
+     "pose": "bend"
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.7,
+   "up": 8,
+   "air": 0.7,
+   "hold": 0.3,
+   "must": true
+  },
+  {
+   "id": 9,
+   "part": 1,
+   "say": "Almost.",
+   "feel": "shock",
+   "see": "t",
+   "want": "What went wrong?",
+   "tension": 7,
+   "set": "black",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "nothing. Black.",
+     "at": [
+      0,
+      0
+     ],
+     "text": " "
+    }
+   ],
+   "mood": "black",
+   "turn": "everything stops on one word",
+   "air": 0.9,
+   "hold": 0.7,
+   "quiet": true,
+   "must": true
+  },
+  {
+   "id": 10,
+   "part": 1,
+   "say": "",
+   "feel": "wonder",
+   "see": "t",
+   "want": "Which vault?",
+   "tension": 3,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the title card",
+     "at": [
+      0,
+      0
+     ],
+     "text": "FEBRUARY 2003\nTHE IMPOSSIBLE VAULT"
+    }
+   ],
+   "secs": 4.2,
+   "mood": "black",
+   "hit": true
+  },
+  {
+   "id": 11,
+   "part": 1,
+   "say": "To understand it, go back two years.",
+   "feel": "calm",
+   "see": "sky",
+   "want": "What was there two years ago?",
+   "tension": 1,
+   "set": "street",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "building",
+     "id": "sky",
+     "name": "the diamond district by day",
+     "at": [
+      0,
+      -46
+     ],
+     "size": [
+      14,
+      24,
+      10
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -2.2,
+      -3
+     ],
+     "to": [
+      -2,
+      3
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      2.6,
+      2
+     ],
+     "to": [
+      2.3,
+      -4
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      1.4,
+      -8
+     ],
+     "to": [
+      1.6,
+      -3
+     ]
+    }
+   ],
+   "eye": [
+    0,
+    1.7,
+    13
+   ],
+   "eye2": [
+    0,
+    2.2,
+    8
+   ],
+   "look": [
+    0,
+    4,
+    -46
+   ],
+   "air": 0.5,
+   "mood": "plain_day",
+   "turn": "two years earlier, broad day",
+   "up": 6
+  },
+  {
+   "id": 12,
+   "part": 1,
+   "say": "Antwerp, in Belgium.",
+   "feel": "calm",
+   "see": "antwerp",
+   "want": "Why Antwerp?",
+   "tension": 2,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "pin",
+     "id": "antwerp",
+     "name": "Antwerp",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      4.42,
+      51.21
+     ],
+     "text": "ANTWERP"
+    }
+   ],
+   "box": [
+    -4,
+    46.5,
+    12,
+    54.5
+   ],
+   "air": 0.4,
+   "eye": [
+    0,
+    2.4,
+    1.5
+   ],
+   "eye2": [
+    0.05,
+    1.1,
+    0.6
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "look2": [
+    0.07,
+    0,
+    -0.15
+   ]
+  },
+  {
+   "id": 13,
+   "part": 1,
+   "say": "In a few short streets beside the railway station, more than half of the world's diamonds are bought and sold.",
+   "feel": "curiosity",
+   "see": "gem",
+   "want": "Who guards all that?",
+   "tension": 2,
+   "set": "table",
+   "size": "medium",
+   "from": 35,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "gems",
+     "id": "gem",
+     "name": "a paper full of diamonds, a hand",
+     "at": [
+      0,
+      0
+     ],
+     "n": 26,
+     "w": 0.5
+    },
+    {
+     "is": "paper",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 12
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -0.6,
+      -0.4
+     ]
+    }
+   ],
+   "up": 28
+  },
+  {
+   "id": 14,
+   "part": 1,
+   "say": "Cameras watch the crowds.",
+   "feel": "calm",
+   "see": "cam",
+   "want": "Is that enough?",
+   "tension": 4,
+   "set": "street",
+   "size": "close",
+   "from": 25,
+   "move": "pan",
+   "things": [
+    {
+     "is": "camera",
+     "id": "cam",
+     "name": "a camera over the street",
+     "at": [
+      0,
+      0
+     ],
+     "y": 4.2,
+     "turn": 20,
+     "tip": 18
+    },
+    {
+     "is": "crowd",
+     "at": [
+      1,
+      -9
+     ],
+     "n": 30
+    }
+   ],
+   "up": -4
+  },
+  {
+   "id": 15,
+   "part": 1,
+   "say": "Steel posts block the cars.",
+   "feel": "calm",
+   "see": "post",
+   "want": "How do you rob a street like this?",
+   "tension": 3,
+   "set": "street",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "post",
+     "name": "steel posts",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.22,
+      1,
+      0.22
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -2.4,
+      0
+     ],
+     "size": [
+      0.22,
+      1,
+      0.22
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -1.2,
+      0
+     ],
+     "size": [
+      0.22,
+      1,
+      0.22
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      1.2,
+      0
+     ],
+     "size": [
+      0.22,
+      1,
+      0.22
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      2.4,
+      0
+     ],
+     "size": [
+      0.22,
+      1,
+      0.22
+     ]
+    },
+    {
+     "is": "van",
+     "at": [
+      0.4,
+      -5.5
+     ],
+     "turn": 8
+    },
+    {
+     "is": "person",
+     "at": [
+      -3,
+      1
+     ],
+     "to": [
+      -1.8,
+      -3
+     ]
+    }
+   ],
+   "up": 9
+  },
+  {
+   "id": 16,
+   "part": 1,
+   "say": "There is a police station just for this district.",
+   "feel": "trust",
+   "see": "cop",
+   "want": "Then why do they feel so safe?",
+   "tension": 3,
+   "set": "street",
+   "size": "medium",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "cop",
+     "name": "a policeman, bored",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 10
+    },
+    {
+     "is": "door",
+     "at": [
+      0.3,
+      -1.6
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -3,
+      -5
+     ],
+     "to": [
+      3,
+      -5
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "part": 1,
+   "say": "And yet the trade runs on trust.",
+   "feel": "trust",
+   "see": "a",
+   "want": "Trust in whom?",
+   "tension": 1,
+   "set": "room",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "a",
+     "name": "two dealers",
+     "at": [
+      -0.75,
+      0
+     ],
+     "turn": 90,
+     "pose": "hold"
+    },
+    {
+     "is": "man",
+     "id": "b",
+     "at": [
+      0.75,
+      0
+     ],
+     "turn": -90,
+     "pose": "hold"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.7
+    }
+   ],
+   "mood": "warm_office",
+   "turn": "indoors, among friends",
+   "air": 0.6
+  },
+  {
+   "id": 18,
+   "part": 1,
+   "say": "Huge deals are closed with a handshake, and nothing on paper.",
+   "feel": "trust",
+   "see": "h",
+   "want": "What if someone lies?",
+   "tension": 2,
+   "set": "room",
+   "size": "medium",
+   "from": "side",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "h",
+     "name": "a handshake",
+     "at": [
+      0,
+      -0.42
+     ],
+     "turn": 0,
+     "pose": "point"
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      0.72
+     ],
+     "turn": 180,
+     "pose": "point"
+    }
+   ],
+   "mood": "warm_office",
+   "must": true
+  },
+  {
+   "id": 19,
+   "part": 1,
+   "say": "In the middle of it stands the Diamond Center.",
+   "feel": "calm",
+   "see": "dc",
+   "want": "What is inside?",
+   "tension": 3,
+   "set": "street",
+   "size": "wide",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "building",
+     "id": "dc",
+     "name": "the Diamond Center",
+     "at": [
+      0,
+      -30
+     ],
+     "size": [
+      13,
+      17,
+      10
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -2.2,
+      -3
+     ],
+     "to": [
+      -2,
+      3
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      2.6,
+      2
+     ],
+     "to": [
+      2.3,
+      -4
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      1.4,
+      -8
+     ],
+     "to": [
+      1.6,
+      -3
+     ]
+    }
+   ],
+   "air": 0.6,
+   "turn": "outside again",
+   "up": 3,
+   "eye": [
+    1,
+    1.7,
+    14
+   ],
+   "eye2": [
+    1,
+    3,
+    4
+   ],
+   "look": [
+    0,
+    7,
+    -30
+   ],
+   "look2": [
+    0,
+    8,
+    -30
+   ]
+  },
+  {
+   "id": 20,
+   "part": 1,
+   "say": "In November 2000, a new tenant rents an office there.",
+   "feel": "curiosity",
+   "see": "leo",
+   "want": "Who is he?",
+   "tension": 3,
+   "set": "street",
+   "size": "full",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      3
+     ],
+     "to": [
+      0,
+      -2.5
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -14
+     ],
+     "size": [
+      13,
+      26,
+      10
+     ]
+    },
+    {
+     "is": "door",
+     "at": [
+      0,
+      -8.7
+     ],
+     "scale": 1.3
+    }
+   ],
+   "text": "NOVEMBER 2000"
+  },
+  {
+   "id": 21,
+   "part": 1,
+   "say": "He is an Italian in his late forties, in the jewellery business.",
+   "feel": "curiosity",
+   "see": "leo",
+   "want": "Is that true?",
+   "tension": 3,
+   "set": "room",
+   "size": "medium",
+   "from": "back",
+   "move": "orbit",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "hold"
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.4,
+      1.7
+     ],
+     "turn": 190
+    },
+    {
+     "is": "table",
+     "at": [
+      0.2,
+      1
+     ]
+    }
+   ],
+   "mood": "warm_office",
+   "turn": "inside, a friendly desk",
+   "must": true
+  },
+  {
+   "id": 22,
+   "part": 1,
+   "say": "His name is Leonardo Notarbartolo.",
+   "feel": "curiosity",
+   "see": "key",
+   "want": "What does he want here?",
+   "tension": 4,
+   "set": "table",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "key",
+     "id": "key",
+     "name": "an office key slides over the desk",
+     "at": [
+      0.1,
+      0
+     ],
+     "to": [
+      -0.15,
+      0.1
+     ],
+     "turn": 30
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.45,
+      -0.2
+     ],
+     "text": "RENT\n— — —\n— — —",
+     "turn": -8
+    }
+   ],
+   "mood": "warm_office",
+   "up": 35,
+   "hold": 0.9
+  },
+  {
+   "id": 23,
+   "part": 1,
+   "say": "His company is a fake.",
+   "feel": "tension",
+   "see": "doc",
+   "want": "And the man?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "doc",
+     "name": "a company with nothing behind it",
+     "at": [
+      0,
+      0
+     ],
+     "text": "COMPANY\n— — — —\n?",
+     "turn": 4
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.55,
+      0.1
+     ],
+     "turn": -12
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.6,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "turn": "what his papers hide",
+   "air": 0.6,
+   "answers": [
+    18,
+    21
+   ]
+  },
+  {
+   "id": 24,
+   "part": 1,
+   "say": "And in Italy, he has a criminal record.",
+   "feel": "tension",
+   "see": "file",
+   "want": "Does anyone know?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "file",
+     "name": "a police file, face blacked out",
+     "at": [
+      0,
+      0
+     ],
+     "text": "POLIZIA\n■■■\n— — —",
+     "turn": -6
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.5,
+      -0.1
+     ],
+     "turn": 15
+    }
+   ],
+   "mood": "table",
+   "up": 40
+  },
+  {
+   "id": 25,
+   "part": 1,
+   "say": "Nobody in the building knows that.",
+   "feel": "curiosity",
+   "see": "leo",
+   "want": "Will nobody ask?",
+   "tension": 4,
+   "set": "corridor",
+   "size": "full",
+   "from": "behind",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0.3,
+      0
+     ],
+     "to": [
+      0.3,
+      -4
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.5,
+      -6
+     ],
+     "to": [
+      -0.5,
+      -1.5
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "turn": "we know, they do not: colder",
+   "air": 0.4,
+   "hold": 0.2
+  },
+  {
+   "id": 26,
+   "part": 1,
+   "say": "A magistrate said it later, very simply. \"He was not known here.\"",
+   "feel": "curiosity",
+   "see": "leo",
+   "want": "What does he do with that?",
+   "tension": 4,
+   "set": "street",
+   "size": "full",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "crowd",
+     "at": [
+      0,
+      -4
+     ],
+     "n": 26
+    },
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "one man in a crowd by day",
+   "up": 14,
+   "air": 0.3,
+   "hold": 0.3,
+   "behind_ok": true
+  },
+  {
+   "id": 27,
+   "part": 1,
+   "say": "So he does what every tenant does. He comes in. He says good morning.",
+   "feel": "trust",
+   "see": "leo",
+   "want": "Is he waiting for something?",
+   "tension": 3,
+   "set": "corridor",
+   "size": "wide",
+   "from": 200,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0.35,
+      1
+     ],
+     "to": [
+      0.35,
+      -3
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.75,
+      -3
+     ],
+     "turn": 60,
+     "pose": "wave"
+    }
+   ],
+   "mood": "warm_office",
+   "turn": "the friendly tenant"
+  },
+  {
+   "id": 28,
+   "part": 1,
+   "say": "He goes to his office, which is nearly empty.",
+   "feel": "curiosity",
+   "see": "leo",
+   "want": "What is he there for?",
+   "tension": 4,
+   "set": "room",
+   "size": "wide",
+   "from": "back",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      -0.9
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -1.05
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.5,
+      0
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "warm_office",
+   "up": 14
+  },
+  {
+   "id": 29,
+   "part": 1,
+   "say": "And, like the other tenants, he gets a small steel box in the vault downstairs.",
+   "feel": "curiosity",
+   "see": "one",
+   "want": "Why does he need a box?",
+   "tension": 5,
+   "set": "vault",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "one",
+     "name": "one steel door among many",
+     "at": [
+      0.2,
+      -2.7
+     ],
+     "y": 1.1,
+     "size": [
+      0.3,
+      0.2
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "turn": "first time underground",
+   "must": true
+  },
+  {
+   "id": 30,
+   "part": 1,
+   "say": "That box gives him a reason to walk into the vault, whenever it is open.",
+   "feel": "tension",
+   "see": "leo",
+   "want": "What does he see there?",
+   "tension": 5,
+   "set": "vault",
+   "size": "full",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0.2,
+      2.4
+     ],
+     "to": [
+      0.1,
+      -1.2
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      1.8,
+      -2.2
+     ],
+     "turn": 180,
+     "pose": "hold"
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.4,
+   "answers": [
+    29
+   ]
+  },
+  {
+   "id": 31,
+   "part": 1,
+   "say": "Past the cameras.",
+   "feel": "tension",
+   "see": "cam",
+   "want": "Do they notice him?",
+   "tension": 5,
+   "set": "corridor",
+   "size": "close",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "camera",
+     "id": "cam",
+     "name": "the camera",
+     "at": [
+      -1,
+      0
+     ],
+     "y": 2.4,
+     "turn": 30,
+     "tip": 15
+    },
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0.4,
+      0.4
+     ],
+     "to": [
+      0.4,
+      -3
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "up": -8,
+   "air": 0.3
+  },
+  {
+   "id": 32,
+   "part": 1,
+   "say": "Past the guards.",
+   "feel": "tension",
+   "see": "g",
+   "want": "Does he suspect?",
+   "tension": 5,
+   "set": "corridor",
+   "size": "medium",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "g",
+     "name": "a guard nods",
+     "at": [
+      0.4,
+      0
+     ],
+     "turn": -10
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.5,
+      1
+     ],
+     "to": [
+      -0.5,
+      -2.5
+     ]
+    }
+   ],
+   "mood": "enemy"
+  },
+  {
+   "id": 33,
+   "part": 1,
+   "say": "Past the great steel door.",
+   "feel": "tension",
+   "see": "door",
+   "want": "How strong is it?",
+   "tension": 7,
+   "set": "none",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "vaultdoor",
+     "id": "door",
+     "name": "the great steel door",
+     "at": [
+      0,
+      0
+     ],
+     "open": [
+      100,
+      100
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.1,
+      2.6
+     ],
+     "to": [
+      0.1,
+      -0.5
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "behind_ok": true
+  },
+  {
+   "id": 34,
+   "part": 1,
+   "say": "He does this for more than two years.",
+   "feel": "tension",
+   "see": "leo",
+   "want": "Two years, for what?",
+   "tension": 4,
+   "set": "vault",
+   "size": "wide",
+   "from": 160,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      -1.9
+     ],
+     "turn": 180,
+     "pose": "hold"
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.4,
+   "up": 22
+  },
+  {
+   "id": 35,
+   "part": 1,
+   "say": "And every time, he can look around.",
+   "feel": "dread",
+   "see": "leo",
+   "want": "What is he looking for?",
+   "tension": 6,
+   "set": "vault",
+   "size": "medium",
+   "from": "back",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "enemy",
+   "hold": 0.9,
+   "up": 4
+  },
+  {
+   "id": 36,
+   "part": 2,
+   "say": "This is what he sees.",
+   "feel": "curiosity",
+   "see": "door",
+   "want": "How can anyone get past this?",
+   "tension": 4,
+   "set": "none",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "vaultdoor",
+     "id": "door",
+     "name": "the vault door, shut",
+     "at": [
+      0,
+      0
+     ],
+     "open": 0
+    }
+   ],
+   "air": 0.6,
+   "hit": true,
+   "must": true
+  },
+  {
+   "id": 37,
+   "part": 2,
+   "say": "The vault is two floors below the street.",
+   "feel": "curiosity",
+   "see": "low",
+   "want": "And the door?",
+   "tension": 3,
+   "set": "none",
+   "size": "wide",
+   "from": "front",
+   "move": "pan",
+   "things": [
+    {
+     "is": "box",
+     "id": "low",
+     "name": "the vault, two floors under the street",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      4,
+      1.3,
+      3
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.7,
+     "size": [
+      6,
+      1.2,
+      3
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0
+     ],
+     "y": 3.1,
+     "size": [
+      8,
+      0.12,
+      5
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -2.5,
+      1
+     ],
+     "y": 3.2,
+     "to": [
+      1,
+      1
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -1
+     ],
+     "y": 3.2,
+     "size": [
+      6,
+      8,
+      2.5
+     ]
+    }
+   ],
+   "eye": [
+    5,
+    4.6,
+    14
+   ],
+   "eye2": [
+    3.4,
+    2.2,
+    8.5
+   ],
+   "look": [
+    0,
+    4.4,
+    0
+   ],
+   "look2": [
+    0,
+    1,
+    0
+   ],
+   "text": "STREET  ·  -1  ·  -2"
+  },
+  {
+   "id": 38,
+   "part": 2,
+   "say": "The door is steel, about a foot thick.",
+   "feel": "curiosity",
+   "see": "door",
+   "want": "What opens it?",
+   "tension": 5,
+   "set": "none",
+   "size": "full",
+   "from": 60,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "vaultdoor",
+     "id": "door",
+     "name": "a foot of steel, seen from its edge",
+     "at": [
+      0,
+      0
+     ],
+     "open": [
+      70,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "part": 2,
+   "say": "To open it, you need a combination, with a hundred million possibilities.",
+   "feel": "curiosity",
+   "see": "t",
+   "want": "Can you guess it?",
+   "tension": 5,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the number",
+     "at": [
+      0,
+      0
+     ],
+     "text": "100 000 000",
+     "px": 170
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "part": 2,
+   "say": "And you need a long steel key, made in two parts.",
+   "feel": "curiosity",
+   "see": "key",
+   "want": "Where is that key?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 40,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "key",
+     "id": "key",
+     "name": "the long key",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 60,
+     "scale": 1.3
+    }
+   ],
+   "up": 30,
+   "must": true
+  },
+  {
+   "id": 41,
+   "part": 2,
+   "say": "On the door, there are two metal plates.",
+   "feel": "curiosity",
+   "see": "pl",
+   "want": "What do they do?",
+   "tension": 5,
+   "set": "none",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "plates",
+     "id": "pl",
+     "name": "two plates side by side",
+     "at": [
+      0.0,
+      0.5
+     ],
+     "y": 1.6
+    },
+    {
+     "is": "vaultdoor",
+     "at": [
+      0,
+      0
+     ],
+     "open": 0
+    }
+   ],
+   "air": 0.5
+  },
+  {
+   "id": 42,
+   "part": 2,
+   "say": "Between them is a magnetic field. Open the door, the plates move apart, and an alarm goes off.",
+   "feel": "tension",
+   "see": "pl",
+   "want": "Can the field be fooled?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "plates",
+     "id": "pl",
+     "name": "they part: alarm",
+     "at": [
+      0.0,
+      0.5
+     ],
+     "y": 1.6,
+     "apart": 0.14
+    },
+    {
+     "is": "vaultdoor",
+     "at": [
+      0,
+      0
+     ],
+     "open": 0
+    }
+   ],
+   "must": true,
+   "hold": 0.2
+  },
+  {
+   "id": 43,
+   "part": 2,
+   "say": "Behind the door is a gate of steel bars.",
+   "feel": "curiosity",
+   "see": "gate",
+   "want": "And behind the gate?",
+   "tension": 4,
+   "set": "vault",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "gate",
+     "id": "gate",
+     "name": "bars",
+     "at": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "is": "boxes",
+     "at": [
+      0,
+      -2.9
+     ],
+     "size": [
+      3,
+      2.2
+     ]
+    }
+   ],
+   "air": 0.4
+  },
+  {
+   "id": 44,
+   "part": 2,
+   "say": "Behind the gate, a sensor for heat and movement.",
+   "feel": "tension",
+   "see": "sen",
+   "want": "What if you stand still?",
+   "tension": 6,
+   "set": "vault",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "sensor",
+     "id": "sen",
+     "name": "the heat sensor",
+     "at": [
+      1.4,
+      -2.75
+     ],
+     "y": 1.95
+    }
+   ],
+   "up": -6
+  },
+  {
+   "id": 45,
+   "part": 2,
+   "say": "Another one, for light.",
+   "feel": "tension",
+   "see": "sen2",
+   "want": "Why light?",
+   "tension": 5,
+   "set": "vault",
+   "size": "close",
+   "from": -20,
+   "move": "still",
+   "things": [
+    {
+     "is": "sensor",
+     "id": "sen2",
+     "name": "the light sensor",
+     "at": [
+      -1.2,
+      -2.75
+     ],
+     "y": 2.0
+    }
+   ],
+   "up": -8
+  },
+  {
+   "id": 46,
+   "part": 2,
+   "say": "In a closed vault it is always dark. So a single torch could be enough.",
+   "feel": "dread",
+   "see": "fl",
+   "want": "Then how does anyone work in there?",
+   "tension": 7,
+   "set": "vault",
+   "size": "medium",
+   "from": 50,
+   "move": "push",
+   "things": [
+    {
+     "is": "flash",
+     "id": "fl",
+     "name": "one small torch",
+     "at": [
+      0,
+      0.6
+     ],
+     "turn": 30
+    },
+    {
+     "is": "mess",
+     "at": [
+      9,
+      9
+     ],
+     "n": 1
+    }
+   ],
+   "up": 16,
+   "must": true,
+   "mood": "still_night",
+   "turn": "the vault is shut: dark"
+  },
+  {
+   "id": 47,
+   "part": 2,
+   "say": "And then the boxes. A hundred and eighty-nine of them.",
+   "feel": "curiosity",
+   "see": "wall",
+   "want": "Who has the keys to all of these?",
+   "tension": 5,
+   "set": "vault",
+   "size": "wide",
+   "from": 12,
+   "move": "pan",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "wall",
+     "name": "189 doors",
+     "at": [
+      0,
+      -2.9
+     ],
+     "size": [
+      5,
+      2.2
+     ]
+    }
+   ],
+   "air": 0.5,
+   "mood": "enemy",
+   "turn": "lights on, office hours",
+   "text": "189"
+  },
+  {
+   "id": 48,
+   "part": 2,
+   "say": "Each one has its own key, and its own secret code.",
+   "feel": "curiosity",
+   "see": "one",
+   "want": "Would you put your diamonds here?",
+   "tension": 4,
+   "set": "vault",
+   "size": "close",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "one",
+     "name": "one door: a keyhole and a code",
+     "at": [
+      0.2,
+      -2.86
+     ],
+     "y": 1.1,
+     "size": [
+      0.3,
+      0.2
+     ]
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "part": 2,
+   "say": "The people who rented them felt safe. Though perhaps they shouldn't have.",
+   "feel": "curiosity",
+   "see": "d",
+   "want": "Why not?",
+   "tension": 4,
+   "set": "vault",
+   "size": "medium",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "d",
+     "name": "a dealer, quite calm",
+     "at": [
+      0,
+      -1.8
+     ],
+     "turn": 20,
+     "pose": "hold"
+    }
+   ],
+   "air": 0.6
+  },
+  {
+   "id": 50,
+   "part": 2,
+   "say": "About ten years before, thieves had already emptied five boxes in this same cellar.",
+   "feel": "dread",
+   "see": "five",
+   "want": "And nobody learned from it?",
+   "tension": 6,
+   "set": "vault",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "five",
+     "name": "five empty boxes",
+     "at": [
+      0,
+      -2.86
+     ],
+     "y": 0.9,
+     "size": [
+      1.5,
+      0.2
+     ],
+     "open": 1
+    }
+   ],
+   "air": 0.2,
+   "hold": 0.4
+  },
+  {
+   "id": 51,
+   "part": 2,
+   "say": "So look at it again, the way a thief would.",
+   "feel": "tension",
+   "see": "leo",
+   "want": "What does a thief see?",
+   "tension": 6,
+   "set": "vault",
+   "size": "full",
+   "from": "back",
+   "move": "orbit",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0.6
+     ],
+     "turn": 170
+    }
+   ],
+   "air": 0.5
+  },
+  {
+   "id": 52,
+   "part": 2,
+   "say": "Every one of these machines is waiting for something.",
+   "feel": "curiosity",
+   "see": "cam",
+   "want": "Waiting for what?",
+   "tension": 5,
+   "set": "vault",
+   "size": "close",
+   "from": 14,
+   "move": "push",
+   "things": [
+    {
+     "is": "camera",
+     "id": "cam",
+     "name": "the machine looks at us",
+     "at": [
+      0,
+      -2.4
+     ],
+     "y": 1.9,
+     "turn": 0
+    }
+   ],
+   "up": -4
+  },
+  {
+   "id": 53,
+   "part": 2,
+   "say": "Movement. Heat. Light.",
+   "feel": "tension",
+   "see": "sen",
+   "want": "And if none of that comes?",
+   "tension": 6,
+   "set": "vault",
+   "size": "close",
+   "from": -25,
+   "move": "still",
+   "things": [
+    {
+     "is": "sensor",
+     "id": "sen",
+     "name": "the sensors, one by one",
+     "at": [
+      0,
+      -2.75
+     ],
+     "y": 1.9
+    },
+    {
+     "is": "camera",
+     "at": [
+      0.55,
+      -2.7
+     ],
+     "y": 1.9
+    },
+    {
+     "is": "sensor",
+     "at": [
+      -0.5,
+      -2.75
+     ],
+     "y": 1.9
+    }
+   ],
+   "air": 0.2
+  },
+  {
+   "id": 54,
+   "part": 2,
+   "say": "So the question is not how to break them. The question is how to make sure they never notice.",
+   "feel": "dread",
+   "see": "sen",
+   "want": "How do you blind a machine?",
+   "tension": 7,
+   "set": "vault",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "sensor",
+     "id": "sen",
+     "name": "the machine behind his shoulder",
+     "at": [
+      0.5,
+      -2.75
+     ],
+     "y": 1.75
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.6,
+      -1.7
+     ],
+     "turn": 165
+    }
+   ],
+   "hold": 0.6,
+   "must": true,
+   "mood": "still_night",
+   "turn": "his plan: darker"
+  },
+  {
+   "id": 55,
+   "part": 2,
+   "say": "And there was something else.",
+   "feel": "curiosity",
+   "see": "dr",
+   "want": "What else?",
+   "tension": 6,
+   "set": "corridor",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "door",
+     "id": "dr",
+     "name": "a plain door next to the vault",
+     "at": [
+      0.4,
+      -4
+     ]
+    }
+   ],
+   "air": 0.5,
+   "mood": "enemy",
+   "turn": "back to what anyone could see"
+  },
+  {
+   "id": 56,
+   "part": 2,
+   "say": "In the room right next to the vault, there was a cabinet.",
+   "feel": "tension",
+   "see": "cab",
+   "want": "What is in it?",
+   "tension": 7,
+   "set": "room",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "cabinet",
+     "id": "cab",
+     "name": "a small grey cabinet",
+     "at": [
+      0,
+      -3.05
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      -1.3,
+      -2.5
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      1.9,
+      -2.6
+     ],
+     "size": [
+      0.7,
+      1,
+      0.5
+     ]
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "part": 2,
+   "say": "A cabinet for keys.",
+   "feel": "dread",
+   "see": "cab",
+   "want": "The key was next to the lock?",
+   "tension": 8,
+   "set": "room",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "cabinet",
+     "id": "cab",
+     "name": "the little cabinet",
+     "at": [
+      0,
+      -3.05
+     ]
+    }
+   ],
+   "air": 0.7,
+   "hold": 1.6,
+   "quiet": true,
+   "mood": "still_night",
+   "turn": "everything goes quiet round it",
+   "answers": [
+    40
+   ]
+  },
+  {
+   "id": 58,
+   "part": 2,
+   "say": "Friday, the fourteenth of February, 2003. Valentine's Day.",
+   "feel": "calm",
+   "see": "ppl",
+   "want": "What happens on Valentine's Day?",
+   "tension": 4,
+   "set": "street",
+   "size": "wide",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "ppl",
+     "name": "a couple with flowers",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -3
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0.6,
+      0
+     ],
+     "to": [
+      0.6,
+      -3
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -30
+     ],
+     "size": [
+      13,
+      26,
+      10
+     ]
+    }
+   ],
+   "air": 0.8,
+   "mood": "plain_day",
+   "turn": "a day like any other",
+   "text": "14 FEBRUARY 2003",
+   "up": 8
+  },
+  {
+   "id": 59,
+   "part": 2,
+   "say": "The dealers carry their stones down for the weekend, lock their boxes, and go home.",
+   "feel": "curiosity",
+   "see": "d",
+   "want": "Will the stones still be there on Monday?",
+   "tension": 4,
+   "set": "vault",
+   "size": "full",
+   "from": "side",
+   "move": "pan",
+   "things": [
+    {
+     "is": "person",
+     "id": "d",
+     "name": "dealers lock up",
+     "at": [
+      -0.4,
+      -2.2
+     ],
+     "turn": 180,
+     "pose": "hold"
+    },
+    {
+     "is": "person",
+     "at": [
+      1.1,
+      -2.1
+     ],
+     "turn": 170,
+     "pose": "hold"
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.6,
+      1.6
+     ],
+     "to": [
+      0.3,
+      2.6
+     ]
+    }
+   ],
+   "up": 10,
+   "must": true,
+   "turn": "underground, before the weekend"
+  },
+  {
+   "id": 60,
+   "part": 2,
+   "say": "The district goes quiet.",
+   "feel": "dread",
+   "see": "str",
+   "want": "Is anyone still there?",
+   "tension": 5,
+   "set": "street",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "building",
+     "id": "str",
+     "name": "the empty street at night",
+     "at": [
+      0,
+      -40
+     ],
+     "size": [
+      13,
+      24,
+      10
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "night falls",
+   "air": 0.2,
+   "up": 5,
+   "eye": [
+    0,
+    1.7,
+    13
+   ],
+   "eye2": [
+    0,
+    1.7,
+    11
+   ],
+   "look": [
+    0,
+    4,
+    -40
+   ]
+  },
+  {
+   "id": 61,
+   "part": 2,
+   "say": "And in the Diamond Center, the guards are cut down to one man.",
+   "feel": "loneliness",
+   "see": "g",
+   "want": "One man for a hundred million?",
+   "tension": 5,
+   "set": "room",
+   "size": "full",
+   "from": "half",
+   "move": "pull",
+   "things": [
+    {
+     "is": "person",
+     "id": "g",
+     "name": "one guard, one screen",
+     "at": [
+      0,
+      -0.7
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -0.8
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      0
+     ],
+     "y": 0.77
+    }
+   ],
+   "up": 16,
+   "hold": 0.3,
+   "mood": "still_night"
+  },
+  {
+   "id": 62,
+   "part": 2,
+   "say": "Saturday night.",
+   "feel": "dread",
+   "see": "van",
+   "want": "Is it tonight?",
+   "tension": 7,
+   "set": "street",
+   "size": "wide",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "van",
+     "id": "van",
+     "name": "a car at the kerb, lights off",
+     "at": [
+      2.6,
+      -2
+     ],
+     "turn": 180
+    }
+   ],
+   "air": 0.9,
+   "hold": 0.3,
+   "eye": [
+    -1.4,
+    1.5,
+    7
+   ],
+   "eye2": [
+    -0.6,
+    1.4,
+    5
+   ],
+   "look": [
+    2.2,
+    1,
+    -2
+   ],
+   "mood": "still_night",
+   "text": "15 FEBRUARY 2003",
+   "hit": true
+  },
+  {
+   "id": 63,
+   "part": 2,
+   "say": "One report says they came through an empty building next door, across a garden that no camera could see.",
+   "feel": "dread",
+   "see": "a",
+   "want": "And the alarms?",
+   "tension": 7,
+   "set": "field",
+   "size": "wide",
+   "from": "side",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "a",
+     "name": "figures crossing a dark garden",
+     "at": [
+      0,
+      5
+     ],
+     "to": [
+      0,
+      -3
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.4,
+      7
+     ],
+     "to": [
+      0.4,
+      -1
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.2,
+      9
+     ],
+     "to": [
+      -0.2,
+      1
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      9,
+      0
+     ],
+     "size": [
+      8,
+      14,
+      22
+     ]
+    },
+    {
+     "is": "tree",
+     "at": [
+      3.4,
+      3
+     ],
+     "scale": 0.7
+    }
+   ],
+   "mood": "still_night",
+   "turn": "outside, in the dark garden",
+   "up": 5
+  },
+  {
+   "id": 64,
+   "part": 2,
+   "say": "Down in the vault, they put grey rubbish bags over the cameras.",
+   "feel": "tension",
+   "see": "cam",
+   "want": "What about the sensors?",
+   "tension": 7,
+   "set": "vault",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "cover",
+     "id": "cam",
+     "name": "a bag over the camera",
+     "at": [
+      0.5,
+      -2.6
+     ],
+     "y": 1.95
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.2,
+      -2.2
+     ],
+     "turn": 60,
+     "pose": "point"
+    }
+   ],
+   "mood": "danger",
+   "turn": "now it is happening",
+   "up": 0
+  },
+  {
+   "id": 65,
+   "part": 2,
+   "say": "The heat sensor? Police found a greasy film on it. Silicone.",
+   "feel": "tension",
+   "see": "sen",
+   "want": "Does it still work?",
+   "tension": 8,
+   "set": "vault",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "sensor",
+     "id": "sen",
+     "name": "a greasy eye",
+     "at": [
+      0,
+      -2.75
+     ],
+     "y": 1.9
+    }
+   ],
+   "mood": "danger",
+   "air": 0.5
+  },
+  {
+   "id": 66,
+   "part": 2,
+   "say": "It was still switched on. It was just nearly blind.",
+   "feel": "dread",
+   "see": "a",
+   "want": "And the door magnets?",
+   "tension": 9,
+   "set": "vault",
+   "size": "full",
+   "from": 25,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "a",
+     "name": "a man walks right past it",
+     "at": [
+      -1.6,
+      -1.6
+     ],
+     "to": [
+      1.6,
+      -1.6
+     ]
+    },
+    {
+     "is": "sensor",
+     "at": [
+      0,
+      -2.75
+     ],
+     "y": 1.9
+    }
+   ],
+   "mood": "danger",
+   "up": 4,
+   "world": true,
+   "answers": [
+    54
+   ]
+  },
+  {
+   "id": 67,
+   "part": 2,
+   "say": "The magnets on the door? The two plates had been loosened, and stuck together with tape.",
+   "feel": "tension",
+   "see": "pl",
+   "want": "What happens when the door opens?",
+   "tension": 7,
+   "set": "none",
+   "size": "medium",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "plates",
+     "id": "pl",
+     "name": "two plates, one strip of tape",
+     "at": [
+      0.0,
+      0.5
+     ],
+     "y": 1.6,
+     "tape": true
+    },
+    {
+     "is": "vaultdoor",
+     "at": [
+      0,
+      0
+     ],
+     "open": 0
+    }
+   ],
+   "mood": "danger",
+   "air": 0.5,
+   "answers": [
+    42
+   ]
+  },
+  {
+   "id": 68,
+   "part": 2,
+   "say": "The door swings open. The plates never part.",
+   "feel": "dread",
+   "see": "door",
+   "want": "Will it ring?",
+   "tension": 9,
+   "set": "none",
+   "size": "full",
+   "from": 18,
+   "move": "push",
+   "things": [
+    {
+     "is": "vaultdoor",
+     "id": "door",
+     "name": "the door swings",
+     "at": [
+      0,
+      0
+     ],
+     "open": [
+      0,
+      95
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.7,
+      1.5
+     ],
+     "turn": 150
+    }
+   ],
+   "mood": "danger",
+   "answers": [
+    5,
+    36
+   ]
+  },
+  {
+   "id": 69,
+   "part": 2,
+   "say": "As far as the alarm knows, nothing has moved.",
+   "feel": "dread",
+   "see": "g",
+   "want": "Does the guard see anything?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "g",
+     "name": "the guard, his coffee",
+     "at": [
+      0,
+      -0.7
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      0
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "still_night",
+   "turn": "upstairs: nothing",
+   "hold": 0.4,
+   "answers": [
+    6
+   ]
+  },
+  {
+   "id": 70,
+   "part": 2,
+   "say": "The light sensor gets black tape.",
+   "feel": "tension",
+   "see": "sen2",
+   "want": "And now?",
+   "tension": 7,
+   "set": "vault",
+   "size": "extreme",
+   "from": -15,
+   "move": "still",
+   "things": [
+    {
+     "is": "sensor",
+     "id": "sen2",
+     "name": "tape over the last eye",
+     "at": [
+      0,
+      -2.75
+     ],
+     "y": 1.9
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.55,
+      -2.1
+     ],
+     "turn": 130,
+     "pose": "point"
+    }
+   ],
+   "mood": "danger",
+   "turn": "back below",
+   "air": 0.4
+  },
+  {
+   "id": 71,
+   "part": 2,
+   "say": "And now, they can turn on the lights.",
+   "feel": "tension",
+   "see": "wall",
+   "want": "How long do they have?",
+   "tension": 8,
+   "set": "vault",
+   "size": "wide",
+   "from": "front",
+   "move": "pull",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "wall",
+     "name": "the whole room of steel doors",
+     "at": [
+      0,
+      -2.9
+     ],
+     "size": [
+      5,
+      2.2
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.5,
+      -0.6
+     ],
+     "turn": 180,
+     "pose": "stand"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      -0.2
+     ],
+     "turn": 180,
+     "pose": "stand"
+    },
+    {
+     "is": "man",
+     "at": [
+      1.6,
+      -0.7
+     ],
+     "turn": 180,
+     "pose": "stand"
+    }
+   ],
+   "mood": "danger",
+   "hold": 1.1,
+   "hit": true,
+   "up": 8,
+   "behind_ok": true,
+   "answers": [
+    46
+   ]
+  },
+  {
+   "id": 72,
+   "part": 2,
+   "say": "They have the vault to themselves. They work for about six hours.",
+   "feel": "tension",
+   "see": "a",
+   "want": "How do you open 189 locks?",
+   "tension": 7,
+   "set": "vault",
+   "size": "full",
+   "from": "back",
+   "move": "orbit",
+   "things": [
+    {
+     "is": "man",
+     "id": "a",
+     "name": "four men at work",
+     "at": [
+      0.2,
+      -1.9
+     ],
+     "turn": 180,
+     "pose": "hold"
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.4,
+      -2
+     ],
+     "turn": 180,
+     "pose": "hold"
+    },
+    {
+     "is": "man",
+     "at": [
+      1.7,
+      -1.8
+     ],
+     "turn": 170,
+     "pose": "bend"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.7,
+      0.6
+     ],
+     "turn": 100,
+     "pose": "kneel"
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 30,
+     "w": 4
+    }
+   ],
+   "mood": "danger",
+   "open": 0.15,
+   "air": 0.3,
+   "up": 12
+  },
+  {
+   "id": 73,
+   "part": 2,
+   "say": "They have built a tool for this: a hand-turned puller, that rips the locks out one by one.",
+   "feel": "tension",
+   "see": "pu",
+   "want": "How many will they open?",
+   "tension": 7,
+   "set": "vault",
+   "size": "close",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "puller",
+     "id": "pu",
+     "name": "the home-made puller",
+     "at": [
+      0,
+      0.4
+     ],
+     "turn": 50
+    },
+    {
+     "is": "mess",
+     "at": [
+      0.6,
+      -0.4
+     ],
+     "n": 20,
+     "w": 2
+    }
+   ],
+   "mood": "danger",
+   "open": 0.3,
+   "up": 26
+  },
+  {
+   "id": 74,
+   "part": 2,
+   "say": "Box after box after box.",
+   "feel": "dread",
+   "see": "w",
+   "want": "When do they stop?",
+   "tension": 8,
+   "set": "vault",
+   "size": "medium",
+   "from": "front",
+   "move": "pan",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "w",
+     "name": "doors hanging open",
+     "at": [
+      0,
+      -2.86
+     ],
+     "y": 0.6,
+     "size": [
+      1.8,
+      1.2
+     ],
+     "open": 0.6
+    }
+   ],
+   "mood": "danger",
+   "open": 0.5
+  },
+  {
+   "id": 75,
+   "part": 2,
+   "say": "A hundred and nine of them.",
+   "feel": "shock",
+   "see": "wall",
+   "want": "What was in them?",
+   "tension": 9,
+   "set": "vault",
+   "size": "wide",
+   "from": 25,
+   "move": "pull",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "wall",
+     "name": "109 of 189",
+     "at": [
+      0,
+      -2.9
+     ],
+     "size": [
+      5,
+      2.2
+     ],
+     "open": 0.6
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 120,
+     "w": 4.6
+    }
+   ],
+   "mood": "danger",
+   "open": 0.6,
+   "air": 0.6,
+   "hold": 0.5,
+   "text": "109",
+   "hit": true,
+   "up": 10
+  },
+  {
+   "id": 76,
+   "part": 2,
+   "say": "They take seven kilos of diamonds. More than ten kilos of gold. Jewels, coins, cash.",
+   "feel": "tension",
+   "see": "gems",
+   "want": "Is there anything they leave?",
+   "tension": 7,
+   "set": "vault",
+   "size": "medium",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "gems",
+     "name": "diamonds poured into a bag",
+     "at": [
+      0,
+      0.4
+     ],
+     "n": 80,
+     "w": 0.8
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.75,
+      0.1
+     ]
+    },
+    {
+     "is": "gold",
+     "at": [
+      -0.8,
+      0.1
+     ]
+    }
+   ],
+   "mood": "danger",
+   "open": 0.6,
+   "air": 0.5,
+   "up": 22
+  },
+  {
+   "id": 77,
+   "part": 2,
+   "say": "They even take the papers that prove what the stones are worth.",
+   "feel": "tension",
+   "see": "pa",
+   "want": "Will nobody notice?",
+   "tension": 5,
+   "set": "vault",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "certificates",
+     "at": [
+      0,
+      0.4
+     ],
+     "text": "CERTIFICATE\n— — —\n— — —",
+     "turn": 8
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.4,
+      0.2
+     ],
+     "turn": 30
+    },
+    {
+     "is": "gems",
+     "at": [
+      -0.4,
+      0.3
+     ],
+     "n": 14,
+     "w": 0.4
+    }
+   ],
+   "mood": "danger",
+   "open": 0.6,
+   "up": 36
+  },
+  {
+   "id": 78,
+   "part": 2,
+   "say": "Before they leave, they collect two video tapes from the security system.",
+   "feel": "tension",
+   "see": "tp",
+   "want": "Why two?",
+   "tension": 7,
+   "set": "room",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "tape",
+     "id": "tp",
+     "name": "two tapes",
+     "at": [
+      -0.15,
+      0
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "tape",
+     "at": [
+      0.35,
+      0.05
+     ],
+     "y": 0.77,
+     "turn": 20
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -0.8
+     ],
+     "turn": 0,
+     "pose": "hold"
+    }
+   ],
+   "mood": "danger",
+   "air": 0.5,
+   "up": 22,
+   "must": true
+  },
+  {
+   "id": 79,
+   "part": 2,
+   "say": "One is from that night.",
+   "feel": "tension",
+   "see": "t1",
+   "want": "And the other?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "still",
+   "things": [
+    {
+     "is": "tape",
+     "id": "t1",
+     "name": "15 FEB",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      0,
+      0.34
+     ],
+     "text": "15 FEB",
+     "scale": 0.4
+    }
+   ],
+   "mood": "table",
+   "turn": "stop and think",
+   "up": 48
+  },
+  {
+   "id": 80,
+   "part": 2,
+   "say": "The other is from Monday, five days before.",
+   "feel": "curiosity",
+   "see": "t2",
+   "want": "What happened on that Monday?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "tape",
+     "id": "t2",
+     "name": "10 FEB",
+     "at": [
+      0.35,
+      0
+     ],
+     "turn": 10
+    },
+    {
+     "is": "tape",
+     "at": [
+      -0.35,
+      0
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.38,
+      0.34
+     ],
+     "text": "10 FEB",
+     "scale": 0.4
+    }
+   ],
+   "mood": "table",
+   "up": 48,
+   "hold": 0.5
+  },
+  {
+   "id": 81,
+   "part": 2,
+   "say": "What happened on Monday, that nobody was supposed to see?",
+   "feel": "tension",
+   "see": "leo",
+   "want": "Was he preparing something?",
+   "tension": 7,
+   "set": "vault",
+   "size": "full",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0.2
+     ],
+     "turn": 180,
+     "pose": "point"
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.8,
+      -2.1
+     ],
+     "turn": 180,
+     "pose": "hold"
+    }
+   ],
+   "mood": "enemy",
+   "turn": "Monday, in office hours",
+   "up": 8
+  },
+  {
+   "id": 82,
+   "part": 2,
+   "say": "The magnets may be the answer. Reports say those screws were taken out earlier that week.",
+   "feel": "curiosity",
+   "see": "pl",
+   "want": "So the door was open for five days?",
+   "tension": 5,
+   "set": "none",
+   "size": "close",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "plates",
+     "id": "pl",
+     "name": "the plates, already loose",
+     "at": [
+      0.0,
+      0.5
+     ],
+     "y": 1.6,
+     "tape": true
+    },
+    {
+     "is": "vaultdoor",
+     "at": [
+      0,
+      0
+     ],
+     "open": 0
+    }
+   ],
+   "mood": "enemy",
+   "hold": 0.4,
+   "answers": [
+    78
+   ]
+  },
+  {
+   "id": 83,
+   "part": 2,
+   "say": "They drive to an apartment across town, and share it out.",
+   "feel": "dread",
+   "see": "van",
+   "want": "Who gets what?",
+   "tension": 5,
+   "set": "street",
+   "size": "wide",
+   "from": 25,
+   "move": "pan",
+   "things": [
+    {
+     "is": "car",
+     "id": "van",
+     "name": "a car through the empty city",
+     "at": [
+      0.5,
+      6
+     ],
+     "to": [
+      0.5,
+      -9
+     ],
+     "slide": true
+    }
+   ],
+   "mood": "still_night",
+   "eye": [
+    -1.8,
+    1.6,
+    9
+   ],
+   "look": [
+    0.5,
+    1,
+    2
+   ],
+   "look2": [
+    0.5,
+    1,
+    -9
+   ],
+   "turn": "out in the night again",
+   "air": 0.5
+  },
+  {
+   "id": 84,
+   "part": 2,
+   "say": "On Sunday morning, they leave Belgium.",
+   "feel": "wonder",
+   "see": "car",
+   "want": "Is that it? Did they win?",
+   "tension": 4,
+   "set": "road",
+   "size": "vast",
+   "from": "behind",
+   "move": "still",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "the road to France at dawn",
+     "at": [
+      1,
+      0
+     ],
+     "to": [
+      1,
+      -40
+     ],
+     "slide": true
+    }
+   ],
+   "mood": "first_light",
+   "turn": "Sunday, first light",
+   "air": 0.4,
+   "up": 7
+  },
+  {
+   "id": 85,
+   "part": 2,
+   "say": "And they take the rubbish with them.",
+   "feel": "shock",
+   "see": "bag",
+   "want": "Why does the rubbish matter?",
+   "tension": 6,
+   "set": "road",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "bag",
+     "id": "bag",
+     "name": "a bag on the back seat",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.6,
+      -0.4
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      1.6,
+      -2.6
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.6,
+   "hold": 0.9,
+   "up": 9,
+   "must": true,
+   "answers": [
+    8
+   ]
+  },
+  {
+   "id": 86,
+   "part": 3,
+   "say": "Monday morning. The seventeenth of February.",
+   "feel": "hope",
+   "see": "bld",
+   "want": "Who will find it?",
+   "tension": 3,
+   "set": "street",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "bld",
+     "name": "people come to work",
+     "at": [
+      0,
+      -2
+     ],
+     "to": [
+      0,
+      -5
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -2.2,
+      -3
+     ],
+     "to": [
+      -2,
+      3
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      2.6,
+      2
+     ],
+     "to": [
+      2.3,
+      -4
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      1.4,
+      -8
+     ],
+     "to": [
+      1.6,
+      -3
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -24
+     ],
+     "size": [
+      13,
+      24,
+      10
+     ]
+    }
+   ],
+   "air": 0.7,
+   "text": "17 FEBRUARY 2003",
+   "up": 7
+  },
+  {
+   "id": 87,
+   "part": 3,
+   "say": "A caretaker goes down to the vault, and finds it standing open.",
+   "feel": "shock",
+   "see": "door",
+   "want": "What is behind it?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "vaultdoor",
+     "id": "door",
+     "name": "the door, wide open",
+     "at": [
+      0,
+      0
+     ],
+     "open": 100
+    },
+    {
+     "is": "person",
+     "id": "c",
+     "at": [
+      -0.9,
+      3.6
+     ],
+     "to": [
+      -0.6,
+      2.6
+     ],
+     "turn": 180
+    }
+   ],
+   "air": 0.3,
+   "hold": 0.3,
+   "behind_ok": true,
+   "answers": [
+    59
+   ]
+  },
+  {
+   "id": 88,
+   "part": 3,
+   "say": "Soon the room is full of dealers.",
+   "feel": "shock",
+   "see": "c",
+   "want": "Whose boxes were hit?",
+   "tension": 5,
+   "set": "vault",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "crowd",
+     "id": "c",
+     "name": "a crowd in the wreckage",
+     "at": [
+      0,
+      -0.6
+     ],
+     "n": 16,
+     "scale": 0.33
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.7,
+      -1.8
+     ],
+     "turn": 170,
+     "pose": "point"
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.4,
+      -1.4
+     ],
+     "turn": 200,
+     "pose": "bend"
+    },
+    {
+     "is": "person",
+     "at": [
+      1,
+      -1.9
+     ],
+     "turn": 150,
+     "pose": "stand"
+    },
+    {
+     "is": "person",
+     "at": [
+      1.9,
+      -0.6
+     ],
+     "turn": 90,
+     "pose": "bend"
+    },
+    {
+     "is": "person",
+     "at": [
+      -2,
+      0.2
+     ],
+     "turn": 260,
+     "pose": "stand"
+    },
+    {
+     "is": "person",
+     "at": [
+      0.3,
+      0.3
+     ],
+     "turn": 30,
+     "pose": "kneel"
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 110,
+     "w": 4.6
+    }
+   ],
+   "mood": "first_light",
+   "open": 0.6,
+   "air": 0.4,
+   "up": 14,
+   "behind_ok": true
+  },
+  {
+   "id": 89,
+   "part": 3,
+   "say": "One person who worked on the case remembered it like this.",
+   "feel": "shock",
+   "see": "p",
+   "want": "What did they see?",
+   "tension": 4,
+   "set": "vault",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "a witness in the doorway",
+     "at": [
+      0.4,
+      0.4
+     ],
+     "turn": 20
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      -0.6
+     ],
+     "n": 80,
+     "w": 4
+    }
+   ],
+   "open": 0.6
+  },
+  {
+   "id": 90,
+   "part": 3,
+   "say": "People shouting that this box was theirs.",
+   "feel": "shock",
+   "see": "p",
+   "want": "Is anything left?",
+   "tension": 7,
+   "set": "vault",
+   "size": "full",
+   "from": 150,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "a man points at his box",
+     "at": [
+      0,
+      -1.7
+     ],
+     "turn": 180,
+     "pose": "point"
+    },
+    {
+     "is": "person",
+     "at": [
+      0.8,
+      -1.5
+     ],
+     "turn": 215,
+     "pose": "wave"
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 60,
+     "w": 4
+    }
+   ],
+   "open": 0.6
+  },
+  {
+   "id": 91,
+   "part": 3,
+   "say": "People crying. People fainting.",
+   "feel": "sadness",
+   "see": "p",
+   "want": "Were they at least insured?",
+   "tension": 8,
+   "set": "vault",
+   "size": "wide",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "woman",
+     "id": "p",
+     "name": "someone sits on the floor among papers",
+     "at": [
+      0,
+      -0.6
+     ],
+     "turn": 20,
+     "pose": "kneel"
+    },
+    {
+     "is": "person",
+     "at": [
+      1.3,
+      -1.8
+     ],
+     "turn": 180,
+     "pose": "lie"
+    },
+    {
+     "is": "person",
+     "at": [
+      1.9,
+      -1.3
+     ],
+     "turn": 220,
+     "pose": "bend"
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 70,
+     "w": 4
+    }
+   ],
+   "mood": "grief",
+   "turn": "the loss is real",
+   "open": 0.6,
+   "up": 12,
+   "must": true
+  },
+  {
+   "id": 92,
+   "part": 3,
+   "say": "Many of the stones were not insured.",
+   "feel": "sadness",
+   "see": "e",
+   "want": "Who did this?",
+   "tension": 6,
+   "set": "vault",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "e",
+     "name": "an empty box",
+     "at": [
+      0,
+      -2.86
+     ],
+     "y": 0.9,
+     "size": [
+      0.6,
+      0.4
+     ],
+     "open": 1
+    }
+   ],
+   "mood": "grief",
+   "open": 0.6,
+   "hold": 0.4,
+   "answers": [
+    91
+   ]
+  },
+  {
+   "id": 93,
+   "part": 3,
+   "say": "\"It is impossible,\" one dealer said, \"and yet it happened.\"",
+   "feel": "sadness",
+   "see": "d",
+   "want": "How did they do it?",
+   "tension": 5,
+   "set": "vault",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "d",
+     "name": "a dealer who does not understand",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "grief",
+   "open": 0.6,
+   "air": 0.6,
+   "hold": 0.5
+  },
+  {
+   "id": 94,
+   "part": 3,
+   "say": "The detectives look for a way in. At the entrance, nothing is broken.",
+   "feel": "curiosity",
+   "see": "det",
+   "want": "Then who let them in?",
+   "tension": 4,
+   "set": "corridor",
+   "size": "full",
+   "from": "half",
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "det",
+     "name": "two detectives, no broken lock",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "bend"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.6,
+      -1
+     ],
+     "turn": -20,
+     "pose": "write"
+    }
+   ],
+   "mood": "table",
+   "turn": "now the thinking starts",
+   "air": 0.5,
+   "up": 8
+  },
+  {
+   "id": 95,
+   "part": 3,
+   "say": "No alarm. No witness. The tapes are gone.",
+   "feel": "tension",
+   "see": "rec",
+   "want": "Is there anything at all?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "rec",
+     "name": "an empty recorder",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77,
+     "size": [
+      0.5,
+      0.14,
+      0.35
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.9,
+      -0.5
+     ],
+     "turn": 60
+    }
+   ],
+   "mood": "table",
+   "up": 18,
+   "must": true
+  },
+  {
+   "id": 96,
+   "part": 3,
+   "say": "Even the prosecutor's office calls it \"very mysterious\".",
+   "feel": "tension",
+   "see": "n",
+   "want": "Is it the perfect crime after all?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "n",
+     "name": "the file is empty",
+     "at": [
+      0,
+      0
+     ],
+     "text": "VERY\nMYSTERIOUS",
+     "turn": 5
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -0.6,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "hold": 0.4
+  },
+  {
+   "id": 97,
+   "part": 3,
+   "say": "And at almost the same time, half an hour down the motorway,",
+   "feel": "wonder",
+   "see": "car",
+   "want": "What is out there?",
+   "tension": 4,
+   "set": "road",
+   "size": "vast",
+   "from": "back",
+   "move": "pan",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "a motorway in the mist",
+     "at": [
+      1,
+      0
+     ],
+     "to": [
+      1,
+      26
+     ],
+     "slide": true
+    },
+    {
+     "is": "lorry",
+     "at": [
+      -1.2,
+      30
+     ],
+     "to": [
+      -1.2,
+      -10
+     ],
+     "slide": true
+    }
+   ],
+   "mood": "first_light",
+   "turn": "another place, morning mist",
+   "air": 0.8,
+   "up": 9
+  },
+  {
+   "id": 98,
+   "part": 3,
+   "say": "a man is looking at a piece of woodland.",
+   "feel": "wonder",
+   "see": "gro",
+   "want": "Who is he?",
+   "tension": 4,
+   "set": "forest",
+   "size": "wide",
+   "from": "back",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "gro",
+     "name": "a man at the edge of a wood",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 170,
+     "hat": true
+    },
+    {
+     "is": "tree",
+     "at": [
+      -3,
+      -5
+     ]
+    },
+    {
+     "is": "tree",
+     "at": [
+      4,
+      -8
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "up": 6,
+   "place": 0.3
+  },
+  {
+   "id": 99,
+   "part": 3,
+   "say": "It belongs to him. He is a grocer.",
+   "feel": "hope",
+   "see": "gro",
+   "want": "Why is he here?",
+   "tension": 3,
+   "set": "forest",
+   "size": "medium",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "gro",
+     "name": "the grocer",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "hat": true
+    }
+   ],
+   "mood": "first_light"
+  },
+  {
+   "id": 100,
+   "part": 3,
+   "say": "And somebody has dumped rubbish on his land. Teenagers, he thinks.",
+   "feel": "wonder",
+   "see": "bag",
+   "want": "Is it teenagers?",
+   "tension": 5,
+   "set": "forest",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "bag",
+     "id": "bag",
+     "name": "grey bags under the trees",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.8,
+      -0.5
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      -0.6,
+      -0.8
+     ]
+    },
+    {
+     "is": "mess",
+     "at": [
+      0.4,
+      0.6
+     ],
+     "n": 20,
+     "w": 1.8
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.6,
+      -1.6
+     ],
+     "turn": 50,
+     "hat": true
+    }
+   ],
+   "mood": "first_light",
+   "up": 14,
+   "must": true
+  },
+  {
+   "id": 101,
+   "part": 3,
+   "say": "He looks closer.",
+   "feel": "wonder",
+   "see": "gro",
+   "want": "What did he see?",
+   "tension": 6,
+   "set": "forest",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "gro",
+     "name": "he bends down",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "kneel",
+     "hat": true
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.7,
+      0.5
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.4
+  },
+  {
+   "id": 102,
+   "part": 3,
+   "say": "There are envelopes, for diamonds. There are bundles of money, from India.",
+   "feel": "shock",
+   "see": "env",
+   "want": "Does he know what this is?",
+   "tension": 7,
+   "set": "forest",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "env",
+     "name": "a little envelope",
+     "at": [
+      0,
+      0
+     ],
+     "text": "DIAMONDS\n2.14 ct",
+     "turn": 12
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.45,
+      0.15
+     ],
+     "turn": 40
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.4,
+      0.1
+     ],
+     "size": [
+      0.18,
+      0.06,
+      0.1
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.2,
+      -0.75
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "up": 34,
+   "answers": [
+    100
+   ]
+  },
+  {
+   "id": 103,
+   "part": 3,
+   "say": "He calls the police.",
+   "feel": "hope",
+   "see": "gro",
+   "want": "Will they come for rubbish?",
+   "tension": 6,
+   "set": "forest",
+   "size": "full",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "gro",
+     "name": "one phone call",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "phone",
+     "hat": true
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.9,
+      0.3
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "hold": 1.4,
+   "quiet": true,
+   "hit": false
+  },
+  {
+   "id": 104,
+   "part": 3,
+   "say": "Think about that. The thieves had beaten one of the best protected rooms in Belgium.",
+   "feel": "curiosity",
+   "see": "bag",
+   "want": "How could they throw it away?",
+   "tension": 3,
+   "set": "table",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "vaultdoor",
+     "at": [
+      -0.6,
+      -0.4
+     ],
+     "open": 0,
+     "scale": 0.28
+    },
+    {
+     "is": "bag",
+     "id": "bag",
+     "name": "the door against the bag",
+     "at": [
+      0.45,
+      0.1
+     ],
+     "scale": 0.6
+    }
+   ],
+   "mood": "table",
+   "turn": "the thinking table",
+   "up": 18
+  },
+  {
+   "id": 105,
+   "part": 3,
+   "say": "The plan, as it is usually told, was to burn everything, far away, in France.",
+   "feel": "curiosity",
+   "see": "fr",
+   "want": "What stopped them?",
+   "tension": 4,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "fr",
+     "name": "the plan: France",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      4.42,
+      51.2
+     ],
+     "ll2": [
+      3.2,
+      49.0
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      4.42,
+      51.21
+     ],
+     "text": "ANTWERP"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      2.6,
+      48.6
+     ],
+     "text": "FRANCE"
+    }
+   ],
+   "box": [
+    -4,
+    46.5,
+    12,
+    54.5
+   ],
+   "mood": "table",
+   "eye": [
+    0,
+    1.9,
+    1.2
+   ],
+   "eye2": [
+    0,
+    1.4,
+    1
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 106,
+   "part": 3,
+   "say": "Instead, somebody stopped beside the motorway, not even halfway across Belgium, and threw it into a wood.",
+   "feel": "tension",
+   "see": "mach",
+   "want": "Why there?",
+   "tension": 5,
+   "set": "map",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "pin",
+     "id": "mach",
+     "name": "Machelen",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      4.44,
+      50.91
+     ],
+     "text": "THE WOOD"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      4.42,
+      51.21
+     ],
+     "text": "ANTWERP"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      4.35,
+      50.6
+     ],
+     "text": "BRUSSELS",
+     "scale": 0.8
+    }
+   ],
+   "box": [
+    2.2,
+    49.3,
+    6.8,
+    51.8
+   ],
+   "mood": "table",
+   "eye": [
+    0.15,
+    1.5,
+    0.7
+   ],
+   "eye2": [
+    0,
+    0.75,
+    0.35
+   ],
+   "look": [
+    -0.02,
+    0,
+    -0.35
+   ],
+   "look2": [
+    -0.02,
+    0.05,
+    -0.33
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 107,
+   "part": 3,
+   "say": "Perhaps he was tired. Perhaps he panicked. We don't know.",
+   "feel": "dread",
+   "see": "a",
+   "want": "What was he afraid of?",
+   "tension": 7,
+   "set": "forest",
+   "size": "full",
+   "from": 200,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "a",
+     "name": "a figure throws a bag in the dark",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 170,
+     "pose": "point"
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.2,
+      -1.2
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      1,
+      -1.6
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "that night, in the wood",
+   "hold": 0.3,
+   "up": 4
+  },
+  {
+   "id": 108,
+   "part": 3,
+   "say": "But he picked a wood whose owner looked.",
+   "feel": "wonder",
+   "see": "gro",
+   "want": "How much did he see?",
+   "tension": 5,
+   "set": "forest",
+   "size": "wide",
+   "from": 42,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "gro",
+     "name": "the same place by day, and its owner",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "hat": true
+    },
+    {
+     "is": "bag",
+     "at": [
+      1,
+      0.4
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      1.6,
+      0
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "turn": "the same place, morning",
+   "air": 0.3,
+   "up": 8
+  },
+  {
+   "id": 109,
+   "part": 3,
+   "say": "And so the police had the rubbish on the very same day as the crime scene.",
+   "feel": "hope",
+   "see": "car",
+   "want": "What is in those bags?",
+   "tension": 6,
+   "set": "road",
+   "size": "full",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "a police car at the wood",
+     "at": [
+      1,
+      0
+     ],
+     "turn": 20
+    },
+    {
+     "is": "bag",
+     "at": [
+      3,
+      1.2
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      3.6,
+      0.7
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      2.6,
+      0.4
+     ],
+     "turn": 80,
+     "pose": "bend"
+    }
+   ],
+   "mood": "first_light",
+   "up": 10,
+   "must": true,
+   "answers": [
+    85
+   ]
+  },
+  {
+   "id": 110,
+   "part": 3,
+   "say": "Now the detectives have something better than a witness.",
+   "feel": "curiosity",
+   "see": "bag",
+   "want": "What is better than a witness?",
+   "tension": 5,
+   "set": "room",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "bag",
+     "id": "bag",
+     "name": "a bag on the table",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77,
+     "scale": 0.7
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1,
+      -0.6
+     ],
+     "turn": 40,
+     "pose": "stand"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.9,
+      -0.7
+     ],
+     "turn": -40,
+     "pose": "stand"
+    }
+   ],
+   "mood": "table",
+   "turn": "the police room at night",
+   "air": 0.6,
+   "up": 14,
+   "answers": [
+    95
+   ]
+  },
+  {
+   "id": 111,
+   "part": 3,
+   "say": "They lay it all out on a table. Papers. Tools.",
+   "feel": "curiosity",
+   "see": "pu",
+   "want": "Do they know this tool?",
+   "tension": 5,
+   "set": "table",
+   "size": "wide",
+   "from": "above",
+   "move": "pan",
+   "things": [
+    {
+     "is": "puller",
+     "id": "pu",
+     "name": "everything laid out in rows",
+     "at": [
+      0.1,
+      0.2
+     ],
+     "turn": 90
+    },
+    {
+     "is": "paper",
+     "at": [
+      -1.1,
+      -0.45
+     ],
+     "turn": 4,
+     "scale": 0.7
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.65,
+      -0.45
+     ],
+     "turn": -5,
+     "scale": 0.7
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.2,
+      -0.45
+     ],
+     "turn": 3,
+     "scale": 0.7
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.3,
+      -0.45
+     ],
+     "turn": -4,
+     "scale": 0.7
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.8,
+      -0.45
+     ],
+     "turn": 6,
+     "scale": 0.7
+    },
+    {
+     "is": "tape",
+     "at": [
+      -0.8,
+      0.3
+     ]
+    },
+    {
+     "is": "flash",
+     "at": [
+      0.95,
+      0.3
+     ],
+     "turn": 30
+    }
+   ],
+   "mood": "table",
+   "answers": [
+    109
+   ]
+  },
+  {
+   "id": 112,
+   "part": 3,
+   "say": "Magnets, like the ones on the vault door.",
+   "feel": "tension",
+   "see": "pl",
+   "want": "So this is their rubbish?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "plates",
+     "id": "pl",
+     "name": "the magnets again",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.6,
+      -0.2
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "table",
+   "up": 20
+  },
+  {
+   "id": 113,
+   "part": 3,
+   "say": "A card, torn into pieces. They push the pieces together, and there is a name.",
+   "feel": "tension",
+   "see": "card",
+   "want": "Whose name?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "card",
+     "id": "card",
+     "name": "four pieces become a name",
+     "at": [
+      0,
+      0
+     ],
+     "text": "ELIO\nD'ONORIO"
+    }
+   ],
+   "mood": "table",
+   "air": 0.4,
+   "must": true
+  },
+  {
+   "id": 114,
+   "part": 3,
+   "say": "Elio D'Onorio. An electronics expert, from Italy.",
+   "feel": "curiosity",
+   "see": "m",
+   "want": "Where is he now?",
+   "tension": 7,
+   "set": "room",
+   "size": "medium",
+   "from": "back",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "m",
+     "name": "a man from behind, among wires",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "hold"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.4,
+      0.7
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "table",
+   "hold": 0.4,
+   "answers": [
+    113
+   ]
+  },
+  {
+   "id": 115,
+   "part": 3,
+   "say": "There is also food. Salami. Cheese. Wine. Yoghurt.",
+   "feel": "curiosity",
+   "see": "food",
+   "want": "What can food tell them?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "food",
+     "id": "food",
+     "name": "a picnic",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.1,
+      0
+     ],
+     "turn": 5
+    }
+   ],
+   "mood": "table",
+   "air": 0.5,
+   "up": 24,
+   "must": true
+  },
+  {
+   "id": 116,
+   "part": 3,
+   "say": "And something almost too small to see. Tiny green emeralds.",
+   "feel": "curiosity",
+   "see": "em",
+   "want": "Where did those come from?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "em",
+     "name": "tiny green stones on a fingertip",
+     "at": [
+      0,
+      0
+     ],
+     "n": 9,
+     "w": 0.16,
+     "r": 0.01
+    },
+    {
+     "is": "paper",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 5
+    }
+   ],
+   "mood": "table",
+   "air": 0.4,
+   "up": 34
+  },
+  {
+   "id": 117,
+   "part": 3,
+   "say": "There are emeralds like these on the floor of the vault.",
+   "feel": "tension",
+   "see": "em",
+   "want": "And where else?",
+   "tension": 6,
+   "set": "vault",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "em",
+     "name": "one: the vault",
+     "at": [
+      0,
+      0.4
+     ],
+     "n": 9,
+     "w": 0.3,
+     "r": 0.016
+    },
+    {
+     "is": "mess",
+     "at": [
+      0.8,
+      -0.8
+     ],
+     "n": 30,
+     "w": 2.4
+    }
+   ],
+   "mood": "table",
+   "open": 0.6,
+   "up": 26,
+   "text": "1"
+  },
+  {
+   "id": 118,
+   "part": 3,
+   "say": "There are emeralds like these in the woods.",
+   "feel": "tension",
+   "see": "em",
+   "want": "Is that proof?",
+   "tension": 6,
+   "set": "forest",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "em",
+     "name": "two: the wood",
+     "at": [
+      0,
+      0
+     ],
+     "n": 9,
+     "w": 0.3,
+     "r": 0.016
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.2,
+      -0.8
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 26,
+   "text": "2"
+  },
+  {
+   "id": 119,
+   "part": 3,
+   "say": "And soon, there will be a third place.",
+   "feel": "tension",
+   "see": "p3",
+   "want": "Which place?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "p3",
+     "name": "a third, empty spot",
+     "at": [
+      0,
+      0
+     ],
+     "text": "3",
+     "px": 300
+    }
+   ],
+   "mood": "table",
+   "hold": 0.4,
+   "must": true
+  },
+  {
+   "id": 120,
+   "part": 3,
+   "say": "Because the papers also point to a tenant in the building.",
+   "feel": "dread",
+   "see": "dr",
+   "want": "Is it him?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "door",
+     "id": "dr",
+     "name": "a door upstairs",
+     "at": [
+      0.3,
+      -5
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "the first scene comes back, by night",
+   "air": 0.5
+  },
+  {
+   "id": 121,
+   "part": 3,
+   "say": "He has an office upstairs. It is nearly empty.",
+   "feel": "loneliness",
+   "see": "ch",
+   "want": "Where has he gone?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 200,
+   "move": "still",
+   "things": [
+    {
+     "is": "chair",
+     "id": "ch",
+     "name": "an empty chair",
+     "at": [
+      0,
+      -1
+     ],
+     "turn": 0
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.5,
+      0
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "still_night",
+   "up": 16,
+   "must": true
+  },
+  {
+   "id": 122,
+   "part": 3,
+   "say": "All they need is for him to come back.",
+   "feel": "dread",
+   "see": "ph",
+   "want": "Why would he ever come back?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "a phone that does not ring",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "up": 16,
+   "hold": 1.1
+  },
+  {
+   "id": 123,
+   "part": 3,
+   "say": "And he does.",
+   "feel": "shock",
+   "see": "leo",
+   "want": "Is he mad?",
+   "tension": 8,
+   "set": "street",
+   "size": "full",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "a shadow walks towards us",
+     "at": [
+      0,
+      -4
+     ],
+     "to": [
+      0,
+      -1.5
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      -1,
+      -40
+     ],
+     "size": [
+      13,
+      24,
+      10
+     ]
+    }
+   ],
+   "mood": "black",
+   "turn": "stop",
+   "air": 0.8,
+   "hold": 0.8,
+   "quiet": true,
+   "hit": true,
+   "up": 2,
+   "answers": [
+    121
+   ]
+  },
+  {
+   "id": 124,
+   "part": 3,
+   "say": "At the end of that same week, Leonardo Notarbartolo walks into the Diamond Center, as if nothing has happened.",
+   "feel": "tension",
+   "see": "leo",
+   "want": "Will anyone stop him?",
+   "tension": 9,
+   "set": "corridor",
+   "size": "full",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0.3,
+      2
+     ],
+     "to": [
+      0.3,
+      -3
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.6,
+      -4
+     ],
+     "to": [
+      -0.6,
+      -2
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0.7,
+      -7
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "danger",
+   "turn": "the trap"
+  },
+  {
+   "id": 125,
+   "part": 3,
+   "say": "A man at the entrance knows his face.",
+   "feel": "tension",
+   "see": "g",
+   "want": "Does he say something?",
+   "tension": 9,
+   "set": "corridor",
+   "size": "close",
+   "from": 12,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "g",
+     "name": "the porter looks up",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "danger"
+  },
+  {
+   "id": 126,
+   "part": 3,
+   "say": "He has seen it for two years.",
+   "feel": "tension",
+   "see": "g",
+   "want": "What will he do?",
+   "tension": 9,
+   "set": "corridor",
+   "size": "medium",
+   "from": 35,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "g",
+     "name": "the porter; a back passes by",
+     "at": [
+      0.3,
+      0
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "table",
+     "at": [
+      0.3,
+      0.7
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.7,
+      1.3
+     ],
+     "to": [
+      -0.7,
+      -1.5
+     ]
+    }
+   ],
+   "mood": "danger"
+  },
+  {
+   "id": 127,
+   "part": 3,
+   "say": "He picks up the phone.",
+   "feel": "shock",
+   "see": "ph",
+   "want": "Is this the end for him?",
+   "tension": 10,
+   "set": "room",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "a hand on the phone",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0,
+      -0.55
+     ],
+     "turn": 0,
+     "pose": "hold"
+    }
+   ],
+   "mood": "danger",
+   "air": 0.4,
+   "hold": 0.8,
+   "hit": true,
+   "answers": [
+    7
+   ]
+  },
+  {
+   "id": 128,
+   "part": 3,
+   "say": "The thing that made the crime possible was being known.",
+   "feel": "wonder",
+   "see": "leo",
+   "want": "And now?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "wide",
+   "from": "behind",
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      -2
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "black",
+   "turn": "the light goes out round him",
+   "air": 0.5,
+   "up": 8
+  },
+  {
+   "id": 129,
+   "part": 3,
+   "say": "And now, he is known.",
+   "feel": "sadness",
+   "see": "leo",
+   "want": "Do they find the diamonds?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "full",
+   "from": "behind",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.8,
+      0.7
+     ],
+     "turn": 170,
+     "pose": "stand"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.8,
+      0.8
+     ],
+     "turn": 190,
+     "pose": "stand"
+    }
+   ],
+   "mood": "black",
+   "hold": 1.2,
+   "quiet": true,
+   "must": true,
+   "up": 4
+  },
+  {
+   "id": 130,
+   "part": 4,
+   "say": "Police search the apartment. The same food is there. And somebody has cleaned.",
+   "feel": "curiosity",
+   "see": "food",
+   "want": "What were they hiding?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "food",
+     "id": "food",
+     "name": "the same food",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.4,
+      -1.6
+     ],
+     "turn": 100,
+     "pose": "bend"
+    }
+   ],
+   "air": 0.7,
+   "up": 20,
+   "answers": [
+    115
+   ]
+  },
+  {
+   "id": 131,
+   "part": 4,
+   "say": "So they open the bag of the vacuum cleaner.",
+   "feel": "tension",
+   "see": "vac",
+   "want": "What is in it?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "vacuum",
+     "id": "vac",
+     "name": "a vacuum cleaner",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.8,
+      -0.3
+     ],
+     "turn": 70,
+     "pose": "kneel"
+    }
+   ],
+   "air": 0.4,
+   "up": 18
+  },
+  {
+   "id": 132,
+   "part": 4,
+   "say": "Inside, there are little diamonds. And tiny green emeralds.",
+   "feel": "curiosity",
+   "see": "em",
+   "want": "The same stones?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "em",
+     "name": "three: green in the grey dust",
+     "at": [
+      0,
+      0
+     ],
+     "n": 16,
+     "w": 0.3,
+     "r": 0.014
+    },
+    {
+     "is": "paper",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 10
+    }
+   ],
+   "up": 36,
+   "hold": 0.4,
+   "text": "3",
+   "answers": [
+    119
+   ]
+  },
+  {
+   "id": 133,
+   "part": 4,
+   "say": "Vault, woods, apartment. Three places, tied together by crumbs and green dust.",
+   "feel": "curiosity",
+   "see": "apt",
+   "want": "Then where is the treasure?",
+   "tension": 6,
+   "set": "table",
+   "size": "wide",
+   "from": "front",
+   "move": "orbit",
+   "things": [
+    {
+     "is": "house",
+     "id": "apt",
+     "name": "three small models, one thread",
+     "at": [
+      0.75,
+      0.1
+     ],
+     "scale": 0.07
+    },
+    {
+     "is": "vaultdoor",
+     "at": [
+      -0.8,
+      0.1
+     ],
+     "scale": 0.2,
+     "open": 60
+    },
+    {
+     "is": "tree",
+     "at": [
+      0,
+      -0.35
+     ],
+     "scale": 0.12
+    },
+    {
+     "is": "arrow",
+     "at": [
+      -0.6,
+      0.1
+     ],
+     "tip2": [
+      0.5,
+      -0.4
+     ]
+    },
+    {
+     "is": "arrow",
+     "at": [
+      0.12,
+      -0.3
+     ],
+     "tip2": [
+      0.45,
+      0.35
+     ]
+    }
+   ],
+   "eye": [
+    -0.5,
+    1.2,
+    2.4
+   ],
+   "eye2": [
+    0.5,
+    1.1,
+    2.1
+   ],
+   "look": [
+    0,
+    0.15,
+    -0.05
+   ],
+   "air": 0.3
+  },
+  {
+   "id": 134,
+   "part": 4,
+   "say": "But the treasure itself is gone.",
+   "feel": "calm",
+   "see": "e",
+   "want": "Who still has it?",
+   "tension": 4,
+   "set": "room",
+   "size": "wide",
+   "from": "front",
+   "move": "pull",
+   "things": [
+    {
+     "is": "box",
+     "id": "e",
+     "name": "an open, empty suitcase",
+     "at": [
+      0,
+      -0.6
+     ],
+     "size": [
+      0.8,
+      0.22,
+      0.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.3,
+      -1.2
+     ],
+     "turn": 50
+    }
+   ],
+   "hold": 0.7,
+   "up": 14,
+   "must": true,
+   "answers": [
+    129
+   ]
+  },
+  {
+   "id": 135,
+   "part": 4,
+   "say": "Two other men give DNA samples in Italy.",
+   "feel": "curiosity",
+   "see": "m",
+   "want": "Does it match?",
+   "tension": 2,
+   "set": "room",
+   "size": "medium",
+   "from": "back",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "m",
+     "name": "a man in shadow, a doctor",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -0.1
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.3,
+      1.1
+     ],
+     "turn": 190,
+     "pose": "hold"
+    }
+   ],
+   "air": 0.5
+  },
+  {
+   "id": 136,
+   "part": 4,
+   "say": "It matches traces from the apartment, and from the woods.",
+   "feel": "tension",
+   "see": "t",
+   "want": "And D'Onorio?",
+   "tension": 5,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "two traces, one pattern",
+     "at": [
+      0,
+      0
+     ],
+     "text": "||| | || ||| |\n||| | || ||| |"
+    }
+   ]
+  },
+  {
+   "id": 137,
+   "part": 4,
+   "say": "And D'Onorio? His DNA was in the vault itself.",
+   "feel": "tension",
+   "see": "w",
+   "want": "Then he is caught?",
+   "tension": 6,
+   "set": "vault",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "puller",
+     "id": "w",
+     "name": "a trace on a tool in the vault",
+     "at": [
+      0,
+      0.5
+     ],
+     "turn": 30
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      -0.5
+     ],
+     "n": 50,
+     "w": 3.5
+    }
+   ],
+   "open": 0.6,
+   "up": 22,
+   "air": 0.2
+  },
+  {
+   "id": 138,
+   "part": 4,
+   "say": "But Italian police had taken his comb and his toothbrush without asking,",
+   "feel": "curiosity",
+   "see": "bag",
+   "want": "Is that allowed?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 25,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "box",
+     "id": "bag",
+     "name": "a toothbrush in a clear bag",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.32,
+      0.03,
+      0.05
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      0,
+      0.02
+     ],
+     "turn": 4
+    },
+    {
+     "is": "box",
+     "at": [
+      0.05,
+      0.13
+     ],
+     "size": [
+      0.2,
+      0.02,
+      0.05
+     ]
+    }
+   ],
+   "up": 34
+  },
+  {
+   "id": 139,
+   "part": 4,
+   "say": "and a court in Rome said that could not be used.",
+   "feel": "tension",
+   "see": "ru",
+   "want": "Does he walk free?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "ru",
+     "name": "a stamp: not allowed",
+     "at": [
+      0,
+      0
+     ],
+     "text": "ROMA\n— — —\nNO",
+     "turn": -7
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.6,
+      -0.4
+     ]
+    }
+   ],
+   "must": true
+  },
+  {
+   "id": 140,
+   "part": 4,
+   "say": "The court in Antwerp answered: even without it, the facts are proven.",
+   "feel": "calm",
+   "see": "j",
+   "want": "What do they get?",
+   "tension": 6,
+   "set": "room",
+   "size": "wide",
+   "from": "low",
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "j",
+     "name": "three judges",
+     "at": [
+      0,
+      -1.2
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "at": [
+      -1,
+      -1.2
+     ],
+     "turn": 8,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "at": [
+      1,
+      -1.2
+     ],
+     "turn": -8,
+     "pose": "sit"
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -0.55
+     ],
+     "size": [
+      3.4,
+      0.95,
+      0.4
+     ]
+    }
+   ],
+   "air": 0.4,
+   "up": 4,
+   "behind_ok": true,
+   "answers": [
+    139
+   ]
+  },
+  {
+   "id": 141,
+   "part": 4,
+   "say": "In 2005, Notarbartolo got ten years, as the leader.",
+   "feel": "calm",
+   "see": "leo",
+   "want": "And the others?",
+   "tension": 3,
+   "set": "room",
+   "size": "full",
+   "from": "behind",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      1.4
+     ],
+     "turn": 180
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -1.2
+     ],
+     "size": [
+      3.4,
+      1.1,
+      0.5
+     ]
+    }
+   ],
+   "air": 0.3,
+   "text": "10 YEARS"
+  },
+  {
+   "id": 142,
+   "part": 4,
+   "say": "The other three got five years each.",
+   "feel": "calm",
+   "see": "t",
+   "want": "Is that the end?",
+   "tension": 3,
+   "set": "corridor",
+   "size": "full",
+   "from": "behind",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "t",
+     "name": "three men from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.75,
+      -0.3
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      0.75,
+      -0.3
+     ],
+     "turn": 180
+    }
+   ],
+   "text": "5 YEARS EACH"
+  },
+  {
+   "id": 143,
+   "part": 4,
+   "say": "So that is the end. Except that you may have heard a different story.",
+   "feel": "curiosity",
+   "see": "scr",
+   "want": "Which story?",
+   "tension": 5,
+   "set": "room",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "photo",
+     "id": "scr",
+     "name": "a screen flickers on",
+     "at": [
+      0,
+      -2.9
+     ],
+     "text": " ",
+     "y": 0.9,
+     "scale": 1.6
+    },
+    {
+     "is": "crowd",
+     "at": [
+      0,
+      1.2
+     ],
+     "n": 12,
+     "scale": 0.4
+    }
+   ],
+   "air": 0.7,
+   "up": 6,
+   "hold": 0.3,
+   "must": true
+  },
+  {
+   "id": 144,
+   "part": 4,
+   "say": "In it, a mysterious diamond dealer orders the robbery.",
+   "feel": "curiosity",
+   "see": "dl",
+   "want": "Who is this dealer?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 60,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "man",
+     "id": "dl",
+     "name": "a man with a hat in golden light",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "sit",
+     "hat": true
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      0.75
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      1.8
+     ],
+     "turn": 180,
+     "pose": "sit"
+    }
+   ],
+   "mood": "warm_office",
+   "turn": "a film set: warm, clean, false",
+   "air": 0.5,
+   "must": true,
+   "answers": [
+    143
+   ]
+  },
+  {
+   "id": 145,
+   "part": 4,
+   "say": "The gang practises in a full copy of the vault.",
+   "feel": "amusement",
+   "see": "set",
+   "want": "A whole vault, just to practise?",
+   "tension": 3,
+   "set": "field",
+   "size": "full",
+   "from": 30,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "set",
+     "name": "a stage set of the vault",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      4,
+      2.2
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -2.6,
+      1.6
+     ],
+     "scale": 4.5
+    },
+    {
+     "is": "lamp",
+     "at": [
+      2.8,
+      1.8
+     ],
+     "scale": 4.5
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.8,
+      1.2
+     ],
+     "turn": 180,
+     "pose": "hold"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.9,
+      1.4
+     ],
+     "turn": 190,
+     "pose": "point"
+    }
+   ],
+   "mood": "warm_office",
+   "up": 9
+  },
+  {
+   "id": 146,
+   "part": 4,
+   "say": "And on the night, the boxes are nearly empty, because the dealers have already taken their stones away.",
+   "feel": "curiosity",
+   "see": "e",
+   "want": "Then what did they steal?",
+   "tension": 5,
+   "set": "vault",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "e",
+     "name": "clean, empty boxes",
+     "at": [
+      0,
+      -2.86
+     ],
+     "y": 0.6,
+     "size": [
+      1.8,
+      1.2
+     ],
+     "open": 0.9
+    }
+   ],
+   "mood": "warm_office"
+  },
+  {
+   "id": 147,
+   "part": 4,
+   "say": "It was all a trick, to cheat the insurance.",
+   "feel": "amusement",
+   "see": "pa",
+   "want": "Is any of this true?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "an insurance paper",
+     "at": [
+      0,
+      0
+     ],
+     "text": "INSURANCE\n— — —\nPAID",
+     "turn": 6
+    },
+    {
+     "is": "gems",
+     "at": [
+      0.5,
+      0.1
+     ],
+     "n": 8,
+     "w": 0.3
+    }
+   ],
+   "mood": "warm_office",
+   "up": 36,
+   "hold": 0.3,
+   "must": true
+  },
+  {
+   "id": 148,
+   "part": 4,
+   "say": "It's a wonderful story. It has been in magazines, and in films.",
+   "feel": "amusement",
+   "see": "mag",
+   "want": "Who told it?",
+   "tension": 3,
+   "set": "table",
+   "size": "wide",
+   "from": "above",
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "mag",
+     "name": "front pages, film posters",
+     "at": [
+      0,
+      0
+     ],
+     "text": "THE\nHEIST",
+     "turn": 5,
+     "scale": 1.4
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.9,
+      0
+     ],
+     "text": "THE UNTOLD\nSTORY",
+     "turn": -8,
+     "scale": 1.3
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.9,
+      0.1
+     ],
+     "text": "NOW A\nFILM",
+     "turn": 12,
+     "scale": 1.3
+    }
+   ],
+   "mood": "warm_office",
+   "air": 0.5
+  },
+  {
+   "id": 149,
+   "part": 4,
+   "say": "And almost all of it comes from one man.",
+   "feel": "curiosity",
+   "see": "leo",
+   "want": "Which man?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": "back",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -0.1
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.7
+     ]
+    }
+   ],
+   "mood": "warm_office"
+  },
+  {
+   "id": 150,
+   "part": 4,
+   "say": "Notarbartolo. He told it to a reporter, from prison.",
+   "feel": "shock",
+   "see": "leo",
+   "want": "Why would he lie?",
+   "tension": 8,
+   "set": "room",
+   "size": "full",
+   "from": "side",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      -0.65
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0,
+      0.9
+     ],
+     "turn": 180,
+     "pose": "write"
+    },
+    {
+     "is": "gate",
+     "at": [
+      -1.6,
+      -0.2
+     ],
+     "turn": 90
+    }
+   ],
+   "mood": "black",
+   "turn": "the golden set goes dark",
+   "air": 0.8,
+   "hold": 0.7,
+   "hit": true,
+   "quiet": true,
+   "must": true,
+   "up": 6
+  },
+  {
+   "id": 151,
+   "part": 4,
+   "say": "Agim De Bruycker was one of the detectives who led the case. This is what he said.",
+   "feel": "curiosity",
+   "see": "det",
+   "want": "What does he say?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": "back",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "det",
+     "name": "the detective at his window",
+     "at": [
+      0.9,
+      -2.3
+     ],
+     "turn": 170
+    }
+   ],
+   "mood": "table",
+   "turn": "back to the facts",
+   "air": 0.4,
+   "answers": [
+    144
+   ]
+  },
+  {
+   "id": 152,
+   "part": 4,
+   "say": "\"Not one detail of Leo's story can be confirmed by the facts in the investigation.\"",
+   "feel": "tension",
+   "see": "q",
+   "want": "Not one?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "q",
+     "name": "his words",
+     "at": [
+      0,
+      0
+     ],
+     "text": "NOT ONE DETAIL OF LEO'S STORY\nCAN BE CONFIRMED BY THE FACTS\nIN THE INVESTIGATION.",
+     "px": 76
+    }
+   ],
+   "mood": "table",
+   "air": 0.4,
+   "hold": 0.8,
+   "answers": [
+    147
+   ]
+  },
+  {
+   "id": 153,
+   "part": 4,
+   "say": "Many of those stones were never insured at all.",
+   "feel": "tension",
+   "see": "d",
+   "want": "So who was cheated?",
+   "tension": 7,
+   "set": "vault",
+   "size": "full",
+   "from": 155,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "d",
+     "name": "a dealer before an empty box",
+     "at": [
+      0,
+      -1.6
+     ],
+     "turn": 180
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 70,
+     "w": 4
+    }
+   ],
+   "mood": "table",
+   "open": 0.6,
+   "up": 8,
+   "air": 0.3
+  },
+  {
+   "id": 154,
+   "part": 4,
+   "say": "And if the boxes were empty, what was all over the floor?",
+   "feel": "tension",
+   "see": "gems",
+   "want": "Yes: what was it?",
+   "tension": 9,
+   "set": "vault",
+   "size": "close",
+   "from": 30,
+   "move": "pull",
+   "things": [
+    {
+     "is": "gems",
+     "id": "gems",
+     "name": "the first picture again",
+     "at": [
+      0,
+      0.4
+     ],
+     "n": 60,
+     "w": 1.3
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 90,
+     "w": 4
+    },
+    {
+     "is": "bag",
+     "at": [
+      -1.2,
+      -0.6
+     ]
+    }
+   ],
+   "mood": "table",
+   "open": 0.7,
+   "up": 20,
+   "hold": 1.3,
+   "hit": true
+  },
+  {
+   "id": 155,
+   "part": 4,
+   "say": "But think what that story does for the man who tells it.",
+   "feel": "curiosity",
+   "see": "leo",
+   "want": "What does he gain?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 200,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -0.1
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      0,
+      1.3
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "turn": "his prison cell",
+   "air": 0.5,
+   "must": true
+  },
+  {
+   "id": 156,
+   "part": 4,
+   "say": "If the boxes were empty, there is no treasure.",
+   "feel": "tension",
+   "see": "e",
+   "want": "And if there is no treasure?",
+   "tension": 7,
+   "set": "vault",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "e",
+     "name": "one empty box",
+     "at": [
+      0,
+      -2.86
+     ],
+     "y": 0.9,
+     "size": [
+      0.9,
+      0.4
+     ],
+     "open": 1
+    }
+   ],
+   "mood": "enemy"
+  },
+  {
+   "id": 157,
+   "part": 4,
+   "say": "And if there is no treasure, nobody needs to look for it.",
+   "feel": "dread",
+   "see": "pa",
+   "want": "So it is still out there?",
+   "tension": 9,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "a file is closed",
+     "at": [
+      0,
+      0
+     ],
+     "text": "CASE\nCLOSED",
+     "turn": -4
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.6,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "up": 40,
+   "hold": 1.0,
+   "answers": [
+    150,
+    155
+   ]
+  },
+  {
+   "id": 158,
+   "part": 4,
+   "say": "He was let out early, in 2009. One condition was that he start paying back the victims.",
+   "feel": "calm",
+   "see": "leo",
+   "want": "Did he pay?",
+   "tension": 4,
+   "set": "street",
+   "size": "wide",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -3
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      12
+     ],
+     "size": [
+      20,
+      9,
+      6
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "years later, plain day",
+   "text": "2009",
+   "air": 0.6,
+   "up": 8
+  },
+  {
+   "id": 159,
+   "part": 4,
+   "say": "He didn't.",
+   "feel": "calm",
+   "see": "t",
+   "want": "Did they let that pass?",
+   "tension": 5,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "paid back: nothing",
+     "at": [
+      0,
+      0
+     ],
+     "text": "PAID BACK\n0",
+     "px": 190
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.3,
+   "hold": 0.4
+  },
+  {
+   "id": 160,
+   "part": 4,
+   "say": "In 2013, he was arrested at an airport in Paris,",
+   "feel": "calm",
+   "see": "leo",
+   "want": "And what did it cost him?",
+   "tension": 5,
+   "set": "corridor",
+   "size": "wide",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      1.5
+     ],
+     "to": [
+      0,
+      -1
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.7,
+      1.8
+     ],
+     "to": [
+      -0.7,
+      -0.7
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0.7,
+      1.8
+     ],
+     "to": [
+      0.7,
+      -0.7
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 6
+  },
+  {
+   "id": 161,
+   "part": 4,
+   "say": "and sent back to serve one thousand, four hundred and forty-three days.",
+   "feel": "calm",
+   "see": "leo",
+   "want": "Is he still in prison?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 60,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "leo",
+     "name": "Notarbartolo, never his face",
+     "at": [
+      0,
+      -0.4
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "bed",
+     "at": [
+      -1.6,
+      -1.8
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -0.5
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      0.2,
+      1.4
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "text": "1 443 DAYS",
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 162,
+   "part": 4,
+   "say": "He is free now. In 2025 it was reported that he lives near Turin, with a small business.",
+   "feel": "calm",
+   "see": "ho",
+   "want": "What does he sell?",
+   "tension": 3,
+   "set": "field",
+   "size": "vast",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "house",
+     "id": "ho",
+     "name": "a house near Turin",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "pine",
+     "at": [
+      -9,
+      -6
+     ]
+    },
+    {
+     "is": "pine",
+     "at": [
+      9,
+      -9
+     ]
+    },
+    {
+     "is": "rock",
+     "at": [
+      -18,
+      -60
+     ],
+     "scale": 26
+    },
+    {
+     "is": "rock",
+     "at": [
+      20,
+      -80
+     ],
+     "scale": 34
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.4,
+   "up": 6,
+   "text": "2025"
+  },
+  {
+   "id": 163,
+   "part": 4,
+   "say": "He sells wood pellets.",
+   "feel": "calm",
+   "see": "sk",
+   "want": "Is that all he has?",
+   "tension": 3,
+   "set": "field",
+   "size": "medium",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "sk",
+     "name": "sacks of wood pellets",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.8,
+      0.3,
+      0.5
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.1,
+      0
+     ],
+     "y": 0.3,
+     "size": [
+      0.8,
+      0.28,
+      0.5
+     ],
+     "turn": 8
+    },
+    {
+     "is": "box",
+     "at": [
+      1,
+      -0.3
+     ],
+     "size": [
+      0.8,
+      0.3,
+      0.5
+     ],
+     "turn": -10
+    },
+    {
+     "is": "house",
+     "at": [
+      -3,
+      -14
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "hold": 0.6,
+   "up": 12
+  },
+  {
+   "id": 164,
+   "part": 4,
+   "say": "One expert study counted seven men in this crime. Four were convicted.",
+   "feel": "dread",
+   "see": "m",
+   "want": "Who were the others?",
+   "tension": 6,
+   "set": "none",
+   "size": "wide",
+   "from": "front",
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "m",
+     "name": "seven shadows, three without a name",
+     "at": [
+      0.8,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.4,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.6,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.8,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      1.6,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      2.4,
+      0
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "still_night",
+   "turn": "what is still in the dark",
+   "air": 0.7,
+   "up": 4,
+   "text": "7   ·   4"
+  },
+  {
+   "id": 165,
+   "part": 4,
+   "say": "How they got the key and the combination has never been fully explained.",
+   "feel": "dread",
+   "see": "cab",
+   "want": "Did somebody help them?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "cabinet",
+     "id": "cab",
+     "name": "the little cabinet again",
+     "at": [
+      0,
+      -3.05
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "air": 0.2
+  },
+  {
+   "id": 166,
+   "part": 4,
+   "say": "And of the hundred million dollars, police never found the treasure.",
+   "feel": "loneliness",
+   "see": "wall",
+   "want": "So nobody knows where it is?",
+   "tension": 7,
+   "set": "vault",
+   "size": "wide",
+   "from": "front",
+   "move": "pull",
+   "things": [
+    {
+     "is": "boxes",
+     "id": "wall",
+     "name": "empty boxes",
+     "at": [
+      0,
+      -2.9
+     ],
+     "size": [
+      5,
+      2.2
+     ],
+     "open": 0.6
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.6,
+   "up": 8,
+   "hold": 0.6,
+   "answers": [
+    134
+   ]
+  },
+  {
+   "id": 167,
+   "part": 4,
+   "say": "They had an answer for every lock, every camera, every sensor.",
+   "feel": "wonder",
+   "see": "em",
+   "want": "And what had they forgotten?",
+   "tension": 5,
+   "set": "vault",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "em",
+     "name": "one green spark on the floor",
+     "at": [
+      0,
+      0.3
+     ],
+     "n": 1,
+     "w": 0.01,
+     "r": 0.022
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.7,
+      -0.5
+     ],
+     "turn": 40
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.8,
+      -0.3
+     ],
+     "turn": 10
+    }
+   ],
+   "mood": "still_night",
+   "open": 0.6,
+   "up": 18,
+   "air": 0.8
+  },
+  {
+   "id": 168,
+   "part": 4,
+   "say": "And what gave them away was a bag of rubbish,",
+   "feel": "wonder",
+   "see": "bag",
+   "want": "And who?",
+   "tension": 5,
+   "set": "forest",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "bag",
+     "id": "bag",
+     "name": "one bag under the trees",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "mess",
+     "at": [
+      0.6,
+      0.4
+     ],
+     "n": 8,
+     "w": 1
+    }
+   ],
+   "mood": "first_light",
+   "turn": "morning in the wood, the last picture",
+   "air": 0.4,
+   "up": 8,
+   "answers": [
+    9
+   ]
+  },
+  {
+   "id": 169,
+   "part": 4,
+   "say": "and a man who wanted his woods clean.",
+   "feel": "wonder",
+   "see": "gro",
+   "want": "Would you have looked?",
+   "tension": 4,
+   "set": "forest",
+   "size": "wide",
+   "from": "behind",
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "gro",
+     "name": "the grocer walks home",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -2.2
+     ],
+     "hat": true
+    },
+    {
+     "is": "tree",
+     "at": [
+      -3.4,
+      -6
+     ]
+    },
+    {
+     "is": "tree",
+     "at": [
+      3.6,
+      -9
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "hold": 2.2,
+   "up": 7,
+   "answers": [
+    "film"
+   ]
+  }
+ ]
+}

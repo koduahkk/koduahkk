@@ -2,6 +2,7 @@
 
 **Title card:** `FEBRUARY 2003` / `THE IMPOSSIBLE VAULT`
 **YouTube title ideas:** The Perfect Heist, Ruined by a Rubbish Bag · They Beat the Impossible Vault. Then They Forgot the Rubbish · The Diamond Heist Story the Thief Wants You to Believe
+**Approved by the user on 2026-12-25.**
 **Format:** 16:9, 1080p, voice Daniel. Four parts, reviewed one at a time.
 
 The viewer's question, held to the end: *they beat a vault nobody could beat. So how were they caught within a week, and why did nobody ever find the diamonds?*

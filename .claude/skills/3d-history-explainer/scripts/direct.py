@@ -169,7 +169,7 @@ def check(d, quiet=False):
 
 
 # ---------------------------------------------------------------- the rough film
-PIC = ("things", "box", "see", "mood", "set", "size", "from", "move", "place", "up", "flip", "eye", "eye2", "look", "look2", "fov", "world", "hold_on", "sky", "pan", "behind_ok")
+PIC = ("things", "box", "see", "mood", "set", "size", "from", "move", "place", "up", "flip", "eye", "eye2", "look", "look2", "fov", "world", "hold_on", "sky", "pan", "behind_ok", "open")
 key = lambda s: hashlib.sha1(json.dumps([s.get(k) for k in PIC], sort_keys=True).encode()).hexdigest()[:12]
 RW, RH, FPS = 960, 540, 12
 

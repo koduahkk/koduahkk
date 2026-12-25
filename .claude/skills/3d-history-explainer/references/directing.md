@@ -37,6 +37,11 @@ size and the camera, because they follow from 2–4. 6. Rough film; watch it twi
 
 `"excerpt": true` on the film: a piece only, the big question may stay open.
 
+Since *The Impossible Vault* there is also a strongroom: set `vault` (`"open": 0.6` on the shot = share of doors torn open) and `boxes` (`size`, `open`), `vaultdoor` (`"open": [0, 95]` swings),
+`gate`, `camera`, `cover`, `sensor`, `plates` (`tape`, `apart`), `cabinet`, `key`, `bag`, `tape`, `gems` (`n`, `w`, `r`), `gold`, `mess`, `puller`, `card` (torn, comes together), `vacuum`, `food`, `flash`.
+In `vault`, `room` and `corridor` the camera stays between the walls. For a long film write the plan as a small script (`videos/antwerp-vault/build_plan.py`): it checks the words against `script.md` and names answers by the
+first words of a shot, so that a shot can be split without breaking the numbers. Never run `rough --only` twice at once: they write the same file names.
+
 ## What size and camera say
 
 - **vast**: he is alone, or it is hopeless. **wide**: where, and who stands where. **full**: what he does. **medium**: what he
