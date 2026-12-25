@@ -1,0 +1,69 @@
+# Main characters nobody mixes up
+
+For every new film (the finished ones stay as they are). A viewer must know within half a second who is in the picture: from far,
+from behind, in other clothes, after five minutes without that person. So the main characters are designed **together**, before the
+first scene, and **approved by the user on one sheet**. The rest of the people come from `crowd.*` or are plain `cast.person`s.
+
+## 1. The cast list – `videos/<slug>/characters.json`
+
+One entry for each person of the story, at most about five who matter. `company/characters.json` in `videos/animation-test/` is the
+worked example (six made-up types for a story in 1943).
+
+| field | what |
+|---|---|
+| `name`, `role` | as the viewer hears it; one line on what this person does in the story |
+| `real`, `known`, `guess` | a real person: `real: true`, then `known` = documented **general** traits with a link (age, tall or short, rank, uniform, wore glasses); `guess` = everything we chose ourselves |
+| `head` | one of the 40 heads (`cast.WHO`, `cast.MORE`); every main character another one |
+| `height` | metres. Spread them: 7 cm is the smallest difference one sees |
+| `outfit`, `over`, `wear` | clothes, see acting.md 1b |
+| `wardrobe` | `{ coat: { outfit, over } }` other clothes of the same person |
+| `face` | sliders −1 … 1: `jaw chin chinOut nose noseWide bridge cheeks face brow forehead ears lips neck`. Between 0.4 and 1 is seen; three or four are enough |
+| `hair` | `{ color, grey }`; grey comes at the temples first |
+| `beard` | `moustache pencil walrus goatee chops short full stubble`, or `{ style, color, grey, long }` |
+| `age` | 0 … 1: lines, tired eyes (not on a young smooth face above 0.6) |
+| `glasses` | `round square half`, or `{ type, color, thick }` |
+| `build` | `belly broad thin` 0 … 1; the clothes grow with it |
+| `bearing` | `slump` (− = chest out), `lean`, `chin`, `tilt`, on top of every movement |
+| `moves` | own `walk`, `idle`, `talk`, `listen` clip |
+| `marks` | `freckles`, `scar` (only if it matters) |
+
+## 2. Rules
+
+- **Three signs each**, one of which survives a change of clothes: outline (height, hat, build), one colour that nobody else wears, one
+  sign on the head (beard, glasses, bald, hair). Give the strongest differences to the two who share most scenes.
+- **Two uniforms of the same kind** is the hard case: separate them by height, age, beard or glasses, and cap on / cap off.
+- **Introduce**: name caption at the first appearance, alone in the picture for 2 s or more, doing what they do in the story. Again a short
+  caption when somebody returns after about three minutes.
+- **Always from the list**: `co.get('planner')`, never a second description in a scene. Changes go into the list, then look at the sheet again.
+- Pick the head for age and hair first. Dyeing blond over black hair looks painted: small steps, or another head.
+- Skin colour comes with the head; do not repaint it.
+- **Real people**: types, no portraits. Never set the sliders from a photo or a film, never use the sheet to get closer to somebody's
+  face. The name caption, the uniform and a properly licensed **real photo** beside the scene tell who it is. Description: "People are dramatised
+  figures, not likenesses." The rules for presidents, attackers and victims stay stricter (no face at all where that was decided).
+- No limp, scar, stoutness or stoop as a sign for "villain", and none for a real person without a source.
+
+## 3. In the scene
+
+```js
+const co = await character.company('/fs/…/videos/<slug>/characters.json');
+const m = await co.get('planner', { wardrobe: 'coat' }); scene.add(m);
+await motion.actor(m, [{ clip: co.clip('planner', 'walk'), at: 0 }], { along: motion.path([...]) });
+m.userData.live.set({ look: […], mood: […], talk: […] });          // everything else as with cast.person
+```
+
+In a crowd: `keep: [{ r: 0.85, follow }]` for the lead, and no crowd clothes in the lead's own colour nearby.
+
+## 4. Check, then ask
+
+- `python3 scripts/characters.py check characters.json` says what is too alike: from far two of height, hat, cut, colour, build, bearing, walk
+  must differ; in a close-up two of head, beard, glasses, hair, face, age.
+- `… sheet characters.json -o dir` makes `cast_sheet.jpg`: whole, faces, outlines only, and small as in a wide shot (also compares the
+  outlines). About half a minute. Look at the small picture first: that is what a phone shows. **Send the sheet and wait for the yes.**
+- `render.mjs … --check` also warns when two people in one scene have the same head.
+
+## 5. Limits
+
+- 40 heads, about 10 with their own strong mark. Hair can change colour, not its cut. Beards are thin layers: good from 1 m, not closer.
+- A big belly pushes arms outwards a little; hands on hips or in pockets may cut into it. Bending is not adapted.
+- Sliders do not make a child, and no very old skin.
+- A character costs 1–2 s of loading and no extra time per picture.

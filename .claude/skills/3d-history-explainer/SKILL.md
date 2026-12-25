@@ -226,6 +226,8 @@ the narration of the approved script is recorded there, and the rough film is ap
 
 ## Quality of the animation (new videos): read `references/acting.md` first
 
+**Main characters**: before the first scene, write the film's cast list (`characters.json`: own head, face, hair, beard or glasses, build, clothes, walk; three signs each), run `scripts/characters.py sheet`, and get the user's yes on that sheet. Scenes take people only from that list: `references/characters.md`. Types, never likenesses of real people.
+
 **Crowds** (streets, stations, queues, audiences, marching, running away; 20 to 600 people): write the crowd card (who would really be there), then `crowd.make`: `references/crowds.md`. Never a street or a station with three people in it.
 **Clothes and hair move** (coats, skirts, jacket tails, ponytails, bobs): by themselves with `dress.person`, `sway.on(man)` for `cast.person`; wind, shelter and limits: `references/clothes.md`.
 

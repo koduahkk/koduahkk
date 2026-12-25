@@ -1,4 +1,4 @@
-# about 10 minutes: run it in the background
+# about 25 minutes: run it in the background
 # crowdfilm.sh outdir: the film that shows crowds (scenes/crowds.js, two shots at a time), with voices, cheering and steps
 E=../../.claude/skills/3d-history-explainer; O=$1; mkdir -p $O; F=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf
 shot() { n=$1; d=$2; p="{\"shot\":\"$n\",\"dur\":$d}"; node $E/engine/render.mjs scenes/crowds.js --check --params "$p" --dur $d --cues $O/$n.json 2>&1 | grep -v "GL " > $O/$n.txt; node $E/engine/render.mjs scenes/crowds.js --size 1280x720 --look flat --fps 30 --dur $d --params "$p" -o $O/$n.raw.mp4 > $O/$n.log 2>&1; python3 $E/scripts/foley.py make $O/$n.json -o $O/$n.wav --video $O/$n.raw.mp4 -v $O/$n.snd.mp4 >> $O/$n.log 2>&1; ffmpeg -nostdin -v error -y -i $O/$n.snd.mp4 -vf "drawtext=fontfile=$F:text='$3':x=60:y=h-70:fontsize=30:fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=12" -af apad -t $d -c:v libx264 -crf 18 -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 $O/$n.mp4; echo "$n: $(tail -1 $O/$n.txt)"; }

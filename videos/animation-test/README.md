@@ -64,3 +64,10 @@ Guide: `references/directing.md` in the skill. Facts used: https://www.nationalw
 ## Crowds
 
 `scenes/crowds.js`: five places (`street`, `march`, `shelter`, `square`, `today`); `bash crowdshots.sh outdir 2,5 street march` stills, `bash crowdfilm.sh out/crowds` the demonstration film with sound. `scenes/crowdtest.js`: any crowd on a bare floor. Guide: `references/crowds.md` in the skill.
+
+## Main characters
+
+`company/characters.json` is a made-up company of six (planner, naval officer, chief, secretary, driver, fisherman): nobody real. Guide:
+`references/characters.md` in the skill. Cast sheet: `python3 <skill>/scripts/characters.py sheet company/characters.json -o out/company`.
+Scene: `scenes/company.js` (line, room, street); film: `bash companyfilm.sh out/company` (background, about 15 minutes). All heads are from
+the Microsoft Rocketbox library (MIT), reshaped and repainted by `lib/character.js`; no new downloads. The map on the wall is drawn by us and only approximate.
