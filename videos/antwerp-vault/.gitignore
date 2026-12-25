@@ -15,3 +15,4 @@ out/sound*.mp4
 out/final*.mp4
 out/preview.mp4
 out/the-impossible-vault_*.mp4
+out/*.log
