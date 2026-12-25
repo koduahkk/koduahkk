@@ -1,5 +1,9 @@
 # People doing things together (new videos)
 
+**Approved by the user on 2026-12-25 as the standard for shared actions in every new video** (seen in the eleven-clip reel).
+Known weak points to avoid: two men pushing seen exactly from the side (one hides the other), a hug filmed from behind him (her hand stops about 8 cm short),
+the plain yard ground of the example (use a real surface from `references/outdoors.md`).
+
 `engine/lib/together.js` (`kit.together`). For the cast (`cast.person`, `dress.person`, `character.company`). Examples:
 `videos/animation-test/scenes/together.js` (eleven shots in real places), every action on a bare floor for tests: `scenes/togethertest.js`
 (`params.what`). Finished films stay as they are.
