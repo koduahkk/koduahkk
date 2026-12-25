@@ -57,6 +57,8 @@ Keep one mood for one moment of the film (the strongest). In the real scenes: `e
 `.colours` the colours of clothes and walls. Night and weather of the place still come from its own card: if they disagree with the
 mood (night in the script, golden sun in the plan), the facts win.
 
+The lamps for these moods, and the colour strip of the film: `references/light.md`.
+
 ## What the check cannot see
 
 Whether the story is good, whether a joke works, whether the question is one anybody would ask. Watch it. It also judges the rough
