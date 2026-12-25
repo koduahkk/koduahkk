@@ -94,10 +94,10 @@ def ride(x, voice, pieces, mem=None):
     n = len(x); v = np.asarray(voice, np.float32); v = np.pad(v, (0, max(0, n - len(v))))[:n]; V = loud(v); N = len(V); on, far = speaking(V); ref = float(np.median(V[on])) if on.any() else -16.0; tm = (np.arange(N) + 0.5) * HOP; W = [(p, targets(p.get("style"), mem)) for p in pieces]
     near = smooth(np.where(on, V, ref), 4.0); near = np.clip(near - ref, -3, 2)                 # a sentence said softly gets softer music
     talk = smooth((far < 0.6).astype(float), 0.8)                                                                   # breaths between words do not count as pauses
-    G = np.zeros(N); cut = np.zeros(N); M = loud(x); slow = smooth(np.maximum(M, ref - 45), 3.0)
+    G = np.zeros(N); cut = np.zeros(N); M = loud(x); full = np.percentile(M, 95); heard = M > full - 30; slow = smooth(np.maximum(M, full - 18), 3.0)      # a silence that was written stays a silence
     for p, T in W:
         z = (tm >= p["a"]) & (tm < p["b"]); tilt = lift(p)
-        if z.any(): want = ref + tilt + talk * (near - T["under"]) - (1 - talk) * T["gap"]; med = np.median(M[z]); G[z] = (want - 0.5 * slow - 0.5 * med)[z]; p["_z"] = z
+        if z.any(): want = ref + tilt + talk * (near - T["under"]) - (1 - talk) * T["gap"]; med = np.median(M[z & heard]) if (z & heard).any() else ref - 20; G[z] = (want - 0.5 * slow - 0.5 * med)[z]; p["_z"] = z
     ends = sorted([(p["a"], p["b"]) for p, _ in W])                                                              # after a piece its echo keeps the last level
     for (a, b), nx in zip(ends, [e[0] for e in ends[1:]] + [1e9]): z = (tm >= b) & (tm < nx); G[z] = G[max(0, np.searchsorted(tm, b) - 1)]
     G = smooth(G, 0.6); y = x
@@ -108,11 +108,11 @@ def ride(x, voice, pieces, mem=None):
         for p, T in W:
             z = p.get("_z")
             if z is None: continue
-            tilt = lift(p); u, g = z & on, z & (far > 1.0); p["aim"] = T
+            tilt = lift(p); p.pop("gap", None); u, g = z & on & heard, z & (far > 1.0) & heard; p["aim"] = T
             if u.sum() > 4: p["under"] = float(np.median((ref + near)[u] - M[u])); p["words"] = float(refb - np.median(Mb[u]))
             if g.sum() > 6: p["gap"] = float(ref - np.median(M[g]))
             if turn < 3:
-                du = (p["under"] - (T["under"] - tilt)) if "under" in p else 0; dg = (p["gap"] - (T["gap"] - tilt)) if "gap" in p else du; du = du if "under" in p else dg; G[z] += (talk * du + (1 - talk) * dg)[z]
+                du = (p["under"] - (T["under"] - tilt)) if "under" in p else 0; dg = (p["gap"] - (T["gap"] - tilt)) if "gap" in p else 0; du, dg = np.clip([du, dg], -6, 6); G[z] += (talk * du + (1 - talk) * dg)[z]
                 if "words" in p: cut[z] = np.clip(cut[z] + (T["words"] - p["words"]) * 0.05, 0, 0.7)
         if turn < 3:                                                                                           # no single moment may cover a word, no blow may jump out
             top = np.full(N, 99.0)
