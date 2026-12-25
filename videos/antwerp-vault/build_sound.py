@@ -45,21 +45,21 @@ HUM = lambda L: (0.010 * np.sin(2 * np.pi * 100 * t_axis(L)) + 0.005 * np.sin(2 
 beep = lambda f=1450, L=0.12, g=0.10: fade((np.sin(2 * np.pi * f * t_axis(L)) * g).astype(np.float32), 0.004, 0.03)
 
 # ---- places
-bed(1, 8, VAULT, -8); bed(29, 30, VAULT, -8); bed(33, 36, VAULT, -9); bed(38, 39, VAULT, -9); bed(41, 57, VAULT, -9); bed(64, 70, VAULT, -8); bed(71, 77, HUM, 0); bed(80, 82, VAULT, -9); bed(87, 87, VAULT, -9)
-bed(117, 117, VAULT, -9); bed(137, 137, VAULT, -9); bed(145, 146, VAULT, -9); bed(153, 154, VAULT, -9); bed(156, 156, VAULT, -9); bed(166, 167, VAULT, -8)
+bed(1, 8, VAULT, -18); bed(29, 30, VAULT, -18); bed(33, 36, VAULT, -19); bed(38, 39, VAULT, -19); bed(41, 57, VAULT, -19); bed(64, 70, VAULT, -18); bed(71, 77, HUM, 0); bed(80, 82, VAULT, -19); bed(87, 87, VAULT, -19)
+bed(117, 117, VAULT, -19); bed(137, 137, VAULT, -19); bed(145, 146, VAULT, -19); bed(153, 154, VAULT, -19); bed(156, 156, VAULT, -19); bed(166, 167, VAULT, -18)
 for a, b in ((11, 11), (14, 16), (19, 20), (26, 26), (58, 58), (86, 86)): bed(a, b, "city", -39); bed(a, b, "murmur", -40)
 for a, b in ((13, 13), (17, 18), (21, 24), (28, 28), (110, 116), (119, 122), (132, 134), (147, 148), (152, 152), (157, 157), (159, 159)): bed(a, b, "office", -44)
 for a, b in ((25, 25), (27, 27), (31, 32), (124, 129)): bed(a, b, "murmur", -44, hi=2500); bed(a, b, "office", -46)
 bed(59, 59, "murmur", -44, hi=1800); bed(60, 60, "city", -46, hi=900); bed(61, 61, "clock", -40); bed(69, 69, "clock", -40); bed(62, 63, "crickets", -46); bed(63, 63, "breeze", -40)
 bed(83, 83, "crickets", -46); bed(84, 85, "dawnbirds", -42); bed(88, 92, "crowd", -33, hi=3800); bed(93, 95, "murmur", -44, hi=1500)
 bed(97, 97, "city", -40, hi=1600); bed(97, 103, "dawnbirds", -38); bed(98, 103, "breeze", -44); bed(107, 107, "breeze", -38); bed(107, 107, "crickets", -45); bed(108, 109, "dawnbirds", -39); bed(118, 118, "dawnbirds", -39)
-bed(123, 123, "city", -45, hi=900); bed(130, 131, "office", -44); bed(135, 135, "office", -44); bed(140, 142, "murmur", -44, hi=2000); bed(143, 144, "projector", -38, start=2); bed(149, 150, VAULT, -11); bed(155, 155, VAULT, -11)
-bed(151, 151, "clock", -42); bed(158, 158, "breeze", -38); bed(160, 160, "airport", -36, start=1); bed(161, 161, VAULT, -11); bed(162, 163, "dawnbirds", -42); bed(162, 163, "breeze", -42); bed(168, 169, "dawnbirds", -37); bed(168, 169, "breeze", -43)
+bed(123, 123, "city", -45, hi=900); bed(130, 131, "office", -44); bed(135, 135, "office", -44); bed(140, 142, "murmur", -44, hi=2000); bed(143, 144, "projector", -38, start=2); bed(149, 150, VAULT, -21); bed(155, 155, VAULT, -21)
+bed(151, 151, "clock", -42); bed(158, 158, "breeze", -38); bed(160, 160, "airport", -36, start=1); bed(161, 161, VAULT, -21); bed(162, 163, "dawnbirds", -42); bed(162, 163, "breeze", -42); bed(168, 169, "dawnbirds", -37); bed(168, 169, "breeze", -43)
 
 # ---- what the scenes themselves name, and what the general kit has no sound for
 big = lambda g=-22: rec("vault_close", 0, 4, g, room=0.35)
-OWN = {"stamp": lambda n, t: put(n, t - 0.05, rec("stamp", 0, 0.9, -20)), "gate": lambda n, t: put(n, t - 0.4, rec("cell_door", 0, 3.2, -21, room=0.2)), "projector": lambda n, t: put(n, t, tick(0.12, 900), -8),
-       "phone_pick": lambda n, t: put(n, t, rec("handset", 0, 0.6, -24) if os.path.exists(P("assets", "sfx", "handset.mp3")) else tick(0.12, 700), -4), "door_heavy": lambda n, t: put(n, t - 0.2, rec("cell_door", 0, 3.4, -24)),
+OWN = {"stamp": lambda n, t: put(n, t - 0.05, rec("stamp", 0, 0.9, -20)), "gate": lambda n, t: put(n, t - 0.4, rec("cell_door", 0, 3.2, -25, room=0.2)), "projector": lambda n, t: put(n, t, tick(0.12, 900), -8),
+       "phone_pick": lambda n, t: put(n, t, rec("handset", 0, 0.6, -24) if os.path.exists(P("assets", "sfx", "handset.mp3")) else tick(0.12, 700), -4), "door_heavy": lambda n, t: put(n, t - 0.2, rec("cell_door", 0, 3.4, -28)),
        "thud": lambda n, t: put(n, t, rec("setdown", 0, 1.0, -21, hi=1600)), "thud_soft": lambda n, t: put(n, t, rec("put", 0, 0.6, -25, hi=1400)), "click": lambda n, t: put(n, t, bolt(0.5), -9),
        "alarm": lambda n, t: [put(n, t + 0.42 * k, beep(), -4) for k in range(5)], "crack": lambda n, t: crack(n, t), "switch": lambda n, t: put(n, t, rec("torch", 0.3, 0.35, -26))}
 def crack(n, t, g=0.0, p=0.0, k=0): put(n, t, rec("wood", 0, 0.5, -24, lo=300, rate=1.7 + 0.15 * (k % 3), room=0.3), g, p); put(n, t + 0.015, rec("clang", 0, 1.2, -25, rate=1.15 + 0.12 * (k % 4), room=0.35), g, p); put(n, t, boom(0.7, 70), g - 13)
@@ -74,7 +74,9 @@ def run(n):
     if re.match(r"hall", SH[n - 1]["src"][7:]): J["room"] = "hall"
     if n == 160: J["room"] = "hall"
     if len([c for c in J["cues"] if c["what"] == "step"]) > 14 * J["dur"]: J["cues"] = [c for i, c in enumerate(J["cues"]) if c["what"] != "step" or c["dist"] < 9 or i % 3 == 0]       # a street: the near ones, and some of the far ones
-    g = P("out", "cues", f"{n}.fix.json"); json.dump(J, open(g, "w")); w = P("out", "cues", f"{n}.wav"); subprocess.run([sys.executable, os.path.join(KIT, "foley.py"), "make", g, "-o", w], check=True, stdout=subprocess.DEVNULL); return n, w, own, bool(J["cues"])
+    g = P("out", "cues", f"{n}.fix.json"); txt = json.dumps(J); w = P("out", "cues", f"{n}.wav")
+    if os.path.exists(w) and os.path.exists(g) and open(g).read() == txt: return n, w, own, bool(J["cues"])          # made before and nothing has changed
+    open(g, "w").write(txt); subprocess.run([sys.executable, os.path.join(KIT, "foley.py"), "make", g, "-o", w], check=True, stdout=subprocess.DEVNULL); return n, w, own, bool(J["cues"])
 with ThreadPoolExecutor(3) as ex: made = [q for q in ex.map(run, range(1, len(SH) + 1)) if q]
 STREET = {11: -9, 14: -9, 15: -8, 16: -9, 19: -8, 20: -7, 26: -8, 58: -9, 86: -8}
 for n, w, own, any_ in made:
@@ -88,10 +90,10 @@ for t, k in ((0.7, 0), (2.2, 2), (3.3, 1)): clink(2, t, 0, -0.2, k)
 clink(3, 0.5, 0, 0, 3); put(3, 1.35, rec("coins", 0, 1.6, -30, room=0.25)); paper(3, 2.6, 1, -31)
 put(5, 0.4, rec("cloth", 1, 1.2, -31)); put(8, 0.2, big(-27)); put(10, 0.02, boom(2.6, 46), -6)
 put(12, 0.0, whoosh(1.0), -14); put(18, 1.0, rec("cloth", 3, 0.7, -29)); put(21, 1.0, rec("clink", 0, 0.5, -34)); put(28, 0.3, rec("door", 0.5, 1.4, -28))
-put(29, 1.4, rec("keys", 0.4, 1.0, -30, room=0.25)); put(29, 1.95, rec("drawer", 0.2, 1.8, -29, room=0.3)); put(30, 3.1, rec("keys", 2.0, 0.9, -32, room=0.25)); put(30, 4.7, rec("drawer", 0.2, 1.4, -31, room=0.3)); put(33, 0.2, big(-28))
+put(29, 1.4, rec("keys", 0.4, 1.0, -30, room=0.25)); put(30, 3.1, rec("keys", 2.0, 0.9, -32, room=0.25)); put(30, 4.7, rec("drawer", 0.2, 1.4, -31, room=0.3)); put(33, 0.2, big(-28))
 # part 2
 put(36, 0.05, boom(2.4, 44), -8); put(38, 0.5, rec("metal_creak", 0.5, 2.2, -36, hi=1800, room=0.35)); put(39, 0.5, rec("dial", 0, 1.8, -28, room=0.25)); put(39, 2.4, rec("dial", 0.6, 2.0, -28, room=0.25)); put(40, 0.8, rec("clink", 0, 0.5, -30))
-put(42, 4.4, rec("vault_open", 0, 2.4, -28, room=0.3)); put(43, 0.3, rec("gate_open", 0, 2.6, -28, room=0.3)); put(46, 2.4, rec("torch", 0.3, 0.35, -25)); put(48, 1.0, rec("keys", 0.4, 0.7, -31, room=0.2)); put(48, 1.95, bolt(0.4), -13); put(48, 3.1, rec("clink", 0, 0.5, -33, room=0.2))
+put(42, 4.4, rec("vault_open", 0, 2.4, -28, room=0.3)); put(46, 2.4, rec("torch", 0.3, 0.35, -25)); put(48, 1.0, rec("keys", 0.4, 0.7, -31, room=0.2)); put(48, 1.95, bolt(0.4), -13); put(48, 3.1, rec("clink", 0, 0.5, -33, room=0.2))
 crack(50, 1.2, -9); put(50, 1.6, rec("metal_things", 0.5, 1.2, -36, room=0.4)); put(57, 0.5, rec("metal_creak", 3, 1.6, -38, lo=400)); put(57, 1.6, rec("keys", 3, 0.8, -36))
 put(59, 0.6, rec("drawer", 0.2, 1.4, -31, room=0.3)); put(59, 3.0, rec("keys", 0.4, 1.0, -32, room=0.25)); put(59, 5.2, rec("drawer2", 0.2, 1.6, -33, room=0.3)); put(60, 1.0, rec("door_bang", 0, 0.7, -36, hi=1200))
 put(61, 1.0, creak(0.8), -20); put(62, 0.05, rec("lorry", 2, 1.5, -34, fout=0.8, hi=1500)); put(62, 0.1, boom(2.2, 46), -10)

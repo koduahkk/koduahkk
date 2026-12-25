@@ -118,5 +118,61 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/espectral/sounds/31021/",
   "duration": 27.3
+ },
+ "door_bang": {
+  "id": 637480,
+  "title": "door metal knock heavy bang from other side.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637480/",
+  "duration": 5.1
+ },
+ "camera_flash": {
+  "id": 353044,
+  "title": "Camera shutter and flash combined",
+  "author": "montclairguy",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/montclairguy/sounds/353044/",
+  "duration": 3.0
+ },
+ "metal_creak": {
+  "id": 508277,
+  "title": "Old_Truck_Metal_Squeaks-Creaks-Rattle-Impact_Small_Squeaks_Noisey.wav",
+  "author": "dilsun",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/dilsun/sounds/508277/",
+  "duration": 12.6
+ },
+ "crickets": {
+  "id": 522298,
+  "title": "Crickets At Night - Clean sound",
+  "author": "Defelozedd94",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Defelozedd94/sounds/522298/",
+  "duration": 169.0
+ },
+ "typing": {
+  "id": 561102,
+  "title": "typing on laptop keyboard 1.wav",
+  "author": "Sorinious_Genious",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Sorinious_Genious/sounds/561102/",
+  "duration": 35.2
+ },
+ "gate_open": {
+  "id": 682776,
+  "title": "Metal gate opening.WAV",
+  "author": "thomasanthony321",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/thomasanthony321/sounds/682776/",
+  "duration": 3.9
+ },
+ "zipper": {
+  "id": 212180,
+  "title": "Bag Zipper",
+  "author": "OwlStorm",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/OwlStorm/sounds/212180/",
+  "duration": 7.3
  }
 }
