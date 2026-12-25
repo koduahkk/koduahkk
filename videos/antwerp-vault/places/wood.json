@@ -1,0 +1,129 @@
+{
+ "id": "wood",
+ "name": "Woodland beside the motorway near Machelen",
+ "real": true,
+ "inside": false,
+ "lat": 50.91,
+ "lon": 4.44,
+ "when": "2003-02-17T08:40",
+ "zone": "Europe/Brussels",
+ "weather": "cold, mist, low sun (our choice, no source)",
+ "size_m": [
+  60,
+  14,
+  60
+ ],
+ "facts": [
+  {
+   "fact": "A grocer owned the woodland beside the E19 at Machelen; he found rubbish there on the Monday morning, with diamond envelopes and Indian rupees",
+   "source": "https://historyofsafes.com/antwerp-diamond-heist",
+   "sure": true
+  },
+  {
+   "fact": "The rubbish held papers, tools, tape and food; green emeralds were found there as well",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "The police had the rubbish on the same day as the vault",
+   "source": "https://historyofsafes.com/antwerp-diamond-heist",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "Which trees, which path, where exactly",
+  "How many bags, and how they lay",
+  "The weather of that morning",
+  "Who threw the rubbish away, and at which hour"
+ ],
+ "light": {
+  "preset": "golden",
+  "sources": [
+   "low sun through mist",
+   "at night: moon and the lamps of a car"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "forest floor",
+   "texture": "code:forest"
+  },
+  {
+   "what": "track",
+   "texture": "code:track"
+  },
+  {
+   "what": "bark and dry grass",
+   "texture": "code:outdoors"
+  }
+ ],
+ "things": [
+  {
+   "what": "birches, oaks, beeches",
+   "n": 330,
+   "model": "code:outdoors",
+   "why": "a small Flemish wood in winter"
+  },
+  {
+   "what": "rubbish bags",
+   "n": 4,
+   "model": "code:trash",
+   "why": "the find"
+  },
+  {
+   "what": "papers and envelopes",
+   "n": 16,
+   "model": "code:papers",
+   "why": "the find"
+  },
+  {
+   "what": "fallen leaves",
+   "n": 900,
+   "model": "code:leaves",
+   "why": "February"
+  },
+  {
+   "what": "police car",
+   "n": 1,
+   "model": "code:saloon",
+   "why": "no words, no badge"
+  },
+  {
+   "what": "dry grass",
+   "n": 200,
+   "model": "code:grass",
+   "why": "edge of the track"
+  },
+  {
+   "what": "food boxes",
+   "n": 3,
+   "model": "code:box",
+   "why": "household rubbish"
+  },
+  {
+   "what": "bundles of notes",
+   "n": 4,
+   "model": "code:cash",
+   "why": "reported: Indian rupees"
+  }
+ ],
+ "wear": [
+  "torn bag",
+  "leaves on the ground",
+  "dry grass"
+ ],
+ "life": [
+  "mist",
+  "grass and twigs in the wind",
+  "the bags tremble in the wind"
+ ],
+ "contact": [
+  "shadows under the bags",
+  "the grocer kneels beside them"
+ ],
+ "avoid": [
+  "brand names on the rubbish",
+  "real banknotes",
+  "real police markings"
+ ]
+}

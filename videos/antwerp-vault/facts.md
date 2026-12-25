@@ -60,3 +60,20 @@ Not used, because no court report or police evidence was found for it: the sandw
 - Shots 62, 83, 84, 85: the car is a stand-in without badges. Which car, which road at which hour and how the bags lay is not known.
 - Shots 61, 69, 78: the camera pictures are drawn. The panel with three green lamps is a simplification.
 - Shots 58, 59: people in the street and in the vault are types, not persons.
+
+## Pictures of part 3: what is drawn freely
+
+- Shots 87 to 93: who opened the vault room, who stood where, and the people (caretaker, dealers, officers) are types. The number of broken boxes is the reported one; which ones is not known.
+- Shots 94, 95: two detectives stand for the whole team. Who checked the door and the recorder is not known.
+- Shot 96: the page is drawn. It is a summary of what the film says, not a copy of a real document.
+- Shots 98 to 103, 107 to 109, 118: which trees, which path, how many bags: not known. The grocer is not named and is a type. How he called the police is not known.
+- Shot 102: the envelopes and the bands on the bundles are drawn; no real banknote and no company name is shown.
+- Shots 105, 106: the roads are simplified, the exact spot of the wood is not known (point near Machelen).
+- Shot 107: who threw the bags, from which car and at which hour is not known. The words say "perhaps"; the figure is a dark shape.
+- Shot 109: the police car has a light bar and plain blue stripes, no words and no badge.
+- Shots 110 to 113, 115, 116: the police room, the rows and the yellow numbers are invented. The card shows only the name; how many pieces it was torn into is not known. The food has no brands.
+- Shot 114: Mr D'Onorio (convicted) is only seen from behind, no likeness. The workbench stands for his trade.
+- Shot 119: the three dishes are a drawing of an idea, not of real evidence.
+- Shots 120 to 122: the empty office at night after the reports ("nearly empty"); the furniture is invented.
+- Shots 123 to 129: Mr Notarbartolo (convicted) is only a shadow or seen from behind. That a man at the entrance knew him and telephoned is reported; his looks, his desk and the arrest scene are drawn.
+

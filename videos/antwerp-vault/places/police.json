@@ -1,0 +1,121 @@
+{
+ "id": "police",
+ "name": "Police room in Antwerp",
+ "real": false,
+ "inside": true,
+ "lat": 51.2155,
+ "lon": 4.4185,
+ "when": "2003-02-17T21:00",
+ "zone": "Europe/Brussels",
+ "weather": "indoors, at night",
+ "size_m": [
+  5.6,
+  2.7,
+  4.8
+ ],
+ "facts": [
+  {
+   "fact": "The rubbish was sorted: papers, tools, tape, magnets, food, a torn card",
+   "source": "https://historyofsafes.com/antwerp-diamond-heist",
+   "sure": true
+  },
+  {
+   "fact": "Emeralds were found in the vault, in the woods and in the flat",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "No picture of the room was found: an ordinary office of the time",
+  "The rows and the numbers on the table are invented"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "a lamp over the table",
+   "lit windows across the street"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "walls",
+   "texture": "code:plain"
+  },
+  {
+   "what": "floor",
+   "texture": "code:boards"
+  },
+  {
+   "what": "table",
+   "texture": "code:plain"
+  }
+ ],
+ "things": [
+  {
+   "what": "filing cabinets",
+   "n": 2,
+   "model": "code:cabinet",
+   "why": "files"
+  },
+  {
+   "what": "cork board with papers",
+   "n": 1,
+   "model": "code:board",
+   "why": "the case"
+  },
+  {
+   "what": "table",
+   "n": 1,
+   "model": "code:table",
+   "why": "the find"
+  },
+  {
+   "what": "rubbish bag",
+   "n": 1,
+   "model": "code:trash",
+   "why": "the find"
+  },
+  {
+   "what": "water cooler",
+   "n": 1,
+   "model": "code:cooler",
+   "why": "office"
+  },
+  {
+   "what": "mug",
+   "n": 1,
+   "model": "code:mug",
+   "why": "a long night"
+  },
+  {
+   "what": "papers",
+   "n": 4,
+   "model": "code:papers",
+   "why": "the file"
+  },
+  {
+   "what": "hanging lamp",
+   "n": 1,
+   "model": "code:lamp",
+   "why": "light over the find"
+  }
+ ],
+ "wear": [
+  "grime on the walls",
+  "worn boards",
+  "scratches on the table"
+ ],
+ "life": [
+  "people lean in",
+  "she takes the bag by its neck"
+ ],
+ "contact": [
+  "shadows under the bag and the table",
+  "shadows of the cabinets on the wall"
+ ],
+ "avoid": [
+  "police badges",
+  "real names on papers",
+  "large smartphones"
+ ]
+}
