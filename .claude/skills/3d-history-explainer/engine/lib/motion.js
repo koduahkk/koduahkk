@@ -84,6 +84,8 @@ export async function actor(man, segs, opts = {}) {
     const g = val(opts.grip ?? 0.28, t); man.userData.curl('l', typeof g === 'object' && 'l' in g ? g.l : g); man.userData.curl('r', typeof g === 'object' && 'r' in g ? g.r : g); opts.after?.(t);
   };
   man.userData.chestRest = R0.spine_03.q.clone().invert(); man.userData.headRest = R0.Head.q.clone().invert();
+  // for the movement check: a recorded walk that is over leaves him standing in the middle of a step, and who follows walks into him
+  const rep = man.userData.report; man.userData.report = (t, note) => { rep?.(t, note); let i = 0; while (i < L.length - 1 && t >= L[i + 1].at) i++; const s = L[i], u = time(s, t); if (!s.c.loop && !s.still && s.to == null && /walk(?!_stop)|run(?!_stop)/.test(s.clip) && u > s.c.dur + 0.04) note(t, man.name || 'person', `his ${s.clip} is over (${s.c.dur} s long): start him further along the path, or add a clip`, u - s.c.dur); };
   const place0y = opts.pos ? opts.pos[1] : 0; man.userData.setMotion(drive); return { segs: L, pose, hip, step, travel: (t) => { pose(t); return travelled; } };
 }
 

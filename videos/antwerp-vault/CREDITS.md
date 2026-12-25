@@ -76,6 +76,7 @@ Sounds, Freesound, all CC0:
 - Large Crowd at an Outdoor Reception by timothyd4y (CC0): https://freesound.org/people/timothyd4y/sounds/472606/
 - shuffle-papers_1.wav by mohomran (CC0): https://freesound.org/people/mohomran/sounds/180244/
 - Metallic object - Havoc Bazaar by Vrymaa (CC0): https://freesound.org/people/Vrymaa/sounds/810892/
+- plastic bag rustle by vladnegrila (CC0): https://freesound.org/people/vladnegrila/sounds/339961/
 - Footsteps on wooden flooring.wav by Rickmk2 (CC0): https://freesound.org/people/Rickmk2/sounds/164315/
 - Gravel Footsteps 1 by simonjeffery13 (CC0): https://freesound.org/people/simonjeffery13/sounds/750797/
 - Walking on pavement.wav by JohnsonBrandEditing (CC0): https://freesound.org/people/JohnsonBrandEditing/sounds/244310/
