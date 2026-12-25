@@ -1,5 +1,5 @@
 // part 1 in the vault: the night (shots 1-6, 8) and the tenant's visits (29, 30, 33-35). params.shot = number in plan.json
-import { meta as lit } from '/engine/lib/light.js'; import { vault, mess, DIM } from './_vault.js'; import { Q, A, crew, gems, cash, ease } from './_film.js';
+import { meta as lit } from '/engine/lib/light.js'; import { vault, mess, DIM } from './_vault.js'; import { Q, A, crew, gems, cash, ease, trash } from './_film.js';
 const N = Q.shot || 1, NIGHT = N <= 8, DUR = { 1: 3.4, 2: 4.17, 3: 4.68, 4: 4.0, 5: 3.51, 6: 4.55, 8: 3.54, 29: 5.87, 30: 6.43, 33: 2.61, 34: 2.47, 35: 4.21 }[N], SET = NIGHT ? 'torchlight' : 'tubes';
 export const meta = lit(SET, { dur: DUR, fov: 40, mood: NIGHT ? 'still_night' : 'enemy', ...(NIGHT ? {} : { override: { grade: { tint: [0.985, 1.0, 1.015], sat: 0.6 } } }) });
 export async function build(kit) {
@@ -32,5 +32,3 @@ export async function build(kit) {
   const dust = NIGHT ? place.air({ area: [6, 2.4, 5], centre: [0, 1.2, 0], count: 160, color: 0xcfd6e2, opacity: 0.4 }) : null; if (dust) { scene.add(dust); K.after.push(dust); }
   return (t) => { K.update(t); return C(t); };
 }
-/** a black rubbish bag, half full, its neck held together */
-function trash({ THREE, place }) { const P = [[0, 0], [0.17, 0.0], [0.225, 0.05], [0.235, 0.15], [0.2, 0.26], [0.13, 0.36], [0.06, 0.43], [0.045, 0.47], [0.085, 0.53], [0.1, 0.56]].map((p) => new THREE.Vector2(...p)), g = new THREE.LatheGeometry(new THREE.SplineCurve(P).getPoints(40), 72), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), up = y / 0.5, k = 1 + (0.03 + 0.1 * up) * Math.sin(a * 9 + y * 7) + 0.05 * Math.sin(a * 4 + y * 13) + 0.03 * Math.sin(a * 17 - y * 30); p.setXYZ(i, x * k, y, z * k); } g.computeVertexNormals(); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x23262b, roughness: 0.28, side: 2 })); m.castShadow = m.receiveShadow = true; const G = new THREE.Group(); G.add(m); return G; }
