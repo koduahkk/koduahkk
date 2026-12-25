@@ -1,5 +1,7 @@
 # Maps, words and numbers in the new look
 
+**Approved by the user (2026-12-25)**: living land, printed map on a table, one style for words and numbers.
+
 For every new film (the finished ones stay as they are). Example: `videos/animation-test/scenes/maps.js` (one story in six shots), `scenes/graphics.js`
 (every kind of number). `hud.py geomap` and `make_graphic.py map` are the old look: no longer for new films.
 
