@@ -19,8 +19,9 @@ SR, KIT = K.SR, os.path.join(HERE, "..", "assets", "foley")
 SOUNDS = {"step_wood": (164315, "hits"), "step_gravel": (750797, "hits"), "step_concrete": (244310, "hits"), "step_wet": (334457, "hits"), "cloth": (481075, "hits"), "paper": (450043, "hits"), "put": (404922, "one"), "door": (407307, "hits"),
           "rain": (470484, "bed"), "city": (723696, "bed"), "office": (203304, "bed"), "desert": (697217, "bed"), "neon": (871465, "bed"), "clock": (830193, "bed"),
           "dawnbirds": (466242, "bed"), "waves": (517945, "bed"), "breeze": (181801, "bed"), "crickets": (522299, "bed"), "jungle": (417635, "bed"), "oldcar": (505816, "bed"),
-          "bicycle": (368176, "bed"), "motorbike": (163596, "bed"), "lorry": (332383, "bed"), "propplane": (403316, "bed"), "helicopter": (548340, "bed"), "steam": (591923, "bed"), "ship": (74914, "bed"), "dive": (441152, "bed"), "murmur": (634880, "bed"), "cheer": (324892, "bed"), "applause": (845594, "bed"), "market": (252696, "bed")}
-CUT = {"oldcar": (0.8, 7.2), "bicycle": (1, 11), "motorbike": (1, 14), "propplane": (1, 13), "steam": (4, 19), "applause": (1, 11), "cheer": (3, 55)}                 # only this part of the take is used (the engine is switched off after it)
+          "bicycle": (368176, "bed"), "motorbike": (163596, "bed"), "lorry": (332383, "bed"), "propplane": (403316, "bed"), "helicopter": (548340, "bed"), "steam": (591923, "bed"), "ship": (74914, "bed"), "dive": (441152, "bed"), "murmur": (634880, "bed"), "cheer": (324892, "bed"), "applause": (845594, "bed"), "market": (252696, "bed"),
+          "fire": (563764, "bed"), "pour": (242754, "bed"), "blast": (235968, "one"), "splash": (212143, "one"), "bigsplash": (434978, "one"), "rubble": (336023, "one"), "glass": (336425, "one"), "shards": (883995, "hits"), "wood": (66780, "one"), "chip": (179365, "hits"), "clang": (784155, "one")}
+CUT = {"oldcar": (0.8, 7.2), "bicycle": (1, 11), "motorbike": (1, 14), "propplane": (1, 13), "steam": (4, 19), "applause": (1, 11), "cheer": (3, 55), "blast": (0.385, 7.8), "rubble": (0.45, 6.7), "bigsplash": (0, 3.4)}                 # only this part of the take is used (the engine is switched off after it)
 FLOOR = {"concrete": "step_concrete", "wood": "step_wood", "gravel": "step_gravel", "wet": "step_wet", "sand": "step_gravel", "grass": "step_gravel", "carpet": "step_wood", "metal": "step_concrete"}
 SOFT = {"sand": 1600, "grass": 1300, "carpet": 650}             # floors that swallow the high sounds
 ROOMS = {"street": (1.6, 0.16, 3500), "room": (0.5, 0.16, 5000), "hall": (2.6, 0.3, 4200), "cell": (0.9, 0.32, 3800), "open": (0.3, 0.02, 3000)}
@@ -81,7 +82,10 @@ def make(a):
         elif w in SOUNDS: x = pick(w) if SOUNDS[w][1] == "hits" else K.norm(load(w), 0.5); db += {"cloth": -1, "door": 0, "put": 0, "paper": -1}.get(w, -6)
         elif os.path.exists(os.path.join(os.path.dirname(os.path.abspath(a.cues)), w)): x = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(os.path.dirname(os.path.abspath(a.cues)), w), "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
         else: print(f"  no sound called '{w}' (at {c['at']} s): left out"); continue
-        y = place(np.asarray(x, np.float32), c["dist"], c["pan"]) * 10 ** (db / 20); put(dry, y, c["at"]); put(wet, y, c["at"], min(1.6, 0.6 + c["dist"] / 8))
+        d = c["dist"]
+        if c.get("dull"): x = K.stereo(K.filt(np.asarray(x).reshape(len(x), -1).mean(1), "lowpass", 420)) * 1.6     # under water
+        if c.get("far"): c = {**c, "at": c["at"] + d / 343}; d = 1 + d * 0.16; db += 6                                 # an explosion: heard late, and loud a long way off
+        y = place(np.asarray(x, np.float32), d, c["pan"]) * 10 ** (db / 20); put(dry, y, c["at"]); put(wet, y, c["at"], min(1.6, 0.6 + d / 8))
     for b in J["beds"]:
         raw = load(b["what"]); q = np.arange(0, len(raw) - 1, b.get("rate") or 1); raw = raw if (b.get("rate") or 1) == 1 else np.stack([np.interp(q, np.arange(len(raw)), raw[:, k]) for k in (0, 1)], 1).astype(np.float32)   # rate 1.4: an engine that runs faster
         x = raw; t0, t1 = b.get("from") or 0, b.get("to") or dur; need = int((t1 - t0) * SR); s0 = int(b.get("start", 3) * SR) % max(1, len(x) - SR); x = x[s0:]; f = int(0.8 * SR)

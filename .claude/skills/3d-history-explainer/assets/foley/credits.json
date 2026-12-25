@@ -254,5 +254,93 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/blaukreuz/sounds/252696/",
   "duration": 106.6
+ },
+ "fire": {
+  "id": 563764,
+  "title": "bonfire flames sizzling",
+  "author": "florianreichelt",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/florianreichelt/sounds/563764/",
+  "duration": 50.0
+ },
+ "pour": {
+  "id": 242754,
+  "title": "Waterhose-Water on pavement.wav",
+  "author": "Stefanimator",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Stefanimator/sounds/242754/",
+  "duration": 30.7
+ },
+ "blast": {
+  "id": 235968,
+  "title": "Explosion_01.wav",
+  "author": "tommccann",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/tommccann/sounds/235968/",
+  "duration": 7.8
+ },
+ "splash": {
+  "id": 212143,
+  "title": "SPLASH (by blaukreuz)",
+  "author": "qubodup",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/qubodup/sounds/212143/",
+  "duration": 2.0
+ },
+ "bigsplash": {
+  "id": 434978,
+  "title": "Water Splash",
+  "author": "felix.blume",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/felix.blume/sounds/434978/",
+  "duration": 13.5
+ },
+ "rubble": {
+  "id": 336023,
+  "title": "Rocks.wav",
+  "author": "adamgryu",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/adamgryu/sounds/336023/",
+  "duration": 6.7
+ },
+ "glass": {
+  "id": 336425,
+  "title": "Glass Shattering and Falling",
+  "author": "221Beimesche",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/221Beimesche/sounds/336425/",
+  "duration": 3.7
+ },
+ "shards": {
+  "id": 883995,
+  "title": "Shards of glass",
+  "author": "cb9382",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/cb9382/sounds/883995/",
+  "duration": 11.3
+ },
+ "wood": {
+  "id": 66780,
+  "title": "Crate Break 4.wav",
+  "author": "kevinkace",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kevinkace/sounds/66780/",
+  "duration": 1.2
+ },
+ "chip": {
+  "id": 179365,
+  "title": "Small Rock and Stone Hits.wav",
+  "author": "lolamadeus",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/lolamadeus/sounds/179365/",
+  "duration": 15.0
+ },
+ "clang": {
+  "id": 784155,
+  "title": "Metal Plate Hit 4",
+  "author": "loganzsound",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/loganzsound/sounds/784155/",
+  "duration": 0.6
  }
 }

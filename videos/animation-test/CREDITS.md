@@ -127,3 +127,17 @@ Music: written for these tests; instruments: Versilian Studios Chamber Orchestra
  - United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey
 - letters: Old Standard TT (SIL Open Font Licence 1.1), Special Elite (Apache Licence 2.0), Oswald (SIL Open Font Licence 1.1)
 - facts of the example: https://en.wikipedia.org/wiki/Operation_Mincemeat ; the figures in scenes/graphics.js are invented examples
+
+## Water, smoke, fire and breaking things (lib/effects.js)
+Pictures: all made in code. Sounds, Freesound, CC0 1.0:
+- bonfire flames sizzling by florianreichelt: https://freesound.org/people/florianreichelt/sounds/563764/
+- Waterhose-Water on pavement.wav by Stefanimator: https://freesound.org/people/Stefanimator/sounds/242754/
+- Explosion_01.wav by tommccann: https://freesound.org/people/tommccann/sounds/235968/
+- SPLASH (by blaukreuz) by qubodup: https://freesound.org/people/qubodup/sounds/212143/
+- Water Splash by felix.blume: https://freesound.org/people/felix.blume/sounds/434978/
+- Rocks.wav by adamgryu: https://freesound.org/people/adamgryu/sounds/336023/
+- Glass Shattering and Falling by 221Beimesche: https://freesound.org/people/221Beimesche/sounds/336425/
+- Shards of glass by cb9382: https://freesound.org/people/cb9382/sounds/883995/
+- Crate Break 4.wav by kevinkace: https://freesound.org/people/kevinkace/sounds/66780/
+- Small Rock and Stone Hits.wav by lolamadeus: https://freesound.org/people/lolamadeus/sounds/179365/
+- Metal Plate Hit 4 by loganzsound: https://freesound.org/people/loganzsound/sounds/784155/
