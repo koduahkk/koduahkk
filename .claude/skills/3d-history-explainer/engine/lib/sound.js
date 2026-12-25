@@ -4,6 +4,6 @@
 //   sound.room('street', { floor: 'wet' })                             street | room | hall | cell | open; floor: concrete wood gravel sand carpet metal wet grass
 // Footsteps need nothing: they are found in the movement. Names of sounds: python3 scripts/foley.py names
 export const S = { cues: [], beds: [], room: 'room', floor: 'concrete' };
-export const cue = (o) => { S.cues.push(o); };
+export const cue = (o, at, more = {}) => { S.cues.push(typeof o === 'string' ? { what: o, at, ...more } : o); };   // also cue('door', 2.4)
 export const bed = (what, o = {}) => { S.beds.push({ what, gain: 0, ...o }); };
 export const room = (name, { floor } = {}) => { S.room = name; if (floor) S.floor = floor; };

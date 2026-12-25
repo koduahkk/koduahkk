@@ -6,6 +6,7 @@
 //     mood:  [[0, 'calm'], [2.1, 'shocked']],                                       // names from face.js EXPRESSIONS
 //     say:   [{ at: 1, dur: 1.4, text: 'Did you see that?' }],
 //     effort: 0.6,                                                                   // 0 resting … 1 out of breath
+//     shift: 1,                                                                      // small changes of posture every 2 to 3 s (for who stands or sits long)
 //     sway: 1, weight: 1,                                                            // 0 switches either off (lying, hanging, seated)
 //   })
 //
@@ -18,7 +19,7 @@ const hash = (n) => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Mat
 /** smooth noise, -1 … 1 */
 export const noise = (t, k = 0) => { const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f); return (hash(i + k * 57.3) * (1 - u) + hash(i + 1 + k * 57.3) * u) * 2 - 1; };
 
-export const lifeDefaults = { look: null, mood: null, say: [], effort: 0, sway: 1, weight: 1, blink: true, head: 1, talkHands: 0 };
+export const lifeDefaults = { look: null, mood: null, say: [], effort: 0, sway: 1, weight: 1, shift: 0, blink: true, head: 1, talkHands: 0 };
 
 export function makeLife({ root, model, bones, face, seed = 1 }) {
   let o = { ...lifeDefaults }, talk = [];
@@ -55,6 +56,8 @@ export function makeLife({ root, model, bones, face, seed = 1 }) {
     // ---- breathing: the ribs open, the shoulders lift; harder and faster with effort
     { const e = cl(o.effort, 0, 1), rate = 1.55 + 2.6 * e, c = Math.sin(t * rate + ph), br = (c > 0 ? c ** 0.8 : -((-c) ** 1.2)), A = 0.011 + 0.03 * e; turn(bones.spine_02, X, -A * br * 0.8); turn(bones.spine_03, X, -A * br * 0.6); turn(bones.neck_01, X, A * br * 1.2); for (const [q, S] of [['l', 1], ['r', -1]]) if (bones[`clavicle_${q}`]) turn(bones[`clavicle_${q}`], Z, S * A * (0.9 * br + 0.4)); }
     if (o.sway > 0) { const k = o.sway; turn(bones.spine_01, Z, 0.006 * k * noise(t * 0.5 + ph, 5)); turn(bones.spine_01, X, 0.007 * k * noise(t * 0.42 + ph, 6)); turn(bones.spine_03, Y, 0.016 * k * noise(t * 0.28 + ph, 7)); for (const [q, i] of [['l', 8], ['r', 9]]) { turn(bones[`upperarm_${q}`], X, 0.022 * k * noise(t * 0.45 + ph, i)); turn(bones[`lowerarm_${q}`], X, 0.03 * k * noise(t * 0.52 + ph, i + 5)); } }
+    // ---- shift: every two to three seconds a small new posture, as people who wait or listen do; feet, seat and held things stay
+    if (o.shift > 0) { const st = 2.4, u = t / st + ph, j = Math.floor(u), at = 0.15 + 0.35 * hash(j + seed * 5.3), f = ease((u - j - at) * st / 0.55), r = (i, c) => (hash(i * 3.1 + seed * 7.7 + c) - 0.5 > 0 ? 1 : -1) * (i % 2 ? 1 : 0.15) * (0.75 + 0.25 * hash(i + c * 11)), k = (c) => (r(j - 1, c) * (1 - f) + r(j, c) * f) * o.shift; turn(bones.spine_01, X, 0.028 * k(1)); turn(bones.spine_01, Z, 0.02 * k(2)); turn(bones.neck_01, Y, 0.07 * k(3)); turn(bones.Head, X, 0.035 * k(4)); }
     // ---- speech
     let ch = [], voice = 0; for (const q of talk) { const v = q.f(t); if (Object.keys(v).length) { ch.push([v, 1]); voice = Math.max(voice, Math.min(1, (t - q.at) / 0.15, (q.at + q.dur - t) / 0.2)); } } voice = Math.max(0, voice);
     if (voice > 0) { turn(bones.Head, X, voice * (0.035 * Math.sin(t * 5.1 + ph) + 0.03 * noise(t * 2.3, 12))); turn(bones.Head, Y, voice * 0.045 * noise(t * 1.4, 13)); turn(bones.Head, Z, voice * 0.03 * noise(t * 1.1, 14)); if (o.talkHands) { const h = o.talkHands * voice; turn(bones.lowerarm_r, X, -h * (0.12 + 0.2 * noise(t * 2.1, 15))); turn(bones.lowerarm_l, X, -h * (0.08 + 0.14 * noise(t * 1.8, 16))); } }

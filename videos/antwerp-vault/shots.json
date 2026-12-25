@@ -1,0 +1,1941 @@
+{
+ "title": "The Impossible Vault",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "soundtrack": "assets/soundtrack.wav",
+ "shots": [
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 3.4,
+   "at": 0.0,
+   "say": "",
+   "params": {
+    "shot": 1
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 4.16667,
+   "at": 3.4,
+   "say": "There is so much on the floor that they cannot carry it all.",
+   "params": {
+    "shot": 2
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 4.66667,
+   "at": 7.56667,
+   "say": "Diamonds. Gold. Bundles of cash.",
+   "params": {
+    "shot": 3
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 4.0,
+   "at": 12.23333,
+   "say": "They are two floors under the city of Antwerp, in the dark,",
+   "params": {
+    "shot": 4
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 3.5,
+   "at": 16.23333,
+   "say": "in a vault that was supposed to be impossible to rob.",
+   "params": {
+    "shot": 5
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 4.56667,
+   "at": 19.73333,
+   "say": "Nobody has been hurt. No alarm has rung.",
+   "params": {
+    "shot": 6
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hall_p1.js",
+   "dur": 5.9,
+   "at": 24.3,
+   "say": "By morning, four men will walk away with around a hundred million dollars.",
+   "params": {
+    "shot": 7
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 3.53333,
+   "at": 30.2,
+   "say": "It is almost the perfect crime.",
+   "params": {
+    "shot": 8
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "assets/black.png",
+   "dur": 3.0,
+   "at": 33.73333,
+   "say": "Almost.",
+   "move": "none",
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "assets/opener.mp4",
+   "dur": 4.2,
+   "at": 36.73333,
+   "say": "",
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 3.4,
+   "at": 40.93333,
+   "say": "To understand it, go back two years.",
+   "params": {
+    "shot": 11
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/map_p1.js",
+   "dur": 2.36667,
+   "at": 44.33333,
+   "say": "Antwerp, in Belgium.",
+   "params": {
+    "shot": 12
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/office_p1.js",
+   "dur": 6.6,
+   "at": 46.7,
+   "say": "In a few short streets beside the railway station, more than half of the world's diamonds are bought and sold.",
+   "params": {
+    "shot": 13
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 1.73333,
+   "at": 53.3,
+   "say": "Cameras watch the crowds.",
+   "params": {
+    "shot": 14
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 2.13333,
+   "at": 55.03333,
+   "say": "Steel posts block the cars.",
+   "params": {
+    "shot": 15
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 3.46667,
+   "at": 57.16667,
+   "say": "There is a police station just for this district.",
+   "params": {
+    "shot": 16
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/office_p1.js",
+   "dur": 3.33333,
+   "at": 60.63333,
+   "say": "And yet the trade runs on trust.",
+   "params": {
+    "shot": 17
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/office_p1.js",
+   "dur": 5.1,
+   "at": 63.96667,
+   "say": "Huge deals are closed with a handshake, and nothing on paper.",
+   "params": {
+    "shot": 18
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 3.8,
+   "at": 69.06667,
+   "say": "In the middle of it stands the Diamond Center.",
+   "params": {
+    "shot": 19
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 3.93333,
+   "at": 72.86667,
+   "say": "In November 2000, a new tenant rents an office there.",
+   "params": {
+    "shot": 20
+   },
+   "hud": {
+    "kicker": "Antwerp",
+    "label": "November 2000",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/office_p1.js",
+   "dur": 3.86667,
+   "at": 76.8,
+   "say": "He is an Italian in his late forties, in the jewellery business.",
+   "params": {
+    "shot": 21
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/office_p1.js",
+   "dur": 4.33333,
+   "at": 80.66667,
+   "say": "His name is Leonardo Notarbartolo.",
+   "params": {
+    "shot": 22
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/papers_p1.js",
+   "dur": 2.26667,
+   "at": 85.0,
+   "say": "His company is a fake.",
+   "params": {
+    "shot": 23
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/papers_p1.js",
+   "dur": 3.36667,
+   "at": 87.26667,
+   "say": "And in Italy, he has a criminal record.",
+   "params": {
+    "shot": 24
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hall_p1.js",
+   "dur": 3.03333,
+   "at": 90.63333,
+   "say": "Nobody in the building knows that.",
+   "params": {
+    "shot": 25
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 6.1,
+   "at": 93.66667,
+   "say": "A magistrate said it later, very simply. \"He was not known here.\"",
+   "params": {
+    "shot": 26
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hall_p1.js",
+   "dur": 6.26667,
+   "at": 99.76667,
+   "say": "So he does what every tenant does. He comes in. He says good morning.",
+   "params": {
+    "shot": 27
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/office_p1.js",
+   "dur": 3.06667,
+   "at": 106.03333,
+   "say": "He goes to his office, which is nearly empty.",
+   "params": {
+    "shot": 28
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 5.9,
+   "at": 109.1,
+   "say": "And, like the other tenants, he gets a small steel box in the vault downstairs.",
+   "params": {
+    "shot": 29
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 6.4,
+   "at": 115.0,
+   "say": "That box gives him a reason to walk into the vault, whenever it is open.",
+   "params": {
+    "shot": 30
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hall_p1.js",
+   "dur": 1.56667,
+   "at": 121.4,
+   "say": "Past the cameras.",
+   "params": {
+    "shot": 31
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hall_p1.js",
+   "dur": 1.43333,
+   "at": 122.96667,
+   "say": "Past the guards.",
+   "params": {
+    "shot": 32
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 2.6,
+   "at": 124.4,
+   "say": "Past the great steel door.",
+   "params": {
+    "shot": 33
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 2.46667,
+   "at": 127.0,
+   "say": "He does this for more than two years.",
+   "params": {
+    "shot": 34
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/vault_p1.js",
+   "dur": 4.23333,
+   "at": 129.46667,
+   "say": "And every time, he can look around.",
+   "params": {
+    "shot": 35
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 2.33333,
+   "at": 133.7,
+   "say": "This is what he sees.",
+   "params": {
+    "shot": 36
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cut_p2.js",
+   "dur": 2.53333,
+   "at": 136.03333,
+   "say": "The vault is two floors below the street.",
+   "params": {
+    "shot": 37
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.06667,
+   "at": 138.56667,
+   "say": "The door is steel, about a foot thick.",
+   "params": {
+    "shot": 38
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.86667,
+   "at": 141.63333,
+   "say": "To open it, you need a combination, with a hundred million possibilities.",
+   "params": {
+    "shot": 39
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.0,
+   "at": 146.5,
+   "say": "And you need a long steel key, made in two parts.",
+   "params": {
+    "shot": 40
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.36667,
+   "at": 150.5,
+   "say": "On the door, there are two metal plates.",
+   "params": {
+    "shot": 41
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 8.56667,
+   "at": 153.86667,
+   "say": "Between them is a magnetic field. Open the door, the plates move apart, and an alarm goes off.",
+   "params": {
+    "shot": 42
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.8,
+   "at": 162.43333,
+   "say": "Behind the door is a gate of steel bars.",
+   "params": {
+    "shot": 43
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.7,
+   "at": 166.23333,
+   "say": "Behind the gate, a sensor for heat and movement.",
+   "params": {
+    "shot": 44
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 1.96667,
+   "at": 169.93333,
+   "say": "Another one, for light.",
+   "params": {
+    "shot": 45
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 5.93333,
+   "at": 171.9,
+   "say": "In a closed vault it is always dark. So a single torch could be enough.",
+   "params": {
+    "shot": 46
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.1,
+   "at": 177.83333,
+   "say": "And then the boxes. A hundred and eighty-nine of them.",
+   "params": {
+    "shot": 47
+   },
+   "hud": {
+    "kicker": "In the vault",
+    "label": "189 boxes",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.8,
+   "at": 181.93333,
+   "say": "Each one has its own key, and its own secret code.",
+   "params": {
+    "shot": 48
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 6.46667,
+   "at": 186.73333,
+   "say": "The people who rented them felt safe. Though perhaps they shouldn't have.",
+   "params": {
+    "shot": 49
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 7.4,
+   "at": 193.2,
+   "say": "About ten years before, thieves had already emptied five boxes in this same cellar.",
+   "params": {
+    "shot": 50
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.4,
+   "at": 200.6,
+   "say": "So look at it again, the way a thief would.",
+   "params": {
+    "shot": 51
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.03333,
+   "at": 204.0,
+   "say": "Every one of these machines is waiting for something.",
+   "params": {
+    "shot": 52
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 2.56667,
+   "at": 208.03333,
+   "say": "Movement. Heat. Light.",
+   "params": {
+    "shot": 53
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 8.23333,
+   "at": 210.6,
+   "say": "So the question is not how to break them. The question is how to make sure they never notice.",
+   "params": {
+    "shot": 54
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 2.03333,
+   "at": 218.83333,
+   "say": "And there was something else.",
+   "params": {
+    "shot": 55
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 4.53333,
+   "at": 220.86667,
+   "say": "In the room right next to the vault, there was a cabinet.",
+   "params": {
+    "shot": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 4.4,
+   "at": 225.4,
+   "say": "A cabinet for keys.",
+   "params": {
+    "shot": 57
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/street_p2.js",
+   "dur": 6.26667,
+   "at": 229.8,
+   "say": "Friday, the fourteenth of February, 2003. Valentine's Day.",
+   "params": {
+    "shot": 58
+   },
+   "hud": {
+    "kicker": "Friday, Valentine's Day",
+    "label": "14 February 2003",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 6.43333,
+   "at": 236.06667,
+   "say": "The dealers carry their stones down for the weekend, lock their boxes, and go home.",
+   "params": {
+    "shot": 59
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/street_p2.js",
+   "dur": 1.7,
+   "at": 242.5,
+   "say": "The district goes quiet.",
+   "params": {
+    "shot": 60
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 5.4,
+   "at": 244.2,
+   "say": "And in the Diamond Center, the guards are cut down to one man.",
+   "params": {
+    "shot": 61
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/street_p2.js",
+   "dur": 3.0,
+   "at": 249.6,
+   "say": "Saturday night.",
+   "params": {
+    "shot": 62
+   },
+   "hud": {
+    "kicker": "Saturday night",
+    "label": "15 February 2003",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 7.36667,
+   "at": 252.6,
+   "say": "One report says they came through an empty building next door, across a garden that no camera could see.",
+   "params": {
+    "shot": 63
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 5.13333,
+   "at": 259.96667,
+   "say": "Down in the vault, they put grey rubbish bags over the cameras.",
+   "params": {
+    "shot": 64
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 5.46667,
+   "at": 265.1,
+   "say": "The heat sensor? Police found a greasy film on it. Silicone.",
+   "params": {
+    "shot": 65
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.03333,
+   "at": 270.56667,
+   "say": "It was still switched on. It was just nearly blind.",
+   "params": {
+    "shot": 66
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 6.3,
+   "at": 274.6,
+   "say": "The magnets on the door? The two plates had been loosened, and stuck together with tape.",
+   "params": {
+    "shot": 67
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.43333,
+   "at": 280.9,
+   "say": "The door swings open. The plates never part.",
+   "params": {
+    "shot": 68
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 4.53333,
+   "at": 285.33333,
+   "say": "As far as the alarm knows, nothing has moved.",
+   "params": {
+    "shot": 69
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 2.36667,
+   "at": 289.86667,
+   "say": "The light sensor gets black tape.",
+   "params": {
+    "shot": 70
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 5.0,
+   "at": 292.23333,
+   "say": "And now, they can turn on the lights.",
+   "params": {
+    "shot": 71
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.5,
+   "at": 297.23333,
+   "say": "They have the vault to themselves. They work for about six hours.",
+   "params": {
+    "shot": 72
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 6.46667,
+   "at": 301.73333,
+   "say": "They have built a tool for this: a hand-turned puller, that rips the locks out one by one.",
+   "params": {
+    "shot": 73
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.33333,
+   "at": 308.2,
+   "say": "Box after box after box.",
+   "params": {
+    "shot": 74
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.0,
+   "at": 311.53333,
+   "say": "A hundred and nine of them.",
+   "params": {
+    "shot": 75
+   },
+   "hud": {
+    "kicker": "Broken open",
+    "label": "109 of 189 boxes",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 7.36667,
+   "at": 314.53333,
+   "say": "They take seven kilos of diamonds. More than ten kilos of gold. Jewels, coins, cash.",
+   "params": {
+    "shot": 76
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 4.73333,
+   "at": 321.9,
+   "say": "They even take the papers that prove what the stones are worth.",
+   "params": {
+    "shot": 77
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 5.2,
+   "at": 326.63333,
+   "say": "Before they leave, they collect two video tapes from the security system.",
+   "params": {
+    "shot": 78
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 2.13333,
+   "at": 331.83333,
+   "say": "One is from that night.",
+   "params": {
+    "shot": 79
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.7,
+   "at": 333.96667,
+   "say": "The other is from Monday, five days before.",
+   "params": {
+    "shot": 80
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 3.53333,
+   "at": 338.66667,
+   "say": "What happened on Monday, that nobody was supposed to see?",
+   "params": {
+    "shot": 81
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/vault_p2.js",
+   "dur": 6.16667,
+   "at": 342.2,
+   "say": "The magnets may be the answer. Reports say those screws were taken out earlier that week.",
+   "params": {
+    "shot": 82
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/street_p2.js",
+   "dur": 4.4,
+   "at": 348.36667,
+   "say": "They drive to an apartment across town, and share it out.",
+   "params": {
+    "shot": 83
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 3.6,
+   "at": 352.76667,
+   "say": "On Sunday morning, they leave Belgium.",
+   "params": {
+    "shot": 84
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 3.73333,
+   "at": 356.36667,
+   "say": "And they take the rubbish with them.",
+   "params": {
+    "shot": 85
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/street_p3.js",
+   "dur": 4.1,
+   "at": 360.1,
+   "say": "Monday morning. The seventeenth of February.",
+   "params": {
+    "shot": 86
+   },
+   "hud": {
+    "kicker": "Monday morning",
+    "label": "17 February 2003",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 5.43333,
+   "at": 364.2,
+   "say": "A caretaker goes down to the vault, and finds it standing open.",
+   "params": {
+    "shot": 87
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 2.86667,
+   "at": 369.63333,
+   "say": "Soon the room is full of dealers.",
+   "params": {
+    "shot": 88
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 4.06667,
+   "at": 372.5,
+   "say": "One person who worked on the case remembered it like this.",
+   "params": {
+    "shot": 89
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 2.73333,
+   "at": 376.56667,
+   "say": "People shouting that this box was theirs.",
+   "params": {
+    "shot": 90
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 2.8,
+   "at": 379.3,
+   "say": "People crying. People fainting.",
+   "params": {
+    "shot": 91
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 4.93333,
+   "at": 382.1,
+   "say": "Many of the stones were not insured.",
+   "params": {
+    "shot": 92
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 5.96667,
+   "at": 387.03333,
+   "say": "\"It is impossible,\" one dealer said, \"and yet it happened.\"",
+   "params": {
+    "shot": 93
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 5.16667,
+   "at": 393.0,
+   "say": "The detectives look for a way in. At the entrance, nothing is broken.",
+   "params": {
+    "shot": 94
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p2.js",
+   "dur": 4.0,
+   "at": 398.16667,
+   "say": "No alarm. No witness. The tapes are gone.",
+   "params": {
+    "shot": 95
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 5.03333,
+   "at": 402.16667,
+   "say": "Even the prosecutor's office calls it \"very mysterious\".",
+   "params": {
+    "shot": 96
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/out_p2.js",
+   "dur": 4.4,
+   "at": 407.2,
+   "say": "And at almost the same time, half an hour down the motorway,",
+   "params": {
+    "shot": 97
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 2.66667,
+   "at": 411.6,
+   "say": "a man is looking at a piece of woodland.",
+   "params": {
+    "shot": 98
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 2.8,
+   "at": 414.26667,
+   "say": "It belongs to him. He is a grocer.",
+   "params": {
+    "shot": 99
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 5.4,
+   "at": 417.06667,
+   "say": "And somebody has dumped rubbish on his land. Teenagers, he thinks.",
+   "params": {
+    "shot": 100
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 1.63333,
+   "at": 422.46667,
+   "say": "He looks closer.",
+   "params": {
+    "shot": 101
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 5.3,
+   "at": 424.1,
+   "say": "There are envelopes, for diamonds. There are bundles of money, from India.",
+   "params": {
+    "shot": 102
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 3.73333,
+   "at": 429.4,
+   "say": "He calls the police.",
+   "params": {
+    "shot": 103
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 5.03333,
+   "at": 433.13333,
+   "say": "Think about that. The thieves had beaten one of the best protected rooms in Belgium.",
+   "params": {
+    "shot": 104
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/map_p3.js",
+   "dur": 6.66667,
+   "at": 438.16667,
+   "say": "The plan, as it is usually told, was to burn everything, far away, in France.",
+   "params": {
+    "shot": 105
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/map_p3.js",
+   "dur": 7.2,
+   "at": 444.83333,
+   "say": "Instead, somebody stopped beside the motorway, not even halfway across Belgium, and threw it into a wood.",
+   "params": {
+    "shot": 106
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 4.86667,
+   "at": 452.03333,
+   "say": "Perhaps he was tired. Perhaps he panicked. We don't know.",
+   "params": {
+    "shot": 107
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 2.7,
+   "at": 456.9,
+   "say": "But he picked a wood whose owner looked.",
+   "params": {
+    "shot": 108
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 6.03333,
+   "at": 459.6,
+   "say": "And so the police had the rubbish on the very same day as the crime scene.",
+   "params": {
+    "shot": 109
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/police_p3.js",
+   "dur": 3.46667,
+   "at": 465.63333,
+   "say": "Now the detectives have something better than a witness.",
+   "params": {
+    "shot": 110
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 4.36667,
+   "at": 469.1,
+   "say": "They lay it all out on a table. Papers. Tools.",
+   "params": {
+    "shot": 111
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 3.16667,
+   "at": 473.46667,
+   "say": "Magnets, like the ones on the vault door.",
+   "params": {
+    "shot": 112
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 6.0,
+   "at": 476.63333,
+   "say": "A card, torn into pieces. They push the pieces together, and there is a name.",
+   "params": {
+    "shot": 113
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/police_p3.js",
+   "dur": 5.1,
+   "at": 482.63333,
+   "say": "Elio D'Onorio. An electronics expert, from Italy.",
+   "params": {
+    "shot": 114
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 6.2,
+   "at": 487.73333,
+   "say": "There is also food. Salami. Cheese. Wine. Yoghurt.",
+   "params": {
+    "shot": 115
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 4.53333,
+   "at": 493.93333,
+   "say": "And something almost too small to see. Tiny green emeralds.",
+   "params": {
+    "shot": 116
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/vault_p3.js",
+   "dur": 3.43333,
+   "at": 498.46667,
+   "say": "There are emeralds like these on the floor of the vault.",
+   "params": {
+    "shot": 117
+   },
+   "hud": {
+    "kicker": "Emeralds: place 1",
+    "label": "The vault",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wood_p3.js",
+   "dur": 2.63333,
+   "at": 501.9,
+   "say": "There are emeralds like these in the woods.",
+   "params": {
+    "shot": 118
+   },
+   "hud": {
+    "kicker": "Emeralds: place 2",
+    "label": "The woods",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 3.73333,
+   "at": 504.53333,
+   "say": "And soon, there will be a third place.",
+   "params": {
+    "shot": 119
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p1.js",
+   "dur": 3.76667,
+   "at": 508.26667,
+   "say": "Because the papers also point to a tenant in the building.",
+   "params": {
+    "shot": 120
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/office_p1.js",
+   "dur": 3.43333,
+   "at": 512.03333,
+   "say": "He has an office upstairs. It is nearly empty.",
+   "params": {
+    "shot": 121
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/office_p1.js",
+   "dur": 4.3,
+   "at": 515.46667,
+   "say": "All they need is for him to come back.",
+   "params": {
+    "shot": 122
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/street_p3.js",
+   "dur": 3.26667,
+   "at": 519.76667,
+   "say": "And he does.",
+   "params": {
+    "shot": 123
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 7.53333,
+   "at": 523.03333,
+   "say": "At the end of that same week, Leonardo Notarbartolo walks into the Diamond Center, as if nothing has happened.",
+   "params": {
+    "shot": 124
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 3.03333,
+   "at": 530.56667,
+   "say": "A man at the entrance knows his face.",
+   "params": {
+    "shot": 125
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 2.73333,
+   "at": 533.6,
+   "say": "He has seen it for two years.",
+   "params": {
+    "shot": 126
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 3.33333,
+   "at": 536.33333,
+   "say": "He picks up the phone.",
+   "params": {
+    "shot": 127
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 4.03333,
+   "at": 539.66667,
+   "say": "The thing that made the crime possible was being known.",
+   "params": {
+    "shot": 128
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 4.16667,
+   "at": 543.7,
+   "say": "And now, he is known.",
+   "params": {
+    "shot": 129
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 6.76667,
+   "at": 547.86667,
+   "say": "Police search the apartment. The same food is there. And somebody has cleaned.",
+   "params": {
+    "shot": 130
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 3.06667,
+   "at": 554.63333,
+   "say": "So they open the bag of the vacuum cleaner.",
+   "params": {
+    "shot": 131
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 6.13333,
+   "at": 557.7,
+   "say": "Inside, there are little diamonds. And tiny green emeralds.",
+   "params": {
+    "shot": 132
+   },
+   "hud": {
+    "kicker": "Emeralds: place 3",
+    "label": "The apartment",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 7.8,
+   "at": 563.83333,
+   "say": "Vault, woods, apartment. Three places, tied together by crumbs and green dust.",
+   "params": {
+    "shot": 133
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 4.2,
+   "at": 571.63333,
+   "say": "But the treasure itself is gone.",
+   "params": {
+    "shot": 134
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 3.3,
+   "at": 575.83333,
+   "say": "Two other men give DNA samples in Italy.",
+   "params": {
+    "shot": 135
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.93333,
+   "at": 579.13333,
+   "say": "It matches traces from the apartment, and from the woods.",
+   "params": {
+    "shot": 136
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 4.76667,
+   "at": 583.06667,
+   "say": "And D'Onorio? His DNA was in the vault itself.",
+   "params": {
+    "shot": 137
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.43333,
+   "at": 587.83333,
+   "say": "But Italian police had taken his comb and his toothbrush without asking,",
+   "params": {
+    "shot": 138
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 4.33333,
+   "at": 593.26667,
+   "say": "and a court in Rome said that could not be used.",
+   "params": {
+    "shot": 139
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/court_p4.js",
+   "dur": 6.06667,
+   "at": 597.6,
+   "say": "The court in Antwerp answered: even without it, the facts are proven.",
+   "params": {
+    "shot": 140
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/court_p4.js",
+   "dur": 5.6,
+   "at": 603.66667,
+   "say": "In 2005, Notarbartolo got ten years, as the leader.",
+   "params": {
+    "shot": 141
+   },
+   "hud": {
+    "kicker": "Court in Antwerp, 2005",
+    "label": "10 years",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/court_p4.js",
+   "dur": 3.0,
+   "at": 609.26667,
+   "say": "The other three got five years each.",
+   "params": {
+    "shot": 142
+   },
+   "hud": {
+    "kicker": "The other three",
+    "label": "5 years each",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/court_p4.js",
+   "dur": 6.0,
+   "at": 612.26667,
+   "say": "So that is the end. Except that you may have heard a different story.",
+   "params": {
+    "shot": 143
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/court_p4.js",
+   "dur": 4.63333,
+   "at": 618.26667,
+   "say": "In it, a mysterious diamond dealer orders the robbery.",
+   "params": {
+    "shot": 144
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 3.63333,
+   "at": 622.9,
+   "say": "The gang practises in a full copy of the vault.",
+   "params": {
+    "shot": 145
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 6.8,
+   "at": 626.53333,
+   "say": "And on the night, the boxes are nearly empty, because the dealers have already taken their stones away.",
+   "params": {
+    "shot": 146
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 4.06667,
+   "at": 633.33333,
+   "say": "It was all a trick, to cheat the insurance.",
+   "params": {
+    "shot": 147
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.03333,
+   "at": 637.4,
+   "say": "It's a wonderful story. It has been in magazines, and in films.",
+   "params": {
+    "shot": 148
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cell_p4.js",
+   "dur": 3.63333,
+   "at": 642.43333,
+   "say": "And almost all of it comes from one man.",
+   "params": {
+    "shot": 149
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cell_p4.js",
+   "dur": 5.93333,
+   "at": 646.06667,
+   "say": "Notarbartolo. He told it to a reporter, from prison.",
+   "params": {
+    "shot": 150
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.96667,
+   "at": 652.0,
+   "say": "Agim De Bruycker was one of the detectives who led the case. This is what he said.",
+   "params": {
+    "shot": 151
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 7.56667,
+   "at": 657.96667,
+   "say": "\"Not one detail of Leo's story can be confirmed by the facts in the investigation.\"",
+   "params": {
+    "shot": 152
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 3.36667,
+   "at": 665.53333,
+   "say": "Many of those stones were never insured at all.",
+   "params": {
+    "shot": 153
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 5.76667,
+   "at": 668.9,
+   "say": "And if the boxes were empty, what was all over the floor?",
+   "params": {
+    "shot": 154
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cell_p4.js",
+   "dur": 4.4,
+   "at": 674.66667,
+   "say": "But think what that story does for the man who tells it.",
+   "params": {
+    "shot": 155
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 3.33333,
+   "at": 679.06667,
+   "say": "If the boxes were empty, there is no treasure.",
+   "params": {
+    "shot": 156
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.36667,
+   "at": 682.4,
+   "say": "And if there is no treasure, nobody needs to look for it.",
+   "params": {
+    "shot": 157
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 8.43333,
+   "at": 687.76667,
+   "say": "He was let out early, in 2009. One condition was that he start paying back the victims.",
+   "params": {
+    "shot": 158
+   },
+   "hud": {
+    "kicker": "Let out early",
+    "label": "2009",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 2.3,
+   "at": 696.2,
+   "say": "He didn't.",
+   "params": {
+    "shot": 159
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 4.6,
+   "at": 698.5,
+   "say": "In 2013, he was arrested at an airport in Paris,",
+   "params": {
+    "shot": 160
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cell_p4.js",
+   "dur": 5.73333,
+   "at": 703.1,
+   "say": "and sent back to serve one thousand, four hundred and forty-three days.",
+   "params": {
+    "shot": 161
+   },
+   "hud": {
+    "kicker": "Still to serve",
+    "label": "1,443 days",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 7.86667,
+   "at": 708.83333,
+   "say": "He is free now. In 2025 it was reported that he lives near Turin, with a small business.",
+   "params": {
+    "shot": 162
+   },
+   "hud": {
+    "kicker": "Near Turin",
+    "label": "2025",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 3.2,
+   "at": 716.7,
+   "say": "He sells wood pellets.",
+   "params": {
+    "shot": 163
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 6.1,
+   "at": 719.9,
+   "say": "One expert study counted seven men in this crime. Four were convicted.",
+   "params": {
+    "shot": 164
+   },
+   "hud": {
+    "kicker": "One expert study",
+    "label": "7 men, 4 convicted",
+    "label_size": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p2.js",
+   "dur": 4.9,
+   "at": 726.0,
+   "say": "How they got the key and the combination has never been fully explained.",
+   "params": {
+    "shot": 165
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 5.63333,
+   "at": 730.9,
+   "say": "And of the hundred million dollars, police never found the treasure.",
+   "params": {
+    "shot": 166
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/vault_p4.js",
+   "dur": 6.2,
+   "at": 736.53333,
+   "say": "They had an answer for every lock, every camera, every sensor.",
+   "params": {
+    "shot": 167
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wood_p3.js",
+   "dur": 3.36667,
+   "at": 742.73333,
+   "say": "And what gave them away was a bag of rubbish,",
+   "params": {
+    "shot": 168
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wood_p3.js",
+   "dur": 9.96667,
+   "at": 746.1,
+   "say": "and a man who wanted his woods clean.",
+   "params": {
+    "shot": 169
+   },
+   "grade": "none"
+  }
+ ]
+}

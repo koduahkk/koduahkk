@@ -4,7 +4,7 @@ export const A = '/home/user/koduahkk/videos/antwerp-vault/assets/', LIB = '/hom
 const cl = (x, a, b) => Math.min(b, Math.max(a, x)); export const ease = (u) => { u = cl(u, 0, 1); return u * u * (3 - 2 * u); };
 export async function crew(kit) {
   const { THREE, world, character, motion, dress } = kit, { scene, camera } = world, V = (...a) => new THREE.Vector3(...a), M = [], after = [], co = await character.company('/fs/home/user/koduahkk/videos/antwerp-vault/characters.json');
-  const put = async (m, segs, o = {}, live = {}) => { scene.add(m); await motion.actor(m, typeof segs === 'string' ? [{ clip: segs, at: -3 }] : segs, o); m.userData.live?.set({ weight: 0, ...live }); M.push(m); return m; };
+  const put = async (m, segs, o = {}, live = {}) => { scene.add(m); await motion.actor(m, typeof segs === 'string' ? [{ clip: segs, at: -3 }] : segs, o); const names = typeof segs === 'string' ? [segs] : segs.map((q) => q.clip), goes = names.some((n) => /walk|run|climb|stair|limp|carry/.test(n)), stands = names.every((n) => /_(idle|wait|listen|think|look_around|nervous)$/.test(n)); m.userData.live?.set({ weight: stands ? 0.8 : 0, ...(goes ? {} : { sway: 1.3, shift: 1 }), ...live }); /* who only stands or sits still lives: weight from leg to leg, a breath */ M.push(m); return m; };
   const hip = (m, y = 1.3) => { const p = m.userData.bones.pelvis.getWorldPosition(new THREE.Vector3()); p.y = y; return p; };   // where somebody is now (m.position stays at the start of a path)
   return { V, M, after, co, put, hip,
     who: async (id, segs, o, live, over = {}) => { const m = await co.get(id, over); if (id === 'thief') smoothBack(THREE, m); return put(m, segs, o, live); },
