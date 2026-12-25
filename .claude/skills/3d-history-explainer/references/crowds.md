@@ -3,6 +3,8 @@
 Streets, stations, queues, audiences, soldiers marching, people running away. 20 to 600 people, each with own face, clothes, height, walk.
 Finished films stay as they are.
 
+**Approved by the user** (2026-12-25, after `crowds.js`): use it for all new videos.
+
 ## The step for every film: who is there?
 Before a place with people is built, write a **crowd card** in the film's plan (four lines), then make the `look`:
 1. **Where, when, weather, hour.** Look at two or three real photos of that street or event (Commons, IWM, Library of Congress).

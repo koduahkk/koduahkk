@@ -4,6 +4,8 @@ For every new film (the finished ones stay as they are). A viewer must know with
 from behind, in other clothes, after five minutes without that person. So the main characters are designed **together**, before the
 first scene, and **approved by the user on one sheet**. The rest of the people come from `crowd.*` or are plain `cast.person`s.
 
+**Approved by the user** (2026-12-25, after the cast sheet and `company.js`): use it for all new videos. Each new film's own cast sheet still needs its own yes.
+
 ## 1. The cast list – `videos/<slug>/characters.json`
 
 One entry for each person of the story, at most about five who matter. `company/characters.json` in `videos/animation-test/` is the
