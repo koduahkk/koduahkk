@@ -88,7 +88,7 @@ def make(a):
         y = place(np.asarray(x, np.float32), d, c["pan"]) * 10 ** (db / 20); put(dry, y, c["at"]); put(wet, y, c["at"], min(1.6, 0.6 + d / 8))
     for b in J["beds"]:
         raw = load(b["what"]); q = np.arange(0, len(raw) - 1, b.get("rate") or 1); raw = raw if (b.get("rate") or 1) == 1 else np.stack([np.interp(q, np.arange(len(raw)), raw[:, k]) for k in (0, 1)], 1).astype(np.float32)   # rate 1.4: an engine that runs faster
-        x = raw; t0, t1 = b.get("from") or 0, b.get("to") or dur; need = int((t1 - t0) * SR); s0 = int(b.get("start", 3) * SR) % max(1, len(x) - SR); x = x[s0:]; f = int(0.8 * SR)
+        x = raw; t0, t1 = b.get("from") or 0, min(dur, b.get("to") or dur); need = int((t1 - t0) * SR); s0 = int(b.get("start", 3) * SR) % max(1, len(x) - SR); x = x[s0:]; f = int(0.8 * SR)
         while len(x) < need + f:      # looped with a soft seam
             r = raw; u = np.linspace(0, 1, f)[:, None]; x = np.concatenate([x[:-f], x[-f:] * np.sqrt(1 - u) + r[:f] * np.sqrt(u), r[f:]])
         x = x[:need].copy(); x *= 0.1 / max(1e-4, np.sqrt((x ** 2).mean())); k = min(int(0.25 * SR), need // 3); x[:k] *= np.linspace(0, 1, k)[:, None]; x[-k:] *= np.linspace(1, 0, k)[:, None]; g = np.full(need, 10 ** ((b.get("gain") or 0) / 20), np.float32)

@@ -18,7 +18,7 @@ return (t) => { …people, vehicles, camera…; E.update(t); return focus; };   
 | wanted | call |
 |---|---|
 | a column of smoke, steam or dust | `E.smoke({ at, from, to, size, colour, rise, thick, heat, wisp })`; `at` may be an object or `(t) => [x, y, z]` |
-| flames with their light, sparks, smoke | `E.fire({ at, size: [wide, high, deep], grow: [[0, 0], [3, 1]], smoke, light })` |
+| flames with their light, sparks, smoke | `E.fire({ at, size: [wide, high, deep], grow: [[0, 0], [3, 1]], smoke, light, shadow })`; `shadow: true` for the one main fire of a shot, or things near it seem to float |
 | explosion | `E.explode({ at, t, size, kind })`: `fuel` rolling fire and black smoke · `bomb` · `shell` a fountain of earth · `grenade` flash, grey puff, splinters |
 | something falls into water | `E.splash({ at, t, size, speed })`: `size` = its width in metres. A puddle on land: `colour: '#8d7c62'` |
 | shell or depth charge in the sea | `E.plume({ at, t, size })`: `size` = height of the column |
