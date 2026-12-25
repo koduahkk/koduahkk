@@ -19,5 +19,5 @@ export async function build(kit) {
     const a = tape('15 FEB', -0.13, 0.02, 0.1), b = tape('10 FEB', 0.12, 0.05, -0.12); void a; if (N === 79) { b.position.set(0.34, y + 0.001, -0.1); b.rotation.y = 0.9; }
     for (const [x, z, r, c] of [[-0.42, -0.02, 0.5, 0x2a2c30], [0.52, 0.12, -0.6, 0x2a2c30]]) { const g = box(0.19, 0.028, 0.106, c, x, y + 0.015, z); g.rotation.y = r; scene.add(g); } { const p = place.papers({ area: [1.1, 0.4], n: 4, kinds: ['typed', 'form'], seed: 6 }); p.position.set(0.05, y + 0.0005, -0.3); scene.add(p); }
     C = N === 79 ? cam([[0, [-0.1, y + 0.36, 0.38], [-0.12, y + 0.01, 0.01]], [D, [-0.11, y + 0.29, 0.31], [-0.125, y + 0.01, 0.01]]], 36, { focus: () => V(-0.13, y, 0) }) : cam([[0, [-0.02, y + 0.36, 0.42], [0.0, y + 0.01, 0.02]], [D, [0.13, y + 0.23, 0.27], [0.12, y + 0.01, 0.035]]], 36, { focus: () => V(0.1, y, 0.03) }); }
-  light.set(world, 'table_lamp', { at: [0, y - 1.3, 0], from: [-0.52, y + 0.5, -0.24], lamps: [[-0.56, y + 0.4, -0.3]] }); return (t) => { K.update(t); return C(t); };
+  light.set(world, 'table_lamp', { at: [0, y - 1.3, 0], from: [-0.52, y + 0.5, -0.24], lamps: [[-0.56, y + 0.4, -0.3]], ...(N === 40 ? { power: { key: 0.62, lamp: 0.7 } } : {}) }); return (t) => { K.update(t); return C(t); };
 }

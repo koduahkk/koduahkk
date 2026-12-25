@@ -1,0 +1,125 @@
+{
+ "id": "keyroom",
+ "name": "Room beside the vault with the key cabinet",
+ "real": true,
+ "inside": true,
+ "lat": 51.2155,
+ "lon": 4.4185,
+ "when": "2003-02-12T11:00",
+ "zone": "Europe/Brussels",
+ "weather": "indoors, two floors down",
+ "size_m": [
+  4.2,
+  2.6,
+  3.6
+ ],
+ "facts": [
+  {
+   "fact": "White painted bricks; a grey metal cabinet with a small lock at head height (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "Water bottles on a brown cupboard, a ribbed panel, rolls against the wall, a white door to the hall (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "Police thought keys had been copied; how the cabinet was opened is not known",
+   "source": "https://archive.seattletimes.com/archive/20030304/heist04/4-held-in-incredible-diamond-heist",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "Sizes are estimated",
+  "What hung in the cabinet that day: the rows of keys are invented",
+  "Boxes on the floor are invented"
+ ],
+ "light": {
+  "preset": "room_day",
+  "sources": [
+   "one white tube on the ceiling"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "wall, painted bricks",
+   "texture": "code:whitebrick"
+  },
+  {
+   "what": "floor, grey paint",
+   "texture": "code:plain"
+  },
+  {
+   "what": "cupboard, brown boards",
+   "texture": "code:plain"
+  }
+ ],
+ "things": [
+  {
+   "what": "key cabinet",
+   "n": 1,
+   "model": "code:cabinet",
+   "why": "the story"
+  },
+  {
+   "what": "keys",
+   "n": 20,
+   "model": "code:key",
+   "why": "rows of hooks"
+  },
+  {
+   "what": "water bottles",
+   "n": 3,
+   "model": "code:bottle",
+   "why": "photograph"
+  },
+  {
+   "what": "cupboard",
+   "n": 1,
+   "model": "code:cupboard",
+   "why": "under the bottles"
+  },
+  {
+   "what": "ribbed panel",
+   "n": 1,
+   "model": "code:panel",
+   "why": "photograph"
+  },
+  {
+   "what": "rolls",
+   "n": 3,
+   "model": "code:rod",
+   "why": "photograph"
+  },
+  {
+   "what": "boxes",
+   "n": 3,
+   "model": "code:box",
+   "why": "a store room"
+  },
+  {
+   "what": "conduit and switch",
+   "n": 1,
+   "model": "code:box",
+   "why": "photograph"
+  }
+ ],
+ "wear": [
+  "grime at the skirting",
+  "stains low on the bricks",
+  "paint uneven from brick to brick"
+ ],
+ "life": [
+  "the door of the cabinet swings open",
+  "the keys swing a little when the door has opened"
+ ],
+ "contact": [
+  "cabinet on the wall",
+  "bottles on the cupboard"
+ ],
+ "avoid": [
+  "the long vault key shown in the cabinet: not known"
+ ],
+ "approved": false
+}

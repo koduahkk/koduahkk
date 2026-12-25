@@ -50,3 +50,13 @@ Sources, strongest first:
 | Vacuum bag with diamonds and green emeralds in the flat | LSS, slide 46 | "somebody has cleaned" is our conclusion from the vacuum bag |
 
 Not used, because no court report or police evidence was found for it: the sandwich as the decisive proof, the camera over the vault door, the nicknames.
+
+## Pictures of part 2: what is drawn freely
+
+- Shot 37: the building cut open is a drawing. Real floor plans were not found; only "two floors below the street" is known.
+- Shot 40: the key is drawn after the photograph of the key pieces in the LSS slides (long steel shaft, bit in a second part). The sketch under it has no real measures.
+- Shot 57: the rows of keys are invented. Nobody knows how the cabinet was opened or what hung there that day.
+- Shot 63: the garden (path, bench, trees, four men in a row) is invented; "one report says" stays in the words.
+- Shots 62, 83, 84, 85: the car is a stand-in without badges. Which car, which road at which hour and how the bags lay is not known.
+- Shots 61, 69, 78: the camera pictures are drawn. The panel with three green lamps is a simplification.
+- Shots 58, 59: people in the street and in the vault are types, not persons.

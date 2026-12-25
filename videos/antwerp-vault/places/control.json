@@ -1,0 +1,134 @@
+{
+ "id": "control",
+ "name": "Control room of the Diamond Center",
+ "real": true,
+ "inside": true,
+ "lat": 51.2155,
+ "lon": 4.4185,
+ "when": "2003-02-16T00:30",
+ "zone": "Europe/Brussels",
+ "weather": "indoors, at night",
+ "size_m": [
+  4.6,
+  2.6,
+  3.8
+ ],
+ "facts": [
+  {
+   "fact": "A rack of small tube monitors with camera pictures, cream computer screens on a long white desk with drawers (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "A window to the hall behind the desk, box files, papers, a black swivel chair (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "At the weekend only one guard was in the building",
+   "source": "https://archive.seattletimes.com/archive/20030304/heist04/4-held-in-incredible-diamond-heist",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "Sizes are estimated",
+  "Which cameras could be seen on which screen: the pictures are drawn",
+  "The alarm panel with three lamps is a simplification",
+  "Who sat where that night"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "desk lamp",
+   "screens"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "walls",
+   "texture": "code:plain"
+  },
+  {
+   "what": "floor",
+   "texture": "code:plain"
+  },
+  {
+   "what": "desk top, white board",
+   "texture": "code:plain"
+  }
+ ],
+ "things": [
+  {
+   "what": "tube monitors",
+   "n": 6,
+   "model": "code:crt",
+   "why": "camera pictures"
+  },
+  {
+   "what": "computer",
+   "n": 1,
+   "model": "code:crt",
+   "why": "photograph"
+  },
+  {
+   "what": "desk",
+   "n": 1,
+   "model": "code:desk",
+   "why": "photograph"
+  },
+  {
+   "what": "video recorders",
+   "n": 2,
+   "model": "code:recorder",
+   "why": "the tapes"
+  },
+  {
+   "what": "box files",
+   "n": 6,
+   "model": "code:box",
+   "why": "photograph"
+  },
+  {
+   "what": "lamp",
+   "n": 1,
+   "model": "code:lamp",
+   "why": "light of the scene"
+  },
+  {
+   "what": "telephone",
+   "n": 1,
+   "model": "code:phone",
+   "why": "desk"
+  },
+  {
+   "what": "clock",
+   "n": 1,
+   "model": "code:clock",
+   "why": "night"
+  },
+  {
+   "what": "chair",
+   "n": 1,
+   "model": "code:chair",
+   "why": "photograph"
+  }
+ ],
+ "wear": [
+  "grime at the skirting",
+  "worn edge of the desk",
+  "grain and rolling bars on the old screens"
+ ],
+ "life": [
+  "camera pictures flicker",
+  "steam over the coffee"
+ ],
+ "contact": [
+  "guard on the chair",
+  "mug on the desk"
+ ],
+ "avoid": [
+  "flat screens",
+  "time stamps that claim an hour"
+ ],
+ "approved": false
+}
