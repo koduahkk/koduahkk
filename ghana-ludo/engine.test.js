@@ -57,10 +57,41 @@ test('rule 8: backward only to kick', () => {
 test('rule 9: the example in the document', () => {
   // yellow on its start (track 39), red one square behind (track 38 = red 12)
   const got = moves(['yellow', 'red', 'green'], { yellow: [0], red: [12] }, 3).find(m => m.cut);
-  assert.equal(got.kind, 'back'); assert.equal(got.via, -3);
+  assert.equal(got.kind, 'back'); assert.equal(got.path.at(-1), -3);
   assert.equal(L.cellKey('yellow', got.to), L.cellKey('red', 12));
   // a piece on the middle square closes it (track 37 = red 11)
   assert.ok(!moves(['yellow', 'red', 'green'], { yellow: [0], red: [12, 11] }, 3).some(m => m.cut));
+});
+test('rule 10: a rival enters a middle lane only to kick, on the exact roll', () => {
+  // green's turning square is track 50 = red 24; green 52 is two squares up its lane
+  const at = (red, green, die) => moves(['red', 'green'], { red: [red], green }, die).find(m => m.raid);
+  assert.ok(at(23, [52], 3)); assert.ok(!at(23, [52], 2)); assert.ok(!at(23, [52], 4)); assert.ok(!at(23, [], 3));
+  assert.equal(at(26, [52], 4).kind, 'back');
+  assert.ok(!at(23, [51, 51, 52], 3)); assert.ok(!at(23, [52, 52], 3));     // towers
+  const g = setup(['red', 'green'], { red: [23], green: [52, 10] }, 3), m = at(23, [52], 3);
+  L.applyMove(g, m);
+  assert.equal(g.pieces.green[0], null); assert.equal(L.cellKey('red', g.pieces.red[0]), L.cellKey('green', 52));
+  assert.deepEqual(L.legalMoves(g, 'red', 1).map(x => x.to), [23.9]);        // walks back out
+  assert.deepEqual(L.legalMoves(g, 'red', 5).filter(x => !x.kicks).map(x => x.to), [27]);
+  assert.ok(L.legalMoves(setup(['green', 'red'], { green: [51], red: [23.8] }), 'green', 1)[0].kicks);
+  // a third colour may not go in after the raider
+  assert.ok(!L.legalMoves(setup(['blue', 'green', 'red'], { blue: [36], red: [23.8] }), 'blue', 3).some(x => x.raid));
+});
+test('rule 11: the Laborer', () => {
+  const g = setup(['red', 'green'], { red: [24], green: [0] }, 2);
+  assert.equal(L.applyMove(g, L.legalMoves(g, 'red', 2).find(x => x.kind === 'forward')).laborer, 'green');
+  assert.equal(g.owner.green, 'red'); assert.equal(L.current(g), 'green');
+  const m = L.roll(g, 4); assert.equal(g.phase, 'count'); assert.equal(L.mover(g), 'red');
+  L.applyMove(g, m[0]); assert.equal(g.pieces.red[0], 30); assert.equal(L.current(g), 'red');
+  L.applyMove(g, L.roll(g, 1)[0]);
+  L.roll(g, 3); L.forget(g); assert.deepEqual(L.penaltyPieces(g), [0]); L.punish(g, 0);
+  assert.equal(g.pieces.red[0], null); assert.equal(L.current(g), 'red');
+  L.roll(g, 2);
+  assert.equal(L.roll(g, 6)[0].kind, 'enter'); assert.equal(g.owner.green, undefined);
+});
+test('rule 11: keeping another piece on the field avoids it', () => {
+  const g = setup(['red', 'green'], { red: [24], green: [0, 9] }, 2);
+  assert.equal(L.applyMove(g, L.legalMoves(g, 'red', 2).find(x => x.kind === 'forward')).laborer, null);
 });
 test('home needs the exact count, all four home wins', () => {
   assert.equal(moves(['red', 'green'], { red: [54] }, 3).filter(m => m.kind === 'forward').length, 0);
@@ -74,7 +105,9 @@ test('computer games finish and never break the board', () => {
     const order = [['red', 'green'], ['yellow', 'blue'], ['red', 'yellow', 'green'], L.COLOURS][n % 4];
     const g = L.newGame(order); let t = 0;
     while (g.phase !== 'over' && t++ < 20000) {
-      if (L.roll(g, die()).length) { const m = L.chooseMove(g, n % 8 > 3); m ? L.applyMove(g, m) : L.skipMove(g); }
+      if (L.roll(g, die()).length) { const m = L.chooseMove(g, n % 8 > 3); 
+        if (g.phase === 'count' && die() === 1) { L.forget(g); L.punish(g, L.penaltyPieces(g)[0]); }
+        else m ? L.applyMove(g, m) : L.skipMove(g); }
       const at = {};
       for (const c of order) for (const p of g.pieces[c]) if (L.inPlay(p)) {
         const k = L.cellKey(c, p); assert.ok(!at[k] || at[k] === c, 'two colours on one square'); at[k] = c;

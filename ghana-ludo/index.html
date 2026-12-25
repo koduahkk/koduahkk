@@ -29,6 +29,8 @@
     <div id="seats"></div>
     <div id="cpu-box"><p class="lab" id="lab-cpu">The computer plays</p>
     <div class="seg" id="style" role="group" aria-labelledby="lab-cpu"></div></div>
+    <p class="lab" id="lab-secs">Time to count a Laborer's roll</p>
+    <div class="seg" id="secs" role="group" aria-labelledby="lab-secs"></div>
     <p class="lab">Stars on the board. Tap one to change it.</p>
     <div id="frames"></div>
     <div class="row"><button id="b-shuffle" type="button" class="plain">Shuffle the stars</button>
@@ -38,6 +40,7 @@
   <section id="play" aria-label="Game" hidden>
     <div id="turn"><div><h2 id="who"></h2><p id="msg" role="status" aria-live="polite"></p></div>
       <button id="die" type="button" aria-label="Roll the die"></button></div>
+    <div id="timer" hidden><i></i></div>
     <div id="choices"></div>
     <div id="scores"></div>
     <ol id="log" aria-label="What happened"></ol>
@@ -65,19 +68,24 @@
     <dt>Rolling</dt><dd>One roll a turn. A six earns another roll. You may take it or leave it.</dd>
     <dt>Players</dt><dd>2 to 4. With two players you sit opposite: red faces green, yellow faces blue.</dd>
     <dt>Coming out</dt><dd>You need a 6 to bring a piece out of your house. Each 6 brings out one piece.</dd>
-    <dt>Waste</dt><dd>With no piece on the field, every roll except a 6 is wasted.</dd>
+    <dt>Waste</dt><dd>With no piece on the field, every roll except a 6 is wasted, unless you are a Laborer.</dd>
     <dt>Tower</dt><dd>Two or more of your pieces on one square make a tower. Nobody can pass it, not even your own pieces. You can only add to it or take from it.</dd>
     <dt>Kicking</dt><dd>Land on another colour and that piece goes back to its house. The square is yours.</dd>
     <dt>Back kick</dt><dd>You may count backward, but only when it lands exactly on an opponent.</dd>
     <dt>Shortcut kick</dt><dd>Your count lands on one side of a row, an opponent sits on the other side, and the middle square is empty: cut across and kick.</dd>
+    <dt>Home kick</dt><dd>A rival may enter your middle lane only to kick a piece of yours there, and only on the exact roll.</dd>
+    <dt>The Laborer</dt><dd>When your last piece on the field is kicked, you become the Laborer of whoever kicked it. That Owner counts your rolls with their own pieces until you roll a 6. If the Owner forgets to count one, you may kick any one of their pieces home.</dd>
   </dl>
   <h3>Not settled yet</h3>
   <p>The written rules do not cover these. This is how the game plays them for now.</p>
   <ul>
-    <li>The Laborer is not in the game until the rule is defined.</li>
+    <li>An Owner forgets when the time runs out. You choose the time before the game. With no limit, nobody can forget. The computer forgets now and then too.</li>
+    <li>If the Owner has no piece that can move, the Laborer's roll is lost and nobody is punished.</li>
+    <li>The Laborer can kick a piece on the field, in a tower or in the lane, but not one in the house or already home. This does not make the Owner a Laborer.</li>
+    <li>After a home kick, your piece walks back out of the lane and carries on round the board.</li>
     <li>You need the exact number to reach home.</li>
     <li>A tower cannot be landed on or kicked by another colour.</li>
-    <li>Back kicks and shortcut kicks are your choice. If you have an ordinary move, you must play something.</li>
+    <li>Back kicks, shortcut kicks and home kicks are your choice. If you have an ordinary move, you must play something.</li>
     <li>A piece that kicks its way back behind its own start, or cuts past its own home turning, must go round again.</li>
     <li>There is no limit on sixes in a row.</li>
     <li>Player 1 starts, and play goes clockwise.</li>
