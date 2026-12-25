@@ -1,0 +1,135 @@
+{
+ "id": "hall",
+ "name": "Entrance hall and corridors of the Diamond Center",
+ "real": true,
+ "inside": true,
+ "lat": 51.2155,
+ "lon": 4.4185,
+ "when": "2001-03-06T09:05",
+ "zone": "Europe/Brussels",
+ "weather": "indoors; a cold weekend outside",
+ "size_m": [
+  8.4,
+  3.3,
+  15
+ ],
+ "facts": [
+  {
+   "fact": "Dark tiled floor, walls of veined stone with upright strip lights, a desk behind glass, pigeon holes, glass doors with a white band (photographs)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "A gate for the people who come in, guards in yellow jackets (photographs)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "In the cellar: painted bricks, coloured pipes, a tube lamp on the wall, a white door, a fire extinguisher (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "Sizes are estimated",
+  "The corridor of the fifth floor and all offices are invented",
+  "What the tenant's office looked like: only that it was nearly empty"
+ ],
+ "light": {
+  "preset": "room_day",
+  "sources": [
+   "round lamps in the ceiling",
+   "strip lights on the walls",
+   "daylight through the glass front"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor, dark tiles",
+   "texture": "code:tiles"
+  },
+  {
+   "what": "walls, veined stone",
+   "texture": "code:marble"
+  },
+  {
+   "what": "cellar walls, painted bricks",
+   "texture": "code:redbrick"
+  }
+ ],
+ "things": [
+  {
+   "what": "desk",
+   "n": 1,
+   "model": "code:desk",
+   "why": "the man at the entrance"
+  },
+  {
+   "what": "pigeon holes",
+   "n": 42,
+   "model": "code:box",
+   "why": "post of the tenants"
+  },
+  {
+   "what": "gate cabinets",
+   "n": 4,
+   "model": "code:gate",
+   "why": "cards"
+  },
+  {
+   "what": "lift doors",
+   "n": 2,
+   "model": "code:lift",
+   "why": "up to the offices"
+  },
+  {
+   "what": "glass doors",
+   "n": 2,
+   "model": "code:glass",
+   "why": "slide open"
+  },
+  {
+   "what": "screen",
+   "n": 1,
+   "model": "code:box",
+   "why": "camera pictures"
+  },
+  {
+   "what": "fire extinguisher",
+   "n": 2,
+   "model": "code:rod",
+   "why": "law"
+  },
+  {
+   "what": "office doors",
+   "n": 10,
+   "model": "code:door",
+   "why": "501 to 510, invented numbers"
+  },
+  {
+   "what": "pipes",
+   "n": 4,
+   "model": "code:rod",
+   "why": "cellar"
+  }
+ ],
+ "wear": [
+  "scratches on the floor",
+  "grime at the skirting",
+  "worn edges on the desk"
+ ],
+ "life": [
+  "the man at the entrance waves",
+  "a woman walks out",
+  "the camera turns"
+ ],
+ "contact": [
+  "feet on the tiles",
+  "hands on bags"
+ ],
+ "avoid": [
+  "flat screens",
+  "company names on door plates"
+ ],
+ "approved": false
+}

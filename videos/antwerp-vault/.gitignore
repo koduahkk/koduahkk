@@ -3,3 +3,6 @@ out/_*
 out/eyes.json
 out/*.wav
 out/scored.mp4
+maps/*/
+# rebuilt with: make_graphic.py opener -o assets/opener.mp4 --kicker "FEBRUARY 2003" --name "THE IMPOSSIBLE VAULT" --fps 24 --dur 4.2
+assets/opener.mp4

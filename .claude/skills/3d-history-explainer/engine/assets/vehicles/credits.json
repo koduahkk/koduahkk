@@ -32,7 +32,7 @@
  "dakota": {
   "source": "sketchfab:35da2958566f421593bcc2dac9c3b762",
   "licence": "CC0-1.0",
-  "credit": "\"Douglas C-47B Dakota IV — KN645\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
+  "credit": "\"Douglas C-47B Dakota IV \u2014 KN645\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
   "url": "https://sketchfab.com/3d-models/douglas-c-47b-dakota-iv-kn645-35da2958566f421593bcc2dac9c3b762"
  },
  "lysander": {
@@ -44,7 +44,7 @@
  "huey": {
   "source": "sketchfab:9cd1ffd586f248839bce6b11345bdec3",
   "licence": "CC0-1.0",
-  "credit": "\"Bell UH-1H Huey / Iroquois — US Army\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
+  "credit": "\"Bell UH-1H Huey / Iroquois \u2014 US Army\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
   "url": "https://sketchfab.com/3d-models/bell-uh-1h-huey-iroquois-us-army-9cd1ffd586f248839bce6b11345bdec3"
  },
  "uboat": {
@@ -62,7 +62,7 @@
  "fishing_boat": {
   "source": "sketchfab:2f894eb760ca49eca14c38c2d49058a1",
   "licence": "CC-BY-4.0",
-  "credit": "\"Fishing boat\" by Aurélien Duval (https://sketchfab.com/aurelien.d), CC-BY-4.0",
+  "credit": "\"Fishing boat\" by Aur\u00e9lien Duval (https://sketchfab.com/aurelien.d), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/fishing-boat-2f894eb760ca49eca14c38c2d49058a1"
  },
  "sail_boat": {
@@ -82,5 +82,11 @@
   "licence": "CC-BY-4.0",
   "credit": "\"FREE 1938/39 Vairogs v.2 (new version)\" by Libau Media (https://sketchfab.com/robinmikart), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/free-193839-vairogs-v2-new-version-e3a9b187643c4bbb84c485b1dd2a53a3"
+ },
+ "van_1996": {
+  "source": "sketchfab:c5803413b54a473bbfcdec4e0189e33b",
+  "licence": "CC-BY-4.0",
+  "credit": "\"White Van\" by Dark011 (https://sketchfab.com/Dark011), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/white-van-c5803413b54a473bbfcdec4e0189e33b"
  }
 }

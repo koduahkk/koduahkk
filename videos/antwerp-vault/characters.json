@@ -1,5 +1,5 @@
 {
- "_": "Cast of The Impossible Vault. Types, not portraits: no picture of a real person was used for a face. The tenant is only ever seen from behind or in shadow.",
+ "_": "Cast of The Impossible Vault. Approved by the user on 2026-12-25. Types, not portraits: no picture of a real person was used for a face. The tenant is only ever seen from behind or in shadow.",
  "tenant": {
   "name": "The tenant",
   "role": "Leonardo Notarbartolo, always from behind or in shadow",
@@ -32,6 +32,7 @@
   },
   "hair": {
    "color": "#2c241e",
+   "strips": false,
    "grey": 0.3
   },
   "age": 0.3,

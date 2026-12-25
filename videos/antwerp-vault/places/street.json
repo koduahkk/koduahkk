@@ -1,0 +1,128 @@
+{
+ "id": "street",
+ "name": "The diamond street, Hoveniersstraat",
+ "real": true,
+ "inside": false,
+ "lat": 51.2155,
+ "lon": 4.4185,
+ "when": "2000-11-08T12:30",
+ "zone": "Europe/Brussels",
+ "weather": "dry, sun between clouds (our choice, no source)",
+ "size_m": [
+  10.8,
+  40,
+  100
+ ],
+ "facts": [
+  {
+   "fact": "Narrow street paved from wall to wall, pale bands across; tall offices of concrete, glass and dark brick; a pale tower closes the view (photographs)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "Steel posts across the street, a police box with a sign, tall poles with a blue foot, a white van, bicycles (photographs)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "The entrance: dark canopy with a round recess, glass doors with a white band, the name in plain letters (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "Order and height of the single houses: types, not portraits",
+  "The day and weather of the first visit",
+  "The uniform of the policeman: general dark blue"
+ ],
+ "light": {
+  "preset": "overcast",
+  "sources": [
+   "sun between the houses"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "small paving stones",
+   "texture": "code:setts"
+  },
+  {
+   "what": "pale bands",
+   "texture": "code:paving"
+  },
+  {
+   "what": "fronts of plaster and concrete, red brick",
+   "texture": "code:stucco+redbrick"
+  }
+ ],
+ "things": [
+  {
+   "what": "steel posts",
+   "n": 6,
+   "model": "code:posts",
+   "why": "keep cars out"
+  },
+  {
+   "what": "poles with a blue foot",
+   "n": 6,
+   "model": "code:poles",
+   "why": "cameras and lamps"
+  },
+  {
+   "what": "hanging boards",
+   "n": 4,
+   "model": "code:signs",
+   "why": "invented: DIAMONDS, JEWELS, GEMS"
+  },
+  {
+   "what": "police box",
+   "n": 1,
+   "model": "code:box",
+   "why": "a police station for this district"
+  },
+  {
+   "what": "camera on a bracket",
+   "n": 1,
+   "model": "code:cctv",
+   "why": "watches the crowd"
+  },
+  {
+   "what": "van of the 1990s",
+   "n": 1,
+   "model": "code:vehicles/van_1996",
+   "why": "deliveries"
+  },
+  {
+   "what": "bicycles",
+   "n": 3,
+   "model": "code:vehicles/bicycle",
+   "why": "Belgium"
+  },
+  {
+   "what": "people",
+   "n": 50,
+   "model": "code:crowd/antwerp_2003",
+   "why": "dealers, clients, office people"
+  }
+ ],
+ "wear": [
+  "dirt under the sills",
+  "worn paving stones",
+  "dark gutters"
+ ],
+ "life": [
+  "people walk, stand and talk",
+  "the camera turns",
+  "the van brakes at the posts"
+ ],
+ "contact": [
+  "shadows under everything",
+  "the tenant walks through the crowd"
+ ],
+ "avoid": [
+  "company names and logos",
+  "large smartphones",
+  "electric scooters"
+ ],
+ "approved": false
+}
