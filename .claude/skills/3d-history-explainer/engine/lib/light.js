@@ -26,7 +26,7 @@ function spot(world, from, to, [color, E], { angle = 0.7, soft = 0.8, shadow = f
 /** sets the lamps and starts the meter. at: the middle of the action (feet). from: where the main light stands (window or lamp); without it the window, else the first lamp, else up at the left
  *  lamps: lamps one can see [x, y, z] (they glow, they light little). wall: a place on the back wall that gets some light. power: factors { key, fill, back }. free: [[t0, t1]] no correction (lights go out, a bomb)
  *  fresh: true takes away the lamps the scene had before
- *  people: who is measured (default: everybody whose face can be seen). face, mean: other goals than those of the list */
+ *  people: who is measured (default: everybody whose face can be seen; not masked people, nor person.userData.noFace = true). face, mean: other goals than those of the list */
 export function set(world, name, { at = [0, 0, 0], from = null, window: win = null, lamps = [], wall = null, sun = null, north = 0, power = {}, free = [], people = null, face = null, mean = null, exposure = 1, meter = true, fresh = false, k = {} } = {}) {
   if (!world.lit) throw new Error('light: the scene needs light.meta(…) (or lit: true in its meta)');
   const S = { ...get(name) }, P = { key: 1, fill: 1, back: 1, lamp: 1, wall: 1, ...power }, u = world.grade.uniforms, moving = [], c = V(...at), head = [c.x, c.y + 1.45, c.z]; if (face) S.face = face; if (mean) S.mean = mean;
@@ -58,7 +58,7 @@ const skins = new WeakMap(); export function skin(m) {
     for (let i = 0; i < P.count; i++) if (P.getZ(i) > zm - 0.055 && Math.abs(P.getX(i)) < 0.055) { const u = ((U.getX(i) % 1) + 1) % 1, v = ((U.getY(i) % 1) + 1) % 1, y = mt.map.flipY ? 1 - v : v, k2 = ((Math.min(255, y * 256 | 0)) * 256 + Math.min(255, u * 256 | 0)) * 4; L.push((0.3 * d[k2] + 0.55 * d[k2 + 1] + 0.15 * d[k2 + 2]) / 255); } L.sort((a, b) => a - b); const t = L[Math.floor(L.length * 0.6)] ?? 0.6; m.userData.tone = t; k = cl((t / 0.62) ** 0.75, 0.5, 1.06); }
   if (mt) skins.set(m, k); return k;
 }
-const people_ = (scene) => { const L = []; scene.traverse((o) => { if (o.userData.bones?.Head && o.userData.update && !o.userData.crowd) L.push(o); }); return L; };
+const people_ = (scene) => { const L = []; scene.traverse((o) => { if (o.userData.bones?.Head && o.userData.update && !o.userData.crowd && !o.userData.character?.mask && !o.userData.noFace) L.push(o); }); return L; };
 const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
 /** looks at the picture that was just drawn: brightness of each face, of the whole, black, burnt, colour */
 export function measure(world, who = null) {

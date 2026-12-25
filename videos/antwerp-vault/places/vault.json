@@ -1,0 +1,181 @@
+{
+ "id": "vault",
+ "name": "The vault under the Diamond Center",
+ "real": true,
+ "inside": true,
+ "lat": 51.2155,
+ "lon": 4.4185,
+ "when": "2003-02-15T23:30",
+ "zone": "Europe/Brussels",
+ "weather": "indoors; a cold weekend outside",
+ "size_m": [
+  8,
+  2.62,
+  6.4
+ ],
+ "facts": [
+  {
+   "fact": "Flat dark red steel door with a silver band: combination dial, handle, key plate; vibration sensor on a cable (photographs)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "White gate of flat bars with a lock plate behind the door (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "Cream steel boxes, doors of different sizes, each with a keyhole, three small dials and a brass number (photographs)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "Ceiling of narrow slats with tube lights, light sensor hanging on it; small floor tiles; white walls (photographs)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "The robbed vault: many doors open, the floor covered with cases, bags and papers (photograph)",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "189 boxes, 109 opened",
+   "source": "https://historyofsafes.com/antwerp-diamond-heist",
+   "sure": true
+  },
+  {
+   "fact": "The door is about a foot thick",
+   "source": "https://archive.seattletimes.com/archive/20030304/heist04/4-held-in-incredible-diamond-heist",
+   "sure": false
+  }
+ ],
+ "unknown": [
+  "The exact size of the room and the exact order of the boxes: estimated from the photographs (27 columns of 7 = 189)",
+  "Which boxes were opened: chosen by chance, but exactly 109",
+  "What the thieves wore: nobody saw them"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "two tube lamps on the ceiling",
+   "one tube lamp in the hall",
+   "the thieves' torches (night)"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor, small tiles",
+   "texture": "assets/textures/tiles"
+  },
+  {
+   "what": "walls, white paint",
+   "texture": "code:paint"
+  },
+  {
+   "what": "ceiling, cream slats",
+   "texture": "code:slats"
+  },
+  {
+   "what": "box doors, scratched cream enamel",
+   "texture": "code:cream"
+  }
+ ],
+ "things": [
+  {
+   "what": "vault door",
+   "n": 1,
+   "model": "code:leaf",
+   "why": "the first lock"
+  },
+  {
+   "what": "day gate",
+   "n": 1,
+   "model": "code:gate",
+   "why": "shut while people work"
+  },
+  {
+   "what": "safe deposit boxes",
+   "n": 189,
+   "model": "code:boxes",
+   "why": "what everybody comes for"
+  },
+  {
+   "what": "magnet plates",
+   "n": 2,
+   "model": "code:plate",
+   "why": "part them and the alarm rings"
+  },
+  {
+   "what": "light sensor",
+   "n": 1,
+   "model": "code:box",
+   "why": "any light at night"
+  },
+  {
+   "what": "heat and movement sensor",
+   "n": 1,
+   "model": "code:box",
+   "why": "any body at night"
+  },
+  {
+   "what": "security camera",
+   "n": 1,
+   "model": "assets/models/camera",
+   "why": "tapes in the control room"
+  },
+  {
+   "what": "keypad",
+   "n": 1,
+   "model": "code:keypad",
+   "why": "opens the gate for the tenants"
+  },
+  {
+   "what": "sports bags",
+   "n": 3,
+   "model": "assets/models/bag",
+   "why": "left behind in the hurry"
+  },
+  {
+   "what": "briefcase",
+   "n": 1,
+   "model": "assets/models/briefcase",
+   "why": "emptied"
+  },
+  {
+   "what": "jewel cases, pouches, papers",
+   "n": 150,
+   "model": "code:mess",
+   "why": "too much to carry"
+  },
+  {
+   "what": "gold bars",
+   "n": 9,
+   "model": "assets/models/goldbar",
+   "why": "even gold stayed on the floor"
+  }
+ ],
+ "wear": [
+  "scratches on the box doors",
+  "dark joints between the floor tiles",
+  "forced locks and bent doors after the robbery"
+ ],
+ "life": [
+  "torch beams wander over the doors",
+  "dust in the beams",
+  "the red light of the sensor",
+  "open doors stir when somebody passes"
+ ],
+ "contact": [
+  "papers and cases under their feet",
+  "a grey bag over the camera, black tape on the light sensor",
+  "dark patch under everything that stands"
+ ],
+ "avoid": [
+  "round film-style vault door (the real one is flat)",
+  "maker's names on door and boxes",
+  "flat screens, digital cameras",
+  "readable names on papers"
+ ],
+ "approved": false
+}

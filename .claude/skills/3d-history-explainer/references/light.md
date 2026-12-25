@@ -34,7 +34,7 @@ Do not call `place.light` or `faces.light` as well. Exception: a very big close-
 ## The set-ups
 
 `light.py list` (or `list still_night` for one mood of the plan).
-Rooms: office_day office_night table_lamp corridor questioning firelight submarine red_alert. Outside: sun grey_day fog first_light sunset after_sunset moonlight
+Rooms: office_day office_night table_lamp corridor tubes (white tubes, no window) torchlight (`hold.beam(…, { raw: true })` for the torches) questioning firelight submarine red_alert. Outside: sun grey_day fog first_light sunset after_sunset moonlight
 street_night burning. A new one is a line in `lights.json`: colours, strengths and goals, no code. `fog` only sets light and colour; the fog itself comes from
 `outdoors` (`mist`).
 

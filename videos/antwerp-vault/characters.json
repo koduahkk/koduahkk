@@ -1,0 +1,219 @@
+{
+ "_": "Cast of The Impossible Vault. Types, not portraits: no picture of a real person was used for a face. The tenant is only ever seen from behind or in shadow.",
+ "tenant": {
+  "name": "The tenant",
+  "role": "Leonardo Notarbartolo, always from behind or in shadow",
+  "real": true,
+  "seen": "back",
+  "known": [
+   "Italian, in his late forties when he rented the office, said to be in the jewellery business (facts.md)"
+  ],
+  "guess": [
+   "height",
+   "hair",
+   "camel coat, grey suit: the colour that says 'him' although we never see his face"
+  ],
+  "head": "m_suit",
+  "height": 1.82,
+  "outfit": "greatcoat",
+  "over": {
+   "jacket": "#3b3d44",
+   "trousers": "#3b3d44",
+   "shirt": "#e6e2d8",
+   "tie": "#5a2a30",
+   "buttons": "#54483a",
+   "coat": {
+    "color": "#a08866",
+    "length": 0.52,
+    "belt": false
+   },
+   "hat": null,
+   "shoes": "#2a1c14"
+  },
+  "hair": {
+   "color": "#2c241e",
+   "grey": 0.3
+  },
+  "age": 0.3,
+  "bearing": {
+   "slump": -0.3
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle"
+  },
+  "wardrobe": {
+   "office": {
+    "outfit": "businessman_1950s",
+    "over": {
+     "jacket": "#3b3d44",
+     "trousers": "#3b3d44",
+     "shirt": "#e6e2d8",
+     "tie": "#5a2a30",
+     "hat": null
+    }
+   }
+  }
+ },
+ "thief": {
+  "name": "A thief",
+  "role": "one of the men in the vault that night: masked, no face",
+  "guess": [
+   "everything: no witness saw them"
+  ],
+  "head": "m_vest",
+  "height": 1.74,
+  "wear": "soldier",
+  "outfit": "soldier_1940s",
+  "over": {
+   "plain": true,
+   "jacket": "#2a2d33",
+   "trousers": "#26282d",
+   "shirt": "#1c1e22",
+   "shoes": "#1b1b1d",
+   "belt": "#1d1e21",
+   "buttons": "#1d1e21",
+   "gloves": "#c9c4b4",
+   "hat": null
+  },
+  "mask": "#22242a",
+  "build": {
+   "thin": 0.5
+  },
+  "bearing": {
+   "slump": 0.5
+  },
+  "moves": {
+   "walk": "m_walk_fast",
+   "idle": "m_look_around"
+  }
+ },
+ "doorman": {
+  "name": "The man at the entrance",
+  "role": "sees the tenant every day for two years; picks up the phone",
+  "guess": [
+   "everything: he is not named in the reports"
+  ],
+  "head": "m_grey",
+  "height": 1.75,
+  "outfit": "officer_navy",
+  "over": {
+   "jacket": "#46556c",
+   "trousers": "#22262f",
+   "shirt": "#cfdcea",
+   "tie": "#1a2030",
+   "buttons": "#c9c9c4",
+   "cuffs": null,
+   "hat": null
+  },
+  "face": {
+   "cheeks": 0.7,
+   "jaw": 0.5
+  },
+  "beard": {
+   "style": "moustache",
+   "color": "#5a5550",
+   "grey": 0.5
+  },
+  "build": {
+   "belly": 0.8
+  },
+  "age": 0.5,
+  "moves": {
+   "walk": "m_walk_slow",
+   "idle": "m_idle"
+  }
+ },
+ "grocer": {
+  "name": "The grocer",
+  "role": "owns the wood, finds the bags, calls the police",
+  "guess": [
+   "looks and clothes: he is not named in the film"
+  ],
+  "head": "m_white",
+  "height": 1.69,
+  "wear": "casual",
+  "outfit": "docker_1940s",
+  "over": {
+   "jacket": "#5a6350",
+   "trousers": "#5b5346",
+   "shirt": "#c4baa2",
+   "hat": {
+    "type": "flat",
+    "color": "#6b5a40"
+   },
+   "shoes": "#3a2c1c"
+  },
+  "face": {
+   "ears": 0.6,
+   "nose": 0.5,
+   "cheeks": -0.3
+  },
+  "age": 0.8,
+  "glasses": {
+   "type": "round",
+   "color": "#4a3a28"
+  },
+  "bearing": {
+   "slump": 0.7
+  },
+  "moves": {
+   "walk": "m_walk_slow",
+   "idle": "m_look_around"
+  }
+ },
+ "detective": {
+  "name": "The detective",
+  "role": "lays the rubbish on a table and reads it",
+  "guess": [
+   "a type for the diamond police; not a likeness of any officer"
+  ],
+  "head": "f_grey",
+  "height": 1.72,
+  "outfit": "secretary_1950s",
+  "over": {
+   "jacket": "#7a4a4a",
+   "skirt": null,
+   "trousers": "#23262e"
+  },
+  "wear": "cardigan",
+  "hair": {
+   "color": "#7d6a50"
+  },
+  "moves": {
+   "walk": "f_walk_fast",
+   "idle": "f_listen"
+  }
+ },
+ "dealer": {
+  "name": "A dealer",
+  "role": "trusted the vault, and lost his living",
+  "guess": [
+   "everything: he stands for many"
+  ],
+  "head": "m_waistcoat",
+  "height": 1.9,
+  "outfit": "businessman_1950s",
+  "over": {
+   "jacket": "#80858c",
+   "trousers": "#666b73",
+   "shirt": "#f0eee8",
+   "tie": "#4a4f58",
+   "hat": null
+  },
+  "hair": {
+   "grey": 0.5
+  },
+  "glasses": {
+   "type": "square"
+  },
+  "build": {
+   "thin": 0.6
+  },
+  "age": 0.5,
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_wait"
+  }
+ }
+}

@@ -27,6 +27,8 @@ worked example (six made-up types for a story in 1943).
 | `build` | `belly broad thin` 0 … 1; the clothes grow with it |
 | `bearing` | `slump` (− = chest out), `lean`, `chin`, `tilt`, on top of every movement |
 | `moves` | own `walk`, `idle`, `talk`, `listen` clip |
+| `mask` | a colour: knitted mask, only the eyes free; no lamp is given to this face. `over.gloves`: colour of thin gloves |
+| `seen` | `back`: his face is never shown; the sheet turns him round |
 | `marks` | `freckles`, `scar` (only if it matters) |
 
 ## 2. Rules
