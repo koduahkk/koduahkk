@@ -62,6 +62,9 @@ return (t) => { for (const m of men) m.userData.update(t); c.userData.update(t);
 Seats: `p.seat('a')` gives place, direction and height of the seat the recorded person sat on (a high stool, about 0.7 m): use a crate, a wall, a table
 edge, not a low armchair.
 
+A chain needs something under its first and last place: `const Q = chain(…)`, then a crate under `Q.point[0]` and `Q.point[n]`. A paper map in a lit room
+burns out: multiply its material colour by about 0.3 (see `scenes/together.js`, `plan`).
+
 Recordings: `pair_<name>_a/_b` in `engine/assets/motion/`, both people recorded together (CMU, credit line in `CREDITS.md` there). A new pair: both
 files of the pair with `"pair": true` and the same `t0`, `t1` in `tools/mocap_bake.py bake`, then a line in `PAIRS` (what touches what, from when to when).
 
