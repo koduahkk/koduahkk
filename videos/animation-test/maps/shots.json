@@ -1,0 +1,7 @@
+{"title": "Ten days at sea", "excerpt": true, "shots": [
+ {"id": 1, "at": 0, "dur": 7, "feel": "danger", "tension": 5, "part": 1},
+ {"id": 2, "at": 7, "dur": 6, "feel": "tension", "tension": 6, "part": 1},
+ {"id": 3, "at": 13, "dur": 9, "feel": "curiosity", "tension": 5, "part": 2},
+ {"id": 4, "at": 22, "dur": 8.6, "feel": "mystery", "tension": 7, "part": 2},
+ {"id": 5, "at": 30.6, "dur": 8, "feel": "tension", "tension": 7, "part": 3},
+ {"id": 6, "at": 38.6, "dur": 10, "feel": "triumph", "tension": 8, "part": 3}]}

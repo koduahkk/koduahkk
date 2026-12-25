@@ -1,0 +1,7 @@
+{"plan": "shots.json", "key": "D", "seed": 4,
+ "themes": {"lie": {"stands_for": "the lie that travels by submarine", "notes": "1:1 5:1 b6:0.5 5:1.5 | 4:1 3:1 2:2"}},
+ "cues": [
+  {"from": 1, "to": 2, "style": "march", "why": "an occupied continent, and one obvious door", "theme": null, "end": "into"},
+  {"from": 3, "to": 3, "style": "puzzle", "why": "a small wooden piece on a big map: the plan", "theme": [{"name": "lie", "lead": "clarinet"}], "end": "hang"},
+  {"from": 4, "to": 4, "style": "dread", "why": "night, alone near the coast", "theme": [{"name": "lie", "lead": "bassoon", "notes": 4}], "end": "into"},
+  {"from": 5, "to": 6, "style": "pulse", "why": "the lie works: an army marches the wrong way", "theme": [{"name": "lie", "lead": "horn"}], "end": "home"}]}

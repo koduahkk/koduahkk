@@ -109,3 +109,21 @@ Sounds, Freesound, CC0: https://freesound.org/people/Jofae/sounds/368176/, https
 - coastlines of the rough maps: Natural Earth (public domain), as packed in world-atlas 2.0.2, (c) 2013-2019 Michael Bostock, ISC licence https://github.com/topojson/world-atlas
 
 Music: written for these tests; instruments: Versilian Studios Chamber Orchestra 2 Community Edition (VSCO 2 CE), CC0 1.0, https://github.com/sgossner/VSCO-2-CE
+
+## Maps and graphics (scripts/atlas.py, lib/graphic.js)
+- borders, coasts, rivers, cities: Made with Natural Earth (public domain), https://www.naturalearthdata.com
+- borders of 1938, 1943 and the cold war: our own simplified composition from today's states and provinces
+- heights: Terrain Tiles on AWS (Mapzen / Tilezen Joerd):
+ - ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736
+ - Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017
+ - Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich
+ - Canada terrain data contains information licensed under the Open Government Licence – Canada
+ - Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers
+ - Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+ - Mexico terrain data source: INEGI, Continental relief, 2016
+ - New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)
+ - Norway terrain data © Kartverket
+ - United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved
+ - United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey
+- letters: Old Standard TT (SIL Open Font Licence 1.1), Special Elite (Apache Licence 2.0), Oswald (SIL Open Font Licence 1.1)
+- facts of the example: https://en.wikipedia.org/wiki/Operation_Mincemeat ; the figures in scenes/graphics.js are invented examples
