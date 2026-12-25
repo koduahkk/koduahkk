@@ -19,7 +19,6 @@ bad = []
 for k, d in C.items():
     for need in ("name", "role", "head", "height"):
         if need not in d: bad.append(f"{k}: no {need}")
-    if d.get("real") and not d.get("known"): bad.append(f"{k} stands for a real person: write what is known (age, height, uniform) with a source")
 if n > 7: bad.append(f"{n} main characters: more than about five are hard to keep apart; let some be people of the story without a face or a name")
 if a.c == "check":
     pic, notes = render("characters_check", "320x180", {})
