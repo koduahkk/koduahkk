@@ -27,3 +27,5 @@ export * as sound from './sound.js';
 export * as character from './character.js';
 export * as crowd from './crowd.js';
 export * as check from './check.js';
+export * as atlas from './atlas.js';
+export * as graphic from './graphic.js';

@@ -1,0 +1,19 @@
+{
+ "title": "The coast of Huelva",
+ "inside": "europe_land",
+ "center": [
+  -6.9,
+  37.0
+ ],
+ "width_km": 560,
+ "aspect": 1.5,
+ "places": [
+  {
+   "name": "Huelva",
+   "lon": -6.95,
+   "lat": 37.26,
+   "kind": "town",
+   "source": "Natural Earth"
+  }
+ ]
+}

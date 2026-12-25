@@ -1,0 +1,65 @@
+{
+ "title": "Europe and the Mediterranean",
+ "center": [
+  7,
+  45.5
+ ],
+ "width_km": 4900,
+ "aspect": 1.6,
+ "pixels": 6144,
+ "year": 1943,
+ "borders": "1943",
+ "style": "paper",
+ "corner": "tl",
+ "places": [
+  {
+   "name": "Greenock",
+   "lon": -4.76,
+   "lat": 55.95,
+   "kind": "town",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "London",
+   "lon": -0.12,
+   "lat": 51.5,
+   "kind": "city",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Huelva",
+   "lon": -6.95,
+   "lat": 37.26,
+   "kind": "town",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Madrid",
+   "lon": -3.7,
+   "lat": 40.42,
+   "kind": "city",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Berlin",
+   "lon": 13.4,
+   "lat": 52.52,
+   "kind": "city",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Tunis",
+   "lon": 10.18,
+   "lat": 36.8,
+   "kind": "city",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Salonika",
+   "lon": 22.94,
+   "lat": 40.64,
+   "kind": "city",
+   "source": "Natural Earth"
+  }
+ ]
+}
