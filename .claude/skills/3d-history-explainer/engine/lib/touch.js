@@ -36,14 +36,14 @@ function solver(m) {
     if (bent > 0.52) U.misses.push({ far: true, by: +bent.toFixed(2), what: act[0][0].name || 'a point' });
     for (const [g, k] of act) { const C = chest(m), s = g.side, T = wrist(g, C), P0 = W(bones['hand_' + s]), sh = W(bones['upperarm_' + s]), S = s === 'l' ? 1 : -1;
       const P = P0.clone().lerp(T, k); P.addScaledVector(C.Z, 0.07 * Math.sin(Math.PI * k) * Math.min(1, P0.distanceTo(T) / 0.3));   // round the body, not through it
-      const q0 = bones['hand_' + s].getWorldQuaternion(Q()), pole = V().addScaledVector(C.Y, -0.85).addScaledVector(C.X, 0.5 * S).addScaledVector(C.Z, -0.35).normalize(); pole.isMix = k;
+      const q0 = bones['hand_' + s].getWorldQuaternion(Q()), e = g.elbow || [0.5, -0.85, -0.35], pole = V().addScaledVector(C.Y, e[1]).addScaledVector(C.X, e[0] * S).addScaledVector(C.Z, e[2]).normalize(); pole.isMix = k;
       reach(bones, s, P, q0, ['upperarm_' + s, 'lowerarm_' + s, 'hand_' + s], pole); U.palmTo(s, dirW(g, C, g.palm).toArray(), dirW(g, C, g.fingers).toArray(), k);
       const miss = W(bones['hand_' + s]).distanceTo(P); if (miss > 0.025 && k > 0.9) U.misses.push({ side: s, by: +miss.toFixed(3), what: g.name || 'a point' }); }
   });
   return U.goals;
 }
-export function goal(m, { side = 'r', at = 0, until = null, in: tin = 0.6, out = 0.55, point, palm = [0, -1, 0], fingers = [0, 0, 1], by = 'palm', r = 0.03, frame = null, dirs = null, shape = null, lean = true, name = null }) {
-  const g = { side, at, until: until ?? at + 0.4, in: tin, out, point, palm, fingers, by, r, frame, dirs, lean, name }; solver(m).push(g);
+export function goal(m, { side = 'r', at = 0, until = null, in: tin = 0.6, out = 0.55, point, palm = [0, -1, 0], fingers = [0, 0, 1], by = 'palm', r = 0.03, frame = null, dirs = null, shape = null, lean = true, name = null, elbow = null }) {   // elbow: where it points, [out, up, forward]
+  const g = { side, elbow, at, until: until ?? at + 0.4, in: tin, out, point, palm, fingers, by, r, frame, dirs, lean, name }; solver(m).push(g);
   if (shape != null) { const H = m.userData.hands, K = (H.keys?.(side) || [[-1, 'relaxed']]).filter((x) => x[0] < at - tin); K.push([at - tin * 0.75, shape, Math.max(0.2, tin * 0.7)], [g.until + out * 0.15, 'relaxed', out * 0.8]); H.set({ [side]: K }); }
   return g;
 }

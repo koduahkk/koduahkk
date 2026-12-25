@@ -3,6 +3,7 @@
 
   mocap_bake.py sheet in.glb out.jpg [t0 t1 [n]]        stick figures, n moments between t0 and t1
   mocap_bake.py bake clips.json outdir                  clips.json: {"name": {"src": "file.glb", "t0": 2, "t1": 5, "credit": "cmu", ...}}
+      "pair": true keeps where he stood and which way he faced (x, z, yaw, hip height): two recorded together stay together (lib/together.js)
 
 Source: GLB files whose skeleton uses UE bone names (pelvis, spine_01, thigh_l …) or Quaternius' DEF- names, in a rest
 T-pose. A clip stores, for each bone, how far it has turned from the rest pose in world space (x left, y up, z forward),
@@ -82,7 +83,7 @@ def bake(spec, outdir):
         D /= np.linalg.norm(D,axis=-1,keepdims=True)
         with open(os.path.join(outdir,name+'.bin'),'wb') as o: o.write(np.round(R*4096).astype('<i2').tobytes()); o.write(np.round(D*32767).astype('<i2').tobytes())
         rd = {b: [round(float(x),4) for x in ((p0[NEXT[b]][0]-p0[b][0])/np.linalg.norm(p0[NEXT[b]][0]-p0[b][0]))] for b in BONES if b in NEXT}
-        idx[name] = {k: v for k, v in dict(frames=n, fps=30, dur=round((n-1)/30,3), loop=c.get('loop',False), credit=c.get('credit','cmu'), what=c.get('what',''), source=c['src'].split('/')[-1]+(f"#{c['anim']}" if c.get('anim') else '')+f" {t0}-{round(t1,2)} s", rest=rd, foot=round(float(p0['foot_l'][0][1]/hip),4)).items() if v not in ('',False)}; print(name, n)
+        idx[name] = {k: v for k, v in dict(frames=n, fps=30, dur=round((n-1)/30,3), loop=c.get('loop',False), credit=c.get('credit','cmu'), what=c.get('what',''), pair=([round(float(p['pelvis'][0][0]),4), round(float(p['pelvis'][0][2]),4), round(float(yaw),4), round(float(hip),4)] if c.get('pair') else ''), source=c['src'].split('/')[-1]+(f"#{c['anim']}" if c.get('anim') else '')+f" {t0}-{round(t1,2)} s", rest=rd, foot=round(float(p0['foot_l'][0][1]/hip),4)).items() if v not in ('',False)}; print(name, n)
     json.dump(idx, open(ixf,'w'), indent=0, sort_keys=True)
 if __name__ == '__main__':
     a = sys.argv[1:]

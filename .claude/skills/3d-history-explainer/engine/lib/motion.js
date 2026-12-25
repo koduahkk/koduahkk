@@ -14,6 +14,7 @@
 //   upright: (t) => [k, turn, lean]  (k 0…1: the whole body is swung until the chest faces `turn`, leaning `lean`)
 //   along: path([[x, y, z], …], { r }) : he walks this line whatever way the clips go; the feet do not slide, corners are rounded, y may climb (stairs).
 //     The clips then start at pos 0, turn 0. After: P.arrive(await motion.actor(…), t) sets the start so that he stands on the last point at second t
+//   stride: hip height (m) that decides how far he gets with each step (lib/together.js: a tall and a small one stay side by side)
 //   floorAt: (x, z) => height under a foot, in his own frame (steps, kerbs): building.floorAt(house) for a front door
 // The clip carries hips, back, limbs; lib/life.js still adds breath, gaze and the face on top.
 import * as THREE from 'three';
@@ -35,6 +36,8 @@ function sample(c, s) {
   if (c.loop) s = ((s % c.dur) + c.dur) % c.dur; const f = cl(s, 0, c.dur) * c.fps, i = Math.min(c.n - 1, Math.floor(f)), j = Math.min(c.n - 1, i + 1), u = f - i, P = (k) => V(c.path[k * 3], c.path[k * 3 + 1], c.path[k * 3 + 2]).multiplyScalar(1 / 4096);
   const D = []; for (let b = 0; b < NB; b++) { const g = (k) => { const o = (k * NB + b) * 4; return new THREE.Quaternion(c.rot[o], c.rot[o + 1], c.rot[o + 2], c.rot[o + 3]).normalize(); }; D.push(g(i).slerp(g(j), u)); } return { p: P(i).lerp(P(j), u), D };
 }
+/** where a clip has its man at clip second s: { p in hip heights, yaw } */
+export async function whereIs(name, s) { const a = sample(await clip(name), s); return { p: a.p, yaw: yawOf(a.D[0]) }; }
 const yawOf = (q) => { const f = V(0, 0, 1).applyQuaternion(q); return Math.atan2(f.x, f.z); }, UP = V(0, 1, 0);
 
 export async function actor(man, segs, opts = {}) {
@@ -42,7 +45,7 @@ export async function actor(man, segs, opts = {}) {
   // the rest pose of this body (its T-pose), in his own frame
   const R0 = man.userData.restWorld(); // { bone: { q, p } } in the group's frame, straight from the bind pose
   man.userData.live?.set({ weight: 0, sway: 0 });
-  const hip = R0.pelvis.p.y - Math.min(R0.ball_l.p.y, R0.ball_r.p.y), ankle0 = R0.foot_l.p.y, ball0 = Math.min(R0.ball_l.p.y, R0.ball_r.p.y);
+  const hip = R0.pelvis.p.y - Math.min(R0.ball_l.p.y, R0.ball_r.p.y), ankle0 = R0.foot_l.p.y, ball0 = Math.min(R0.ball_l.p.y, R0.ball_r.p.y), step = opts.stride ?? hip;
   for (const s of segs) L.push({ blend: 0.3, speed: 1, from: 0, ...s, c: await clip(s.clip) });
   // how each limb lies in his rest pose, against the recorded man's
   const fit = (c) => (c.fit ??= {}, c.fit[man.uuid] ??= BONES.map((n) => { if (LIMB[n]) { const d = R0[LIMB[n]].p.clone().sub(R0[n].p).normalize(); return Q().setFromUnitVectors(d, V(...c.rest[n])).multiply(R0[n].q); } if (n.startsWith('hand')) { const f = `lowerarm_${n.slice(-1)}`, d = R0[n].p.clone().sub(R0[f].p).normalize(); return Q().setFromUnitVectors(d, V(...c.rest[f])).multiply(R0[n].q); } return R0[n].q.clone(); }));
@@ -52,7 +55,7 @@ export async function actor(man, segs, opts = {}) {
   // a real neck: the turn is shared between neck and head, tilted less than turned, and never past what a neck can do
   const neck = (D) => { const free = man.userData.live?.options.look ? 0.3 : 1, S = D[3], r = S.clone().invert().multiply(D[5]); if (r.w < 0) r.set(-r.x, -r.y, -r.z, -r.w); const e = new THREE.Euler().setFromQuaternion(r, 'YXZ'); r.setFromEuler(new THREE.Euler(cl(e.x, -0.5, 0.45), cl(e.y, -0.95, 0.95), cl(e.z * 0.5, -0.16, 0.16), 'YXZ')); r.slerp(Q(), 1 - free);   // with a gaze set, lib/life.js turns the head
     D[4] = S.clone().multiply(Q().slerp(r, 0.35)); D[5] = S.clone().multiply(r); };
-  const raw = (s, t) => { const a = sample(s.c, time(s, t)); neck(a.D); a.p.multiplyScalar(hip); if (s.still) { a.p.x = a.p.z = 0; } a.p.y += ball0 + (s.lift ? s.lift(t) : 0); return a; };
+  const raw = (s, t) => { const a = sample(s.c, time(s, t)); neck(a.D); a.p.set(a.p.x * step, a.p.y * hip, a.p.z * step); if (s.still) { a.p.x = a.p.z = 0; } a.p.y += ball0 + (s.lift ? s.lift(t) : 0); return a; };
   const put = (s, a) => { const q = Q().setFromAxisAngle(UP, s.y0), p = a.p.clone().sub(s.o).applyQuaternion(q).add(s.p0); p.y = a.p.y + s.p0.y; return { p, D: a.D.map((d) => q.clone().multiply(d)) }; };
   L.forEach((s, i) => { const a = raw(s, s.at); s.o = V(a.p.x, 0, a.p.z); if (i && !s.pos) { const e = put(L[i - 1], raw(L[i - 1], s.at)); place = { p: V(e.p.x, place.p.y, e.p.z), y: s.turn ?? yawOf(e.D[0]) }; } else if (s.pos) place = { p: V(...s.pos), y: s.turn ?? 0 }; s.p0 = place.p.clone(); s.y0 = place.y - (i || s.pos ? yawOf(a.D[0]) * (s.turn == null || !i ? 1 : 1) : 0); });
   const pose = (t) => {
@@ -81,7 +84,7 @@ export async function actor(man, segs, opts = {}) {
     const g = val(opts.grip ?? 0.28, t); man.userData.curl('l', typeof g === 'object' && 'l' in g ? g.l : g); man.userData.curl('r', typeof g === 'object' && 'r' in g ? g.r : g); opts.after?.(t);
   };
   man.userData.chestRest = R0.spine_03.q.clone().invert(); man.userData.headRest = R0.Head.q.clone().invert();
-  const place0y = opts.pos ? opts.pos[1] : 0; man.userData.setMotion(drive); return { segs: L, pose, hip, travel: (t) => { pose(t); return travelled; } };
+  const place0y = opts.pos ? opts.pos[1] : 0; man.userData.setMotion(drive); return { segs: L, pose, hip, step, travel: (t) => { pose(t); return travelled; } };
 }
 
 /** a line to walk on: path([[x, y, z], …], { r: how round the corners are }). Heights are taken over between the points */

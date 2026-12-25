@@ -114,7 +114,7 @@ function fingers(m, s, from, to, sh) { const H = m.userData.hands, K = (H.keys?.
 function glance(m, at, target, until) { const o = m.userData.live.options, L = (o.look || [[-1, 'ahead']]).slice(); let i = 0; while (i < L.length - 1 && until >= L[i + 1][0]) i++; const back = L[i][1], K = L.filter((k) => k[0] < at || k[0] > until); K.push([at, typeof target === 'function' ? target() : target], [until, back]); m.userData.live.set({ look: K.sort((a, b) => a[0] - b[0]) }); }
 
 /** what a load does to a body: it leans away from it, the shoulder sinks, the other arm balances, the walk gets slower */
-function weigh(m, kg, held, { hang, side, slow, L }) { if (kg < 1.5) return; const U = m.userData, B = U.bones, S = side === 'l' ? 1 : -1, a = cl(kg / 20, 0, 1.4);
+export function weigh(m, kg, held, { hang, side, slow, L }) { if (kg < 1.5) return; const U = m.userData, B = U.bones, S = side === 'l' ? 1 : -1, a = cl(kg / 20, 0, 1.4);
   if (slow) { const c = cl(kg / 75, 0, 0.32), span = []; L.forEach((q, i) => { if (!q.world) span.push([q.t + q.dur * 0.5, L[i + 1] ? L[i + 1].t + (L[i + 1].world ? L[i + 1].dur * 0.5 : L[i + 1].dur * 0.5) : 1e6]); }); U.stages.time.push((t) => c * span.reduce((q, [x, y]) => q + cl(t, Math.max(0, x), Math.max(0, y)) - Math.max(0, x), 0)); }
   U.stages.before.push((t) => { const k = held(t); if (k < 1e-3) return; const { X, Z } = upright(m);
     if (hang(t)) { U.turn(B.spine_01, Z, S * 0.07 * a * k); U.turn(B.spine_02, Z, S * 0.06 * a * k); U.turn(B.neck_01, Z, -S * 0.06 * a * k); U.turn(B['clavicle_' + side], Z, -S * 0.13 * a * k); U.turn(B['upperarm_' + other(side)], Z, -S * 0.2 * a * k); }

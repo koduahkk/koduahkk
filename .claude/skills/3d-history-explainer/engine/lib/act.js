@@ -29,7 +29,7 @@ const ax = (m) => { const { bones, chestRest0, chestRest } = m.userData, q = bon
 const turnAll = (m, list) => { for (const [b, axis, a] of list) m.userData.turn(m.userData.bones[b], axis, a); };
 
 /** the hips go somewhere, the feet stay or step: list of { side, from, to (seconds), by: Vector3 } */
-function shift(m, t, hips, feet) {
+export function shift(m, t, hips, feet) {
   const { bones } = m.userData, W = (b) => b.getWorldPosition(V()), keep = ['l', 'r'].map((s) => ({ s, p: W(bones['foot_' + s]), q: bones['foot_' + s].getWorldQuaternion(Q()) }));
   const p = W(bones.pelvis).add(hips); bones.pelvis.position.copy(bones.pelvis.parent.worldToLocal(p)); bones.pelvis.updateWorldMatrix(false, true);
   for (const k of keep) { for (const f of feet) if (f.side === k.s) { const u = cl((t - f.from) / (f.to - f.from), 0, 1), e = smooth(u); k.p.addScaledVector(f.by, e); k.p.y += 0.055 * Math.sin(Math.PI * e) * Math.min(1, f.by.length() / 0.2); } reach(bones, k.s, k.p, k.q); }
