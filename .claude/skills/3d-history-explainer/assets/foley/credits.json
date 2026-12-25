@@ -342,5 +342,69 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/loganzsound/sounds/784155/",
   "duration": 0.6
+ },
+ "gasp": {
+  "id": 344407,
+  "title": "Male Gasp 1.wav",
+  "author": "jawbutch",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/jawbutch/sounds/344407/",
+  "duration": 0.7
+ },
+ "sigh": {
+  "id": 569568,
+  "title": "Sigh - man - voice - breath in nose - breath out mouth.wav",
+  "author": "ValentinPetiteau",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/ValentinPetiteau/sounds/569568/",
+  "duration": 7.7
+ },
+ "sigh_f": {
+  "id": 663651,
+  "title": "Woman Exasperated Sigh, Breathe Out",
+  "author": "monsterthing",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/monsterthing/sounds/663651/",
+  "duration": 2.2
+ },
+ "sniff": {
+  "id": 368494,
+  "title": "light short sniff",
+  "author": "davep",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/davep/sounds/368494/",
+  "duration": 2.9
+ },
+ "gulp": {
+  "id": 693249,
+  "title": "Gulp, single swallow.mp3",
+  "author": "UnderASpell",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/UnderASpell/sounds/693249/",
+  "duration": 0.4
+ },
+ "breath": {
+  "id": 554906,
+  "title": "Male_Breath_Scared_Frozen_Loop_Stereo.wav",
+  "author": "Nox_Sound",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/554906/",
+  "duration": 7.0
+ },
+ "heart": {
+  "id": 249716,
+  "title": "SLOW HEARTBEAT",
+  "author": "daandraait",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/daandraait/sounds/249716/",
+  "duration": 14.6
+ },
+ "gasp_f": {
+  "id": 509883,
+  "title": "female_gasp.wav",
+  "author": "slamaxu",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/slamaxu/sounds/509883/",
+  "duration": 1.2
  }
 }

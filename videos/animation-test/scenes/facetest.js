@@ -1,0 +1,8 @@
+// one face, close: params.feel | plan, who, outfit, d, a, old: true (as it was before lib/faces.js)
+export const meta = { dur: 8, style: 'day', fov: 20, look: 'flat', shadowSize: 3, soft: true, crisp: true, rim: 0.6 };
+export async function build({ THREE, world, character, dress, motion, faces, params }) {
+  const { scene, camera } = world; const w = new THREE.Mesh(new THREE.BoxGeometry(30, 9, 0.2), new THREE.MeshStandardMaterial({ color: 0x5d6b72 })); w.position.set(0, 4, -3); scene.add(w);
+  const m = params.char ? await (await character.company('/fs/home/user/koduahkk/videos/animation-test/company/characters.json')).get(params.char) : await dress.person({ who: params.who || 'dan', outfit: params.outfit || 'businessman_1950s', hat: null }); scene.add(m); await motion.actor(m, [{ clip: 'm_idle', at: -2, still: true }], { pos: [0, 0, 0], turn: 0 });
+  m.userData.live.set({ weight: 0, sway: 0.5, mood: [[-1, params.feel || 'calm']] }); if (!params.old) faces.play(m, params.plan || [[0, params.feel || 'calm', { k: params.k ?? 1 }]]); if (params.say) m.userData.live.set({ say: [params.say] }); const V = () => new THREE.Vector3();
+  let shot; return (t) => { m.userData.update(t); const h = m.userData.bones.Head.getWorldPosition(V()), a = params.a ?? 0.35, d = params.d ?? 1.15; if (params.size) { const q = shot ??= faces.shot(m, params.size, { angle: a, push: 0 }), r = q(t, 0); camera.fov = r.fov; camera.updateProjectionMatrix(); camera.position.copy(r.eye); camera.lookAt(r.look); return r.focus; } camera.fov = 20; camera.updateProjectionMatrix(); camera.position.set(h.x + Math.sin(a) * d, h.y + 0.08, h.z + Math.cos(a) * d); camera.lookAt(h.x, h.y + 0.065, h.z); return d; };
+}
