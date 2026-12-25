@@ -1,6 +1,6 @@
 # Moving clothes and hair (new videos): `engine/lib/sway.js`
 
-Waiting for the user's yes. Finished films stay as they are: their people come from older parts and are not touched.
+**Approved by the user on 2026-12-25 as the standard for every new video.** Finished films stay as they are: their people come from older parts and are not touched.
 
 ## Use
 - `dress.person({ who, outfit })`: coat, skirt, jacket tail and hair move by themselves. `sway: false` gives the old fixed cloth.
