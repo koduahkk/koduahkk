@@ -29,7 +29,7 @@ function spot(world, from, to, [color, E], { angle = 0.7, soft = 0.8, shadow = f
  *  people: who is measured (default: everybody whose face can be seen; not masked people, nor person.userData.noFace = true). face, mean: other goals than those of the list */
 export function set(world, name, { at = [0, 0, 0], from = null, window: win = null, lamps = [], wall = null, sun = null, north = 0, power = {}, free = [], people = null, face = null, mean = null, exposure = 1, meter = true, fresh = false, k = {} } = {}) {
   if (!world.lit) throw new Error('light: the scene needs light.meta(…) (or lit: true in its meta)');
-  const S = { ...get(name) }, P = { key: 1, fill: 1, back: 1, lamp: 1, wall: 1, ...power }, u = world.grade.uniforms, moving = [], c = V(...at), head = [c.x, c.y + 1.45, c.z]; if (face) S.face = face; if (mean) S.mean = mean;
+  const S = { ...get(name) }, P = { key: 1, fill: 1, back: 1, lamp: 1, wall: 1, ...power }, u = world.grade.uniforms, moving = [], c = V(...at), head = [c.x, c.y + 1.45, c.z]; if (face) S.face = face; if (![S.face].flat().every(Number.isFinite)) throw new Error('light.set: face is a number or [from, to]'); if (mean) S.mean = mean;
   u.satCap.value = S.sat; u.shade.value.set(...S.shade); u.high.value.set(...S.high); u.toe.value = S.toe || 0; world.tone.skinHue.value = S.hue;
   const lit = !!world.hemi.userData.raw && S.in !== 'room';      // the sky has been set already (lib/outdoors.js)
   let main = null;
@@ -72,9 +72,11 @@ export function measure(world, who = null) {
   const pc = (q) => { let s = 0; for (let i = 0; i < 64; i++) { s += hist[i]; if (s >= n * q) return (i + 0.5) / 64; } return 1; }; F.sort((a, b) => b.r - a.r);
   return { faces: F, mean: sum / n, black: black / n, white: white / n, sat: sat / n, low: pc(0.04), high: pc(0.96) };
 }
+/** how bright this face should be. face: one number, or a range [from, to] inside which it is left alone */
+const wanted = (face, f, k = 1) => (Array.isArray(face) ? cl(f.v, face[0] * f.skin * k, face[1] * f.skin * k) : face * f.skin * k);
 /** what a viewer would complain about. S: a scene of the list */
 export function judge(m, S) {
-  const n = [], T = S || { face: 0.48, mean: [0.12, 0.6], sat: 0.6 }, big = m.faces.filter((f) => f.r > 5 && !f.over); for (const f of big) { const w = T.face * f.skin; if (f.v < w * 0.72) n.push(`${f.name}: face too dark (${f.v.toFixed(2)}, wanted ${w.toFixed(2)})`); else if (f.v > Math.max(w * 1.4, w + 0.14)) n.push(`${f.name}: face too bright (${f.v.toFixed(2)}, wanted ${w.toFixed(2)})`); }
+  const n = [], T = S || { face: 0.48, mean: [0.12, 0.6], sat: 0.6 }, big = m.faces.filter((f) => f.r > 5 && !f.over); for (const f of big) { const w = wanted(T.face, f); if (f.v < w * 0.72) n.push(`${f.name}: face too dark (${f.v.toFixed(2)}, wanted ${w.toFixed(2)})`); else if (f.v > Math.max(w * 1.4, w + 0.14)) n.push(`${f.name}: face too bright (${f.v.toFixed(2)}, wanted ${w.toFixed(2)})`); }
   if (m.mean < T.mean[0] * 0.85) n.push('the whole picture is too dark'); if (m.mean > T.mean[1] * 1.15) n.push('the whole picture is too bright'); if (m.black > (T.mean[1] < 0.3 ? 0.45 : 0.25)) n.push(`${Math.round(m.black * 100)}% is black: phones show nothing there`); if (m.white > 0.1) n.push(`${Math.round(m.white * 100)}% is burnt out`); if (m.sat > T.sat + 0.04) n.push('colours too strong'); if (m.high - m.low < 0.3) n.push('flat: no real dark or bright'); return n;
 }
 function makeMeter(world, S, { main, people, free, exposure, k: K }) {
@@ -83,7 +85,7 @@ function makeMeter(world, S, { main, people, free, exposure, k: K }) {
   const L = Array.from({ length: N }, () => { const l = new THREE.SpotLight(0xffffff, 0, 3.2, 0.36, 1, 0.4); l.userData.raw = true; l.castShadow = false; l.name = 'face lamp'; const T = new THREE.Object3D(); l.target = T; scene.add(l, T); return l; }), used = new Map(), warm = new THREE.Color(S.key?.[0] || (S.lamp && main ? S.lamp[0] : '#ffffff')).lerp(new THREE.Color(1, 1, 1), 0.55);
   const lampFor = (m) => { if (!used.has(m)) { const f = L.find((l) => ![...used.values()].includes(l)); if (!f) return null; f.color.copy(warm); used.set(m, f); } return used.get(m); }, state = (m) => { if (!ST.has(m)) ST.set(m, { k: 0, side: null }); return ST.get(m); };
   const aim = (m) => { const l = used.get(m), s = state(m), H = headAt(m); if (!l) return; if (!s.side) { const src = main ? V(...main).sub(H.p) : world.key.position.clone().sub(world.key.target.position), side = Math.sign(src.dot(H.x)) || 1, f = H.z.clone().setY(0).normalize(), r = H.x.clone().setY(0).normalize(), c = W(camera).sub(H.p).setY(0).normalize(); s.side = f.multiplyScalar(0.75).add(c.multiplyScalar(0.35)).addScaledVector(r, 0.65 * side).normalize().multiplyScalar(1.25).setY(0.5); } l.position.copy(H.p).add(s.side); l.target.position.copy(H.p); l.target.updateMatrixWorld(); l.intensity = s.k; };
-  const apply = () => { renderer.toneMappingExposure = base * exp; tone.surfMax.value = (S.paper || 0.95) / (base * exp); }, isFree = (t) => free.some(([a, b]) => t >= a && t <= b), goal = (f) => S.face * f.skin * (K[f.name] ?? 1);
+  const apply = () => { renderer.toneMappingExposure = base * exp; tone.surfMax.value = (S.paper || 0.95) / (base * exp); }, isFree = (t) => free.some(([a, b]) => t >= a && t <= b), goal = (f) => wanted(S.face, f, K[f.name] ?? 1);
   const gains = (m, v) => m.traverse((o) => { if (o.isMesh) for (const q of [o.material].flat()) if (q?.userData?.skinGain) q.userData.skinGain.value = v; });      // the whole skin of one person, hands too
   const cap = () => { tone.skinMax.value = cap0 * 1.15 / Math.max(0.5, base * exp / 1.05); world.hemi.intensity = hemi0 * fill; for (const [m, s] of ST) gains(m, s.g ?? 1); };
   const correct = (m, speed) => { let off = 0; const F = m.faces.filter((f) => f.r > 3.5 && !f.over).slice(0, N); for (const f of F) { const w = goal(f), s = state(f.man), e = (w / Math.max(0.02, f.v)) ** 2.1; if (Math.abs(f.v / w - 1) < (speed < 1 ? 0.14 : 0.07)) continue; off = Math.max(off, Math.abs(f.v / w - 1));
