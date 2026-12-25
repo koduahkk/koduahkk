@@ -22,7 +22,7 @@ export function look(mood = 'day', meta = {}) {
 }
 
 /** the light of a planning table: a lamp on paper, dark round it. export const meta = atlas.tableLook({ dur: 8 }) */
-export function tableLook(meta = {}) { return { style: 'indoor', fov: 30, look: 'flat', soft: true, crisp: true, place: true, blur: 0.4, shadowSize: 1.6, paper: 0.7, ...meta, override: { bg: 0x100d0c, fog: 0, exposure: 1, flat: { hemi: 1, point: 1, exposure: 1 }, hemi: [0xdfe6f2, 0x5a4a40, 0.85], key: [0xffeed8, 1.9, [-1.7, 2.1, 1.3]], grade: { tint: [1.02, 1, 0.96], sat: 0.66, lift: 0.005, gamma: 1.12, gain: 1.03, vig: 1.05, grain: 0.012 }, ...(meta.override || {}) } }; }
+export function tableLook(meta = {}) { return { style: 'indoor', fov: 30, look: 'flat', soft: true, crisp: true, place: true, blur: 0.4, shadowSize: 1.6, paper: 0.7, atlas: true, ...meta, override: { bg: 0x100d0c, fog: 0, exposure: 1, flat: { hemi: 1, point: 1, exposure: 1 }, hemi: [0xdfe6f2, 0x5a4a40, 0.85], key: [0xffeed8, 1.9, [-1.7, 2.1, 1.3]], grade: { tint: [1.02, 1, 0.96], sat: 0.66, lift: 0.005, gamma: 1.12, gain: 1.03, vig: 1.05, grain: 0.012 }, ...(meta.override || {}) } }; }
 /** a table of old boards under the map, its top at height y, with the things of people who think: ruler, pencil, mug, papers. The lamp's pool of light lies on the map */
 export async function desk(world, { w = 2.6, d = 1.7, y = 0.8, at = [0, 0], clutter = true, seed = 1, lamp = true } = {}) {
   const T = new THREE.Group(); T.position.set(at[0], y, at[1]); T.name = 'table'; const tx = await new THREE.TextureLoader().loadAsync('/engine/assets/surfaces/boards/old_wooden_floor_02_diff_1k.jpg'); tx.colorSpace = THREE.SRGBColorSpace; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(w / 1.4, d / 1.4); tx.anisotropy = 8;
@@ -48,7 +48,7 @@ export async function make(world, url, { width, y = 0, lift = 1, living, fade, a
   const place = (n) => { const q = M.places.find((q) => q.name === n); if (!q) throw new Error(`atlas: no place "${n}" on the card (${M.places.map((q) => q.name).join(', ')})`); return [q.lon, q.lat]; }, LL = (p) => typeof p === 'string' ? place(p) : p;
   // ---- the land
   const sx = paper ? 160 : 640, sz = Math.round(sx * depth / width), geo = new THREE.PlaneGeometry(width, depth, sx, sz); geo.rotateX(-Math.PI / 2); { const p = geo.attributes.position, n = geo.attributes.normal; for (let i = 0; i < p.count; i++) p.setY(i, paper ? crease(p.getX(i), p.getZ(i)) : ground(p.getX(i), p.getZ(i))); if (paper) geo.computeVertexNormals(); else for (let i = 0; i < p.count; i++) n.setXYZ(i, 0, 1, 0); }
-  const tex = new THREE.Texture(colour); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 16; tex.needsUpdate = true;
+  const tex = new THREE.Texture(colour); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; tex.needsUpdate = true;
   const id = new Uint8Array(ii.width * ii.height), idd = px(ii); for (let i = 0; i < id.length; i++) id[i] = idd[i * 4]; const flipped = new Uint8Array(id.length), idT = new THREE.DataTexture(flipped, ii.width, ii.height, THREE.RedFormat); idT.unpackAlignment = 1; const sendId = () => { for (let r = 0; r < ii.height; r++) flipped.set(id.subarray(r * ii.width, (r + 1) * ii.width), (ii.height - 1 - r) * ii.width); idT.needsUpdate = true; }; sendId();
   const lut = new Float32Array(256 * 3 * 4), lutT = new THREE.DataTexture(lut, 256, 3, THREE.RGBAFormat, THREE.FloatType); lutT.needsUpdate = true; living ??= !paper; fade ??= paper ? 0 : 0.035;
   const U = { idT: { value: idT }, lutT: { value: lutT }, idS: { value: new THREE.Vector2(ii.width, ii.height) }, tm: { value: 0 }, asp: { value: depth / width }, live: { value: living ? 1 : 0 }, fade: { value: fade }, zoom: { value: 1 }, hole: { value: new THREE.Vector4(-9, -9, -9, -9) }, folds: { value: paper ? 1 : 0 }, rimW: { value: paper ? 2.2 : 3.0 } };
@@ -58,11 +58,12 @@ export async function make(world, url, { width, y = 0, lift = 1, living, fade, a
     float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
     float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(h2(i), h2(i+vec2(1,0)), f.x), mix(h2(i+vec2(0,1)), h2(i+vec2(1,1)), f.x), f.y); }
     int idAt(vec2 uv){ return int(floor(texture2D(idT, (floor(uv * idS) + 0.5) / idS).r * 255.0 + 0.5)); }
-    vec4 fillAt(vec2 uv){ int i = idAt(uv); vec4 c = texelFetch(lutT, ivec2(i, 0), 0), o = texelFetch(lutT, ivec2(i, 1), 0); vec2 d = (uv - o.xy) * vec2(1.0, asp); float r = length(d) + (n2(uv * 26.0) - 0.5) * 0.035 + (n2(uv * 90.0) - 0.5) * 0.012; float a = c.a * (1.0 - smoothstep(o.z - 0.006, o.z, r)); return vec4(c.rgb, a); }
+    float wob = 0.0;
+    vec4 fillAt(vec2 uv){ int i = idAt(uv); vec4 c = texelFetch(lutT, ivec2(i, 0), 0), o = texelFetch(lutT, ivec2(i, 1), 0); vec2 d = (uv - o.xy) * vec2(1.0, asp); float r = length(d) + wob; float a = c.a * (1.0 - smoothstep(o.z - 0.006, o.z, r)); return vec4(c.rgb, a); }
     void main() {
       if (vMapUv.x > hole.x && vMapUv.x < hole.z && vMapUv.y > hole.y && vMapUv.y < hole.w) discard;`).replace('#include <map_fragment>', `#include <map_fragment>
     { vec2 uv = vMapUv, e = 1.0 / idS; vec4 f = vec4(0.0); float m = 1.0, w = 0.0;
-      vec2 q = uv * idS - 0.5, b = fract(q); vec2 g = (floor(q) + 0.5) * e; vec4 f00 = fillAt(g), f10 = fillAt(g + vec2(e.x, 0.0)), f01 = fillAt(g + vec2(0.0, e.y)), f11 = fillAt(g + e);      // smooth between four points: no steps along a border
+      wob = (n2(uv * 26.0) - 0.5) * 0.035 + (n2(uv * 90.0) - 0.5) * 0.012; vec2 q = uv * idS - 0.5, b = fract(q); vec2 g = (floor(q) + 0.5) * e; vec4 f00 = fillAt(g), f10 = fillAt(g + vec2(e.x, 0.0)), f01 = fillAt(g + vec2(0.0, e.y)), f11 = fillAt(g + e);      // smooth between four points: no steps along a border
       float wa = (1.0-b.x)*(1.0-b.y), wb = b.x*(1.0-b.y), wc = (1.0-b.x)*b.y, wd = b.x*b.y; f.a = f00.a*wa + f10.a*wb + f01.a*wc + f11.a*wd; f.rgb = (f00.rgb*f00.a*wa + f10.rgb*f10.a*wb + f01.rgb*f01.a*wc + f11.rgb*f11.a*wd) / max(f.a, 1e-4);
       f.a = smoothstep(0.15, 0.85, f.a / max(max(max(f00.a, f10.a), max(f01.a, f11.a)), 1e-3)) * max(max(f00.a, f10.a), max(f01.a, f11.a));
       if (f.a > 0.01) { float hatch = texelFetch(lutT, ivec2(idAt(uv), 2), 0).x;

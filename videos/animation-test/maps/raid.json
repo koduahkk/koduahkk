@@ -1,0 +1,43 @@
+{
+ "title": "Afghanistan and Pakistan",
+ "center": [
+  71.8,
+  34.0
+ ],
+ "width_km": 1500,
+ "aspect": 1.6,
+ "pixels": 5120,
+ "borders": "now",
+ "style": "land",
+ "palette": "dry",
+ "places": [
+  {
+   "name": "Jalalabad",
+   "lon": 70.45,
+   "lat": 34.43,
+   "kind": "city",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Abbottabad",
+   "lon": 73.22,
+   "lat": 34.15,
+   "kind": "city",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Islamabad",
+   "lon": 73.05,
+   "lat": 33.69,
+   "kind": "city",
+   "source": "Natural Earth"
+  },
+  {
+   "name": "Peshawar",
+   "lon": 71.52,
+   "lat": 34.01,
+   "kind": "city",
+   "source": "Natural Earth"
+  }
+ ]
+}

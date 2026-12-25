@@ -123,6 +123,10 @@ const InkShader = {
       if (fogInk > 0.0) de *= mix(1.0, clamp(nc.z * 5.0, 0.0, 1.0), 1.0 - bg);
       float e = max(smoothstep(mix(0.03, 0.05, skin), mix(0.08, 0.1, skin), de), (1.0 - bg) * smoothstep(mix(0.2, 0.55, skin), mix(0.45, 1.1, skin), ne) * (1.0 - 0.45 * skin));
       #ifdef CRISP
+      #ifdef FLYOVER   // a map (lib/atlas.js): nothing with an outline near this point, so the careful look is not needed
+      float near_ = texture2D(tNormal, vUv).a; for (int i = 0; i < 8; i++) near_ = max(near_, texture2D(tNormal, vUv + o[i] * px * 1.6).a);
+      if (near_ > 0.0)
+      #endif
       { vec2 q = 0.25 / res; e = 0.25 * (lineAt(vUv + q, skin, bg) + lineAt(vUv - q, skin, bg) + lineAt(vUv + vec2(q.x, -q.y), skin, bg) + lineAt(vUv + vec2(-q.x, q.y), skin, bg)); vec2 q2 = 0.5 / res; ce = 0.25 * (colourAt(vUv + q2, bg) + colourAt(vUv - q2, bg) + colourAt(vUv + vec2(q2.x, -q2.y), bg) + colourAt(vUv + vec2(-q2.x, q2.y), bg)); ce *= 1.0 - 0.75 * smoothstep(5.0, 16.0, dc); }   // far brick and paper: no black specks
       #endif
       e = max(e, smoothstep(mix(0.16, 0.24, person), mix(0.30, 0.42, person), ce) * mix(0.6, 0.45, skin));
@@ -188,6 +192,7 @@ function softMaterial(t, skin, rim = true, inner = false) {
   t.customProgramCacheKey = () => 'soft' + (inner ? 'i' : '') + (skin ? 's' : 'c') + (rim ? 'r' : ''); return t;
 }
 const BlurShader = {
+  defines: { TAPS: 40 },
   uniforms: { tDiffuse: { value: null }, tDepth: { value: null }, res: { value: new THREE.Vector2(1920, 1080) }, near: { value: 0.05 }, far: { value: 2000 }, focus: { value: 1e6 }, amount: { value: 1 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
   fragmentShader: `
@@ -196,7 +201,7 @@ const BlurShader = {
     float coc(float d){ return d > focus ? clamp((d - focus * 1.18 - 0.25) / d, 0.0, 1.0) : clamp((focus * 0.62 - d) / focus, 0.0, 0.5) * 1.5; }
     void main(){
       float d0 = lin(vUv), c0 = coc(d0); vec4 a = texture2D(tDiffuse, vUv); float w = 1.0; vec3 s = a.rgb; float R = res.y * 0.011 * amount;
-      for (int i = 0; i < 40; i++) { float k = float(i) + 0.5, r = sqrt(k / 40.0), th = k * 2.39996; vec2 o = vec2(cos(th), sin(th)) * r * R; vec2 uv = vUv + o / res; float d = lin(uv), c = coc(d);
+      for (int i = 0; i < TAPS; i++) { float k = float(i) + 0.5, r = sqrt(k / float(TAPS)), th = k * 2.39996; vec2 o = vec2(cos(th), sin(th)) * r * R; vec2 uv = vUv + o / res; float d = lin(uv), c = coc(d);
         float reach = d < d0 ? c : min(c, c0); float g = smoothstep(r - 0.12, r + 0.12, reach); s += texture2D(tDiffuse, uv).rgb * g; w += g; }
       gl_FragColor = vec4(s / w, 1.0);
     }`,
@@ -349,14 +354,14 @@ export function createWorld(opts = {}) {
   if (flat) {
     const ik = crisp ? 2 : 1; inkRT = new THREE.WebGLRenderTarget(w * ik, h * ik, { depthTexture: new THREE.DepthTexture(w * ik, h * ik) });
     normalMat = new THREE.MeshNormalMaterial();
-    ink = new ShaderPass(crisp ? { ...InkShader, defines: { CRISP: 1 } } : InkShader);
+    ink = new ShaderPass(crisp ? { ...InkShader, defines: opts.atlas ? { CRISP: 1, FLYOVER: 1 } : { CRISP: 1 } } : InkShader);
     Object.assign(ink.uniforms, { tNormal: { value: inkRT.texture }, tDepth: { value: inkRT.depthTexture } });
     ink.uniforms.res.value.set(w, h); ink.uniforms.width.value = Math.max(1, w / 1920 * 1.6);
     ink.uniforms.debug.value = +(new URLSearchParams(location.search).get('inkdebug') || 0);
     ink.uniforms.near.value = camera.near; ink.uniforms.far.value = camera.far;
     composer.addPass(ink);
     if (opts.soft) {
-      ink.uniforms.soft.value = 1; ink.uniforms.inkFar.value = opts.inkFar ?? 0; ink.uniforms.paper.value = opts.paper ?? 1; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
+      ink.uniforms.soft.value = 1; ink.uniforms.inkFar.value = opts.inkFar ?? 0; ink.uniforms.paper.value = opts.paper ?? 1; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(opts.atlas ? { ...BlurShader, defines: { TAPS: 14 } } : BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
     }
     // labels marked userData.overlay go on after the ink, so no line from the things behind is drawn across the letters
     composer.addPass({ enabled: true, needsSwap: false, clear: false, renderToScreen: false, setSize() {}, dispose() {}, render(r, write, read) {
