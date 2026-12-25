@@ -12,7 +12,7 @@ const meta = { dur: 5, style: 'night', ...(typeof mod.meta === 'function' ? mod.
 const w = +q.get('w'), h = +q.get('h');
 const world = kit.createWorld({ ...meta, w, h, look: q.get('look') || meta.look });
 const update = await mod.build({ ...kit, world, meta, params, THREE: kit.THREE });
-window.meta = meta;
+window.meta = meta; window.world = world; window.kit = kit;
 window.renderFrame = (t) => {
   const r = update(t, t / meta.dur);
   if (typeof r === 'number') world.setFocus(r); // scenes may return focus distance

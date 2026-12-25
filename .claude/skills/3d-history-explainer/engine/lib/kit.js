@@ -32,3 +32,4 @@ export * as graphic from './graphic.js';
 export * as effects from './effects.js';
 export * as faces from './faces.js';
 export * as together from './together.js';
+export * as light from './light.js';

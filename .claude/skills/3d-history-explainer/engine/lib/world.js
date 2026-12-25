@@ -170,11 +170,12 @@ function softGradient() {
 }
 const SKIN = /^(head|body|arm_|hand_|fist_|wrist_)/;
 // inner: a cast head (lib/cast.js): mouth, teeth and eyes sit in the bottom left of its picture and get their own light, or they go black
+const skinHue = { value: 0 }, surfMax = { value: 0 }, tone = { skinMax: null, skinHue, surfMax, rim: null };   // lib/light.js (createWorld({ lit: true })): how much of a coloured light is taken off a face, how bright paper and walls may get
 const skinMax = { value: 0 };   // > 0: how bright a face may get before it rolls off instead of burning out (createWorld({ crisp: true }))
 function softMaterial(t, skin, rim = true, inner = false) {
   t.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, rimU, { skinMax });
-    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 rimDir, rimCol; uniform float rimK, skinMax;\nvoid main() {')
+    Object.assign(sh.uniforms, rimU, { skinMax, skinHue, skinGain: t.userData.skinGain ??= { value: 1 } });
+    sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform vec3 rimDir, rimCol; uniform float rimK, skinMax, skinHue, skinGain;\nvoid main() {')
       .replace('#include <lights_toon_fragment>', skin ? `
         { float sl = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); float dk = 1.0 - smoothstep(0.08, 0.4, sl); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sl) * vec3(1.42, 0.93, 0.7), 0.62 * dk) * (1.0 + 0.35 * dk); }
         #include <lights_toon_fragment>` : `
@@ -182,6 +183,7 @@ function softMaterial(t, skin, rim = true, inner = false) {
         #include <lights_toon_fragment>`)
       .replace('#include <opaque_fragment>', `
         { vec3 vd = normalize(vViewPosition); float fr = 1.0 - clamp(dot(normal, vd), 0.0, 1.0); float r = smoothstep(${skin ? '0.52, 0.8' : '0.56, 0.84'}, fr) * smoothstep(0.05, 0.5, dot(normal, rimDir)); outgoingLight += rimCol * r * rimK * ${rim ? '1.0' : '0.2'} * (diffuseColor.rgb * 1.5 + ${skin ? '0.05' : '0.07'}); }
+        ${skin ? 'if (skinGain != 1.0) outgoingLight *= skinGain; if (skinHue > 0.0) { vec3 hu = outgoingLight / max(diffuseColor.rgb, vec3(0.02)); float hl = dot(hu, vec3(0.3, 0.55, 0.15)); outgoingLight = mix(outgoingLight, diffuseColor.rgb * hl, skinHue); }' : ''}
         ${skin ? 'if (skinMax > 0.0) { float sl = dot(outgoingLight, vec3(0.3, 0.55, 0.15)), kn = skinMax * 0.55; if (sl > kn) { float to = kn + (skinMax - kn) * (1.0 - exp(-(sl - kn) / (skinMax - kn))); outgoingLight = mix(outgoingLight, diffuseColor.rgb * sl / max(dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)), 0.02), 0.35 * smoothstep(kn, skinMax * 2.0, sl)) * (to / sl); } }' : ''}
         ${inner ? `vec2 mq = vec2(vMapUv.x, 1.0 - vMapUv.y); bool mou = (mq.x < 0.125 && mq.y > 0.65) || (mq.x < 0.196 && mq.y > 0.8), eyeb = !mou && mq.x < 0.36 && mq.y > 0.835;
         if (mou) { float tl = dot(texture2D(map, vMapUv).rgb, vec3(0.2, 0.5, 0.3)), th = smoothstep(0.09, 0.3, tl); outgoingLight = mix(diffuseColor.rgb * 1.5 + vec3(0.035, 0.006, 0.006), vec3(0.62, 0.58, 0.52) * (0.55 + tl), th); }
@@ -190,6 +192,14 @@ function softMaterial(t, skin, rim = true, inner = false) {
         gl_FragColor.a = ${inner ? 'mou ? 0.4 : ' : ''}${skin ? '0.6' : '0.8'};`);
   };
   t.customProgramCacheKey = () => 'soft' + (inner ? 'i' : '') + (skin ? 's' : 'c') + (rim ? 'r' : ''); return t;
+}
+// walls, paper, ground under lib/light.js: what gets too bright rolls off and keeps its drawing and colour
+function rollMaterial(t) {
+  t.onBeforeCompile = (sh) => { sh.uniforms.surfMax = surfMax; sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float surfMax;\nvoid main() {').replace('#include <lights_toon_fragment>', `{ float sl = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)); diffuseColor.rgb += (vec3(0.006, 0.006, 0.007) + diffuseColor.rgb * 0.7) * (1.0 - smoothstep(0.0, 0.12, sl)); }   // dark wood and dark cloth keep their drawing
+    #include <lights_toon_fragment>`).replace('#include <opaque_fragment>', `
+    if (surfMax > 0.0) { float wl = dot(diffuseColor.rgb, vec3(0.3, 0.55, 0.15)), sl = dot(outgoingLight, vec3(0.3, 0.55, 0.15)), top = surfMax * (0.25 + 0.75 * smoothstep(0.0, 0.75, wl)), kn = top * 0.55; if (sl > kn) outgoingLight *= (kn + (top - kn) * (1.0 - exp(-(sl - kn) / (top - kn)))) / sl; }
+    #include <opaque_fragment>`); };
+  t.customProgramCacheKey = () => 'roll'; return t;
 }
 const BlurShader = {
   defines: { TAPS: 40 },
@@ -232,7 +242,7 @@ function avgColour(t) {
 const isNoise = (t) => t && t.isCanvasTexture && t.wrapS === THREE.RepeatWrapping && !t.userData.keep;   // (keep: a real texture drawn on a canvas, e.g. a recoloured garment)
 
 /** swap lit materials for cel-shaded ones (once per material); emissive/basic (screens, holograms) are kept */
-function flatten(scene, grad, softG = null) {
+function flatten(scene, grad, softG = null, lit = false) {
   const cache = new Map();
   const conv = (m, o) => {
     if (!m || m.userData.flat || !(m.isMeshStandardMaterial || m.isMeshLambertMaterial || m.isMeshPhongMaterial)) return m;
@@ -242,7 +252,7 @@ function flatten(scene, grad, softG = null) {
       emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, alphaTest: m.alphaTest,
       vertexColors: m.vertexColors, fog: m.fog,
     });
-    t.userData.flat = true; if (m.shadowSide != null) t.shadowSide = m.shadowSide; cache.set(m, t); if (softG && (o.isSkinnedMesh || o.userData.crowd) && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name), !!m.userData.inner); o.userData.onToon?.(t); return t;
+    t.userData.flat = true; if (m.shadowSide != null) t.shadowSide = m.shadowSide; cache.set(m, t); if (softG && (o.isSkinnedMesh || o.userData.crowd) && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name), !!m.userData.inner); else if (lit && !m.transparent) rollMaterial(t); o.userData.onToon?.(t); return t;
   };
   scene.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial) o.material = Array.isArray(o.material) ? o.material.map((m) => conv(m, o)) : conv(o.material, o); });
 }
@@ -272,6 +282,13 @@ const GradeShader = {
       gl_FragColor = vec4(c, 1.0);
     }`,
 };
+
+// the grade of lib/light.js: strong colours are held back one by one (soft ones stay), shade and light get a tint of their own
+const LitGrade = { ...GradeShader, uniforms: { ...GradeShader.uniforms, satCap: { value: 0.62 }, shade: { value: new THREE.Vector3(1, 1, 1) }, high: { value: new THREE.Vector3(1, 1, 1) }, toe: { value: 0 } },
+  fragmentShader: GradeShader.fragmentShader.replace('uniform vec3 tint;', 'uniform vec3 tint, shade, high; uniform float satCap, toe;').replace('// crush blacks', `
+      { float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b)), s0 = (hi - lo) / max(hi, 1e-3), kn = satCap * 0.6; if (s0 > kn) { float s1 = kn + (satCap - kn) * (1.0 - exp(-(s0 - kn) / (satCap - kn))); float g0 = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(g0), c, s1 / s0); } }
+      { float g1 = dot(c, vec3(0.2126, 0.7152, 0.0722)); c *= mix(shade, high, smoothstep(0.08, 0.6, g1)); c += toe * (1.0 - smoothstep(0.0, 0.25, g1)) * shade; }
+      // crush blacks`) };
 
 /**
  * createWorld({ w, h, style, dof:{focus, aperture, maxblur}, fov, shadows })
@@ -335,7 +352,7 @@ export function createWorld(opts = {}) {
   scene.add(key, key.target);
 
   // crisp: smooth edges (4 samples a pixel), ink lines from a picture twice as fine, faces that never burn out. For new videos
-  const crisp = flat && !!opts.crisp; skinMax.value = crisp ? opts.skinMax ?? 0.3 : 0;
+  const crisp = flat && !!opts.crisp; skinMax.value = crisp ? opts.skinMax ?? 0.3 : 0; tone.skinMax = skinMax;
   const composer = new EffectComposer(renderer, crisp ? new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }) : undefined);
   composer.setSize(w, h);
   composer.addPass(new RenderPass(scene, camera));
@@ -361,7 +378,7 @@ export function createWorld(opts = {}) {
     ink.uniforms.near.value = camera.near; ink.uniforms.far.value = camera.far;
     composer.addPass(ink);
     if (opts.soft) {
-      ink.uniforms.soft.value = 1; ink.uniforms.inkFar.value = opts.inkFar ?? 0; ink.uniforms.paper.value = opts.paper ?? 1; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } blur = new ShaderPass(opts.atlas ? { ...BlurShader, defines: { TAPS: 14 } } : BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
+      ink.uniforms.soft.value = 1; ink.uniforms.inkFar.value = opts.inkFar ?? 0; ink.uniforms.paper.value = opts.paper ?? 1; if (opts.place) { ink.uniforms.band.value = 0.35; ink.uniforms.halftone.value = 0.12; } if (opts.lit) ink.uniforms.band.value = 0.05; blur = new ShaderPass(opts.atlas ? { ...BlurShader, defines: { TAPS: 14 } } : BlurShader); blur.uniforms.tDepth = { value: inkRT.depthTexture }; blur.uniforms.res.value.set(w, h); blur.uniforms.amount.value = opts.blur ?? 1; blur.uniforms.far.value = camera.far; if (opts.blur !== 0) composer.addPass(blur);
     }
     // labels marked userData.overlay go on after the ink, so no line from the things behind is drawn across the letters
     composer.addPass({ enabled: true, needsSwap: false, clear: false, renderToScreen: false, setSize() {}, dispose() {}, render(r, write, read) {
@@ -400,7 +417,7 @@ export function createWorld(opts = {}) {
     scene.background = bgSave; scene.fog = fogSave; scene.overrideMaterial = null;
     hidden.forEach((o) => (o.visible = true));
   };
-  const grade = new ShaderPass(GradeShader);
+  const grade = new ShaderPass(opts.lit ? LitGrade : GradeShader);
   const g = style.grade;
   grade.uniforms.tint.value.set(...g.tint);
   Object.entries({ sat: g.sat, lift: g.lift, gamma: g.gamma, gain: g.gain, vig: g.vig, grain: g.grain })
@@ -409,7 +426,7 @@ export function createWorld(opts = {}) {
   composer.addPass(grade);
 
   return {
-    THREE, scene, camera, renderer, style, key, hemi, grade, w, h,
+    THREE, scene, camera, renderer, style, key, hemi, grade, w, h, lit: !!opts.lit, tone,
     /** focus distance in world units (camera → subject). Call each frame for racks. */
     setFocus(dist, aperture) {
       if (blur) { blur.uniforms.focus.value = dist; if (aperture !== undefined) blur.uniforms.amount.value = aperture; }
@@ -419,7 +436,7 @@ export function createWorld(opts = {}) {
     },
     /** point the key light's shadow box at a target */
     aimKey(x, y, z) { key.target.position.set(x, y, z); key.position.set(x + kp[0], y + kp[1], z + kp[2]); },
-    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad, softG); ink.uniforms.near.value = camera.near; if (softG) ink.uniforms.far.value = camera.far;
-      if (softG) { blur.uniforms.near.value = camera.near; blur.uniforms.far.value = camera.far; camera.updateMatrixWorld(); const k = key.position.clone().sub(key.target.position).transformDirection(camera.matrixWorldInverse); rimU.rimDir.value.set(k.x > 0 ? -0.8 : 0.8, 0.42, -0.35).normalize(); rimU.rimK.value = opts.rim ?? 1; if (opts.rimColor) rimU.rimCol.value.set(opts.rimColor); } if (style.inkFog) ink.uniforms.fogInk.value = scene.fog ? scene.fog.density : 0; inkPass(); } grade.uniforms.time.value = t; composer.render(); },
+    render(t) { if (dome) dome.position.copy(camera.position); if (flat) { flatten(scene, grad, softG, !!opts.lit); ink.uniforms.near.value = camera.near; if (softG) ink.uniforms.far.value = camera.far;
+      if (softG) { blur.uniforms.near.value = camera.near; blur.uniforms.far.value = camera.far; camera.updateMatrixWorld(); const k = key.position.clone().sub(key.target.position).transformDirection(camera.matrixWorldInverse); rimU.rimDir.value.set(k.x > 0 ? -0.8 : 0.8, 0.42, -0.35).normalize(); rimU.rimK.value = tone.rim ?? opts.rim ?? 1; if (opts.rimColor) rimU.rimCol.value.set(opts.rimColor); } if (style.inkFog) ink.uniforms.fogInk.value = scene.fog ? scene.fog.density : 0; inkPass(); } grade.uniforms.time.value = t; composer.render(); },
   };
 }

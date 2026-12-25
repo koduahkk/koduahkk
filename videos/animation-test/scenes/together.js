@@ -11,10 +11,10 @@ export async function build(kit) {
   let shots, focus = () => mid(), aimAt = null;
   // ---- outside: the yard of a works, or a country road
   if (!IN.includes(shot)) {
-    const night = shot === 'canister', road = shot === 'support', sky = night ? 'dusk' : shot === 'hug' || road ? 'golden' : shot === 'escort' ? 'overcast' : 'day', sun = { az: road ? 62 : night ? 200 : 215, el: night ? 14 : shot === 'hug' || road ? 22 : 38 };
+    const night = shot === 'canister', road = shot === 'support', sky = P.sky ? P.sky : night ? 'dusk' : shot === 'hug' || road ? 'golden' : shot === 'escort' ? 'overcast' : 'day', sun = P.sun ? { az: P.sun[0], el: P.sun[1] } : { az: road ? 62 : night ? 200 : 215, el: night ? 14 : shot === 'hug' || road ? 22 : 38 };
     if (road) { const G = await outdoors.make(world, 'english_country', { month: 9, year: 1943, sky, sun, seed: 6, relief: [2, 150], flat: [0, 0, 26], eye: [[4, 7]], clear: [[4, 7, 3]], open: [[0, 0, 12]], road: { kind: 'track', width: 4, points: [[-60, 0], [-20, 0], [0, 0], [20, 0], [60, 4]] } }); G.position.y = -G.userData.at(0, 0); scene.add(G); ups.push(G.userData.update); }
     else { const sk = outdoors.sky(world, sky, { sun, cover: 0.45 }); if (sk?.isObject3D && !sk.parent) scene.add(sk); ups.push(() => { sk.position?.copy(camera.position); outdoors.U.uT.value = 0; });
-      const g = await building.surface?.('setts').catch(() => null), gm = g && g.isMaterial ? g : new THREE.MeshStandardMaterial({ color: 0x8b867b, roughness: 1 }); const fl = new THREE.Mesh(new THREE.PlaneGeometry(120, 120).rotateX(-Math.PI / 2), gm); fl.receiveShadow = true; fl.name = 'yard'; scene.add(fl);
+      const g = await building.surface?.('setts').catch(() => null), gm = g && g.isMaterial ? g : new THREE.MeshStandardMaterial({ color: 0x8b867b, roughness: 1 }); const pg = new THREE.PlaneGeometry(120, 120).rotateX(-Math.PI / 2), uv = pg.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 120, uv.getY(i) * 120); const fl = new THREE.Mesh(pg, gm); fl.receiveShadow = true; fl.name = 'yard'; scene.add(fl);
       const b = await building.make('factory', { seed: 4 }); b.position.set(-3, 0, -6.6 - (b.userData.size?.[1] || 8) / 2); scene.add(b); for (const [x, z, h, c] of [[-4.6, -4.2, 1.0, 0x7d6a4c], [-5.7, -4.4, 1.3, 0x6b5c45], [-5.0, -4.3, 0, 0], [5.6, -4.6, 1.1, 0x74644a]]) if (h) { box(1.0, h, 1.0, c, x, h / 2, z, 0.1).name = 'crates'; } }
     sound.room?.('open', { floor: shot === 'support' ? 'gravel' : 'concrete' }); }
   // ---- inside: an office with panelling and a window

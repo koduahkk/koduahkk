@@ -5,6 +5,7 @@
 //        [--look flat]  (2D illustrated look: cel shading + ink outlines)
 //        [--warp '[[0,0],[4,3.1]]']  (time map: film second -> scene second, to land moments on the narration)
 //        [--check]  (no pictures: finds sliding feet, hands in walls, frozen people … ; --cues out.json also writes what can be heard)
+//        [--light]  (measures faces, black, burnt and colour in every shot, lib/light.js; --light 1,2.5 for own times)
 //        [--preview]  (960x540, 15 fps)   [--still 2.5 -o frame.jpg]  (one frame at t=2.5 s)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -70,6 +71,13 @@ if (args.includes('--check')) {   // the movement check (lib/check.js)
   const r = await page.evaluate(() => window.checker().result()); for (const q of r.notes) console.log(`  ${q.from.toFixed(1)}${q.to - q.from > 0.1 ? '-' + q.to.toFixed(1) : ''} s  ${q.who}: ${q.what}${q.by ? ` (${q.by})` : ''}`); console.log(r.notes.length ? `${r.notes.length} things to look at` : `clean: ${r.people} people, ${dur} s`);
   if (opt('--cues')) { fs.writeFileSync(opt('--cues'), JSON.stringify(await page.evaluate(() => window.checker().cues()), null, 1)); console.log('wrote', opt('--cues')); }
   await browser.close(); server.close(); process.exit(0);
+}
+
+if (args.includes('--light')) {   // the light check (lib/light.js): three moments of every shot, faces and picture measured
+  const shots = await page.evaluate(() => { window.renderFrame(0); return (window.world.camera.userData.shots || [{ at: 0 }]).map((q) => q.at); }), T = opt('--light')?.match(/^[\d.,]+$/) ? opt('--light').split(',').map(Number) : shots.filter((a) => a < dur).flatMap((a, i) => { const b = Math.min(dur, shots[i + 1] ?? dur); return [0.1, 0.5, 0.9].map((u) => a + (b - a) * u); }); let bad = 0;
+  for (const t of T) { const r = await page.evaluate(async (t) => { window.renderFrame(t); const L = window.kit.light, S = window.world.light?.scene, m = L.measure(window.world); return { n: L.judge(m, S), m: { ...m, faces: m.faces.map((f) => [f.name, +f.v.toFixed(2), +f.skin.toFixed(2), Math.round(f.r)]) }, rep: window.world.light?.report() }; }, t); bad += r.n.length;
+    console.log(`${t.toFixed(1)} s  picture ${r.m.mean.toFixed(2)}  black ${Math.round(r.m.black * 100)}%  burnt ${Math.round(r.m.white * 100)}%  colour ${r.m.sat.toFixed(2)}  faces ${r.m.faces.map((f) => `${f[0]} ${f[1]}`).join(', ') || '-'}  ${r.n.join('; ') || 'good'}`); if (args.includes('--more')) console.log('   ', JSON.stringify(r.rep), JSON.stringify(r.m.faces)); }
+  console.log(bad ? `${bad} things to look at` : 'light: good'); await browser.close(); server.close(); process.exit(0);
 }
 
 const grab = async (t) => Buffer.from((await page.evaluate((t) => window.renderFrame(t), clock(t))).split(',')[1], 'base64');
