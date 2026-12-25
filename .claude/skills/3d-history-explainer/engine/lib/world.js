@@ -236,7 +236,7 @@ function flatten(scene, grad, softG = null) {
       emissive: m.emissive, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, alphaTest: m.alphaTest,
       vertexColors: m.vertexColors, fog: m.fog,
     });
-    t.userData.flat = true; cache.set(m, t); if (softG && o.isSkinnedMesh && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name), !!m.userData.inner); return t;
+    t.userData.flat = true; if (m.shadowSide != null) t.shadowSide = m.shadowSide; cache.set(m, t); if (softG && o.isSkinnedMesh && !m.transparent) softMaterial(t, SKIN.test(o.name), !/^(hand|fist|wrist)_/.test(o.name), !!m.userData.inner); return t;
   };
   scene.traverse((o) => { if (o.isMesh && !o.userData.keepMaterial) o.material = Array.isArray(o.material) ? o.material.map((m) => conv(m, o)) : conv(o.material, o); });
 }

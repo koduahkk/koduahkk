@@ -226,6 +226,8 @@ the narration of the approved script is recorded there, and the rough film is ap
 
 ## Quality of the animation (new videos): read `references/acting.md` first
 
+**Clothes and hair move** (coats, skirts, jacket tails, ponytails, bobs): by themselves with `dress.person`, `sway.on(man)` for `cast.person`; wind, shelter and limits: `references/clothes.md`.
+
 Every new scene with people uses all of it: `crisp: true`, `act.*` (notice, stop, react), `touch.*` (hands that really hold), `dress.*` (clothes of the
 time), `cam.plan` (cuts with a reason), `sound.*` (steps and hands heard), and passes `render.mjs scene.js --check` before the user sees stills.
 

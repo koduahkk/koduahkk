@@ -56,3 +56,7 @@ Get the surfaces back in a new session: `find_models.py restore .claude/skills/3
 `directing/plan.json`: a 54-second test of the directing step (a reason, a question and a light for each of 13 shots), on the story of Operation Mincemeat.
 Not a film script. `python3 .claude/skills/3d-history-explainer/scripts/direct.py voice|check|rough|sheet videos/animation-test/directing/plan.json` makes `out/rough.mp4` and `out/plan.jpg`.
 Guide: `references/directing.md` in the skill. Facts used: https://www.nationalww2museum.org/war/articles/secret-agents-secret-armies-operation-mincemeat, https://www.iwm.org.uk/history/the-war-on-paper-operation-mincemeat, https://www.history.com/articles/what-was-operation-mincemeat
+
+## Moving clothes and hair
+
+`scenes/sway.js` shows one person (or old beside new: `twin`), `bash ss.sh` a sheet of moments, `bash clothesfilm.sh out/clothes` the demonstration film. All of it is code, no new assets. Guide: `references/clothes.md` in the skill.
