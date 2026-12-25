@@ -1,5 +1,7 @@
 # Light and colour (new videos)
 
+**Approved by the user on 2026-12-25 as the standard for light and colour in every new video** (seen in the nine before/after clips and the sheet of set-ups).
+
 `engine/lib/light.js` (`kit.light`), set-ups in `engine/assets/lights.json`, `scripts/light.py` for the whole film. Examples:
 `videos/animation-test/scenes/light.js` (nine scenes lit again), `scenes/lighttest.js` (three people under every set-up: `params.light`).
 Finished films stay as they are: everything here works only with `lit: true` in the meta, which `light.meta` sets.
