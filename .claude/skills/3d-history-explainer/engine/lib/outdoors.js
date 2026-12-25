@@ -21,7 +21,7 @@ const fbm = (x, z, s, o = 4) => { let a = 0, k = 0.55; for (let i = 0; i < o; i+
 
 // ------------------------------------------------------------------ one wind for everything
 export const U = { uT: { value: 0 }, uWind: { value: new THREE.Vector3(0.8, 0.3, 0.5) } };   // direction x, z and strength 0 … 2
-export const wind = (strength = 0.5, dir = [0.9, 0.35]) => { const l = Math.hypot(...dir) || 1; U.uWind.value.set(dir[0] / l, dir[1] / l, strength); };
+export const wind = (strength = 0.5, dir = [0.9, 0.35]) => { U.on = true; const l = Math.hypot(...dir) || 1; U.uWind.value.set(dir[0] / l, dir[1] / l, strength); };
 const WIND = /* glsl */`
   attribute float sway; uniform float uT; uniform vec3 uWind;
   vec3 blow(vec3 p, mat4 im, float s, float leafy) {
