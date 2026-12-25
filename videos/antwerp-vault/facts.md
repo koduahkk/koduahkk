@@ -1,0 +1,52 @@
+# Facts and sources (checked 2026-12-25)
+
+Sources, strongest first:
+- **HoS** historyofsafes.com/antwerp-diamond-heist: built on Belgian court reporting (La Dernière Heure 2005, IDEX 2005, Het Nieuwsblad 2006, Het Laatste Nieuws 2013), ABC News 2004, BBC 2003, AFP 2003, Columbia Journalism Review 2010
+- **LSS** securitylaboratories.org, "How to steal $100,000,000 in diamonds: a case study" (slides, 2004): physical evidence, vault, sensors
+- **ST** archive.seattletimes.com, 4 March 2003: magistrate Leen Nuyts, director of judicial services Eric Sack, dealer Marcel Fuehrer
+- **AP** via cbsnews.com, 18 February 2003
+- **BT** brusselstimes.com, 17 August 2025
+- **WP** en.wikipedia.org/wiki/Antwerp_diamond_heist; **VV** vlaanderenvroeger.be (partly from Wikipedia; weakest)
+
+| in the film | source | note |
+|---|---|---|
+| Four men in the vault, Saturday night, about six hours | LSS | WP/VV: done about 5:30 |
+| Too much to carry | ST, ABC via HoS | |
+| About $100 million | HoS, ST, JCK | estimate; HoS "about €100 million"; Flawless goes higher; the thief says about €18 million |
+| More than half the world's diamonds, steel posts, cameras, own police station, handshakes | ST | |
+| Office from November 2000, phantom company, record in Italy | ST (Sack) | HoS: "almost two years", about 2001 |
+| "He was not known here" | ST (Nuyts) | |
+| Two floors down; combination, two-part key, magnetic plates, day gate, heat and light sensors | WP, ST, LSS | |
+| Door about a foot | ST | another report: 18 inches |
+| A hundred million combinations | VV, press | |
+| 109 of 189 boxes | HoS, LSS, WP | first reports: 123 of 160 |
+| Five boxes emptied in the same cellar about ten years before | AP | LSS says "never a problem in thirty years": not used |
+| Key cabinet in the room next to the vault | LSS | how it was opened is not known; ST: police thought keys were copied |
+| One guard at the weekend | ST (Sack) | |
+| Empty building next door, garden | VV | weakest point; script says "one report says" |
+| Grey bags over the cameras, silicone on the heat sensor, plates held with double-sided tape, black tape on the light sensor | LSS | WP says hair spray and an aluminium plate |
+| Lock puller | LSS, WP | |
+| 7 kg diamonds, more than 10 kg gold, coins, certificates | HoS (court reporting, BBC) | |
+| Missing tapes of 10 and 15 February | LSS | 10 February 2003 was a Monday |
+| Screws taken out earlier that week | WP | "reports say", "may be" |
+| Shared out in a flat (Charlottalei); left Belgium Sunday morning | HoS, LSS | |
+| Caretaker found it on Monday 17 February | HoS (AFP) | |
+| Crying, fainting | HoS (insurance investigator, ABC 2004) | paraphrase |
+| "It is impossible and yet it happened" | AP (Fuehrer) | |
+| No break-in at the entrance; "very mysterious" | AP; HoS (AFP) | |
+| Grocer, woods by the E19 at Machelen, parcel slips, Indian rupees, same Monday morning | HoS | not named in the film |
+| Burning planned in France, panic | VV, Wired | thief's version; script says "as it is usually told" |
+| Magnets, food, emeralds in vault / woods / flat | LSS | the famous sandwich is not in the court reports; the film says only "salami" |
+| Torn card with D'Onorio's name | HoS | |
+| Recognised at the entrance, police called | HoS, ST | WP: 21 February, a Friday |
+| DNA of Tavano and Finotto from flat and woods; Rome ruling; "facts proven" | HoS | |
+| 10 years; 5 years each (May 2005); two others acquitted | HoS | only the convicted are named |
+| His version: dealer, empty boxes, insurance; copy of the vault | HoS, WP; VV and search results for the copy | |
+| "Not one detail of Leo's story…" | HoS (CJR 2010, De Bruycker) | exact words |
+| Many goods not insured | HoS (IDEX) | |
+| Early release 2009, Paris 29 January 2013, 1,443 days | HoS | |
+| Near Turin, wood pellets | BT 2025 | |
+| Seven men | LSS | WP: at least five |
+| Vacuum bag with diamonds and green emeralds in the flat | LSS, slide 46 | "somebody has cleaned" is our conclusion from the vacuum bag |
+
+Not used, because no court report or police evidence was found for it: the sandwich as the decisive proof, the camera over the vault door, the nicknames.
