@@ -257,6 +257,7 @@ Rigged MakeHuman bodies (CC0) with fingers and 51 face expression controls.
   (`hatColor`). `rifle: 'bolt'` gives anyone a scoped wooden-stock rifle (`'carbine'` the modern one) held in the
   `aim` / `lowready` poses. Pose `push` (both hands forward at waist height) is for prams and carts:
   `walk: true, upper: 'push'`. Turn an aiming figure side-on to the camera, or the rifle points at the lens.
+- **More than about 10 people in a new video: `lib/crowd.js`, see `references/crowds.md`.** (What follows is for the older parts.)
 - Each person is ~12k vertices; 10–15 per scene renders fine. For crowds or tiny distant
   figures use the cheap `props.figure` instead.
 - Credits: see `engine/assets/humans/CREDITS.md` (one CC BY line to put in the description).

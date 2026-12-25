@@ -60,3 +60,7 @@ Guide: `references/directing.md` in the skill. Facts used: https://www.nationalw
 ## Moving clothes and hair
 
 `scenes/sway.js` shows one person (or old beside new: `twin`), `bash ss.sh` a sheet of moments, `bash clothesfilm.sh out/clothes` the demonstration film. All of it is code, no new assets. Guide: `references/clothes.md` in the skill.
+
+## Crowds
+
+`scenes/crowds.js`: five places (`street`, `march`, `shelter`, `square`, `today`); `bash crowdshots.sh outdir 2,5 street march` stills, `bash crowdfilm.sh out/crowds` the demonstration film with sound. `scenes/crowdtest.js`: any crowd on a bare floor. Guide: `references/crowds.md` in the skill.

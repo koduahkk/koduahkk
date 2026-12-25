@@ -226,6 +226,7 @@ the narration of the approved script is recorded there, and the rough film is ap
 
 ## Quality of the animation (new videos): read `references/acting.md` first
 
+**Crowds** (streets, stations, queues, audiences, marching, running away; 20 to 600 people): write the crowd card (who would really be there), then `crowd.make`: `references/crowds.md`. Never a street or a station with three people in it.
 **Clothes and hair move** (coats, skirts, jacket tails, ponytails, bobs): by themselves with `dress.person`, `sway.on(man)` for `cast.person`; wind, shelter and limits: `references/clothes.md`.
 
 Every new scene with people uses all of it: `crisp: true`, `act.*` (notice, stop, react), `touch.*` (hands that really hold), `dress.*` (clothes of the
