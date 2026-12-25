@@ -53,6 +53,17 @@
      "tie": "#5a2a30",
      "hat": null
     }
+   },
+   "cell": {
+    "outfit": "businessman_1950s",
+    "over": {
+     "wear": "shirt",
+     "shirt": "#6f7f8c",
+     "trousers": "#2b2f36",
+     "tie": null,
+     "hat": null,
+     "buttons": null
+    }
    }
   }
  },
