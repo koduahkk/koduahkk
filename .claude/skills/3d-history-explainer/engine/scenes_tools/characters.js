@@ -1,0 +1,10 @@
+// Characters side by side: params.file or params.list (the film's cast list), show [id | entry | [id, wardrobe]], close: faces, a: turn, dark: outlines only
+const Q = JSON.parse(new URLSearchParams(location.search).get('params') || '{}');
+export const meta = { dur: 8, style: 'day', fov: 24, look: 'flat', soft: true, crisp: !!Q.crisp, shadowSize: 7, rim: 0.6 };
+export async function build({ THREE, world, character, motion, params: P }) {
+  const { scene, camera } = world, co = await character.company(P.file ? '/fs' + P.file : P.list || {}), show = P.show || Object.keys(co.list), M = [], gap = P.gap ?? (P.close ? 0.52 : 1.05), n = P.row || show.length;
+  for (const [i, s] of show.entries()) { const [id, w] = Array.isArray(s) ? s : [s], d = typeof id === 'string' ? co.list[id] : id, m = await character.person(d, { wardrobe: w }), sex = m.userData.sex; m.position.x = (i % n - (n - 1) / 2) * gap; m.position.z = -Math.floor(i / n) * 1.2; scene.add(m); await motion.actor(m, [{ clip: P.clip ? (P.clip === 'walk' ? d.moves?.walk || sex + '_walk' : sex + '_' + P.clip) : d.moves?.idle || sex + '_idle', at: -1 - i * 0.7, still: !P.go, from: 0 }], { turn: P.turn ?? 0.35 }); m.userData.live.set({ weight: 0, look: [[-1, 'ahead']], mood: [[0, P.mood || 'calm']] }); M.push(m); }
+  for (const q of co.notes()) console.warn('note: ' + q); world.aimKey?.(0, 0.5, 0); if (P.dark) { scene.background = new THREE.Color(0xffffff); }
+  if (P.dark) scene.traverse((o) => { if (o.isMesh && o.material && !o.userData.soft) { const m0 = o.material; o.material = new THREE.MeshBasicMaterial({ color: 0x000000, map: m0.alphaTest ? m0.map : null, alphaTest: m0.alphaTest, side: 2 }); o.material.userData.flat = true; } });
+  return (t) => { M.forEach((m) => m.userData.update(t)); const y = P.y ?? (P.close ? 1.66 : 0.95), a = P.a ?? 0, d = P.d ?? (P.close ? 4 : 9); camera.fov = P.fov ?? (P.close ? 9 : 20); camera.updateProjectionMatrix(); camera.position.set(Math.sin(a) * d, y + (P.up ?? 0.05), Math.cos(a) * d); camera.lookAt(P.x ?? 0, y, 0); return d; };
+}

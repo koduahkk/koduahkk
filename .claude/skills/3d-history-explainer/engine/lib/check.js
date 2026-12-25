@@ -1,6 +1,7 @@
 // The movement check: render.mjs scene.js --check [--dur 9]. Runs the scene without drawing it and looks for what viewers notice first:
 // feet that slide or sink, hands and held things inside a face or a wall, frozen people, jerks, necks turned too far, hands that do
 // not arrive, two people in one place, a face the camera cuts off, shots too short or too long. It also finds the footsteps.
+import * as character from './character.js';
 import * as THREE from 'three';
 import { S as SOUND } from './sound.js';
 import { lint } from './camera.js';
@@ -49,7 +50,8 @@ export function make(world, update, meta) {
     if (!['do', 'thing'].includes(now?.what) && seen[0] && seen[0].d < 2.2 && Math.abs(seen[0].p.x) < 0.75 && seen[0].p.y > 0.93 && seen[0].p.y < 1.6) note(t, 'camera', 'cuts off the head of the one in front', seen[0].p.y);
   };
   const place = (p) => { const q = V(...p), r = q.clone().project(camera), d = q.distanceTo(W(camera)); return { dist: +d.toFixed(2), pan: +(Math.max(-1, Math.min(1, r.z < 1 ? r.x : Math.sign(-r.x || 1))) * 0.7).toFixed(2) }; };
+  const faces = () => { const L = people().filter(shown), O = [], by = new Map(); for (const m of L) { const h = m.userData.character?.id || m.userData.castId?.head; if (!h) continue; if (by.has(h)) O.push({ from: 0, to: 0, who: 'the cast', what: `two people have the face of ${h}: give one another head, or his own entry in characters.json`, by: 0 }); by.set(h, m); } const C = Object.fromEntries(L.filter((m) => m.userData.character?.id).map((m) => [m.userData.character.id, m.userData.character])); for (const w of character.alike(C)) O.push({ from: 0, to: 0, who: 'the cast', what: w, by: 0 }); return O; };
   const crowds = () => { const L = []; scene.traverse((o) => { if (o.userData.crowd?.notes) for (const w of o.userData.crowd.notes()) L.push({ from: 0, to: 0, who: 'the crowd', what: w, by: 0 }); }); return L; };
-  return { step, dt, result: () => ({ notes: [...notes.filter((q) => q.to - q.from >= 0.06 || /jerk|frozen/.test(q.what)).map((q) => ({ ...q, from: +q.from.toFixed(2), to: +q.to.toFixed(2), by: +q.by.toFixed(2) })), ...lint(camera.userData.shots || [], meta.dur).map((w) => ({ from: 0, to: 0, who: 'edit', what: w, by: 0 })), ...crowds()], people: state.size }),
+  return { step, dt, result: () => ({ notes: [...notes.filter((q) => q.to - q.from >= 0.06 || /jerk|frozen/.test(q.what)).map((q) => ({ ...q, from: +q.from.toFixed(2), to: +q.to.toFixed(2), by: +q.by.toFixed(2) })), ...lint(camera.userData.shots || [], meta.dur).map((w) => ({ from: 0, to: 0, who: 'edit', what: w, by: 0 })), ...crowds(), ...faces()], people: state.size }),
     cues: () => { const at = (t) => { update(t, t / meta.dur); scene.updateMatrixWorld(true); camera.updateMatrixWorld(true); }, xyz = (p) => { p = typeof p === 'function' ? p() : p; return p == null ? null : Array.isArray(p) ? p : p.isObject3D ? W(p).toArray() : p.toArray(); }; const all = [...SOUND.cues.map((c) => ({ ...c })), ...steps.map((s) => ({ at: s.at, what: 'step', pos: s.pos, fast: +s.fast.toFixed(2) }))].filter((c) => c.at >= 0 && c.at < meta.dur).sort((a, b) => a.at - b.at); return { dur: meta.dur, room: SOUND.room, floor: SOUND.floor, beds: SOUND.beds, cues: all.map((c) => { at(c.at); const p = xyz(c.pos); return { ...c, at: +c.at.toFixed(3), pos: undefined, ...(p ? place(p) : { dist: 1.5, pan: 0 }) }; }) }; } };
 }

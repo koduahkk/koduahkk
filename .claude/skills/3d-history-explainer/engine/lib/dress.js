@@ -125,9 +125,9 @@ export function hatOn(man, spec) {
   const sk = hd.skeleton, inv = sk.boneInverses[sk.bones.indexOf(U.bones.Head)]; g.applyMatrix4(inv); U.bones.Head.add(g); U.hat = g; return g;
 }
 
-export async function person({ who = 'dan', outfit, height, seed, extra, ...over } = {}) {
+export async function person({ who = 'dan', outfit, height, seed, extra, pre, ...over } = {}) {   // pre(man, reshape): lib/character.js changes face and build before the clothes are cut
   const O = { ...(OUTFITS[outfit] || (outfit && (() => { throw new Error(`dress: no outfit "${outfit}" (${Object.keys(OUTFITS).join(' ')})`); })()) || {}), ...over }, sex = (cast.LEADS[who] || who)[0]; if (O.sex && O.sex !== sex) throw new Error(`dress: ${outfit} is for ${O.sex === 'm' ? 'men' : 'women'}`);
-  const body = `${sex}_${O.wear || 'suit'}`, man = await cast.person({ who, wear: O.wear || 'suit', without: ['hat', 'helmet', 'pistol'], ...(height && { height }), ...(seed && { seed }), ...(extra && { extra }) }); return on(man, body, O);
+  const body = `${sex}_${O.wear || 'suit'}`, man = await cast.person({ who, wear: O.wear || 'suit', without: ['hat', 'helmet', 'pistol'], ...(height && { height }), ...(seed && { seed }), ...(extra && { extra }) }); if (pre) await pre(man, reshape); return on(man, body, O);
 }
 export function on(man, body, O) {
   const b = bodyOf(man), J = joints(man), sex = body[0], M = MAP[body] || MAP[sex], skin = 0xb98a72, uvBox = (u, v, L) => inBox(((u % 1) + 1) % 1, 1 - (((v % 1) + 1) % 1), L), flip = b.material.map?.flipY !== false, IN = (u, v, L) => (flip ? uvBox(u, v, L) : uvBox(u, 1 - v, L));
