@@ -1,0 +1,41 @@
+{
+ "films": {
+  "stolen-submarine": {
+   "voice": -13.7,
+   "minutes": 12.0,
+   "under": 16.9,
+   "under_loudest": 14.1,
+   "under_softest": 21.0,
+   "words": 23.3,
+   "music_share": 0.95,
+   "gap": 12.5,
+   "hit": 8.0,
+   "fx": 16.8
+  },
+  "bin-laden-raid": {
+   "voice": -13.6,
+   "minutes": 12.2,
+   "under": 17.0,
+   "under_loudest": 14.2,
+   "under_softest": 23.2,
+   "words": 23.4,
+   "music_share": 0.93,
+   "gap": 10.3,
+   "hit": 7.4,
+   "fx": 16.4
+  },
+  "102-warnings": {
+   "voice": -13.5,
+   "minutes": 12.4,
+   "under": 17.1,
+   "under_loudest": 14.4,
+   "under_softest": 20.1,
+   "words": 22.2,
+   "music_share": 0.9,
+   "gap": 13.8,
+   "hit": 8.0,
+   "fx": 21.3
+  }
+ },
+ "said": []
+}

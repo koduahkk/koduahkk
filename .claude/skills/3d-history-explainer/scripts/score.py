@@ -222,7 +222,7 @@ def compose(M, F, only=None):
                 room = min(2.6, h - max(a, max([x["at"] for x in I if x.get("hit") and x["at"] < h - 0.1], default=a))); room > 0.9 and N.append((h, "SWELL", None, room, min(0.9, g * 0.8), None, None, None))
         if end == "cut" and c.get("breath", True) and b - a > 5: N.append((b, "SWELL", None, 2.0, min(0.85, level(b - 0.3) * 0.9), None, None, None))
         if end == "into" and nxt: N.append((b, "SWELL", None, 2.4, 0.6, None, None, None))
-        cuts = [s["at"] for s in I[1:]]; info.append(dict(lead=leads, all=(first, len(N)), tension=float(np.average([s["tension"] for s in I], weights=[s["dur"] for s in I])) * c.get("loud", 1), n=ci + 1, a=a, b=b, style=c["style"], end=end, tempo=tm, said=said, hits=[s["at"] for s in I if s.get("hit")], beats=bt, cuts=cuts, chords=[q["ch"]["s"] for q in bars], why=c.get("why", ""), mel=[(beat(n["x"]), beat(n["x"] + n["n"]), pitch(n["d"], n["al"], n["oc"] + 1, key, mode)) for n in mel]))
+        cuts = [s["at"] for s in I[1:]]; info.append(dict(lead=leads, all=(first, len(N)), tension=float(np.average([s["tension"] for s in I], weights=[s["dur"] for s in I])), lift=20 * np.log10(c.get("loud", 1)) + M.get("level", 0), n=ci + 1, a=a, b=b, style=c["style"], end=end, tempo=tm, said=said, hits=[s["at"] for s in I if s.get("hit")], beats=bt, cuts=cuts, chords=[q["ch"]["s"] for q in bars], why=c.get("why", ""), mel=[(beat(n["x"]), beat(n["x"] + n["n"]), pitch(n["d"], n["al"], n["oc"] + 1, key, mode)) for n in mel]))
     return N, info
 
 
@@ -261,23 +261,12 @@ def write(x, f, peak=0.89):
     with wave.open(f, "wb") as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
 
 
-def clearance(F, info, x):
-    """for every piece: how far the voice stands above the music (dB), over all and in the band where words are understood"""
-    from scipy import signal
-    n = min(len(x), len(F["voice_wave"])); v = F["voice_wave"][:n]; m = x[:n].mean(1); bp = signal.butter(2, [900, 3800], "bandpass", fs=SR, output="sos"); vb, mb = signal.sosfilt(bp, v), signal.sosfilt(bp, m); tk = np.interp(np.arange(n) / SR, np.arange(len(F["talk"])) / 100, F["talk"].astype(float)) > 0.5
+def under(x, F, info):
+    """the level of every piece, moment by moment, from what the approved films and the user have taught us: volume.py"""
+    import volume
+    y, _ = volume.ride(x, F["voice_wave"], info)
     for i in info:
-        z = np.zeros(n, bool); z[int(i["a"] * SR):int(i["b"] * SR)] = True; z &= tk
-        if z.sum() >= SR // 2: db = lambda s: 10 * np.log10((s[z] ** 2).mean() + 1e-12); i["over"], i["words"] = float(db(v) - db(m)), float(db(vb) - db(mb))
-
-
-def under(x, F, info, over=13.0, words=16.0):
-    """under the voice every piece finds its own level, and gives way most where words are understood; in the gaps it comes forward again"""
-    from scipy import signal
-    n = len(x); t = np.arange(n) / SR; e = np.interp(t, np.arange(len(F["talk"])) / 100, F["talk"].astype(float)); e = np.clip(signal.sosfiltfilt(signal.butter(1, 1.6, fs=SR, output="sos"), e), 0, 1); band = signal.sosfiltfilt(signal.butter(1, [900, 3800], "bandpass", fs=SR, output="sos"), x, axis=0).astype(np.float32); D = {i["n"]: 5.0 for i in info}; Z = {i["n"]: 0.35 for i in info}; pts = sum([[i["a"] + 0.01, i["b"] - 0.01] for i in info], [])
-    for _ in range(4):
-        d = np.interp(t, pts, sum([[D[i["n"]]] * 2 for i in info], [])); z = np.interp(t, pts, sum([[Z[i["n"]]] * 2 for i in info], [])); y = ((x - band * (e * z)[:, None]) * (10 ** (-d * e / 20))[:, None]).astype(np.float32); clearance(F, info, y)
-        for i in info:
-            if "over" in i: D[i["n"]] = float(np.clip(D[i["n"]] + max(over - i["over"], words - 2 - i["words"] if Z[i["n"]] > 0.74 else -99), 1.5, 18)); Z[i["n"]] = float(np.clip(Z[i["n"]] + (words - i["words"]) * 0.05, 0, 0.75))
+        if "under" in i: i["over"] = i["under"]
     return y
 
 
@@ -313,8 +302,10 @@ def judge(M, F, info):
         if a["style"] == b["style"] and b["a"] - a["b"] < 1: w(f"pieces {a['n']} and {b['n']} have the same colour without a break: one piece")
     for i in info:
         if "over" not in i: continue
-        if i["over"] < 10: w(f"piece {i['n']}: the voice is only {i['over']:.0f} dB above the music")
+        if i["over"] < i["aim"]["under"] - i["lift"] - 3.5: w(f"piece {i['n']}: the voice is only {i['over']:.0f} dB above the music, learned: {i['aim']['under']:.0f}")
+        if i["over"] > i["aim"]["under"] - i["lift"] + 5: w(f"piece {i['n']}: under the voice the music is hardly there ({i['over']:.0f} dB)")
         if i["words"] < 13: w(f"piece {i['n']}: words may be hard to understand ({i['words']:.0f} dB in the band of speech)")
+        if i.get("closest", 99) < 7: w(f"piece {i['n']}: for a moment the music comes within {i['closest']:.0f} dB of the voice")
     return W
 
 
@@ -323,13 +314,13 @@ def loaded(p): M = json.load(open(p)); M["dir"] = os.path.dirname(os.path.abspat
 
 def make(p, dst=None, only=None, video=None, vout=None, keep=None):
     M, F = loaded(p); N, info = compose(M, F, only); x = score(N, info, F["end"] + 1.5); n = int((F["end"] + (3 if F["shots"][-1].get("ring") else 0)) * SR); x = x[:n]; x[-int(0.35 * SR):] *= np.linspace(1, 0, int(0.35 * SR))[:, None]
-    x *= 10 ** ((-19.5 + M.get("level", 0) - lufs(x)) / 20); m = under(x, F, info) if F["talk"].any() else x; dst = dst or os.path.join(M["dir"], "out", "music.wav"); write(m, dst); W = judge(M, F, info)
-    for i in info: print(f"  {i['n']}. {i['a']:6.1f}-{i['b']:6.1f} s  {i['style']:8s} {' '.join(i['chords'])}   tempo {' '.join(f'{r:.0f}' for *_, r in i['tempo'])}   ends: {i['end']}" + (f"   voice {i['over']:.0f} dB over, words {i['words']:.0f}" if "over" in i else ""))
+    x *= 10 ** ((-19.5 - lufs(x)) / 20); m = under(x, F, info); dst = dst or os.path.join(M["dir"], "out", "music.wav"); write(m, dst); W = judge(M, F, info)
+    for i in info: print(f"  {i['n']}. {i['a']:6.1f}-{i['b']:6.1f} s  {i['style']:8s} {' '.join(i['chords'])}   tempo {' '.join(f'{r:.0f}' for *_, r in i['tempo'])}   ends: {i['end']}" + (f"   under the voice {i['over']:.0f} (aim {i['aim']['under']:.0f}), words {i['words']:.0f}, closest {i.get('closest', 99):.0f}" if "over" in i else "") + (f"   pauses {i['gap']:.0f} (aim {i['aim']['gap']:.0f})" if "gap" in i else ""))
     print(f"wrote {dst}: {len(N)} notes"); [print("  !", q) for q in W]; print("clean" if not W else f"{len(W)} things to look at")
     if video:
         v = F["voice_wave"][:n]; v = np.pad(v, (0, n - len(v))); mix = m + np.stack([v, v], 1)
-        if keep is not None:                             # the film's own steps, doors, rain stay in
-            s = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", video, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)[:n]; mix[: len(s)] += s * 10 ** (keep / 20)
+        if keep:                             # the film's own steps, doors, rain stay in
+            s = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", video, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)[:n]; import volume; z = volume.loud(v); o = volume.speaking(z)[0]; s = volume.effects(s, v[: len(s)], volume.targets(), float(np.median(z[o])) if o.any() else -16.0); mix[: len(s)] += s
         f = dst.replace(".wav", "_mix.wav"); write(mix, f)
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", video, "-i", f, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", vout], check=True); print("wrote", vout)
     return M, F, info, m
@@ -348,7 +339,7 @@ if __name__ == "__main__":
     for c in ("new", "styles", "check", "make", "sheet", "themes"):
         q = sp.add_parser(c)
         if c != "styles": q.add_argument("file")
-        q.add_argument("-o"); q.add_argument("--video"); q.add_argument("-v"); q.add_argument("--keep", type=float, help="keep the video's own sound, at this many dB"); q.add_argument("--only", type=lambda s: [int(x) for x in s.split(",")])
+        q.add_argument("-o"); q.add_argument("--video"); q.add_argument("-v"); q.add_argument("--keep", action="store_true", help="keep the video's own sound, at the learned level"); q.add_argument("--only", type=lambda s: [int(x) for x in s.split(",")])
     a = ap.parse_args()
     if a.c == "styles": [print(f"{k:8s} {v['bpm']:3d} beats a minute, {v['mode']:6s} {v['lead']:9s} {v['says']}   (for: {', '.join(f for f, s in FEEL.items() if s == k) or '-'})") for k, v in STYLES.items()]
     elif a.c == "new": new(a.file, a.o or os.path.join(os.path.dirname(os.path.abspath(a.file)), "score.json"))

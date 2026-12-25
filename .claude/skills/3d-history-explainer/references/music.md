@@ -47,14 +47,27 @@ The higher the `tension`, the more players join; the voice makes everybody step 
 
 ## 3. What the program looks after
 Blows land within a few milliseconds of the cut. The tempo gives way a few per cent to meet cuts. Chords are chosen so that the theme fits. A theme stands 5 dB in front
-of the rest. Under the voice each piece is set 13 dB lower than the words, and gives way most where words are understood. All recordings are tuned, levelled, put in one hall.
+of the rest. The level is ridden like a hand on a fader: part 4. All recordings are tuned, levelled, put in one hall.
 `score.py check` says: theme heard only once or only under words, no reason, too much music, one colour too long, a tempo forced too far.
 
-## 4. What it cannot hear
+## 4. The right volume (`volume.py`)
+Learned, not guessed. The three approved films were taken apart: under Daniel their music lies 17 dB below him, in pauses 10 to 14, a blow 7 to 8, effects 16 to 21.
+`score.py make` brings every piece there, moment by moment: down before the word comes, up again only in real pauses (not in breaths), lower when he speaks softly, a little
+more when the tension is high; it never comes near enough to cover a word. Works whatever level the music had before.
+
+    volume.py show                                              # what it has learned
+    volume.py say "music a bit softer under the voice" --film x  # EVERY remark of the user about loudness goes in, in their words; then make again
+    volume.py undo
+    volume.py learn videos/<film>                               # after a film is approved: measured and remembered
+    volume.py mix voiceover.wav music.wav fx.wav -o soundtrack.wav   # the finished sound: effects levelled as well, -14 LUFS
+Memory: `references/volume.json`, commit it. "a bit" = 1.5 dB, plain = 3, "much" = 5; a mood can be named ("chase music too loud"). Check that the answer it prints is what the user meant.
+One film's special wish (a scene that should be loud) is `"loud": 1.4` (+3 dB) in that piece, or `"level": 2` (dB) for the whole score, not a lesson.
+
+## 5. What it cannot hear
 Whether it is beautiful. **Nobody but the user has ears here**: say so, send it, ask about the tune itself first, then the colours. If a theme does not please, write three
 others and send `themes.wav` with all of them; do not repair notes one by one. Also ask: does any tune remind you of a known one? (Known melodies are often still protected.)
 National anthems and period songs: only with the rights checked.
 
-## 5. Limits
+## 6. Limits
 Twelve colours, strict 4/4, no songs, no electric or folk instruments (no oud, no accordion). Short solo lines sound real, fast virtuoso ones do not. No breath between slurred
 notes. Pieces over about 90 s repeat themselves: change the tension, the style, or stop.
