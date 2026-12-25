@@ -153,3 +153,12 @@ Pictures: all made in code on the Rocketbox heads (credited above). The spoken l
 - Male_Breath_Scared_Frozen_Loop_Stereo.wav by Nox_Sound: https://freesound.org/people/Nox_Sound/sounds/554906/
 - SLOW HEARTBEAT by daandraait: https://freesound.org/people/daandraait/sounds/249716/
 - female_gasp.wav by slamaxu: https://freesound.org/people/slamaxu/sounds/509883/
+
+## People doing things together (scenes/together.js, scenes/togethertest.js)
+
+Pictures: all made in code; people, places, vehicles and recorded movement as credited above (CMU line). Sounds, Freesound, CC0 1.0:
+- chair wood old push slide across concrete floor scrape.flac by kyles: https://freesound.org/people/kyles/sounds/455673/
+- 01 - Exhale male - effort.wav by 14GPanskaMuzatko_Matej: https://freesound.org/people/14GPanskaMuzatko_Matej/sounds/419779/
+- Cheers!.wav by dazza007: https://freesound.org/people/dazza007/sounds/433721/
+- keys-ring-catch.wav by anational: https://freesound.org/people/anational/sounds/443957/
+- Low Thud by Qvantor: https://freesound.org/people/Qvantor/sounds/879272/

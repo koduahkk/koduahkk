@@ -15,3 +15,5 @@ recorded): https://quaternius.com/packs/universalanimationlibrary.html
 
 Clips marked `"credit": "rocketbox"` in `index.json`: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License
 (full text: `../cast/LICENSE.md`).
+
+The `pair_*_a` / `pair_*_b` clips are two people recorded together (CMU, same terms and credit line as above).

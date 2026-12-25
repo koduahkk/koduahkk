@@ -259,6 +259,7 @@ Rigged MakeHuman bodies (CC0) with fingers and 51 face expression controls.
   `walk: true, upper: 'push'`. Turn an aiming figure side-on to the camera, or the rifle points at the lens.
 - **Main characters of a new video: `lib/character.js`, see `references/characters.md`.**
 - **A face close up: `lib/faces.js`, see `references/faces.md`.**
+- **People doing things together: `lib/together.js`, see `references/together.md`.**
 - **More than about 10 people in a new video: `lib/crowd.js`, see `references/crowds.md`.** (What follows is for the older parts.)
 - Each person is ~12k vertices; 10–15 per scene renders fine. For crowds or tiny distant
   figures use the cheap `props.figure` instead.
