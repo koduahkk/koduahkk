@@ -141,3 +141,15 @@ Pictures: all made in code. Sounds, Freesound, CC0 1.0:
 - Crate Break 4.wav by kevinkace: https://freesound.org/people/kevinkace/sounds/66780/
 - Small Rock and Stone Hits.wav by lolamadeus: https://freesound.org/people/lolamadeus/sounds/179365/
 - Metal Plate Hit 4 by loganzsound: https://freesound.org/people/loganzsound/sounds/784155/
+
+## Faces close up (scenes/faces.js)
+
+Pictures: all made in code on the Rocketbox heads (credited above). The spoken line is a made-up test sentence, ElevenLabs voice. Sounds, Freesound, CC0 1.0:
+- Male Gasp 1.wav by jawbutch: https://freesound.org/people/jawbutch/sounds/344407/
+- Sigh - man - voice - breath in nose - breath out mouth.wav by ValentinPetiteau: https://freesound.org/people/ValentinPetiteau/sounds/569568/
+- Woman Exasperated Sigh, Breathe Out by monsterthing: https://freesound.org/people/monsterthing/sounds/663651/
+- light short sniff by davep: https://freesound.org/people/davep/sounds/368494/
+- Gulp, single swallow.mp3 by UnderASpell: https://freesound.org/people/UnderASpell/sounds/693249/
+- Male_Breath_Scared_Frozen_Loop_Stereo.wav by Nox_Sound: https://freesound.org/people/Nox_Sound/sounds/554906/
+- SLOW HEARTBEAT by daandraait: https://freesound.org/people/daandraait/sounds/249716/
+- female_gasp.wav by slamaxu: https://freesound.org/people/slamaxu/sounds/509883/
