@@ -1,0 +1,5 @@
+{ "title": "Antwerp to Brussels", "inside": "lowlands", "center": [4.45, 51.05], "width_km": 170, "aspect": 1.6, "pixels": 4096, "year": 2003, "borders": "now", "style": "land", "palette": "north",
+  "places": [
+    { "name": "Antwerp", "lon": 4.42, "lat": 51.21, "kind": "city", "source": "Natural Earth" },
+    { "name": "Brussels", "lon": 4.35, "lat": 50.85, "kind": "city", "source": "Natural Earth" },
+    { "name": "Machelen", "lon": 4.44, "lat": 50.91, "kind": "point", "approx": true, "source": "The wood lay beside the motorway near Machelen (press reports in facts.md); the exact spot is not known" } ] }

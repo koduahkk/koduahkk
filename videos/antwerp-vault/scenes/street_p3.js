@@ -1,0 +1,13 @@
+// part 3 in the street: 86 Monday morning, people come to work; 123 he comes back: a shadow on the stones, then his shoes. params.shot = number in plan.json
+import { meta as lit } from '/engine/lib/light.js'; import { street } from './_street.js'; import { Q, crew } from './_film.js';
+const N = Q.shot || 86, BACK = N === 123, D = BACK ? 3.28 : 4.1, SET = BACK ? 'street_night' : 'sun';
+export const meta = lit(SET, { dur: D, fov: 40, mood: BACK ? 'black' : 'plain_day', shadowSize: BACK ? 12 : 34, inkFar: 36 });
+export async function build(kit) {
+  const { THREE, world, outdoors, light, crowd, motion, sound } = kit, { scene } = world, K = await crew(kit), { V, who, extra, cam } = K, S = await street(kit, { posts: [6.5], night: BACK }), U = S.userData; K.after.push(U.update); const sky = outdoors.sky(world, BACK ? 'moon' : 'day', BACK ? { sun: { az: 215, el: 38 }, cover: 0.5, haze: 1.2 } : { sun: { az: 160, el: 38 }, haze: 1.8, cover: 0.4 }); K.after.push((t) => sky.userData?.update?.(t)); sound.room('street', { floor: 'stone' }); let C;
+  if (!BACK) { const c = await crowd.make(world, { look: 'antwerp_2003', seed: 86, from: 0, to: D + 0.2, keep: [...U.keep, { x: -1.2, z: 12, r: 1.6 }], groups: [{ kind: 'walk', path: [[-2.4, 14], [-2.6, -50]], width: 2.4, n: 26 }, { kind: 'walk', path: [[2.0, -50], [2.2, 14]], width: 3.0, n: 30 }] }); K.after.push((t) => c.update?.(t));
+    for (const [o, x, z, f] of [[{ who: 'm_curly', wear: 'suit', jacket: 0x33404e, trousers: 0x2a2f38, shirt: 0xd6d2c6, tie: 0x5a2f33 }, 0.35, 7.8, 'm'], [{ who: 'f_long', wear: 'long' }, -0.75, 6.4, 'f']]) await extra(o, [{ clip: f + '_walk', at: -1 }], { along: motion.path([[x, 0, z], [x + 0.1, 0, z - 20]]) }, { look: [[-1, 'ahead']] });
+    C = cam([[0, [-1.5, 1.7, 13.0], [0.4, 2.7, -20]], [D, [-1.2, 1.75, 11.2], [0.4, 2.7, -20]]], 46, { focus: () => V(0, 1, 2) }); light.set(world, SET, { at: [0, 0, 0] }); return (t) => { K.update(t); world.aimKey?.(0, 0, -2); return C(t); }; }
+  const s = new THREE.SpotLight(0xffd9a0, 260, 40, 0.3, 0.5, 1.0); s.userData.raw = true; s.position.set(1.5, 4.2, -17); s.target.position.set(0, 0, 0.5); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.camera.near = 2; s.shadow.bias = -0.0006; scene.add(s, s.target);
+  const m = await who('tenant', [{ clip: 'm_walk', at: -0.2 }], { along: motion.path([[0.3, 0, -3.6], [0.2, 0, 0], [0.1, 0, 6]]) }, { look: [[-1, 'ahead']] }); void m;
+  C = cam([[0, [-0.6, 1.0, 4.4], [0.0, 0, 2.0]], [D, [-0.45, 0.95, 4.1], [0.05, 0, 1.8]]], 34, { focus: () => { const p = K.hip(m); p.y = 0.2; return p; } }); light.set(world, SET, { at: [0, 0, 0], lamps: [], power: { key: 0.3, fill: 0.6 } }); return (t) => { K.update(t); world.aimKey?.(0, 0, 0); return C(t); };
+}
