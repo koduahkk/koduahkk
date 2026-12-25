@@ -1,0 +1,63 @@
+{
+ "title": "Six people and a plan",
+ "excerpt": true,
+ "shots": [
+  {
+   "id": 1,
+   "at": 0,
+   "dur": 6.5,
+   "feel": "calm",
+   "tension": 4,
+   "part": 1
+  },
+  {
+   "id": 2,
+   "at": 6.5,
+   "dur": 5,
+   "feel": "curiosity",
+   "tension": 5,
+   "part": 2
+  },
+  {
+   "id": 3,
+   "at": 11.5,
+   "dur": 2.2,
+   "feel": "curiosity",
+   "tension": 5,
+   "part": 2
+  },
+  {
+   "id": 4,
+   "at": 13.7,
+   "dur": 2.2,
+   "feel": "tension",
+   "tension": 6,
+   "part": 2
+  },
+  {
+   "id": 5,
+   "at": 15.9,
+   "dur": 2.2,
+   "feel": "tension",
+   "tension": 7,
+   "part": 2
+  },
+  {
+   "id": 6,
+   "at": 18.1,
+   "dur": 2.2,
+   "feel": "tension",
+   "tension": 6,
+   "part": 2
+  },
+  {
+   "id": 7,
+   "at": 20.3,
+   "dur": 6.52,
+   "feel": "tension",
+   "tension": 8,
+   "part": 3,
+   "hit": true
+  }
+ ]
+}

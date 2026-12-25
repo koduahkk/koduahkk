@@ -71,3 +71,8 @@ Guide: `references/directing.md` in the skill. Facts used: https://www.nationalw
 `references/characters.md` in the skill. Cast sheet: `python3 <skill>/scripts/characters.py sheet company/characters.json -o out/company`.
 Scene: `scenes/company.js` (line, room, street); film: `bash companyfilm.sh out/company` (background, about 15 minutes). All heads are from
 the Microsoft Rocketbox library (MIT), reshaped and repainted by `lib/character.js`; no new downloads. The map on the wall is drawn by us and only approximate.
+
+## Music for the picture
+
+`directing/score.json` (the man in the water, with voice), `company/score/score.json` (cuts on the beat, no voice), `music/moods.json` (one tune, eight moods;
+`python3 musicmoods.py music/moods.json out/music/moods.mp4`). Guide: `references/music.md` in the skill. All notes are ours; instruments: VSCO 2 Community Edition, CC0.

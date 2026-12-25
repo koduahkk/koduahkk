@@ -1,0 +1,68 @@
+{
+ "plan": "shots.json",
+ "key": "G",
+ "seed": 2,
+ "themes": {
+  "plan": {
+   "stands_for": "six people and their secret plan",
+   "notes": "5,:1 1:1 2:0.5 3:1.5 | 5:1 4:1 2:2"
+  }
+ },
+ "cues": [
+  {
+   "from": 1,
+   "to": 1,
+   "style": "march",
+   "why": "they walk towards us, one after the other, one purpose",
+   "theme": [
+    {
+     "name": "plan",
+     "lead": "horn"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 2,
+   "to": 6,
+   "style": "puzzle",
+   "meet": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "why": "the plan goes from face to face: every cut on a beat",
+   "theme": [
+    {
+     "name": "plan",
+     "at": 2,
+     "lead": "clarinet"
+    },
+    {
+     "name": "plan",
+     "at": 4,
+     "lead": "bassoon",
+     "notes": 4
+    }
+   ],
+   "with": [
+    "trem"
+   ],
+   "end": "into"
+  },
+  {
+   "from": 7,
+   "to": 7,
+   "style": "chase",
+   "why": "outside it is real, and it has begun",
+   "theme": [
+    {
+     "name": "plan",
+     "lead": "trumpet"
+    }
+   ],
+   "end": "home"
+  }
+ ]
+}

@@ -62,6 +62,6 @@ mood (night in the script, golden sun in the plan), the facts win.
 Whether the story is good, whether a joke works, whether the question is one anybody would ask. Watch it. It also judges the rough
 camera: in the real scene check again with `render.mjs --check`. `direct.py shots` writes the list of times, moods and notes to start
 `shots.json` from; the voice passages are `assets/vo/*.mp3` with the time of every letter next to them.
-The rough film's chord and hits only show where music and silence go; they are not the music.
+The rough film's chord and hits only show where music and silence go; the music itself is the next step: `references/music.md`.
 
 Approved by the channel owner on 2026-12-24 (the test in `videos/animation-test/directing/`): use this step for every new film.

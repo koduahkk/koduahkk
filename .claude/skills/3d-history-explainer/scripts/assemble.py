@@ -18,6 +18,7 @@ usage: assemble.py shots.json [--preview] [--jobs N]
   --draft    640x360 @ 5 fps, a rough moving storyboard to judge voice, sound and timing (out/draft.mp4)
 
 A top-level "soundtrack" is a finished mix: it replaces voiceover, music and sfx and is used unchanged.
+A top-level "score" is music from score.py: already set under the voice, so it is neither levelled nor ducked again.
 """
 import json, os, re, subprocess, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -235,7 +236,7 @@ def main(path, preview=False, jobs=2, draft=False):
         name, d = tr[i]
         fc.append(f"{prev}[{i}:v]xfade=transition={name}:duration={d:.4f}:offset={t:.4f}[v{i}]")
         prev = f"[v{i}]"
-    t += float(shots[-1]["dur"])
+    t = sum(float(s["dur"]) for s in shots) if cuts else t + float(shots[-1]["dur"])
     vlabel = prev
     n = len(clips)
     # audio: voiceover (-16 LUFS) + music bed (-28 LUFS + music_db, ducked under the VO) + sfx track
@@ -255,7 +256,10 @@ def main(path, preview=False, jobs=2, draft=False):
     if cfg.get("voiceover"):
         inputs += ["-i", os.path.join(root, cfg["voiceover"])]; vo = k; k += 1
         fc.append(f"[{vo}:a]loudnorm=I=-16:TP=-2,aresample=44100,asplit=2[vo][sc]"); stems.append("[vo]")
-    if cfg.get("music"):
+    if cfg.get("score"):       # made for the picture (score.py): its silences and its level under the voice stay as written
+        inputs += ["-i", os.path.join(root, cfg["score"])]; fc.append(f"[{k}:a]atrim=0:{t:.3f},volume={cfg.get('music_db', 0)}dB,aresample=44100[m]"); stems.append("[m]"); k += 1
+        if cfg.get("voiceover"): fc.append("[sc]anullsink")
+    elif cfg.get("music"):
         inputs += ["-stream_loop", "-1", "-i", os.path.join(root, cfg["music"])]; mu = k; k += 1
         fc.append(f"[{mu}:a]atrim=0:{t:.3f},loudnorm=I=-28,volume={cfg.get('music_db', 0)}dB,"
                   f"afade=t=out:st={max(0, t - 3):.3f}:d=3,aresample=44100[m]")
@@ -270,8 +274,8 @@ def main(path, preview=False, jobs=2, draft=False):
     if stems:
         fc.append("".join(stems) + f"amix=inputs={len(stems)}:duration=longest:normalize=0,"
                   # bus glue: the references sit at ~-14 LUFS with only ~3 LU of loudness range
-                  "acompressor=threshold=-20dB:ratio=2:attack=20:release=300:makeup=1dB,"
-                  "loudnorm=I=-14:LRA=7:TP=-1.5,aresample=48000[a]")
+                  + ("volume=2dB,alimiter=limit=0.84:level=0,aresample=48000[a]" if cfg.get("score") else "acompressor=threshold=-20dB:ratio=2:attack=20:release=300:makeup=1dB,"
+                  "loudnorm=I=-14:LRA=7:TP=-1.5,aresample=48000[a]"))
     maps = ["-map", vlabel] + (["-map", "[a]"] if stems else [])
     out = os.path.join(root, "out", kind + ".mp4")
     if len(clips) == 1:
