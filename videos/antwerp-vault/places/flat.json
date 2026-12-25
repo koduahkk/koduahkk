@@ -1,0 +1,126 @@
+{
+ "id": "flat",
+ "name": "The apartment in Antwerp",
+ "real": false,
+ "inside": true,
+ "lat": 51.21,
+ "lon": 4.42,
+ "when": "2003-02-22T11:00",
+ "zone": "Europe/Brussels",
+ "weather": "indoors, by day",
+ "size_m": [
+  5.4,
+  2.65,
+  4.6
+ ],
+ "facts": [
+  {
+   "fact": "The flat had been cleaned; the bag of the vacuum cleaner held small diamonds and emeralds",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  },
+  {
+   "fact": "Food like that in the woods was in the flat",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "No picture of the flat was found: an ordinary Antwerp flat of the time",
+  "The colours, the kitchen and the suitcase are drawn freely"
+ ],
+ "light": {
+  "preset": "room_day",
+  "sources": [
+   "the window on the left"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "walls",
+   "texture": "code:plain"
+  },
+  {
+   "what": "floor",
+   "texture": "code:boards"
+  },
+  {
+   "what": "tiles over the sink",
+   "texture": "code:tiles"
+  }
+ ],
+ "things": [
+  {
+   "what": "kitchen wall",
+   "n": 1,
+   "model": "code:kitchen",
+   "why": "home"
+  },
+  {
+   "what": "table",
+   "n": 1,
+   "model": "code:table",
+   "why": "the food"
+  },
+  {
+   "what": "wooden chairs",
+   "n": 2,
+   "model": "code:chair",
+   "why": "home"
+  },
+  {
+   "what": "salami, cheese, wine, yoghurt",
+   "n": 5,
+   "model": "code:food",
+   "why": "the same as in the woods"
+  },
+  {
+   "what": "vacuum cleaner",
+   "n": 1,
+   "model": "code:vacuum",
+   "why": "the find"
+  },
+  {
+   "what": "spray bottle and cloth",
+   "n": 2,
+   "model": "code:spray",
+   "why": "it was cleaned"
+  },
+  {
+   "what": "clock",
+   "n": 1,
+   "model": "code:clock",
+   "why": "home"
+  },
+  {
+   "what": "plant",
+   "n": 1,
+   "model": "code:plant",
+   "why": "home"
+  },
+  {
+   "what": "suitcase",
+   "n": 1,
+   "model": "code:suitcase",
+   "why": "nothing in it"
+  }
+ ],
+ "wear": [
+  "grime on the walls",
+  "worn boards",
+  "scratches"
+ ],
+ "life": [
+  "she points along the food",
+  "he lifts the paper bag out"
+ ],
+ "contact": [
+  "shadows under table and case",
+  "shadows of the wall units"
+ ],
+ "avoid": [
+  "brand names",
+  "the real street or door"
+ ],
+ "approved": null
+}

@@ -1,0 +1,115 @@
+{
+ "id": "court",
+ "name": "Court room in Antwerp",
+ "real": false,
+ "inside": true,
+ "lat": 51.2,
+ "lon": 4.39,
+ "when": "2005-05-19T11:00",
+ "zone": "Europe/Brussels",
+ "weather": "indoors, by day",
+ "size_m": [
+  9,
+  4.4,
+  9
+ ],
+ "facts": [
+  {
+   "fact": "Ten years for the leader, five years for the other three",
+   "source": "https://www.securitylaboratories.org/wp-content/uploads/2020/06/ANTWERP-THEFT.pdf",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The real court room is not copied: an ordinary panelled room of its kind",
+  "The judges are types, not the real ones"
+ ],
+ "light": {
+  "preset": "room_day",
+  "sources": [
+   "two tall windows on the left"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "walls",
+   "texture": "code:plain"
+  },
+  {
+   "what": "panels",
+   "texture": "code:wood"
+  },
+  {
+   "what": "floor",
+   "texture": "code:boards"
+  }
+ ],
+ "things": [
+  {
+   "what": "bench",
+   "n": 1,
+   "model": "code:bench",
+   "why": "the judges sit higher"
+  },
+  {
+   "what": "tall chairs",
+   "n": 3,
+   "model": "code:chair",
+   "why": "judges"
+  },
+  {
+   "what": "scales on the wall",
+   "n": 1,
+   "model": "code:scales",
+   "why": "justice"
+  },
+  {
+   "what": "law books",
+   "n": 9,
+   "model": "code:books",
+   "why": "work"
+  },
+  {
+   "what": "papers",
+   "n": 9,
+   "model": "code:papers",
+   "why": "the file"
+  },
+  {
+   "what": "rail",
+   "n": 1,
+   "model": "code:rail",
+   "why": "where he stands"
+  },
+  {
+   "what": "windows",
+   "n": 2,
+   "model": "code:window",
+   "why": "light"
+  },
+  {
+   "what": "panels",
+   "n": 9,
+   "model": "code:panel",
+   "why": "old room"
+  }
+ ],
+ "wear": [
+  "grime on the walls",
+  "worn floor",
+  "edges of the panels"
+ ],
+ "life": [
+  "the judge in the middle speaks",
+  "papers are turned"
+ ],
+ "contact": [
+  "shadow under the bench",
+  "shadows of the chairs"
+ ],
+ "avoid": [
+  "national arms or seals",
+  "faces of real judges"
+ ],
+ "approved": null
+}

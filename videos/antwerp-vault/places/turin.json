@@ -1,0 +1,115 @@
+{
+ "id": "turin",
+ "name": "Near Turin, 2025",
+ "real": false,
+ "inside": false,
+ "lat": 45.07,
+ "lon": 7.68,
+ "when": "2025-05-08T16:00",
+ "zone": "Europe/Rome",
+ "weather": "clear, a few clouds",
+ "size_m": [
+  160,
+  30,
+  160
+ ],
+ "facts": [
+  {
+   "fact": "Reported in 2025: he lives near Turin and sells wood pellets",
+   "source": "https://www.brusselstimes.com",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "His real house and shop are not shown, on purpose: a house of no place",
+  "The Alps stand north and west of the plain; the line of the tops is drawn freely"
+ ],
+ "light": {
+  "preset": "noon",
+  "sources": [
+   "afternoon sun"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "fields",
+   "texture": "code:grass"
+  },
+  {
+   "what": "lane",
+   "texture": "code:gravelroad"
+  },
+  {
+   "what": "house",
+   "texture": "code:limewash"
+  }
+ ],
+ "things": [
+  {
+   "what": "farmhouse with a tiled roof",
+   "n": 1,
+   "model": "code:building",
+   "why": "a small business"
+  },
+  {
+   "what": "barn",
+   "n": 1,
+   "model": "code:building",
+   "why": "store"
+  },
+  {
+   "what": "poplars",
+   "n": 17,
+   "model": "code:poplar",
+   "why": "the plain of the Po"
+  },
+  {
+   "what": "oak",
+   "n": 1,
+   "model": "code:oak",
+   "why": "shade"
+  },
+  {
+   "what": "fruit trees",
+   "n": 2,
+   "model": "code:apple",
+   "why": "garden"
+  },
+  {
+   "what": "sacks on pallets",
+   "n": 3,
+   "model": "code:sacks",
+   "why": "wood pellets"
+  },
+  {
+   "what": "lane",
+   "n": 1,
+   "model": "code:road",
+   "why": "the way home"
+  },
+  {
+   "what": "mountains",
+   "n": 1,
+   "model": "code:ridge",
+   "why": "the Alps"
+  }
+ ],
+ "wear": [
+  "ruts in the lane",
+  "weathered plaster",
+  "patches in the grass"
+ ],
+ "life": [
+  "leaves move",
+  "he walks home"
+ ],
+ "contact": [
+  "shadows of the trees",
+  "shadow of the house"
+ ],
+ "avoid": [
+  "his real address",
+  "brand on the sacks"
+ ],
+ "approved": null
+}

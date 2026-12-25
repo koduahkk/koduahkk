@@ -1,0 +1,122 @@
+{
+ "id": "prison",
+ "name": "Prison: visiting room and cell",
+ "real": false,
+ "inside": true,
+ "lat": 51.2,
+ "lon": 4.4,
+ "when": "2008-03-10T15:00",
+ "zone": "Europe/Brussels",
+ "weather": "indoors",
+ "size_m": [
+  4.8,
+  2.8,
+  4.6
+ ],
+ "facts": [
+  {
+   "fact": "He told his story to a reporter from prison; the detectives could confirm none of it",
+   "source": "https://historyofsafes.com/antwerp-diamond-heist",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "No picture of the rooms was found: ordinary rooms of their kind",
+  "The strokes on the wall are a picture, not a fact"
+ ],
+ "light": {
+  "preset": "room_day",
+  "sources": [
+   "a cold tube",
+   "the small window"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "walls",
+   "texture": "code:painted plaster"
+  },
+  {
+   "what": "floor",
+   "texture": "code:lino"
+  },
+  {
+   "what": "table top",
+   "texture": "code:plain"
+  }
+ ],
+ "things": [
+  {
+   "what": "table",
+   "n": 1,
+   "model": "code:table",
+   "why": "the visit"
+  },
+  {
+   "what": "chairs",
+   "n": 2,
+   "model": "code:chair",
+   "why": "the visit"
+  },
+  {
+   "what": "gate of bars",
+   "n": 1,
+   "model": "code:bars",
+   "why": "prison"
+  },
+  {
+   "what": "clock",
+   "n": 1,
+   "model": "code:clock",
+   "why": "visiting time"
+  },
+  {
+   "what": "house rules on paper",
+   "n": 1,
+   "model": "code:paper",
+   "why": "prison"
+  },
+  {
+   "what": "notebook and pen",
+   "n": 1,
+   "model": "code:notebook",
+   "why": "the reporter"
+  },
+  {
+   "what": "bed",
+   "n": 1,
+   "model": "code:bed",
+   "why": "cell"
+  },
+  {
+   "what": "shelf with books",
+   "n": 1,
+   "model": "code:shelf",
+   "why": "cell"
+  },
+  {
+   "what": "basin",
+   "n": 1,
+   "model": "code:basin",
+   "why": "cell"
+  }
+ ],
+ "wear": [
+  "grime on the walls",
+  "scratched paint",
+  "strokes on the wall"
+ ],
+ "life": [
+  "she writes",
+  "the gate rolls shut"
+ ],
+ "contact": [
+  "shadows of the bars",
+  "shadow under the bed"
+ ],
+ "avoid": [
+  "his face",
+  "names of the prison"
+ ],
+ "approved": null
+}

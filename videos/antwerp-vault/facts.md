@@ -77,3 +77,18 @@ Not used, because no court report or police evidence was found for it: the sandw
 - Shots 120 to 122: the empty office at night after the reports ("nearly empty"); the furniture is invented.
 - Shots 123 to 129: Mr Notarbartolo (convicted) is only a shadow or seen from behind. That a man at the entrance knew him and telephoned is reported; his looks, his desk and the arrest scene are drawn.
 
+
+## Pictures of part 4: what is drawn freely
+
+- Shots 130, 131, 134: the apartment is an ordinary flat of the time. The empty suitcase is a picture for "the treasure is gone", no such suitcase was reported.
+- Shots 132, 133, 136, 138, 139, 147, 152, 157, 159: the papers, strips, bags and stamps are drawn, not copies. The strips in 136 are a drawing of an idea; real DNA results look different. The money in 147 belongs to his version, not to the facts.
+- Shot 135: the man is a shadow without a name; the film does not name the other two convicted men.
+- Shot 137: the tool is drawn after the reported parts; where exactly on it the trace was found is not known.
+- Shots 140 to 142: the court room is an ordinary one, the judges are types. Mr Notarbartolo and the other three are only seen from behind.
+- Shots 143 to 149 are his version: golden light, clean like a film set. The copy of the vault, the dealer with the hat and the empty boxes are what he told; no proof of them was found. The film, the magazines and the posters are invented and belong to nobody.
+- Shots 150, 155, 161: visiting room and cell are ordinary rooms of their kind. The reporter is a type (the real one was another person). The strokes on the wall are a picture, their number means nothing.
+- Shot 151: Mr De Bruycker is only seen from behind, no likeness. Shot 152 gives his exact words.
+- Shot 158: no real prison gate is copied. Shot 160: no real airport hall is copied; how many officers stood there is not known.
+- Shot 162: a house of no place, on purpose. His real home and shop are not shown. The line of the Alps is drawn freely. Shot 163: plain sacks, no brand.
+- Shot 164: seven is the number of one expert study. The seven shadows are nobody; three have only a question mark.
+- Shots 168, 169: the grocer is a type, not named.
