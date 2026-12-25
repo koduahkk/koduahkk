@@ -73,6 +73,9 @@ Sounds, Freesound, all CC0:
 - typing on laptop keyboard 1.wav by Sorinious_Genious (CC0): https://freesound.org/people/Sorinious_Genious/sounds/561102/
 - Metal gate opening.WAV by thomasanthony321 (CC0): https://freesound.org/people/thomasanthony321/sounds/682776/
 - Bag Zipper by OwlStorm (CC0): https://freesound.org/people/OwlStorm/sounds/212180/
+- Large Crowd at an Outdoor Reception by timothyd4y (CC0): https://freesound.org/people/timothyd4y/sounds/472606/
+- shuffle-papers_1.wav by mohomran (CC0): https://freesound.org/people/mohomran/sounds/180244/
+- Metallic object - Havoc Bazaar by Vrymaa (CC0): https://freesound.org/people/Vrymaa/sounds/810892/
 - Footsteps on wooden flooring.wav by Rickmk2 (CC0): https://freesound.org/people/Rickmk2/sounds/164315/
 - Gravel Footsteps 1 by simonjeffery13 (CC0): https://freesound.org/people/simonjeffery13/sounds/750797/
 - Walking on pavement.wav by JohnsonBrandEditing (CC0): https://freesound.org/people/JohnsonBrandEditing/sounds/244310/

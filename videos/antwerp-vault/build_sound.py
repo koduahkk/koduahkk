@@ -22,10 +22,12 @@ def rec(name, start=0.0, dur=None, rms=-24.0, lo=None, hi=None, fin=0.02, fout=0
     """a piece of a recording, levelled; looped with a soft seam when it is too short; room: how much it rings in the vault"""
     if name not in _c:
         f = next((q for q in (P("assets", "sfx", name + ".mp3"), os.path.join(FOLEY, name + ".mp3")) if os.path.exists(q)), None)
+        if not f and name == "plastic_bag": f = os.path.join(FOLEY, "cloth.mp3"); MISSING.add(name)          # stand-in until it can be fetched
         if not f: MISSING.add(name); return np.zeros((10, 2), np.float32)
         _c[name] = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f, "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).reshape(-1, 2)
     x = _c[name]
     if rate != 1: q = np.arange(0, len(x) - 1, rate); x = np.stack([np.interp(q, np.arange(len(x)), x[:, k]) for k in (0, 1)], 1).astype(np.float32)
+    if dur and start + dur > len(x) / SR: start = start % max(0.05, len(x) / SR - dur)          # asked for more than there is: from an earlier place
     x = x[int(start * SR): int((start + (dur or 1e4)) * SR)].copy()
     if dur:
         n = int(dur * SR); f = min(int(0.8 * SR), len(x) // 3)
@@ -119,6 +121,6 @@ paper(120, 0.6, 2, -32); put(121, 0.3, rec("door", 3.2, 1.2, -30)); put(123, 0.0
 put(130, 2.4, rec("drawer2", 0.2, 1.8, -31)); paper(130, 0.7, 1, -31); put(131, 0.35, rec("zipper", 0.2, 1.3, -28)); put(131, 1.7, rec("cloth", 1, 1.0, -29)); paper(132, 0.4, 5, -30); [put(132, t, rec("shards", 0.6 + 1.1 * k, 0.5, -34, lo=2500, rate=1.3)) for k, t in enumerate((2.6, 3.1, 3.7, 4.6))]
 [put(133, t, rec("setdown", 0, 0.6, -31, hi=3000)) for t in (0.5, 1.7, 2.9)]; put(134, 0.4, rec("scrape", 2, 1.5, -36)); put(136, 0.3, rec("scrape", 4, 1.7, -40)); put(137, 0.5, rec("cloth", 3, 1.0, -34)); paper(138, 0.6, 3, -33)
 put(141, 0.05, boom(1.8, 52), -15); [paper(148, 0.5 + 1.5 * k, k + 1, -30) for k in range(3)]; put(152, 0.3, rec("typing", 1, D(152) - 1.2, -35)); put(145, 0.8, rec("metal_things", 1, 1.6, -36)); put(146, 1.2, rec("drawer", 0.2, 1.4, -32, room=0.3))
-clink(154, 0.4, 2, -0.2, 0); clink(154, 1.7, 2, 0.2, 2); put(154, 2.6, rec("coins", 0, 1.6, -31, room=0.3)); put(155, 0.5, rec("cloth", 1, 0.9, -34)); put(163, 0.3, rec("rubble", 0.6, 1.6, -31, lo=900, rate=1.7)); put(164, 0.3, boom(1.4, 52), -18)
+clink(154, 0.4, 2, -0.2, 0); clink(154, 1.7, 2, 0.2, 2); put(154, 2.6, rec("coins", 0, 1.6, -31, room=0.3)); put(155, 0.5, rec("cloth", 1, 0.9, -34)); put(164, 0.3, boom(1.4, 52), -18)
 put(165, 0.7, rec("keys", 3, 1.4, -31)); clink(166, 0.8, 0, 0.2, 1); clink(166, 3.4, 0, -0.2, 5); put(167, 2.9, bolt(0.6), -10); put(167, 3.0, HUM(0.05), 0); put(168, 0.5, rec("plastic_bag", 4, 1.6, -30)); put(169, 1.0, rec("cloth", 3, 0.9, -36))
 fx.write(P("out", "fx.wav")); print("out/voice.wav, out/fx.wav", round(T, 2), "s; shots with own sounds:", len(made), "; no recording:", sorted(MISSING) or "-")

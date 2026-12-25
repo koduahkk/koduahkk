@@ -174,5 +174,29 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/OwlStorm/sounds/212180/",
   "duration": 7.3
+ },
+ "crowd": {
+  "id": 472606,
+  "title": "Large Crowd at an Outdoor Reception",
+  "author": "timothyd4y",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/timothyd4y/sounds/472606/",
+  "duration": 57.5
+ },
+ "paper": {
+  "id": 180244,
+  "title": "shuffle-papers_1.wav",
+  "author": "mohomran",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mohomran/sounds/180244/",
+  "duration": 3.2
+ },
+ "metal_things": {
+  "id": 810892,
+  "title": "Metallic object - Havoc Bazaar",
+  "author": "Vrymaa",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Vrymaa/sounds/810892/",
+  "duration": 15.8
  }
 }
