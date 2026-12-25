@@ -1,5 +1,7 @@
 # Music made for the picture
 
+**Approved by the user (2026-12-25)**, with the learned volume.
+
 For every new film (the finished ones stay as they are). Written after the rough film, from the same `plan.json`: the music knows each
 shot, its feeling and tension, the silences, the blows, and when the voice speaks. No AI music and no library tracks: we write the notes,
 a recorded orchestra plays them (VSCO 2 Community Edition, CC0: nothing to pay, no claims to expect; still name it in the credits).
