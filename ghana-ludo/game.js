@@ -104,10 +104,9 @@
   const forget = (c, i) => { if (S.spots[c]) S.spots[c][i] = null; };       // a kicked piece lands somewhere new
   function centreOf(c, p, i) {
     if (p === null) return seat(c, i);
-    if (p >= L.HOME) {                                       // on the word HOME, side by side
-      const done = S.g.pieces[c].map((q, j) => (q === L.HOME ? j : -1)).filter(j => j >= 0);
-      const k = 7.5 + (done.indexOf(i) - (done.length - 1) / 2) * .43;
-      return { green: [6.27, k], blue: [k, 6.27], red: [8.73, k], yellow: [k, 8.73] }[c];
+    if (p >= L.HOME) {                                       // finished: off the field, on the wooden frame by its own house
+      const near = 1.35 + i * 1.1, far = 9 + near;
+      return { green: [-.75, near], blue: [far, -.75], red: [15.75, far], yellow: [near, 15.75] }[c];
     }
     return L.cellKey(c, p).split(',').map(n => +n + .5);
   }
@@ -117,7 +116,7 @@
     for (const c of g.order) (g.pieces[c] || [null, null, null, null]).forEach((p, i) => {
       let [x, y] = centreOf(c, p, i), up = 0;
       if (p !== null && p < L.HOME) { const k = L.cellKey(c, p); up = pile[k] = (pile[k] || 0) + 1; y += .12 - (up - 1) * .24; x += (up - 1) * .05; }
-      put(c, i, x, y, p === L.HOME ? .58 : 1);
+      put(c, i, x, y, 1);
       els.push([y - up * .001 + up * .3, $(`p-${c}-${i}`)]);
     });
     // nearer pieces, and higher ones in a tower, are painted last
@@ -318,7 +317,8 @@
     const g = S.g, c = L.mover(g), name = who(c), hit = victim(c, m), die = g.die, lab = g.phase === 'count' ? who(L.current(g)) : '';
     const res = L.applyMove(g, m); save();
     $('die').disabled = true;
-    const at = p => { const [x, y] = centreOf(c, p, m.piece); put(c, m.piece, x, y, 1.12); };
+    const word = { green: [6.27, 7.5], blue: [7.5, 6.27], red: [8.73, 7.5], yellow: [7.5, 8.73] }[c];
+    const at = p => { const [x, y] = p === L.HOME ? word : centreOf(c, p, m.piece); put(c, m.piece, x, y, 1.12); };
     const el = $(`p-${c}-${m.piece}`); $('pcs').append(el);
     const walk = async () => { for (const p of m.path) { at(p); snd.step(); await wait(150); if (ep !== epoch) return; } };
     if (m.kind === 'enter') { el.classList.add('fly'); at(0); await wait(420); }
@@ -326,8 +326,9 @@
     if (ep !== epoch) return;
     if (m.cut) { el.classList.add('fly'); at(m.to); await wait(480); if (ep !== epoch) return; }
     if (res.kicked) { forget(res.kicked.colour, res.kicked.piece); snd.slam(); $(`p-${res.kicked.colour}-${res.kicked.piece}`).classList.add('fly'); }
-    else if (res.home) snd.home(); else snd.step();
-    layout(); await wait(res.kicked ? 560 : 160);
+    else if (res.home) { snd.home(); await wait(250); if (ep !== epoch) return; el.classList.add('fly'); }   // touch HOME, then out to the frame
+    else snd.step();
+    layout(); await wait(res.kicked || res.home ? 560 : 160);
     if (ep !== epoch) return;
     document.querySelectorAll('.fly').forEach(e => e.classList.remove('fly'));
     const n = g.pieces[c].filter(p => p === L.HOME).length;
