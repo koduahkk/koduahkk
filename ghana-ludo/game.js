@@ -12,7 +12,7 @@
 
   /* ---------- saved state ---------- */
   const fresh = () => ({
-    n: 2, first: 'red', sound: true, fast: false, fierce: false, own: [],
+    n: 2, first: 'red', sound: true, fast: false, fierce: false, own: [], spots: {},
     seats: { red: { name: 'Kofi', cpu: false }, yellow: { name: 'Ama', cpu: true }, green: { name: 'Akosua', cpu: true }, blue: { name: 'Kwame', cpu: true } },
     pics: Object.assign({}, DEFAULT_PICS), g: null, log: []
   });
@@ -63,18 +63,18 @@
     const edit = !S.g;
     const act = (id, label) => edit ? ` class="house edit" data-slot="${id}" tabindex="0" role="button" aria-label="Change ${esc(label)}"` : ' class="house"';
     for (const c of L.COLOURS) {
-      const [x, y] = CORNER[c], p = star(S.pics[c]);
+      const [x, y] = CORNER[c], p = star(S.pics[c]), top = y === 0, py = y + (top ? .9 : .75);   // the name sits against the frame
       s += `<g${act(c, p.name)}><rect x="${x}" y="${y}" width="6" height="6" fill="${HEX[c]}" stroke="#1a1a1a" stroke-width=".06"/>`
-        + `<svg x="${x + .75}" y="${y + .75}" width="4.5" height="4.35"><image href="${esc(p.src)}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg>`
-        + `<rect x="${x + .75}" y="${y + .75}" width="4.5" height="4.35" fill="none" stroke="#fff" stroke-width=".09"/>`
-        + `<text x="${x + 3}" y="${y + 5.68}" text-anchor="middle" font-size=".46" fill="${c === 'yellow' ? '#231510' : '#fff'}"${p.name.length > 15 ? ' textLength="4.1" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(p.name)}</text>`
+        + `<svg x="${x + .75}" y="${py}" width="4.5" height="4.35"><image href="${esc(p.src)}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg>`
+        + `<rect x="${x + .75}" y="${py}" width="4.5" height="4.35" fill="none" stroke="#fff" stroke-width=".09"/>`
+        + `<text x="${x + 3}" y="${y + (top ? .64 : 5.68)}" text-anchor="middle" font-size=".46" fill="${c === 'yellow' ? '#231510' : '#fff'}"${p.name.length > 15 ? ' textLength="4.1" lengthAdjust="spacingAndGlyphs"' : ''}>${esc(p.name)}</text>`
         + `<rect class="foc" x="${x + .15}" y="${y + .15}" width="5.7" height="5.7" fill="none" stroke="#111" stroke-width=".3"/></g>`;
     }
     const ctr = star(S.pics.centre);
     s += `<g${act('centre', ctr.name)}><path d="M6 6h3l-1.5 1.5z" fill="${HEX.blue}"/><path d="M9 6v3l-1.5-1.5z" fill="${HEX.red}"/><path d="M6 9h3l-1.5-1.5z" fill="${HEX.yellow}"/><path d="M6 6v3l1.5-1.5z" fill="${HEX.green}"/>`
       + `<svg x="6.55" y="6.55" width="1.9" height="1.9"><image href="${esc(ctr.src)}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"/></svg><path d="M6 6h3v3h-3zM6.55 6.55h1.9v1.9h-1.9z" fill="none" stroke="#1a1a1a" stroke-width=".06"/>`
       + [['#fff', 7.5, 6.4, 0], ['#fff', 8.6, 7.5, 90], ['#231510', 7.5, 8.87, 0], ['#fff', 6.4, 7.5, -90]].map(([f, x, y, a]) => `<text x="${x}" y="${y}" transform="rotate(${a} ${x} ${y})" text-anchor="middle" font-size=".36" fill="${f}">HOME</text>`).join('')
-      + '<rect class="foc" x="6.1" y="6.1" width="2.8" height="2.8" fill="none" stroke="#111" stroke-width=".25"/></g><g id="pcs"></g><g id="dests"></g>';
+      + '<rect class="foc" x="6.1" y="6.1" width="2.8" height="2.8" fill="none" stroke="#111" stroke-width=".25"/></g><g id="pcs"' + (edit ? ' pointer-events="none"' : '') + '></g><g id="dests"></g>';
     $('board').innerHTML = s;
     drawPieces();
   }
@@ -85,10 +85,30 @@
       + `<text y=".13" text-anchor="middle" font-size=".46" fill="${c === 'yellow' ? '#231510' : '#fff'}">${i + 1}</text></g>`).join('')).join('');
     layout();
   }
-  const seat = (c, i) => [CORNER[c][0] + (i % 2 ? 5.35 : .65), CORNER[c][1] + (i > 1 ? 5.35 : .65)];
+  /* Where a waiting piece lies in its house: anywhere on the picture, except the corners and the face. */
+  function seat(c, i) {
+    const mine = S.spots[c] = S.spots[c] || [];
+    if (!mine[i]) {
+      let x, y, tries = 0, bad;
+      do {
+        x = 1.15 + Math.random() * 3.7; y = 1.5 + Math.random() * 3.2; tries++;
+        const corner = Math.min(x - .75, 5.25 - x) + Math.min(y - .75, 5.25 - y) < 1.5;
+        const face = ((x - 3) / 1.15) ** 2 + ((y - 2.8) / 1.5) ** 2 < 1;
+        const touching = mine.some((s, j) => s && j !== i && Math.hypot(s[0] - x, s[1] - y) < .92);
+        bad = corner || face || touching;
+      } while (bad && tries < 400);
+      mine[i] = [x, y];
+    }
+    return [CORNER[c][0] + mine[i][0], CORNER[c][1] + mine[i][1]];
+  }
+  const forget = (c, i) => { if (S.spots[c]) S.spots[c][i] = null; };       // a kicked piece lands somewhere new
   function centreOf(c, p, i) {
     if (p === null) return seat(c, i);
-    if (p >= L.HOME) { const k = 6.45 + i * .7; return { green: [6.27, k], blue: [k, 6.27], red: [8.73, k], yellow: [k, 8.73] }[c]; }
+    if (p >= L.HOME) {                                       // on the word HOME, side by side
+      const done = S.g.pieces[c].map((q, j) => (q === L.HOME ? j : -1)).filter(j => j >= 0);
+      const k = 7.5 + (done.indexOf(i) - (done.length - 1) / 2) * .43;
+      return { green: [6.27, k], blue: [k, 6.27], red: [8.73, k], yellow: [k, 8.73] }[c];
+    }
     return L.cellKey(c, p).split(',').map(n => +n + .5);
   }
   const put = (c, i, x, y, k = 1) => { const e = $(`p-${c}-${i}`); if (e) e.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
@@ -97,7 +117,7 @@
     for (const c of g.order) (g.pieces[c] || [null, null, null, null]).forEach((p, i) => {
       let [x, y] = centreOf(c, p, i), up = 0;
       if (p !== null && p < L.HOME) { const k = L.cellKey(c, p); up = pile[k] = (pile[k] || 0) + 1; y += .12 - (up - 1) * .24; x += (up - 1) * .05; }
-      put(c, i, x, y, p === L.HOME ? .6 : 1);
+      put(c, i, x, y, p === L.HOME ? .58 : 1);
       els.push([y - up * .001 + up * .3, $(`p-${c}-${i}`)]);
     });
     // nearer pieces, and higher ones in a tower, are painted last
@@ -282,7 +302,7 @@
     const g = S.g, c = L.current(g), o = g.owner[c], can = L.penaltyPieces(g);
     const done = async i => {
       if (ep !== epoch || busy) return; busy = true; clearMoves();
-      L.punish(g, i); save();
+      L.punish(g, i); if (i !== null) forget(o, i); save();
       if (i === null) note(`${who(c)} lets it go.`);
       else { note(`Kɔ fie! ${who(c)} the Laborer kicks a piece of ${who(o)}'s to the house.`); save(); snd.slam(); $(`p-${o}-${i}`).classList.add('fly'); layout(); await save(); await wait(560); $(`p-${o}-${i}`)?.classList.remove('fly'); if (ep !== epoch) return; }
       next();
@@ -305,7 +325,7 @@
     else await walk();
     if (ep !== epoch) return;
     if (m.cut) { el.classList.add('fly'); at(m.to); await wait(480); if (ep !== epoch) return; }
-    if (res.kicked) { snd.slam(); $(`p-${res.kicked.colour}-${res.kicked.piece}`).classList.add('fly'); }
+    if (res.kicked) { forget(res.kicked.colour, res.kicked.piece); snd.slam(); $(`p-${res.kicked.colour}-${res.kicked.piece}`).classList.add('fly'); }
     else if (res.home) snd.home(); else snd.step();
     layout(); await wait(res.kicked ? 560 : 160);
     if (ep !== epoch) return;
@@ -374,7 +394,7 @@
     $('win-h').textContent = `Ayekoo, ${who(c)}!`; $('win-p').textContent = `All four pieces home for the ${c} house and ${p.name}.`;
     if (!$('d-win').open) $('d-win').showModal();
   }
-  function start() { epoch++; busy = false; S.g = L.newGame(line()); S.log = []; save(); show(); next(); scrollTo(0, 0); }
+  function start() { epoch++; busy = false; S.g = L.newGame(line()); S.log = []; S.spots = {}; save(); show(); next(); scrollTo(0, 0); }
   function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); show(); }
 
   $('die').onclick = () => (dieOpen ? forgot() : rollNow(epoch));   // rolling before the Owner has counted catches them
