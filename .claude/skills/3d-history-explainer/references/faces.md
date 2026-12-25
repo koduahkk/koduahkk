@@ -1,5 +1,7 @@
 # Acting with the face in close-ups (new videos)
 
+**Approved by the user on 2026-12-25 as the standard for close-ups in every new video** (seen in the six-shot reel). Finished films stay as they are.
+
 `lib/faces.js` (`kit.faces`). For anyone of the cast (`cast.person`, `dress.person`, `character.company`). Example: `videos/animation-test/scenes/faces.js`
 (six shots), one face close up for tests: `scenes/facetest.js`. Use it when the face fills more than a third of the picture; for people further away
 `live.set({ mood, say, look })` is enough and costs less.
