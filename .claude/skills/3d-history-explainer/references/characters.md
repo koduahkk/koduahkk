@@ -51,7 +51,7 @@ await motion.actor(m, [{ clip: co.clip('planner', 'walk'), at: 0 }], { along: mo
 m.userData.live.set({ look: […], mood: […], talk: […] });          // everything else as with cast.person
 ```
 
-In a crowd: `keep: [{ r: 0.85, follow }]` for the lead, and no crowd clothes in the lead's own colour nearby.
+In a crowd: `keep: [{ r: 0.85, follow }]` for the lead, two or three more of these on the line from the lead to the camera (or passers-by hide the face, see `scenes/company.js`), and no crowd clothes in the lead's own colour nearby.
 
 ## 4. Check, then ask
 
