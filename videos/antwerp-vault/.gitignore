@@ -1,3 +1,5 @@
 out/rough*
 out/_*
 out/eyes.json
+out/*.wav
+out/scored.mp4

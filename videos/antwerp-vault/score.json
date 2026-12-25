@@ -1,0 +1,268 @@
+{
+ "plan": "plan.json",
+ "key": "C",
+ "seed": 3,
+ "level": 0,
+ "themes": {
+  "tenant": {
+   "stands_for": "Notarbartolo: polite, patient, always one step too friendly",
+   "notes": "1:1 3:0.5 4:0.5 5:1.5 #4:0.5 | 5:0.5 3:0.5 2:1 7,:1 1:1"
+  },
+  "wood": {
+   "stands_for": "the grocer and his clean wood; the small honest thing that wins",
+   "notes": "3:1.5 2:0.5 5:2 | 4:1 2:1 1:2"
+  }
+ },
+ "cues": [
+  {
+   "from": 1,
+   "to": 8,
+   "style": "dread",
+   "why": "we are where nobody may be; the four notes at the bag are the wood, long before we know it",
+   "theme": [
+    {
+     "name": "wood",
+     "at": 7,
+     "notes": 3,
+     "lead": "glock"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 10,
+   "to": 13,
+   "style": "puzzle",
+   "why": "the title falls, then the clockwork of a district that counts stones; his first four notes fall on the title",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 10,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 19,
+   "to": 24,
+   "style": "wry",
+   "why": "a polite new tenant: his tune, only its beginning, at his name",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 22,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 27,
+   "to": 35,
+   "style": "wry",
+   "why": "good morning, good morning: the same tune whole, while he looks at everything",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 28,
+     "lead": "bassoon"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 36,
+   "to": 42,
+   "style": "puzzle",
+   "why": "lock after lock: a machine explains itself",
+   "end": "cut"
+  },
+  {
+   "from": 51,
+   "to": 56,
+   "style": "pulse",
+   "why": "now we look with his eyes: his tune low in the cello",
+   "theme": [
+    {
+     "name": "tenant",
+     "lead": "celli",
+     "at": 52
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 62,
+   "to": 69,
+   "style": "pulse",
+   "why": "it is tonight; everybody holds his breath, so does the music",
+   "end": "into"
+  },
+  {
+   "from": 70,
+   "to": 78,
+   "style": "chase",
+   "why": "the lights go on: six hours, 109 boxes",
+   "end": "cut"
+  },
+  {
+   "from": 81,
+   "to": 85,
+   "style": "puzzle",
+   "why": "what was he doing on Monday? his tune asks; at the bag, four notes of the wood",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 81,
+     "lead": "bassoon",
+     "notes": 4
+    },
+    {
+     "name": "wood",
+     "at": 85,
+     "notes": 4,
+     "lead": "glock"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 87,
+   "to": 93,
+   "style": "sorrow",
+   "why": "people have lost their living",
+   "end": "hang"
+  },
+  {
+   "from": 97,
+   "to": 102,
+   "style": "wonder",
+   "why": "morning, a wood, an honest man: his tune for the first time",
+   "theme": [
+    {
+     "name": "wood",
+     "at": 98,
+     "lead": "oboe"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 104,
+   "to": 109,
+   "style": "wry",
+   "why": "the great plan and the silly mistake",
+   "end": "hang"
+  },
+  {
+   "from": 111,
+   "to": 118,
+   "style": "puzzle",
+   "why": "piece by piece they lay the crime together",
+   "end": "into"
+  },
+  {
+   "from": 119,
+   "to": 122,
+   "style": "dread",
+   "why": "they know who. Will he come?",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 121,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 124,
+   "to": 127,
+   "style": "chase",
+   "why": "he walks in; the hand goes to the phone",
+   "end": "cut"
+  },
+  {
+   "from": 130,
+   "to": 134,
+   "style": "puzzle",
+   "why": "the green dust closes the circle; the treasure is not there",
+   "end": "hang"
+  },
+  {
+   "from": 140,
+   "to": 142,
+   "style": "sorrow",
+   "why": "the sentence: no triumph",
+   "end": "hang"
+  },
+  {
+   "from": 144,
+   "to": 149,
+   "style": "warm",
+   "why": "the golden story: it is HIS tune, dressed up as a film",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 145,
+     "lead": "violin"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 152,
+   "to": 157,
+   "style": "pulse",
+   "why": "the facts push back; at the end his tune, naked",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 155,
+     "lead": "celli",
+     "notes": 4
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 162,
+   "to": 163,
+   "style": "wry",
+   "why": "wood pellets: half a smile",
+   "theme": [
+    {
+     "name": "tenant",
+     "at": 163,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 164,
+   "to": 166,
+   "style": "lonely",
+   "why": "three men without a name, a treasure nobody found",
+   "end": "hang"
+  },
+  {
+   "from": 167,
+   "to": 169,
+   "style": "hope",
+   "why": "the tune of the wood, whole, and home",
+   "theme": [
+    {
+     "name": "wood",
+     "lead": "oboe"
+    }
+   ],
+   "end": "home"
+  }
+ ]
+}

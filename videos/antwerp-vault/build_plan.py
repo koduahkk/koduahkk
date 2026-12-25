@@ -189,7 +189,7 @@ s("How they got the key and the combination has never been fully explained.", "d
 s("And of the hundred million dollars, police never found the treasure.", "loneliness", "wall", "So nobody knows where it is?", 7, "vault", "wide", "front", "pull", [T("boxes", "wall", "empty boxes", (0, -2.9), size=[5, 2.2], open=0.6)], mood="still_night", open=0.6, up=8, hold=0.6)
 s("They had an answer for every lock, every camera, every sensor.", "wonder", "em", "And what had they forgotten?", 5, "vault", "medium", 30, "push", [T("gems", "em", "one green spark on the floor", (0, 0.3), n=1, w=0.01, r=0.022), T("paper", at=(0.7, -0.5), turn=40), T("paper", at=(-0.8, -0.3), turn=10)], mood="still_night", open=0.6, up=18, air=0.8)
 s("And what gave them away was a bag of rubbish,", "wonder", "bag", "And who?", 5, "forest", "medium", 30, "push", [T("bag", "bag", "one bag under the trees", (0, 0)), T("mess", at=(0.6, 0.4), n=8, w=1)], mood="first_light", turn="morning in the wood, the last picture", air=0.4, up=8)
-s("and a man who wanted his woods clean.", "wonder", "gro", "Would you have looked?", 4, "forest", "wide", "behind", "pull", [T("man", "gro", "the grocer walks home", (0, 0), to=(0, -2.2), hat=True), T("tree", at=(-3.4, -6)), T("tree", at=(3.6, -9))], mood="first_light", hold=2.2, up=7)
+s("and a man who wanted his woods clean.", "wonder", "gro", "Would you have looked?", 4, "forest", "wide", "behind", "pull", [T("man", "gro", "the grocer walks home", (0, 0), to=(0, -2.2), hat=True), T("tree", at=(-3.4, -6)), T("tree", at=(3.6, -9))], mood="first_light", hold=7, up=7)
 
 ANSWERS = {"in a vault": "The door swings",
            "Nobody has": "As far",
