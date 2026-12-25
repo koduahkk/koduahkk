@@ -21,12 +21,13 @@ SOUNDS = {"step_wood": (164315, "hits"), "step_gravel": (750797, "hits"), "step_
           "dawnbirds": (466242, "bed"), "waves": (517945, "bed"), "breeze": (181801, "bed"), "crickets": (522299, "bed"), "jungle": (417635, "bed"), "oldcar": (505816, "bed"),
           "bicycle": (368176, "bed"), "motorbike": (163596, "bed"), "lorry": (332383, "bed"), "propplane": (403316, "bed"), "helicopter": (548340, "bed"), "steam": (591923, "bed"), "ship": (74914, "bed"), "dive": (441152, "bed"), "murmur": (634880, "bed"), "cheer": (324892, "bed"), "applause": (845594, "bed"), "market": (252696, "bed"),
           "fire": (563764, "bed"), "pour": (242754, "bed"), "blast": (235968, "one"), "splash": (212143, "one"), "bigsplash": (434978, "one"), "rubble": (336023, "one"), "glass": (336425, "one"), "shards": (883995, "hits"), "wood": (66780, "one"), "chip": (179365, "hits"), "clang": (784155, "one"),
-          "gasp": (344407, "one"), "sigh": (569568, "one"), "sigh_f": (663651, "one"), "gasp_f": (509883, "one"), "sniff": (368494, "one"), "gulp": (693249, "one"), "breath": (554906, "bed"), "heart": (249716, "bed")}
+          "gasp": (344407, "one"), "sigh": (569568, "one"), "sigh_f": (663651, "one"), "gasp_f": (509883, "one"), "sniff": (368494, "one"), "gulp": (693249, "one"), "breath": (554906, "bed"), "heart": (249716, "bed"),
+          "scrape": (455673, "bed"), "effort": (419779, "hits"), "clink": (433721, "one"), "catch": (443957, "one"), "setdown": (879272, "one")}
 CUT = {"oldcar": (0.8, 7.2), "bicycle": (1, 11), "motorbike": (1, 14), "propplane": (1, 13), "steam": (4, 19), "applause": (1, 11), "cheer": (3, 55), "blast": (0.385, 7.8), "rubble": (0.45, 6.7), "bigsplash": (0, 3.4), "sigh": (1.1, 2.9), "sniff": (0.45, 1.7)}                 # only this part of the take is used (the engine is switched off after it)
 FLOOR = {"concrete": "step_concrete", "wood": "step_wood", "gravel": "step_gravel", "wet": "step_wet", "sand": "step_gravel", "grass": "step_gravel", "carpet": "step_wood", "metal": "step_concrete"}
 SOFT = {"sand": 1600, "grass": 1300, "carpet": 650}             # floors that swallow the high sounds
 ROOMS = {"street": (1.6, 0.16, 3500), "room": (0.5, 0.16, 5000), "hall": (2.6, 0.3, 4200), "cell": (0.9, 0.32, 3800), "open": (0.3, 0.02, 3000)}
-SYNTH = {"handle": lambda: K.bolt(0.4) * 0.5, "switch": lambda: K.tick(0.1, 2300), "pick": lambda: K.tick(0.09, 900) * 0.6, "boom": lambda: K.boom(3.0), "whoosh": lambda: K.whoosh(1.0), "riser": lambda: K.riser(2.5)}
+SYNTH = {"tap": lambda: K.tick(0.05, 700) * 0.7, "handle": lambda: K.bolt(0.4) * 0.5, "switch": lambda: K.tick(0.1, 2300), "pick": lambda: K.tick(0.09, 900) * 0.6, "boom": lambda: K.boom(3.0), "whoosh": lambda: K.whoosh(1.0), "riser": lambda: K.riser(2.5)}
 _c = {}
 
 

@@ -406,5 +406,45 @@
   "license": "CC0-1.0",
   "url": "https://freesound.org/people/slamaxu/sounds/509883/",
   "duration": 1.2
+ },
+ "scrape": {
+  "id": 455673,
+  "title": "chair wood old push slide across concrete floor scrape.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/455673/",
+  "duration": 13.7
+ },
+ "effort": {
+  "id": 419779,
+  "title": "01 - Exhale male - effort.wav",
+  "author": "14GPanskaMuzatko_Matej",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/14GPanskaMuzatko_Matej/sounds/419779/",
+  "duration": 6.0
+ },
+ "clink": {
+  "id": 433721,
+  "title": "Cheers!.wav",
+  "author": "dazza007",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/dazza007/sounds/433721/",
+  "duration": 1.4
+ },
+ "catch": {
+  "id": 443957,
+  "title": "keys-ring-catch.wav",
+  "author": "anational",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/anational/sounds/443957/",
+  "duration": 1.0
+ },
+ "setdown": {
+  "id": 879272,
+  "title": "Low Thud",
+  "author": "Qvantor",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Qvantor/sounds/879272/",
+  "duration": 0.5
  }
 }
