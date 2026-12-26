@@ -38,7 +38,7 @@ test('rules 2 and 12: roll again before counting the six, or count it and give u
   assert.deepEqual(g.dice, [6, 6, 3]); assert.ok(m.every(x => x.die === 6 && x.kind === 'enter'));
   L.applyMove(g, m[0]); assert.deepEqual(g.dice, [6, 3]); assert.equal(L.current(g), 'red');
   assert.deepEqual(L.allMoves(g).map(x => x.kind + x.die), ['forward6', 'enter6', 'forward3']);
-  L.applyMove(g, L.allMoves(g)[2]); L.applyMove(g, L.allMoves(g).find(x => x.kind === 'enter'));
+  L.applyMove(g, L.allMoves(g).find(x => x.die === 3)); L.applyMove(g, L.allMoves(g).find(x => x.kind === 'enter'));
   assert.deepEqual(g.pieces.red.slice(0, 2), [3, 0]); assert.equal(L.current(g), 'green');
 });
 test('rule 6: towers block everyone, the owner may join', () => {
@@ -114,6 +114,35 @@ test('rule 13: the lazy way', () => {
   assert.deepEqual(two.map(m => [m.to, m.kicks, m.optional]), [[52, false, false], [0, true, true]]);
   for (const c of [0, -1]) assert.equal(L.settle(c), c);
 });
+const play = (order, pieces, dice) => Object.assign(setup(order, pieces, dice[0]), { dice });
+test('sixes join with the last roll to kick', () => {
+  const kicks = (red, green, dice) => L.allMoves(play(['red', 'green'], { red, green }, dice)).filter(m => m.kicks);
+  // green is 7 ahead of red, with a rival standing on neither stop
+  assert.deepEqual(kicks([0], [33], [6, 1]).map(m => [m.die, m.kind, m.dice]), [[7, 'forward', [6, 1]]]);
+  assert.deepEqual(kicks([20], [39], [6, 1]).map(m => [m.die, m.kind]), [[7, 'back']]);
+  assert.deepEqual(kicks([0], [41], [6, 6, 3]).map(m => m.die), [15]);
+  assert.equal(kicks([0], [33, 29, 29], [6, 1]).length, 0);                       // a tower in the way
+  assert.ok(!L.allMoves(play(['red', 'green'], { red: [0] }, [6, 1])).some(m => m.die === 7));
+  const g = play(['red', 'green'], { red: [0], green: [33, 40] }, [6, 1]);
+  L.applyMove(g, L.allMoves(g).find(m => m.die === 7)); assert.equal(g.pieces.green[0], null); assert.equal(L.current(g), 'green');
+});
+test('back kick out of the own middle lane', () => {
+  const m = moves(['red', 'green'], { red: [52], green: [22] }, 4).find(x => x.kicks);      // red 48
+  assert.equal(m.kind, 'back'); assert.equal(m.to, 48);
+});
+test('playing more than can be moved forfeits everything', () => {
+  let g = L.newGame(['red', 'green']); g.pieces.red = [53, 56, 56, 56];
+  L.roll(g, 6); assert.equal(L.roll(g, 2).length, 0);
+  assert.equal(L.current(g), 'green'); assert.equal(g.pieces.red[0], 53);
+  g = L.newGame(['red', 'green']); g.pieces.red = [53, null, 56, 56];             // the six can bring a piece out
+  L.roll(g, 6); assert.ok(L.roll(g, 2).length); assert.equal(g.phase, 'move');
+});
+test('a piece that kicks does not move again in the same turn', () => {
+  const g = play(['red', 'green'], { red: [0, 10], green: [32, 45] }, [6, 2]);
+  L.applyMove(g, L.allMoves(g).find(m => m.die === 6 && m.kicks));
+  assert.ok(L.allMoves(g).length && L.allMoves(g).every(m => m.piece !== 0));
+  L.applyMove(g, L.allMoves(g)[0]); assert.deepEqual(g.spent, []);
+});
 test('home needs the exact count, all four home wins', () => {
   assert.equal(moves(['red', 'green'], { red: [54] }, 3).filter(m => m.kind === 'forward').length, 0);
   const g = setup(['red', 'green'], { red: [56, 56, 56, 53] }, 3);
@@ -126,7 +155,8 @@ test('computer games finish and never break the board', () => {
     const order = [['red', 'green'], ['yellow', 'blue'], ['red', 'yellow', 'green'], L.COLOURS][n % 4];
     const g = L.newGame(order); let t = 0;
     while (g.phase !== 'over' && t++ < 20000) {
-      if (L.roll(g, die()), g.phase === 'move' || g.phase === 'count') while (g.phase === 'move' || g.phase === 'count') { const m = L.chooseMove(g, n % 8 > 3); 
+      if (g.phase === 'six' && !L.chooseRoll(g)) L.countNow(g); else L.roll(g, die());
+      if (g.phase === 'move' || g.phase === 'count') while (g.phase === 'move' || g.phase === 'count') { const m = L.chooseMove(g, n % 8 > 3); 
         if (g.phase === 'count' && die() === 1) { L.forget(g); L.punish(g, L.penaltyPieces(g)[0]); }
         else m ? L.applyMove(g, m) : L.skipMove(g); }
       const at = {};

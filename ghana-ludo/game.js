@@ -12,7 +12,7 @@
 
   /* ---------- saved state ---------- */
   const fresh = () => ({
-    n: 2, first: 'red', sound: true, fast: false, fierce: false, own: [], spots: {},
+    n: 2, first: 'red', sound: true, fast: false, fierce: false, assist: false, own: [], spots: {},
     seats: { red: { name: 'Kofi', cpu: false }, yellow: { name: 'Ama', cpu: true }, green: { name: 'Akosua', cpu: true }, blue: { name: 'Kwame', cpu: true } },
     pics: Object.assign({}, DEFAULT_PICS), g: null, log: []
   });
@@ -132,6 +132,7 @@
     $('seats').innerHTML = line().map((c, i) => `<div class="seat" data-c="${c}"><i></i><input id="name-${c}" aria-label="Player ${i + 1} name, ${c}" maxlength="14" autocomplete="off" value="${esc(S.seats[c].name)}"><button type="button" data-cpu="${c}">${S.seats[c].cpu ? 'Computer' : 'Person'}</button></div>`).join('');
     $('cpu-box').hidden = !line().some(c => S.seats[c].cpu);
     $('style').innerHTML = sg(['friendly', 'fierce'], S.fierce ? 'fierce' : 'friendly', v => v === 'fierce' ? 'Fierce, always kicking' : 'Friendly, quicker games');
+    $('assist').innerHTML = sg(['off', 'on'], S.assist ? 'on' : 'off', v => v === 'on' ? 'On' : 'Off');
     $('frames').innerHTML = ['green', 'blue', 'centre', 'yellow', 'red'].map(c => `<button type="button" data-slot="${c}" data-c="${c === 'centre' ? 'none' : c}"${c === 'centre' ? ' style="background:#231510"' : ''} aria-label="Change ${esc(star(S.pics[c]).name)}"><img alt="" src="${esc(star(S.pics[c]).src)}"></button>`).join('');
   }
   function show() {
@@ -149,6 +150,7 @@
   $('seats').oninput = e => { S.seats[e.target.id.slice(5)].name = e.target.value; save(); };
   $('seats').onclick = e => { const c = e.target.dataset.cpu; if (c) { S.seats[c].cpu = !S.seats[c].cpu; save(); drawSetup(); document.querySelector(`[data-cpu=${c}]`).focus(); } };
   $('style').onclick = e => { const v = e.target.dataset.v; if (v) { S.fierce = v === 'fierce'; save(); drawSetup(); } };
+  $('assist').onclick = e => { const v = e.target.dataset.v; if (v) { S.assist = v === 'on'; save(); drawSetup(); } };
   $('b-shuffle').onclick = () => {
     const ids = people().map(s => s.id);
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
@@ -227,11 +229,18 @@
     document.querySelectorAll('.pc.can').forEach(e => { e.classList.remove('can'); e.onclick = null; e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); });
   }
   const victim = (c, m) => { const k = L.cellKey(c, m.to), o = L.occupancy(S.g)[k]; return o ? who(o.colour) : ''; };
+  const sum = m => (m.dice.length > 1 ? `${m.die} (${m.dice.join(' + ')})` : m.die);
+  const wasted = m => {                                    // rolls that this move would leave impossible to count
+    const t = JSON.parse(JSON.stringify(S.g)); if (t.phase === 'six') t.phase = 'move';
+    if (t.phase !== 'move' || t.dice.length === m.dice.length) return '';
+    L.applyMove(t, m);
+    return t.phase === 'roll' && t.turn !== S.g.turn ? `. Then your ${list(L.left(S.g, m))} is lost` : '';
+  };
   function label(c, m) {
     const p = `Piece ${m.piece + 1}: `;
     if (m.kind === 'enter') return p + (m.kicks ? `come out and kick ${victim(c, m)}` : 'come out');
     const lap = m.kind === 'forward' && m.to < m.from ? ' (then one more lap)' : '';
-    const way = m.kind === 'back' ? `back ${m.die}` : `forward ${m.die}${m.past ? ' past your lane' : ''}`;
+    const way = m.kind === 'back' ? `back ${sum(m)}` : `forward ${sum(m)}${m.past ? ' past your lane' : ''}`;
     if (m.raid) return p + `${way}, home kick on ${victim(c, m)}`;
     if (m.cut) return p + `${way}, cut across, kick ${victim(c, m)}` + lap;
     return p + way + (m.kicks ? `, kick ${victim(c, m)}${lap}` : m.to === L.HOME ? ', home!' : '');
@@ -253,7 +262,7 @@
       }).join('');
     };
     say(count ? `${who(L.current(g))}, your Laborer, rolled ${g.die}. Count it!` : g.dice.length > 1 ? `Count your ${list(g.dice)}, in any order.` : skip ? `${TWI[g.dice[0]]}! Kick with your ${g.dice[0]}, or leave it?` : `${TWI[g.dice[0]]}! Count your ${g.dice[0]}. Choose a piece.`);
-    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="${m.kicks ? 'kick' : ''}">${esc(label(c, m))}</button>`).join('')
+    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="${m.kicks ? 'kick' : ''}">${esc(label(c, m) + wasted(m))}</button>`).join('')
       + (skip ? '<button type="button" data-m="skip">Leave it</button>' : '');
     const near = b => { const m = moves[b.dataset.m]; if (m) { picked = m.piece; rings(); } };
     $('choices').querySelectorAll('button').forEach(b => { b.onpointerenter = b.onfocus = () => near(b); });
@@ -328,7 +337,7 @@
 
   async function play(m, ep) {
     const g = S.g, c = L.mover(g), name = who(c), hit = victim(c, m), die = m.die, lab = g.phase === 'count' ? who(L.current(g)) : '';
-    const res = L.applyMove(g, m); save();
+    const over = L.left(g, m), was = g.turn, res = L.applyMove(g, m); save();
     $('die').disabled = true;
     const word = { green: [6.27, 7.5], blue: [7.5, 6.27], red: [8.73, 7.5], yellow: [7.5, 8.73] }[c];
     const at = p => { const [x, y] = p === L.HOME ? word : centreOf(c, p, m.piece); put(c, m.piece, x, y, 1.12); };
@@ -350,6 +359,7 @@
       : m.kind === 'enter' ? `Akwaaba! ${name} brings a piece out${res.tower ? ' and has a tower' : ''}.`
       : res.tower ? `${name} rolls ${die} and builds a tower.` : lab ? `${name} counts ${lab}'s ${die}.` : `${name} rolls ${die}.`);
     if (res.laborer) note(`${who(res.laborer)} is now ${name}'s Laborer.`);
+    if (over.length && !lab && !res.won && g.turn !== was) note(`${name} cannot count the ${list(over)}. It is lost.`);
     if (res.won) { busy = false; save(); drawPlay(); return win(); }
     save(); next();
   }
@@ -358,13 +368,20 @@
     const g = S.g, c = L.current(g); if (busy || (g.phase !== 'roll' && g.phase !== 'six')) return;
     busy = true; clearMoves(); $('die').disabled = true; $('die').classList.remove('ready'); $('die').classList.add('roll'); snd.roll();
     for (let i = 0; i < 6; i++) { face(1 + (i * 5 + 2) % 6); await wait(85); if (ep !== epoch) return $('die').classList.remove('roll'); }
-    const boss = g.owner[c], n = throwDie(), moves = L.roll(g, n); $('die').classList.remove('roll'); face(n); save();
+    const boss = g.owner[c], n = throwDie(), had = g.dice.concat(n), moves = L.roll(g, n); $('die').classList.remove('roll'); face(n); save();
     if (boss && n === 6) note(`${who(c)} rolls a six and is free!`);
     if (g.phase === 'six') {
       note(`${who(c)} rolls a six.`); await wait(S.seats[c].cpu ? 500 : 250); if (ep !== epoch) return;
       busy = false; save(); return next();
     }
     if (!moves.length) {
+      if (had.length > 1) {                                // more than can be moved: all of it is forfeited
+        note(`${who(c)} played ${list(had)}. Too much to move, so all of it is lost.`);
+        $('pool').innerHTML = '';
+        say(`${list(had)} is more than you can move. You forfeit all of it.`);
+        await wait(S.seats[c].cpu ? 1200 : 2200); if (ep !== epoch) return;
+        busy = false; save(); return next();
+      }
       const serf = boss && n !== 6, none = !serf && n !== 6 && g.pieces[c].every(p => !L.inPlay(p));
       note(`${who(c)} rolls ${n}. ${serf ? who(boss) + ' has nothing to count.' : none ? 'Wasted: only a six counts.' : 'No move.'}`);
       say(`${TWI[n]}! ${n}. ` + (serf ? who(boss) + ' has nothing to count.' : none ? 'Only a six brings a piece out.' : 'No piece can move.'));
@@ -382,7 +399,7 @@
       const m = L.chooseMove(S.g, S.fierce); if (m) return play(m, ep);
       L.skipMove(S.g); note(`${who(c)} left the kick.`); save(); return next();
     }
-    if (!count && moves.length === 1 && !moves[0].optional) { busy = true; say(`${TWI[moves[0].die]}! You count ${moves[0].die}.`); await wait(450); if (ep === epoch) play(moves[0], ep); return; }
+    if (S.assist && !count && moves.length === 1 && !moves[0].optional) { busy = true; say(`Assisted move: you count ${moves[0].die}.`); await wait(450); if (ep === epoch) play(moves[0], ep); return; }
     busy = false; offer(moves);
   }
   async function next() {
@@ -393,11 +410,12 @@
     const six = g.phase === 'six';
     if (human()) {
       if (six) {                                           // Rule 12: the next roll is theirs, unless they start counting
-        const moves = L.allMoves(g); if (moves.length) offer(moves);
+        const moves = L.canCountAll(g) ? L.allMoves(g) : []; if (moves.length) offer(moves);
         say(moves.length ? 'Nsia, a six! Roll again. To stop here, count a piece instead.' : 'Nsia, a six! Roll again.');
       } else say(g.owner[L.current(g)] ? `Only a six frees you. ${who(g.owner[L.current(g)])} counts the rest.` : 'Your turn. Tap the die.');
       return;
     }
+    if (six && !L.chooseRoll(g)) { note(`${who(L.current(g))} counts and gives up the extra roll.`); L.countNow(g); save(); return next(); }
     say(six ? 'Six! Rolling again.' : 'Rolling.');
     await wait(550); if (ep === epoch) rollNow(ep);
   }
@@ -436,6 +454,7 @@
     let old = hot && hot.seats ? hot : null;
     if (!old) try { old = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* first visit */ }
     if (old && old.seats) S = Object.assign(fresh(), old);
+    if (S.g) S.g.spent = S.g.spent || [];
     if (S.g && !S.g.dice) {                                // games saved before Rules 11 to 13
       S.g.owner = S.g.owner || {}; S.g.dice = [];
       for (const c of S.g.order) S.g.pieces[c] = S.g.pieces[c].map(p => (p === null ? p : L.settle(p)));

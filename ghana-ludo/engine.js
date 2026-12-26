@@ -59,7 +59,7 @@
       throw new Error('Two players must sit opposite each other');
     const pieces = {};
     colours.forEach(c => { pieces[c] = [null, null, null, null]; });
-    return { order: colours.slice(), turn: 0, pieces, phase: 'roll', die: null, dice: [], winner: null, owner: {} };
+    return { order: colours.slice(), turn: 0, pieces, phase: 'roll', die: null, dice: [], spent: [], winner: null, owner: {} };
   }
   const current = g => g.order[g.turn];
   // Rule 11: while a Laborer's roll is being counted, the Owner is the one who moves
@@ -101,17 +101,17 @@
 
   /* All plays for one die. kind: enter | forward | back; `cut` marks a shortcut kick, `raid` a home kick;
      `optional` marks kicks a player may decline (Rules 8, 9 and 10 say "may" and "can"). */
-  function legalMoves(g, colour, die) {
+  function legalMoves(g, colour, die, resting = []) {
     const moves = [], seen = new Set();
     g.pieces[colour].forEach((p, i) => {
-      if (p === HOME) return;
+      if (p === HOME || resting.includes(i)) return;
       const at = occupancy(g, colour, i);
       const tower = k => at[k] && at[k].n >= 2;
       const enemy = k => at[k] && at[k].colour !== colour;
       const add = m => {
         const key = [p, m.kind, m.to, m.cut, m.past].join();     // stacked pieces give the same play once
         if (seen.has(key)) return;
-        seen.add(key); moves.push(Object.assign({ piece: i, from: p, kicks: false, cut: false, raid: false, past: false, optional: false, die }, m));
+        seen.add(key); moves.push(Object.assign({ piece: i, from: p, kicks: false, cut: false, raid: false, past: false, optional: false, die, dice: [die] }, m));
       };
 
       if (p === null) {                                  // Rule 4: a six brings a piece out
@@ -148,8 +148,33 @@
 
   /* Every play open now, for all the rolls still to be counted. They may be counted in any order. */
   function allMoves(g) {
-    return [...new Set(g.dice)].flatMap(d => legalMoves(g, mover(g), d));
+    const who = mover(g);                                                // g.spent: pieces that kicked rest until the next turn
+    const single = [...new Set(g.dice)].flatMap(d => legalMoves(g, who, d, g.spent));
+    const sixes = g.dice.filter(d => d === 6), other = g.dice.find(d => d !== 6), joined = [];
+    for (let k = 1; k <= sixes.length; k++) {                            // sixes and the last roll may join up, to kick
+      const six = sixes.slice(0, k);
+      if (k > 1) joined.push(six);
+      if (other) joined.push(six.concat(other));
+    }
+    return single.concat(joined.flatMap(set => legalMoves(g, who, set.reduce((a, b) => a + b), g.spent)
+      .filter(m => m.kicks).map(m => Object.assign(m, { dice: set, optional: true }))));
   }
+
+  const left = (g, m) => { const d = g.dice.slice(); m.dice.forEach(x => d.splice(d.indexOf(x), 1)); return d; };
+
+  /* Can every roll be counted, in some order, with some pieces? If not, the player has played too much. */
+  function canCountAll(g) {
+    const seen = new Set();
+    const search = s => {
+      if (!s.dice.length) return true;
+      const key = JSON.stringify([s.pieces, s.dice, s.spent]);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return allMoves(s).some(m => { const next = copyOf(s); place(next, m); return search(next); });
+    };
+    return search(copyOf(g));
+  }
+  const copyOf = g => JSON.parse(JSON.stringify(g));
 
   /* Rules 2 and 12: one roll a turn. After a six the player rolls again before counting it,
      or counts it at once and gives up the extra roll. */
@@ -169,12 +194,17 @@
     }
     return countNow(g);
   }
-  function countNow(g) {                                 // stop rolling and start counting
+  function countNow(g) {                                 // stop rolling and start counting: all of it, or nothing
+    if (canCountAll(g)) return keepCounting(g);
+    nextTurn(g);
+    return [];
+  }
+  function keepCounting(g) {
     const moves = allMoves(g);
     if (moves.length) g.phase = 'move'; else nextTurn(g);
     return moves;
   }
-  function nextTurn(g) { g.turn = (g.turn + 1) % g.order.length; g.phase = 'roll'; g.die = null; g.dice = []; }
+  function nextTurn(g) { g.turn = (g.turn + 1) % g.order.length; g.phase = 'roll'; g.die = null; g.dice = []; g.spent = []; }
 
   const canSkip = moves => moves.length > 0 && moves.every(m => m.optional);
   const moving = g => g.phase === 'move' || g.phase === 'count';
@@ -203,6 +233,14 @@
     const colour = mover(g);
     if (!moving(g) || !allMoves(g).some(x => x.die === m.die && x.piece === m.piece && x.to === m.to && x.kind === m.kind && x.cut === m.cut))
       throw new Error('Not a legal move');
+    const out = place(g, m);
+    if (g.pieces[colour].every(p => p === HOME)) {       // Rule 1
+      g.winner = colour; g.phase = 'over'; out.won = true;
+    } else if (g.phase === 'count') nextTurn(g); else keepCounting(g);
+    return out;
+  }
+  function place(g, m) {
+    const colour = mover(g);
     const k = cellKey(colour, m.to), out = { kicked: null, laborer: null, home: false, won: false, tower: false };
     for (const c of g.order) if (c !== colour) g.pieces[c].forEach((p, i) => {
       if (inPlay(p) && cellKey(c, p) === k) { g.pieces[c][i] = null; out.kicked = { colour: c, piece: i }; }  // Rule 7
@@ -214,12 +252,8 @@
     out.home = m.to === HOME;
     const here = occupancy(g)[k];
     out.tower = !!here && here.n >= 2;
-    if (g.pieces[colour].every(p => p === HOME)) {       // Rule 1
-      g.winner = colour; g.phase = 'over'; out.won = true;
-    } else {
-      g.dice.splice(g.dice.indexOf(m.die), 1);
-      if (g.phase === 'count') nextTurn(g); else countNow(g);
-    }
+    g.dice = left(g, m);
+    if (out.kicked) g.spent.push(m.piece);
     return out;
   }
 
@@ -252,12 +286,19 @@
       if (res.home) score += 25;
       if (res.tower) score += 8;
       if (m.kind === 'enter') score += 12;
+      if (g.dice.length > m.dice.length && copy.phase === 'move' && !canCountAll(copy)) score -= 15;   // would waste a roll
       if (score > top) { top = score; best = m; }
     }
     return canSkip(moves) && top < 0 ? null : best;
   }
 
+  /* After a six the computer rolls on, unless most rolls would leave it with more than it can count. */
+  function chooseRoll(g) {
+    if (!canCountAll(g)) return true;
+    return [1, 2, 3, 4, 5].filter(d => canCountAll(Object.assign(copyOf(g), { dice: g.dice.concat(d) }))).length >= 3;
+  }
+
   const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, newGame, current, cellKey, onTrack, inPlay, occupancy,
-    legalMoves, allMoves, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, mover, forget, penaltyPieces, punish };
+    legalMoves, allMoves, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, chooseRoll, canCountAll, left, mover, forget, penaltyPieces, punish };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Ludo = api;
 })(typeof self !== 'undefined' ? self : this);
