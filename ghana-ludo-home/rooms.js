@@ -80,8 +80,10 @@
     r.g = L.newGame(order); r.status = 'play'; r.round++; r.ev = []; return done(r);
   }
   /* Plays made on one phone, on top of play number `base`. Anything that came in first wins. */
-  function play(r, id, round, base, evs, g) {
+  const lastKey = r => (r.ev.length ? r.ev[r.ev.length - 1].k : '');
+  function play(r, id, round, base, evs, g, after) {       // after: the key of the play these follow, if known
     if (r.status !== 'play' || r.round !== round || r.seq !== base || !seatOf(r, id)) return null;
+    if (after !== undefined && after !== lastKey(r)) return null;
     r.ev = r.ev.concat(evs.map((e, i) => Object.assign({}, e, { n: base + i + 1 }))).slice(-KEEP);
     r.seq += evs.length; r.g = g; return done(r);
   }
@@ -104,6 +106,6 @@
     return done(r);
   }
 
-  const api = { NAME, code, readCode, clean, cleanGame, seatOf, person, people, driver, make, join, sit, star, computer, missing, start, play, away, back, again, leave };
+  const api = { lastKey, NAME, code, readCode, clean, cleanGame, seatOf, person, people, driver, make, join, sit, star, computer, missing, start, play, away, back, again, leave };
   if (node) module.exports = api; else root.Rooms = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -477,8 +477,10 @@
   async function rollNow(ep, far) {
     const g = S.g, c = L.current(g); if (busy || (g.phase !== 'roll' && g.phase !== 'six')) return;
     busy = true; clearMoves(); $('die').disabled = true; $('die').classList.remove('ready'); $('die').classList.add('roll'); snd.roll();
+    // the roll is settled, and sent to the other phones, before the die tumbles: everybody sees it tumble together
+    const boss = g.owner[c], n = far ? far.d : throwDie(), had = g.dice.concat(n), moves = L.roll(g, n); far ? net.took(g) : tell({ t: 'roll', d: n }); save();
     for (let i = 0; i < 6; i++) { face(1 + (i * 5 + 2) % 6); await wait(85); if (ep !== epoch) return $('die').classList.remove('roll'); }
-    const boss = g.owner[c], n = far ? far.d : throwDie(), had = g.dice.concat(n), moves = L.roll(g, n); far ? net.took(g) : tell({ t: 'roll', d: n }); $('die').classList.remove('roll'); face(n); save();
+    $('die').classList.remove('roll'); face(n);
     if (boss && n === 6) note(`${who(c)} rolls a six and is free!`);
     if (g.phase === 'six') {
       note(`${who(c)} rolls a six.`); await wait(S.seats[c].cpu ? 500 : 250); if (ep !== epoch) return;
@@ -566,7 +568,7 @@
   /* ---------- playing from different phones ---------- */
   const mirror = () => { const seats = net.seats(); for (const c of L.COLOURS) if (seats[c]) S.seats[c] = { name: seats[c].name, cpu: seats[c].cpu || seats[c].away }; S.pics = net.pics(); };
   net = Online({
-    esc, stars: STARS, view: () => view, turn: () => { const g = S.online && S.g; return g && (g.phase === 'penalty' ? L.current(g) : L.mover(g)); },
+    esc, stars: STARS, view: () => view, now: () => S.g, turn: () => { const g = S.online && S.g; return g && (g.phase === 'penalty' ? L.current(g) : L.mover(g)); },
     wish: () => { const s = (offline || S).pics[(offline || S).first]; return STARS.some(x => x.id === s) && s !== DEFAULT_PICS.centre ? s : ''; },
     enter() { if (!S.online) { offline = S; S = Object.assign(fresh(), { sound: S.sound, online: true }); } },
     exit() { if (!S.online) return; const at = view, sound = S.sound; S = offline; S.sound = sound; offline = null; save(); epoch++; busy = false; clearMoves(); if (at !== 'home') { if (at === 'online') show(); else go('online'); } else show(); },

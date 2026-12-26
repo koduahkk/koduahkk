@@ -10,6 +10,7 @@ function Online(game) {
 
   let room = null, code = '', stop = null, working = false;      // room: the last one the store told us about
   let seq = 0, inbox = [], pending = [], sending = false, later = null, lost = false, since = Date.now(), opening = null;
+  let key = '', stored = { rev: -1, seq: 0 }, deaf = null;       // key: the play this board stands at; it may be ahead of the store for a moment
 
   /* ---------- words ---------- */
   const WHY = {
@@ -29,11 +30,11 @@ function Online(game) {
   }
   function enter(c, r) {
     code = c; store(SPOT, c); tab(1); store(SPOT + '-name', r.seats[Rooms.seatOf(r, id)].name);
-    room = null; later = null; pending = []; inbox = []; lost = false; tell('');
-    game.enter(); take(r); if (stop) stop(); stop = Link.watch(c, take);
+    room = null; later = null; pending = []; inbox = []; lost = false; stored = { rev: -1, seq: 0 }; tell('');
+    game.enter(); take(r); if (stop) stop(); if (deaf) deaf(); stop = Link.watch(c, take); deaf = Link.listen(c, hear);
   }
   function out(text) {
-    if (stop) stop(); stop = null; room = null; later = null; code = ''; pending = []; inbox = []; lost = false; store(SPOT, ''); tab(''); bar();
+    if (stop) stop(); if (deaf) deaf(); stop = deaf = null; room = null; later = null; code = ''; pending = []; inbox = []; lost = false; store(SPOT, ''); tab(''); bar();
     game.exit(); tell(text); draw();
   }
   const join = c => busily('Looking for the room…', async () => {
@@ -68,7 +69,8 @@ function Online(game) {
   const view = () => game.view();
   function take(raw) {
     if (raw === null) { if (code) out('The room has closed.'); return; }
-    const r = Rooms.clean(raw); if (!r || (room && r.rev <= room.rev)) return;
+    const r = Rooms.clean(raw); if (!r) return; if (r.rev > stored.rev) stored = { rev: r.rev, seq: r.seq };
+    if (room && r.rev <= room.rev) return;
     if (sending || pending.length) { if (!later || r.rev > later.rev) later = r; return; }      // ours first; then look again
     if (!Rooms.seatOf(r, id)) return out('You are no longer in that room.');
     const old = room; room = r;
@@ -77,31 +79,47 @@ function Online(game) {
     if (r.status === 'lobby') { seq = r.seq; inbox = []; game.lobby(); draw(); return; }
     if (!old || old.status !== 'play' || old.round !== r.round) return adopt(true);
     if (seats) game.seats();
-    inbox = r.ev.filter(e => e.n > seq);
-    if (r.seq < seq || inbox.length !== r.seq - seq || inbox.length > 8 || (inbox.length && view() !== 'play')) return adopt();
+    if (r.seq >= seq) {                                    // below that, the store has yet to hear what we already saw
+      const next = r.ev.filter(e => e.n > seq);
+      if (next.length !== r.seq - seq || next.length > 8 || (next.length && view() !== 'play')) return adopt();
+      if (r.seq === seq && !level()) return adopt();
+      if (next.length >= inbox.length || next.some((e, i) => e.k !== inbox[i].k)) inbox = next;
+    }
     bar(); if (inbox.length || seats) game.poke();
   }
-  function adopt(fresh) { seq = room.seq; inbox = []; since = Date.now(); bar(); game.adopt(JSON.parse(JSON.stringify(room.g)), fresh); }
-  const took = g => {                                      // a play from another phone is now on this board too
-    seq = inbox.shift().n; since = Date.now();
-    if (!inbox.length && room && seq === room.seq && JSON.stringify(Rooms.cleanGame(g)) !== JSON.stringify(room.g)) setTimeout(() => { if (room && room.status === 'play' && seq === room.seq && !pending.length && !sending) adopt(); });
+  const level = () => JSON.stringify(Rooms.cleanGame(game.now())) === JSON.stringify(room.g);
+  /* Straight from the other phone, before the store has it. The store has the last word: see take() and the watch below. */
+  function hear(d) {
+    if (!room || room.status !== 'play' || d.round !== room.round || view() !== 'play' || !d.e || d.n !== seq + inbox.length + 1) return;
+    inbox.push(Object.assign({}, d.e, { n: d.n })); game.poke();
+  }
+  setInterval(() => { if (room && room.status === 'play' && room.seq < seq && !sending && !pending.length && Date.now() - since > 6000) adopt(); }, 1000);
+  function adopt(fresh) { key = Rooms.lastKey(room); seq = room.seq; inbox = []; since = Date.now(); bar(); game.adopt(JSON.parse(JSON.stringify(room.g)), fresh); }
+  const took = () => {                                      // a play from another phone is now on this board too
+    const e = inbox.shift(); seq = e.n; key = e.k; since = Date.now();
+    if (!inbox.length && room && seq === room.seq && !level()) setTimeout(() => { if (room && room.status === 'play' && seq === room.seq && !pending.length && !sending) adopt(); });
   };
-  function did(e, g) { pending.push({ e: Object.assign({ k: Math.random().toString(36).slice(2, 10) }, e), g: Rooms.cleanGame(g) }); seq++; since = Date.now(); send(); }
+  function did(e, g) {
+    const play = Object.assign({ k: Math.random().toString(36).slice(2, 10) }, e);
+    pending.push({ e: play, after: key, g: Rooms.cleanGame(g) }); seq++; key = play.k; since = Date.now();
+    Link.shout(code, { round: room.round, n: seq, e: play }); send();
+  }
   async function send() {
     if (sending) return; sending = true;
     await null;                                            // plays made in one go travel together
     while (pending.length && room) {
       const batch = pending.splice(0), c = code, last = batch[batch.length - 1], base = seq - batch.length, round = room.round, was = JSON.stringify(room.seats);
+      for (let i = 0; stored.seq < base && i < 60 && c === code; i++) await new Promise(f => setTimeout(f, 100));   // the play before ours is still on its way
       for (;;) {
         try {
           let had = false;
           const r = await Link.change(c, d => {
             const now = Rooms.clean(d); if (!now) return null;
             if (now.ev.some(e => e.k === last.e.k)) { had = true; return null; }      // it did arrive, only the answer was lost
-            return Rooms.play(now, id, round, base, batch.map(b => b.e), last.g);
+            return Rooms.play(now, id, round, base, batch.map(b => b.e), last.g, batch[0].after);
           });
           if (c !== code) { sending = false; return; }
-          lost = false; const now = r.room && Rooms.clean(r.room);
+          lost = false; const now = r.room && Rooms.clean(r.room); if (now && now.rev > stored.rev) stored = { rev: now.rev, seq: now.seq };
           if (!now) { sending = false; pending = []; return out('The room has closed.'); }
           if (r.ok) room = now;
           else if (had && now.seq === base + batch.length) room = now;
