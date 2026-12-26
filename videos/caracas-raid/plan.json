@@ -8525,7 +8525,6 @@
    "secs": 4,
    "mood": "still_night",
    "turn": "somebody turns off the lamps",
-   "quiet": true,
    "up": 9,
    "behind_ok": true
   }

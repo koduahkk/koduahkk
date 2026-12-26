@@ -184,7 +184,7 @@ s("the trial of Nicolás Maduro is supposed to begin.", "wonder", "d1", "Two doo
 s("One man was sure he would never be taken.", "wonder", "mad", "And the other?", 6, "room", "medium", "behind", "push", [mad((0, 0), turn=180), T("flag", at=(-1.2, -1.8), scale=0.55)], mood="first_light", air=0.7)
 s("The other was sure he would.", "wonder", "so", "Who was right about Venezuela?", 7, "none", "full", "behind", "push", [T("soldier", "so", "a soldier from behind, a phone in his hand", (0, 0), turn=180, pose="hold")], mood="first_light", hold=0.7, must=True)
 s("And in Caracas, the chair is not empty.", "wonder", "w", "Who won?", 6, "room", "wide", "front", "pull", [*long_table(2, 5), T("woman", "w", "the long table, every seat filled", (0, -0.75), turn=0, pose="sit"), T("flag", at=(-1.7, -2.4), scale=0.55)], mood="first_light", air=0.6, hold=2.2, up=9, behind_ok=True)
-s("", "dread", "ch", "", 5, "room", "wide", "front", "still", [T("table", at=(x, 0)) for x in (-1.5, 0, 1.5)] + [T("chair", "ch", "the lights go out", (0, -0.85), scale=1.3)], secs=4, mood="still_night", turn="somebody turns off the lamps", quiet=True, up=9, behind_ok=True)
+s("", "dread", "ch", "", 5, "room", "wide", "front", "still", [T("table", at=(x, 0)) for x in (-1.5, 0, 1.5)] + [T("chair", "ch", "the lights go out", (0, -0.85), scale=1.3)], secs=4, mood="still_night", turn="somebody turns off the lamps", up=9, behind_ok=True)
 S[-1]["want"] = "Was anything changed at all?"
 
 ANSWERS = {"be out": "In the", "But this": "It was a soldier", "Thirteen": "It was a soldier", "A few": "and flew", "Independent": "He stayed", "And he had": "What he", "There were reports": "Maduro went", "He thought": "What he",

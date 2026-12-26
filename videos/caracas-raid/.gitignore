@@ -20,3 +20,4 @@ youtube/out/
 youtube/models/*/
 __pycache__/
 youtube/thumbnail-*.json
+out/themes.mp3

@@ -1,0 +1,359 @@
+{
+ "plan": "plan.json",
+ "key": "D",
+ "seed": 5,
+ "level": 0,
+ "themes": {
+  "bet": {
+   "stands_for": "the bet, and the one who placed it: a rising question",
+   "notes": "5,:0.5 1:0.5 2:1 5:2 | 4:0.5 3:0.5 2:1 1:2"
+  },
+  "chair": {
+   "stands_for": "power: heavy, slow, always the same whoever sits there",
+   "notes": "1:1 1:1 6,:1.5 7,:0.5 | 2:1 1:1 5,:2"
+  }
+ },
+ "cues": [
+  {
+   "from": 1,
+   "to": 7,
+   "style": "lonely",
+   "why": "a dark ship, one blue light: four notes of the bet",
+   "theme": [
+    {
+     "name": "bet",
+     "at": 3,
+     "notes": 4,
+     "lead": "glock",
+     "loud": 1.8
+    }
+   ],
+   "end": "into"
+  },
+  {
+   "from": 8,
+   "to": 12,
+   "style": "pulse",
+   "why": "yes, and yes again; then the helicopters",
+   "end": "cut"
+  },
+  {
+   "from": 14,
+   "to": 17,
+   "style": "puzzle",
+   "why": "who is this man? the first notes of the chair",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 14,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 20,
+   "to": 23,
+   "style": "puzzle",
+   "why": "paper by paper, the other count",
+   "end": "hang"
+  },
+  {
+   "from": 24,
+   "to": 29,
+   "style": "march",
+   "why": "army, courts, bodyguards: the chair, whole, in the horn",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 25,
+     "lead": "horn"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 31,
+   "to": 33,
+   "style": "pulse",
+   "why": "the ships are there",
+   "end": "cut"
+  },
+  {
+   "from": 37,
+   "to": 38,
+   "style": "warm",
+   "why": "he dances: the tune of the chair with a smile, and false",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 37,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 40,
+   "to": 45,
+   "style": "puzzle",
+   "why": "somebody is measuring his whole life",
+   "end": "cut"
+  },
+  {
+   "from": 47,
+   "to": 49,
+   "style": "dread",
+   "why": "every night another bed",
+   "end": "hang"
+  },
+  {
+   "from": 55,
+   "to": 57,
+   "style": "chase",
+   "why": "again, faster",
+   "end": "cut"
+  },
+  {
+   "from": 59,
+   "to": 62,
+   "style": "lonely",
+   "why": "clouds and waiting; one of the men looks at his phone, and we hear the bet, nobody knows why",
+   "theme": [
+    {
+     "name": "bet",
+     "at": 62,
+     "notes": 4,
+     "lead": "glock",
+     "loud": 1.8
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 63,
+   "to": 65,
+   "style": "warm",
+   "why": "the last friendly afternoon in the chair",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 64,
+     "lead": "oboe"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 66,
+   "to": 68,
+   "style": "pulse",
+   "why": "the sky opens, the order comes",
+   "end": "cut"
+  },
+  {
+   "from": 70,
+   "to": 77,
+   "style": "pulse",
+   "why": "low over the water; the tune of the bet is on board",
+   "theme": [
+    {
+     "name": "bet",
+     "at": 73,
+     "lead": "horn"
+    }
+   ],
+   "end": "into"
+  },
+  {
+   "from": 78,
+   "to": 78,
+   "style": "wonder",
+   "why": "a sleeping city",
+   "end": "cut"
+  },
+  {
+   "from": 80,
+   "to": 81,
+   "style": "chase",
+   "why": "the bombs",
+   "end": "cut"
+  },
+  {
+   "from": 82,
+   "to": 83,
+   "style": "dread",
+   "why": "one bedroom",
+   "end": "cut"
+  },
+  {
+   "from": 86,
+   "to": 90,
+   "style": "chase",
+   "why": "fire; he holds the machine",
+   "end": "cut"
+  },
+  {
+   "from": 92,
+   "to": 96,
+   "style": "pulse",
+   "why": "a race for a steel door",
+   "end": "cut"
+  },
+  {
+   "from": 99,
+   "to": 100,
+   "style": "chase",
+   "why": "out again",
+   "end": "cut"
+  },
+  {
+   "from": 101,
+   "to": 102,
+   "style": "lonely",
+   "why": "dark sea, nobody cheers; the bet flies home",
+   "theme": [
+    {
+     "name": "bet",
+     "at": 101,
+     "lead": "celli",
+     "loud": 0.8
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 106,
+   "to": 107,
+   "style": "lonely",
+   "why": "the chair without him: its tune, low",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 107,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 115,
+   "to": 116,
+   "style": "sorrow",
+   "why": "a wall, and no answer",
+   "end": "hang"
+  },
+  {
+   "from": 117,
+   "to": 120,
+   "style": "puzzle",
+   "why": "arrest or kidnapping",
+   "end": "hang"
+  },
+  {
+   "from": 124,
+   "to": 124,
+   "style": "hope",
+   "why": "they cry for joy: that is true as well",
+   "end": "cut"
+  },
+  {
+   "from": 127,
+   "to": 133,
+   "style": "march",
+   "why": "the same tune, the same horn: only the person is new",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 131,
+     "lead": "horn"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 134,
+   "to": 134,
+   "style": "warm",
+   "why": "prison gates open",
+   "end": "hang"
+  },
+  {
+   "from": 138,
+   "to": 142,
+   "style": "lonely",
+   "why": "the man without the chair",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 139,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 144,
+   "to": 146,
+   "style": "lonely",
+   "why": "the blue light again: the bet",
+   "theme": [
+    {
+     "name": "bet",
+     "at": 144,
+     "notes": 4,
+     "lead": "glock",
+     "loud": 1.8
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 148,
+   "to": 151,
+   "style": "pulse",
+   "why": "now we know whose tune it was: whole, and loud",
+   "theme": [
+    {
+     "name": "bet",
+     "at": 149,
+     "lead": "trumpet"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 155,
+   "to": 158,
+   "style": "lonely",
+   "why": "two men, one month, one city",
+   "theme": [
+    {
+     "name": "bet",
+     "at": 157,
+     "lead": "oboe",
+     "notes": 4
+    }
+   ],
+   "end": "into"
+  },
+  {
+   "from": 159,
+   "to": 160,
+   "style": "sorrow",
+   "why": "the chair has the last word, while the lamps go out",
+   "theme": [
+    {
+     "name": "chair",
+     "at": 159,
+     "lead": "horn"
+    }
+   ],
+   "end": "home"
+  }
+ ]
+}
