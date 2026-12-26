@@ -13,7 +13,7 @@
 
   /* ---------- saved state ---------- */
   const fresh = () => ({
-    n: 2, first: 'red', sound: true, fast: false, fierce: false, assist: false, own: [], spots: {},
+    n: 2, first: 'red', sound: true, fast: false, fierce: false, assist: false, off: [], own: [], spots: {},
     seats: { red: { name: 'Kofi', cpu: false }, yellow: { name: 'Ama', cpu: true }, green: { name: 'Akosua', cpu: true }, blue: { name: 'Kwame', cpu: true } },
     pics: Object.assign({}, DEFAULT_PICS), g: null, log: []
   });
@@ -135,21 +135,39 @@
   }
 
   /* ---------- setup ---------- */
+  const humans = () => line().filter(c => !S.seats[c].cpu).length;
   function drawSetup() {
-    const sg = (list, on, lab, attr) => list.map(v => `<button type="button" data-v="${v}" ${attr ? `data-c="${v}"` : ''} aria-pressed="${v === on}">${lab(v)}</button>`).join('');
-    $('count').innerHTML = sg([2, 3, 4], S.n, v => v + ' players');
-    $('colour').innerHTML = sg(L.COLOURS, S.first, v => NAME[v], true);
-    $('seats').innerHTML = line().map((c, i) => `<div class="seat" data-c="${c}"><i></i><input id="name-${c}" aria-label="Player ${i + 1} name, ${c}" maxlength="14" autocomplete="off" value="${esc(S.seats[c].name)}"><button type="button" data-cpu="${c}">${S.seats[c].cpu ? 'Computer' : 'Person'}</button></div>`).join('');
+    const sg = (list, on, lab) => list.map(v => `<button type="button" data-v="${v}" aria-pressed="${v === on}">${lab(v)}</button>`).join(''), pals = humans() > 1;
+    $('mode').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'pals') === pals));
+    $('count').innerHTML = sg([2, 3, 4], S.n, v => v);
+    $('lab-col').textContent = pals ? 'First player’s colour' : 'Your colour';
+    $('colour').innerHTML = Settings.colours(L.COLOURS, S.first);
+    $('seats').innerHTML = line().map((c, i) => `<div class="pl" data-c="${c}">${Settings.photo(star(S.pics[c]), `data-slot="${c}"`, `Change the picture for ${NAME[c]}`)}<div><input id="name-${c}" aria-label="Player ${i + 1} name, ${c}" maxlength="14" autocomplete="off" value="${esc(S.seats[c].name)}"><div class="who" role="group" aria-label="${NAME[c]} is played by">${['Person', 'Computer'].map((t, k) => `<button type="button" data-cpu="${c}" data-v="${k}" aria-pressed="${S.seats[c].cpu === !!k}">${t}</button>`).join('')}</div></div></div>`).join('');
+    $('frames').dataset.n = S.n; $('frames').innerHTML = `<div class="pl mid">${Settings.photo(star(S.pics.centre), 'data-slot="centre"', 'Change the picture in the middle')}<div><b>Middle of the board</b><span>${esc(star(S.pics.centre).name)}</span></div></div><button id="b-shuffle" type="button" class="plain">Shuffle all the pictures</button>`;
+    Settings.rules($('set-rules'), S.off);
+    $('set-rules').previousElementSibling.textContent = S.off.length ? `You are playing without the ${Settings.names(S.off)}.` : 'Every rule is on. Tap one to play without it.';
     $('cpu-box').hidden = !line().some(c => S.seats[c].cpu);
     $('style').innerHTML = sg(['friendly', 'fierce'], S.fierce ? 'fierce' : 'friendly', v => v === 'fierce' ? 'Fierce, always kicking' : 'Friendly, quicker games');
-    $('assist').innerHTML = sg(['off', 'on'], S.assist ? 'on' : 'off', v => v === 'on' ? 'On' : 'Off');
-    $('frames').innerHTML = ['green', 'blue', 'centre', 'yellow', 'red'].map(c => `<button type="button" data-slot="${c}" data-c="${c === 'centre' ? 'none' : c}"${c === 'centre' ? ' style="background:#231510"' : ''} aria-label="Change ${esc(star(S.pics[c]).name)}"><img alt="" src="${esc(star(S.pics[c]).src)}"></button>`).join('');
+    $('assist').setAttribute('aria-checked', S.assist);
+    $('set-sum').innerHTML = `<b>${S.n} players</b><span>${Settings.sum(S.off)}</span>`;
+    frame();
+  }
+  /* The painted side of a setup screen: the board as it will be, on a wall in your own colour. */
+  function frame() {
+    const room = view === 'online' && net.on, on = view === 'setup' || room, t = $('table');
+    document.body.classList.toggle('at-set', on); document.body.classList.toggle('at-door', view === 'online' && !room);
+    $('ground').hidden = !on; if (!on) { delete t.dataset.c; return; }
+    if ($('boardwrap').parentNode !== $('ground')) $('set-h').after($('boardwrap'));
+    t.dataset.c = room ? net.mySeat() : S.first; const host = room && net.host();
+    $('set-h').textContent = !room ? 'Set up your game' : host.mine ? 'Your room' : `${host.name}’s room`;
+    $('set-p').textContent = room ? 'People appear here as they join.' : 'Tap any house to change its picture.';
   }
   function show() {
     const home = view === 'home', on = view === 'play', far = view === 'online';
     document.body.classList.toggle('at-home', home); if (!home) onScroll();
     $('home').hidden = !home; $('table').hidden = home;
-    if (home) $('stage').prepend($('boardwrap')); else $('table').prepend($('boardwrap'));    // one board, two places
+    if (home) $('stage').prepend($('boardwrap')); else if (on) $('table').prepend($('boardwrap'));    // one board, three places; frame() has the third
+    frame();
     $('setup').hidden = on || far; $('online').hidden = !far; $('play').hidden = !on; $('b-new').hidden = !on; $('b-new').textContent = newLab();
     $('b-sound').textContent = S.sound ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', S.sound);
     drawBoard();
@@ -240,28 +258,33 @@
   $('h-go').onclick = () => go('play');
   for (const k of ['h', 'g']) $(k + '-cpu').onclick = e => fromHome(e.currentTarget, true);
   $('g-pals').onclick = e => fromHome(e.currentTarget, false); $('h-pals').onclick = () => go('online');
-  $('h-rules').onclick = () => $('d-rules').showModal();
+  $('h-rules').onclick = openRules;
   const glide = e => e.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
   $('h-down').onclick = e => { e.preventDefault(); glide($('moves')); };
   $('float').onclick = () => { if (live()) go('play'); else glide($('begin')); };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { onScroll(); measure(); }); document.addEventListener('visibilitychange', onScroll);
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; if (board3) board3.point(x, y); if (racks) racks.point(x, y); }, { passive: true });
   addEventListener('DOMContentLoaded', () => { if (view === 'home') chase(); });
-  $('count').onclick = e => { const v = +e.target.dataset.v; if (v) { S.n = v; save(); drawSetup(); drawPieces(); } };
+  $('count').onclick = e => { const v = +e.target.dataset.v; if (v) { S.n = v; save(); drawSetup(); drawPieces(); $('count').querySelector(`[data-v="${v}"]`).focus(); } };
   $('colour').onclick = e => {
-    const v = e.target.dataset.v; if (!v || v === S.first) return;
+    const v = e.target.closest('button')?.dataset.v; if (!v || v === S.first) return;
     [S.seats[v], S.seats[S.first]] = [S.seats[S.first], S.seats[v]];    // player 1 keeps their name
-    S.first = v; save(); drawSetup(); drawPieces();
+    S.first = v; save(); drawSetup(); drawPieces(); $('colour').querySelector(`[data-v=${v}]`).focus();
   };
   $('seats').oninput = e => { S.seats[e.target.id.slice(5)].name = e.target.value; save(); };
-  $('seats').onclick = e => { const c = e.target.dataset.cpu; if (c) { S.seats[c].cpu = !S.seats[c].cpu; save(); drawSetup(); document.querySelector(`[data-cpu=${c}]`).focus(); } };
+  $('seats').onclick = e => {
+    const p = e.target.closest('[data-slot]'); if (p) return openPick(p.dataset.slot);
+    const { cpu: c, v } = e.target.dataset; if (c) { S.seats[c].cpu = v === '1'; save(); drawSetup(); document.querySelector(`[data-cpu=${c}][data-v="${v}"]`).focus(); }
+  };
+  $('mode').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const c of L.COLOURS) S.seats[c].cpu = b.dataset.v === 'cpu' && c !== S.first; save(); drawSetup(); };
+  $('set-rules').onclick = e => { const b = e.target.closest('[data-rule]'); if (!b) return; const k = b.dataset.rule; S.off = L.offList(S.off.includes(k) ? S.off.filter(x => x !== k) : S.off.concat(k)); save(); snd.step(); drawSetup(); };
   $('style').onclick = e => { const v = e.target.dataset.v; if (v) { S.fierce = v === 'fierce'; save(); drawSetup(); } };
-  $('assist').onclick = e => { const v = e.target.dataset.v; if (v) { S.assist = v === 'on'; save(); drawSetup(); } };
-  $('b-shuffle').onclick = () => {
+  $('assist').onclick = () => { S.assist = !S.assist; save(); drawSetup(); };
+  function shuffle() {
     const ids = people().map(s => s.id);
     for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
-    Object.keys(S.pics).forEach((k, i) => { S.pics[k] = ids[i]; }); save(); show();
-  };
+    Object.keys(S.pics).forEach((k, i) => { S.pics[k] = ids[i]; }); save(); show(); $('b-shuffle').focus({ preventScroll: true });
+  }
 
   /* ---------- choosing a star ---------- */
   function openPick(id) {
@@ -283,7 +306,7 @@
   }
   $('filters').onclick = e => { if (e.target.dataset.f) { filter = e.target.dataset.f; drawGallery(); } };
   $('gallery').onclick = e => { const b = e.target.closest('[data-id]'); if (b) choose(b.dataset.id); };
-  $('frames').onclick = e => { const b = e.target.closest('[data-slot]'); if (b) openPick(b.dataset.slot); };
+  $('frames').onclick = e => { if (e.target.id === 'b-shuffle') return shuffle(); const b = e.target.closest('[data-slot]'); if (b) openPick(b.dataset.slot); };
   $('own-file').onchange = e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     const name = $('own-name').value.trim() || 'My star', url = URL.createObjectURL(f), im = new Image();
@@ -574,12 +597,17 @@
     enter() { if (!S.online) { offline = S; S = Object.assign(fresh(), { sound: S.sound, online: true }); } },
     exit() { if (!S.online) return; const at = view, sound = S.sound; S = offline; S.sound = sound; offline = null; save(); epoch++; busy = false; clearMoves(); if (at !== 'home') { if (at === 'online') show(); else go('online'); } else show(); },
     lobby() { const had = S.g; S.g = null; mirror(); if (view === 'play' || (had && view === 'online')) go('online'); else if (view === 'online') drawBoard(); else drawHome(); },
-    adopt(g, first) { S.g = g; if (first) { S.log = []; S.spots = {}; } mirror(); if (view === 'home') return show(); if (view !== 'play') return go('play'); epoch++; busy = false; $('die').classList.remove('roll'); clearMoves(); drawBoard(); next(); },
+    adopt(g, first) { S.g = g; if (first) { S.log = without(g); S.spots = {}; } mirror(); if (view === 'home') return show(); if (view !== 'play') return go('play'); epoch++; busy = false; $('die').classList.remove('roll'); clearMoves(); drawBoard(); next(); },
     seats() { mirror(); if (view === 'play' && busy) drawPlay(); },
     poke() { if (view !== 'play' || busy) return; next(); },
-    pick: c => openPick(c)
+    pick: c => openPick(c), frame
   });
-  function start() { epoch++; busy = false; S.g = L.newGame(line()); S.log = []; S.spots = {}; save(); go('play'); }
+  function openRules() {
+    const off = S.g ? S.g.off || [] : S.online ? net.off() : view === 'home' ? [] : S.off;
+    $('rules-off').hidden = !off.length; $('rules-off').textContent = `Switched off in this game: ${Settings.names(off)}.`; $('d-rules').showModal();
+  }
+  const without = g => (g.off ? [`Playing without the ${Settings.names(g.off)}.`] : []);
+  function start() { epoch++; busy = false; S.g = L.newGame(line(), S.off); S.log = without(S.g); S.spots = {}; save(); go('play'); }
   function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); go('setup'); }
 
   $('die').onclick = () => (dieOpen ? forgot() : rollNow(epoch));   // rolling before the Owner has counted catches them
@@ -594,7 +622,7 @@
   };
   $('b-sound').onclick = () => { S.sound = !S.sound; save(); $('b-sound').textContent = S.sound ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', S.sound); snd.step(); };
   $('b-fast').onclick = () => { S.fast = !S.fast; save(); drawSpeed(); };
-  $('b-rules').onclick = () => $('d-rules').showModal();
+  $('b-rules').onclick = openRules; document.querySelectorAll('[data-rules]').forEach(b => { b.onclick = openRules; });
   $('b-credits').onclick = () => $('d-credits').showModal();
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d && d.id !== 'd-win' || e.target.closest('.x')) d.close(); }));
   $('board').onclick = e => { const h = e.target.closest('[data-slot]'); if (h && view === 'setup') openPick(h.dataset.slot); };
@@ -610,7 +638,7 @@
     if (!old) try { old = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* first visit */ }
     if (old && old.seats) S = Object.assign(fresh(), old);
     for (const k in S.pics) if (!people().some(s => s.id === S.pics[k])) { const used = Object.values(S.pics); S.pics[k] = (used.includes(DEFAULT_PICS[k]) ? STARS.find(s => !used.includes(s.id)) : star(DEFAULT_PICS[k])).id; }   // stars no longer in the list
-    if (S.g) S.g.spent = S.g.spent || [];
+    S.off = L.offList(S.off); if (S.g) S.g.spent = S.g.spent || [];
     if (S.g && !S.g.dice) {                                // games saved before Rules 11 to 13
       S.g.owner = S.g.owner || {}; S.g.dice = [];
       for (const c of S.g.order) S.g.pieces[c] = S.g.pieces[c].map(p => (p === null ? p : L.settle(p)));

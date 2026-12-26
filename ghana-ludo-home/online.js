@@ -30,7 +30,7 @@ function Online(game) {
   }
   function enter(c, r) {
     code = c; store(SPOT, c); tab(1); store(SPOT + '-name', r.seats[Rooms.seatOf(r, id)].name);
-    room = null; later = null; pending = []; inbox = []; lost = false; stored = { rev: -1, seq: 0 }; tell('');
+    okd = null; tapped.clear(); room = null; later = null; pending = []; inbox = []; lost = false; stored = { rev: -1, seq: 0 }; tell('');
     game.enter(); take(r); if (stop) stop(); if (deaf) deaf(); stop = Link.watch(c, take); deaf = Link.listen(c, hear);
   }
   function out(text) {
@@ -164,30 +164,58 @@ function Online(game) {
     for (const c of COL) if (!p[c]) put(c, ok(DEFAULT_PICS[c]) ? DEFAULT_PICS[c] : stars.find(s => ok(s.id)).id);
     return p;
   }
+  const tapped = new Map();                                // switches the host has tapped and the room has yet to hear about
+  let okd = null;                                          // the rules this phone last agreed to, to show what changed since
   function draw() {
     if (view() !== 'online') return;
-    const inside = !!room; $('on-door').hidden = inside; $('on-room').hidden = !inside;
-    $('on-join').disabled = $('on-make').disabled = working; $('on-local').hidden = inside;
+    const inside = !!room; $('on-form').hidden = inside; $('on-room').hidden = !inside;
+    $('on-join').disabled = $('on-make').disabled = working; game.frame();
     if (!inside) return;
-    const my = mine(), host = room.host === id, p = pics(), hostName = (room.seats[COL.find(c => Rooms.person(room.seats[c]) && room.seats[c].id === room.host)] || {}).name || '';
-    $('on-code-big').textContent = code;
-    const focus = document.activeElement?.dataset?.k;
-    $('on-seats').innerHTML = ['red', 'yellow', 'green', 'blue'].map(c => {
-      const s = room.seats[c], name = s ? esc(s.name) + (c === my ? ' (you)' : s.cpu ? ' (computer)' : s.id === room.host ? ' (host)' : '') : 'Empty';
-      const face = stars.find(x => x.id === p[c]);
-      const b = c === my ? `<button type="button" data-k="star-${c}">Change star</button>` : !s ? `<button type="button" data-k="sit-${c}">Sit here</button>${host ? `<button type="button" data-k="cpu-${c}">Computer</button>` : ''}` : s.cpu && host ? `<button type="button" data-k="cpu-${c}">Remove</button>` : '';
-      return `<div class="seat${s ? '' : ' free'}" data-c="${c}"><img alt="${esc(face.name)}" src="${esc(face.src)}"><b>${name}</b>${b}</div>`;
+    const my = mine(), hosting = room.host === id, p = pics(), hostName = host().name, tiles = [...code].map(x => `<i>${x}</i>`).join('');
+    if ($('on-code-big').innerHTML !== tiles) $('on-code-big').innerHTML = tiles;
+    const focus = document.activeElement?.dataset?.k, others = {};
+    for (const c of COL) if (c !== my && Rooms.person(room.seats[c])) others[c] = room.seats[c].name;
+    $('on-colour').innerHTML = Settings.colours(COL, my, others, 'sit');
+    $('on-seats').innerHTML = COL.map(c => {
+      const s = room.seats[c], face = stars.find(x => x.id === p[c]), man = Rooms.person(s), ok = s && Rooms.agreed(room, c);
+      const what = !s ? 'Empty seat' : s.cpu ? 'Computer' : s.id === room.host ? 'Host, chooses the rules' : ok ? 'Agreed to the rules' : 'Reading the rules';
+      const b = !hosting || c === my ? '' : !s ? `<button type="button" data-k="cpu-${c}">Add the computer</button>` : `<button type="button" data-k="${man ? 'out' : 'cpu'}-${c}" aria-label="Remove ${esc(s.name)}">Remove</button>`;
+      return `<div class="pl${s ? '' : ' free'}" data-c="${c}">${Settings.photo(face, c === my ? `data-k="star-${c}"` : '', 'Change your picture')}<div><b>${s ? esc(s.name) + (c === my ? ' (you)' : '') : NAMES[c]}</b><span${man && ok ? ' class="ok"' : ''}>${what}</span>${b}</div></div>`;
     }).join('');
-    if (focus) $('on-seats').querySelector(`[data-k="${focus}"]`)?.focus();
-    const m = Rooms.missing(room);
-    $('on-start').hidden = !host; $('on-start').disabled = !!m;
-    $('on-wait').textContent = m === 'few' ? (host ? 'Waiting for someone to join. You can also give a seat to the computer.' : 'Waiting for more players.')
-      : m === 'opposite' ? 'Two players must sit opposite each other: red with green, or yellow with blue.' : host ? 'Everybody here? Then start.' : `Waiting for ${hostName} to start.`;
+    const okay = Rooms.agreed(room, my), now = Ludo.RULES.filter(k => (tapped.has(k) ? !tapped.get(k) : room.off.includes(k))); if (okay && !hosting) okd = now.slice();
+    const moved = hosting || okay || !okd ? [] : Ludo.RULES.filter(k => okd.includes(k) !== now.includes(k));
+    Settings.rules($('on-rules'), now, { locked: !hosting, changed: moved });
+    const rp = hosting ? 'You choose the rules. Everybody else agrees to them before you start.' : moved.length ? `${hostName} changed the rules. Look again, then agree.` : okay ? `You agreed to these rules. If ${hostName} changes one, you will be asked again.` : `${hostName} chose these rules. Look through them, then agree.`;
+    if ($('on-rules-p').textContent !== rp) $('on-rules-p').textContent = rp;
+    $('on-agree').hidden = hosting || okay;
+    if (focus) document.querySelector(`#on-room [data-k="${focus}"]`)?.focus();
+    const m = Rooms.missing(room), slow = COL.filter(c => !Rooms.agreed(room, c)).map(c => room.seats[c].name), who = slow.length > 1 ? slow.slice(0, -1).join(', ') + ' and ' + slow[slow.length - 1] : slow[0];
+    $('on-start').hidden = !hosting; $('on-start').disabled = !!m || tapped.size > 0; $('on-see').hidden = hosting || okay;
+    const t = !okay ? (moved.length ? 'The rules have changed.' : 'Agree to the rules to play.')
+      : m === 'few' ? (hosting ? 'Waiting for someone to join. You can also add the computer.' : 'Waiting for more players.')
+      : m === 'opposite' ? 'Two players must sit opposite: red with green, or yellow with blue.'
+      : m === 'agree' ? `Waiting for ${who} to agree to the rules.` : hosting ? 'Everybody is ready.' : `Waiting for ${hostName} to start.`;
+    if ($('on-wait').textContent !== t) $('on-wait').textContent = t;
   }
-  $('on-seats').onclick = e => {
-    const k = e.target.dataset.k; if (!k) return; const [what, c] = k.split('-');
-    if (what === 'star') game.pick(c); else ask(r => (what === 'sit' ? Rooms.sit(r, id, c) : Rooms.computer(r, id, c)));
+  const NAMES = Rooms.NAME;
+  const host = () => { const s = room && Object.values(room.seats).find(x => Rooms.person(x) && x.id === room.host); return { mine: !!room && room.host === id, name: s ? s.name : '' }; };
+  $('on-colour').onclick = $('on-seats').onclick = e => {
+    const k = e.target.closest('[data-k]')?.dataset.k; if (!k) return; const [what, c] = k.split('-'); tell('');
+    if (what === 'star') return game.pick(c);
+    if (what === 'sit') for (const b of $('on-colour').children) b.setAttribute('aria-pressed', b.dataset.v === c);   // shown at once; the room follows
+    ask(r => (what === 'sit' ? Rooms.sit(r, id, c) : what === 'out' ? Rooms.remove(r, id, c) : Rooms.computer(r, id, c))).then(draw);
   };
+  $('on-rules').onclick = e => {
+    const b = e.target.closest('[data-rule]'); if (!b || !room || room.host !== id) return;
+    const on = b.getAttribute('aria-checked') !== 'true', k = b.dataset.rule; tell(''); tapped.set(k, on); draw();   // at once here; the room follows
+    ask(r => Rooms.rule(r, id, k, on)).then(() => { if (tapped.get(k) === on) tapped.delete(k); draw(); });
+  };
+  $('on-agree').onclick = () => { const seen = room.off.join(); tell(''); ask(r => Rooms.agree(r, id, seen)).then(ok => { if (ok) $('on-rules-h').scrollIntoView({ block: 'nearest' }); }); };
+  $('on-see').onclick = () => $('on-rules-h').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  /* Four painted squares show what is typed; a whole pasted invitation works too. */
+  const showCode = () => { const v = $('on-code').value; [...document.querySelectorAll('.code .tiles i')].forEach((t, i) => { t.textContent = v[i] || ''; t.classList.toggle('at', i === v.length); }); };
+  $('on-code').oninput = () => { const v = $('on-code').value, inv = /code is ([a-z]{4})/i.exec(v); $('on-code').value = (inv ? inv[1] : v).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); showCode(); };
+  showCode();
   $('on-form').onsubmit = e => {
     e.preventDefault(); const c = Rooms.readCode($('on-code').value);
     if (!myName()) { tell('Type your name first.'); return $('on-name').focus(); }
@@ -208,6 +236,6 @@ function Online(game) {
     get on() { return !!room; }, get code() { return code; }, remembered: () => !!store(SPOT), stay: () => tab(''), here: () => !!tab(),
     role, did, took, peek: () => inbox[0], fix: () => { if (room && room.status === 'play') adopt(); }, resume, draw, leave, pics,
     colours: () => COL.filter(c => room && room.seats[c]), mySeat: mine, seats: () => (room ? room.seats : {}),
-    star: s => ask(r => Rooms.star(r, id, s)), again: () => ask(r => Rooms.again(r, id))
+    off: () => (room ? room.off : []), host, star: s => ask(r => Rooms.star(r, id, s)), again: () => ask(r => Rooms.again(r, id))
   };
 }

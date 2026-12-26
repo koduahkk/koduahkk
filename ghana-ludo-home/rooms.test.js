@@ -1,7 +1,8 @@
 // Run with: node --test
 const test = require('node:test'), assert = require('node:assert');
 const L = require('./engine.js'), R = require('./rooms.js');
-const two = () => R.join(R.make('a', 'Kofi', 'efya', 1), 'b', 'Ama', 'efya');
+const wait2 = () => R.join(R.make('a', 'Kofi', 'efya', 1), 'b', 'Ama', 'efya');
+const two = () => R.agree(wait2(), 'b', '');
 
 test('the second person sits opposite, and nobody shares a star', () => {
   const r = two();
@@ -49,7 +50,23 @@ test('clean() keeps a real game as it is, all the way to the end', () => {
 test('clean() refuses rooms that make no sense', () => {
   const ok = R.start(two(), 'a'), bad = f => { const r = JSON.parse(JSON.stringify(ok)); f(r); return R.clean(r); };
   assert.ok(R.clean(ok));
-  for (const f of [r => { r.g.pieces.red[0] = 'x'; }, r => { r.g.pieces.red[0] = 12.5; }, r => { r.g.order = ['red', '<b>']; }, r => { r.g.turn = 7; }, r => { r.g.phase = 'count'; }, r => { r.seats.red = null; }, r => { r.v = 2; }]) assert.equal(bad(f), null);
+  for (const f of [r => { r.g.pieces.red[0] = 'x'; }, r => { r.g.pieces.red[0] = 12.5; }, r => { r.g.order = ['red', '<b>']; }, r => { r.g.turn = 7; }, r => { r.g.phase = 'count'; }, r => { r.seats.red = null; }, r => { r.v = 3; }]) assert.equal(bad(f), null);
   assert.equal(bad(r => { r.seats.red.name = 'x'.repeat(99); }).seats.red.name.length, 14);
   assert.equal(R.readCode(' kx-tr '), 'KXTR'); assert.equal(R.readCode('AB'), '');
+});
+
+test('the host picks the rules and everybody else agrees before the game starts', () => {
+  let r = wait2(); assert.equal(R.missing(r), 'agree'); assert.equal(R.start(r, 'a'), null);
+  assert.equal(R.rule(r, 'b', 'back', false), null); assert.equal(R.rule(r, 'a', 'tower', false), null);
+  r = R.agree(r, 'b', ''); assert.equal(R.missing(r), '');
+  r = R.rule(r, 'a', 'back', false); assert.deepEqual(r.off, ['back']); assert.equal(R.missing(r), 'agree');
+  assert.equal(R.agree(r, 'b', ''), null);                 // agreed to rules that had just changed
+  r = R.clean(JSON.parse(JSON.stringify(R.start(R.agree(r, 'b', 'back'), 'a'))));
+  assert.deepEqual(r.g.off, ['back']); assert.deepEqual(r.off, ['back']);
+});
+test('the host can free a seat, and a computer makes room for a person', () => {
+  assert.equal(R.remove(wait2(), 'b', 'red'), null); assert.equal(R.remove(wait2(), 'a', 'red'), null);
+  let r = R.computer(R.remove(wait2(), 'a', 'green'), 'a', 'green'); assert.equal(R.missing(r), '');
+  r = R.sit(r, 'a', 'yellow'); assert.ok(r.seats.blue.cpu); assert.equal(r.seats.green, null); assert.equal(R.missing(r), '');
+  r = R.sit(r, 'a', 'blue'); assert.ok(r.seats.yellow.cpu); assert.equal(R.seatOf(r, 'a'), 'blue');
 });

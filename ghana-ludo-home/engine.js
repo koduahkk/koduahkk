@@ -53,13 +53,22 @@
   const TRACK_INDEX = {};
   TRACK.forEach((c, i) => { TRACK_INDEX[c.join()] = i; });
 
-  function newGame(colours) {
+  /* Rules a table may switch off. g.off lists them, and is not there at all when every rule is on.
+     The heaven way is a shortcut kick too, so it goes with the side kick. */
+  const RULES = ['home', 'laborer', 'back', 'side'];
+  const offList = v => RULES.filter(r => Array.isArray(v) && v.includes(r));
+  const isOff = (g, rule) => !!g.off && g.off.includes(rule);
+  const banned = (g, m) => !!g.off && ((m.raid && isOff(g, 'home')) || (m.kind === 'back' && isOff(g, 'back')) || (m.cut && isOff(g, 'side')));
+
+  function newGame(colours, off) {
     if (colours.length < 2 || colours.length > 4) throw new Error('Ludo takes 2 to 4 players');
     if (colours.length === 2 && Math.abs(COLOURS.indexOf(colours[0]) - COLOURS.indexOf(colours[1])) !== 2)
       throw new Error('Two players must sit opposite each other');
     const pieces = {};
     colours.forEach(c => { pieces[c] = [null, null, null, null]; });
-    return { order: colours.slice(), turn: 0, pieces, phase: 'roll', die: null, dice: [], spent: [], winner: null, owner: {} };
+    const g = { order: colours.slice(), turn: 0, pieces, phase: 'roll', die: null, dice: [], spent: [], winner: null, owner: {} };
+    if (offList(off).length) g.off = offList(off);
+    return g;
   }
   const current = g => g.order[g.turn];
   // Rule 11: while a Laborer's roll is being counted, the Owner is the one who moves
@@ -109,6 +118,7 @@
       const tower = k => at[k] && at[k].n >= 2;
       const enemy = k => at[k] && at[k].colour !== colour;
       const add = m => {
+        if (banned(g, m)) return;
         const key = [p, m.kind, m.to, m.cut, m.past].join();     // stacked pieces give the same play once
         if (seen.has(key)) return;
         seen.add(key); moves.push(Object.assign({ piece: i, from: p, kicks: false, cut: false, raid: false, past: false, optional: false, die, dice: [die] }, m));
@@ -249,7 +259,7 @@
     for (const c of g.order) if (c !== colour) g.pieces[c].forEach((p, i) => {
       if (inPlay(p) && cellKey(c, p) === k) { g.pieces[c][i] = null; out.kicked = { colour: c, piece: i }; }  // Rule 7
     });
-    if (out.kicked && !g.pieces[out.kicked.colour].some(inPlay)) {      // Rule 11: last piece on the field kicked
+    if (out.kicked && !isOff(g, 'laborer') && !g.pieces[out.kicked.colour].some(inPlay)) {      // Rule 11: last piece on the field kicked
       g.owner[out.kicked.colour] = colour; out.laborer = out.kicked.colour;
     }
     g.pieces[colour][m.piece] = m.to;
@@ -302,7 +312,7 @@
     return [1, 2, 3, 4, 5].filter(d => canCountAll(Object.assign(copyOf(g), { dice: g.dice.concat(d) }))).length >= 3;
   }
 
-  const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, newGame, current, cellKey, onTrack, inPlay, occupancy,
+  const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, RULES, offList, newGame, current, cellKey, onTrack, inPlay, occupancy,
     legalMoves, allMoves, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, chooseRoll, canCountAll, left, mover, forget, penaltyPieces, punish };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Ludo = api;
 })(typeof self !== 'undefined' ? self : this);

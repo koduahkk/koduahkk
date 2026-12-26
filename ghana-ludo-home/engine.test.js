@@ -192,3 +192,24 @@ test('rule 18 is closed by a piece in the middle, by a tower, and to any roll bu
   assert.equal(cut({ red: [p - 1] }).length, 0);
   for (const d of [1, 2, 3, 4, 5, 12]) assert.equal(cut({ red: [p] }, d).length, 0);
 });
+
+test('rules can be switched off, and a game with every rule on is the same as ever', () => {
+  const L = require('./engine.js'), all = L.newGame(['red', 'yellow', 'green', 'blue']);
+  assert.ok(!('off' in all)); assert.ok(!('off' in L.newGame(['red', 'green'], []))); assert.ok(!('off' in L.newGame(['red', 'green'], ['tower'])));
+  const kinds = { home: m => m.raid, back: m => m.kind === 'back', side: m => m.cut };
+  const seen = { home: 0, back: 0, side: 0, laborer: 0, heaven: 0 };
+  let seed = 11; const rnd = n => { seed = seed * 16807 % 2147483647; return seed % n; };
+  for (const off of [[], ['home'], ['back'], ['side'], ['laborer'], ['home', 'laborer', 'back', 'side']]) for (let round = 0; round < 6; round++) {
+    const g = L.newGame(['red', 'yellow', 'green', 'blue'], off);
+    for (let n = 0; n < 700 && g.phase !== 'over'; n++) {
+      if (g.phase === 'roll' || g.phase === 'six') { L.roll(g, rnd(6) + 1); continue; }
+      const full = JSON.parse(JSON.stringify(g)); delete full.off;
+      const got = L.allMoves(g), want = L.allMoves(full).filter(m => !off.some(r => kinds[r] && kinds[r](m)));
+      assert.deepEqual(got.map(m => [m.piece, m.to, m.kind, m.cut, m.die].join()).sort(), want.map(m => [m.piece, m.to, m.kind, m.cut, m.die].join()).sort());
+      if (!off.length) { for (const k in kinds) if (got.some(kinds[k])) seen[k]++; if (got.some(m => m.cut && m.kind === 'enter')) seen.heaven++; }
+      const m = L.chooseMove(g, true); if (m) L.applyMove(g, m); else L.skipMove(g);
+      if (Object.keys(g.owner).length) { assert.ok(!off.includes('laborer')); seen.laborer++; }
+    }
+  }
+  for (const k in seen) assert.ok(seen[k] > 0, k + ' came up');
+});
