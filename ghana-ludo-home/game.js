@@ -186,7 +186,7 @@
       board3.paint().then(() => $('home').classList.add('ready'));
     } catch (e) { flat(); }
   }
-  function startRack() {                                    // the star panels, once they are nearly in view
+  function startRack() {                                    // the star board, once they are nearly in view
     if (racks || !board3 || $('home').classList.contains('norack') || $('rack').getBoundingClientRect().top > innerHeight * 1.8) return;
     try {
       $('home').classList.add('solid'); racks = Houses3D($('h3d'), $('rack'), { calm: calm.matches }); racks.ready();
