@@ -170,3 +170,25 @@ test('computer games finish and never break the board', () => {
   lengths.sort((a, b) => a - b);
   console.log('wins', wins, 'median rolls', lengths[80], 'longest', lengths[159]);
 });
+
+test('rule 18, heaven way: a six comes out and kicks straight across the arm', () => {
+  for (const c of L.COLOURS) {
+    const foe = L.COLOURS[(L.COLOURS.indexOf(c) + 2) % 4], [x, y] = L.TRACK[(L.START[c] + 48) % 52];
+    const p = (L.START[c] + 48 - L.START[foe] + 52) % 52;                     // where the rival stands, in its own count
+    const g = setup([c, foe], { [foe]: [p] }, 6), heaven = L.legalMoves(g, c, 6).filter(m => m.cut);
+    assert.equal(L.cellKey(foe, p), `${x},${y}`); assert.equal(heaven.length, 1); assert.equal(heaven[0].to, 48);
+    assert.ok(L.legalMoves(g, c, 6).some(m => m.kind === 'enter' && m.to === 0));   // coming out the plain way stays possible
+    const res = L.applyMove(g, heaven[0]);
+    assert.equal(res.kicked.colour, foe); assert.equal(g.pieces[c][0], 48); assert.equal(g.pieces[foe][0], null);
+    assert.ok(g.owner[foe] === c);                                            // it was their last piece on the field
+  }
+});
+test('rule 18 is closed by a piece in the middle, by a tower, and to any roll but a six', () => {
+  const cut = (pieces, die = 6) => L.legalMoves(setup(['green', 'red'], pieces), 'green', die).filter(m => m.cut);
+  const p = (L.START.green + 48 - L.START.red + 52) % 52;
+  assert.equal(cut({ red: [p] }).length, 1);
+  assert.equal(cut({ red: [p], green: [null, 51] }).length, 0);               // own piece on the middle square
+  assert.equal(cut({ red: [p, p] }).length, 0);
+  assert.equal(cut({ red: [p - 1] }).length, 0);
+  for (const d of [1, 2, 3, 4, 5, 12]) assert.equal(cut({ red: [p] }, d).length, 0);
+});
