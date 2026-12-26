@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghana Ludo</title>
+<meta name="claude:search" content="A playable Ghanaian Ludo board game that opens on a scrolling 3D home page, with the board on red earth under a tree and a game playing itself, for 2 to 4 people sharing a screen or playing the computer. Players roll a die, race four pieces home, build towers and kick rivals back to their house. The painted yellow wooden board has a Ghanaian celebrity's photo in each corner house and the centre, which can be swapped or replaced with an uploaded picture before the game. Also called Ludu, Parcheesi or Pachisi.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <a id="brand" href="#home">Ghana Ludo</a>
+  <nav>
+    <button id="b-rules" type="button">Rules</button>
+    <button id="b-sound" type="button" aria-pressed="true">Sound on</button>
+    <button id="b-new" type="button" hidden>New game</button>
+  </nav>
+</header>
+<div class="kente" id="top-k" aria-hidden="true"></div>
+<div id="home" hidden>
+  <div id="story">
+    <div class="view"><canvas id="c3d" aria-hidden="true"></canvas><div id="stage" aria-hidden="true"></div></div>
+    <div class="act hero">
+      <div class="say">
+        <h1>Ghana Ludo</h1>
+        <p>Pull up a stool. Pick your stars, throw the dice and send your friends back to their house.</p>
+        <div class="cta">
+          <button id="h-go" type="button" class="big gold" hidden>Continue your game</button>
+          <button id="h-cpu" type="button" class="big gold" data-lab="Play the computer">Play the computer</button>
+          <button id="h-pals" type="button" class="big" data-lab="Play with friends">Play with friends</button>
+        </div>
+        <a class="down" href="#moves" id="h-down">See the moves that make it ours</a>
+      </div>
+    </div>
+    <div class="act" id="moves" data-c="green"><div class="say sign"><h2>Build a tower</h2><p>Put two of your pieces on one square and the road is closed. Nobody passes a tower. Not even you.</p></div></div>
+    <div class="act" data-c="blue"><div class="say sign"><h2>Cut across and kick</h2><p>Your count stops across from a rival and the middle is empty. Jump over and send them home.</p></div></div>
+    <div class="act" data-c="red"><div class="say sign"><h2>Make them your Laborer</h2><p>Kick someone’s last piece on the field and they work for you. They roll, you move, until they get a six.</p></div></div>
+    <div class="act" data-c="yellow"><div class="say sign"><h2>Join your dice</h2><p>A six earns another roll. Six and one together kick a rival seven squares away.</p><button id="h-rules" type="button" class="big dark">Read all the rules</button></div></div>
+  </div>
+
+  <section id="cast" aria-labelledby="cast-h">
+    <div class="in">
+      <div class="lead"><h2 id="cast-h">Who sits in your house?</h2><p id="cast-p"></p></div>
+      <div id="houses" role="group" aria-label="Choose a house to fill"></div>
+      <div id="faces" role="group" aria-label="Stars"></div>
+    </div>
+  </section>
+
+  <section id="begin" aria-label="Start a game">
+    <div data-c="red"><h2>You against the computer</h2><p>Take on one, two or three of them. Choose friendly for a quick game, or fierce if you want to be kicked.</p><button id="g-cpu" type="button" class="big gold" data-lab="Play the computer">Play the computer</button><i class="pcs"></i></div>
+    <div data-c="green"><h2>Everybody round one screen</h2><p>Two, three or four of you. Put the phone in the middle, play your turn and pass it on.</p><button id="g-pals" type="button" class="big" data-lab="Play with friends">Play with friends</button><i class="pcs"></i></div>
+  </section>
+  <button id="float" type="button" class="big gold" hidden>Play now</button>
+</div>
+<main id="table">
+  <div id="boardwrap"><svg id="board" viewBox="-1.25 -1.25 17.5 17.5" role="group" aria-label="Ludo board"></svg></div>
+
+  <section id="setup" aria-label="Set up the game">
+    <h2>Who is playing?</h2>
+    <div class="seg" id="count" role="group" aria-label="Number of players"></div>
+    <p class="lab" id="lab-col">Player 1 takes</p>
+    <div class="seg" id="colour" role="group" aria-labelledby="lab-col"></div>
+    <div id="seats"></div>
+    <div id="cpu-box"><p class="lab" id="lab-cpu">The computer plays</p>
+    <div class="seg" id="style" role="group" aria-labelledby="lab-cpu"></div></div>
+    <p class="lab" id="lab-assist">Assisted move. When only one move is possible, the game plays it for you.</p>
+    <div class="seg" id="assist" role="group" aria-labelledby="lab-assist"></div>
+    <p class="lab">Stars on the board. Tap one to change it.</p>
+    <div id="frames"></div>
+    <div class="row"><button id="b-shuffle" type="button" class="plain">Shuffle the stars</button>
+    <button id="b-start" type="button" class="go">Start the game</button></div>
+  </section>
+
+  <section id="play" aria-label="Game" hidden>
+    <div id="turn"><div><h2 id="who"></h2><p id="msg" role="status" aria-live="polite"></p><p id="pool"></p></div>
+      <button id="die" type="button" aria-label="Roll the die"></button></div>
+    <div id="timer" hidden><i></i></div>
+    <div id="choices"></div>
+    <div id="scores"></div>
+    <ol id="log" aria-label="What happened"></ol>
+    <div class="row foot" id="speed-box"><button id="b-fast" type="button" class="plain"></button></div>
+  </section>
+</main>
+<footer><p>The people pictured have no part in this game and do not endorse it. <button id="b-credits" type="button" class="link">Photo credits</button></p></footer>
+
+<dialog id="d-pick" aria-labelledby="pick-h">
+  <div class="dh"><h2 id="pick-h"></h2><button type="button" class="x" aria-label="Close">Close</button></div>
+  <div class="own">
+    <label for="own-name">Someone else? Add your own favourite</label>
+    <div class="row"><input id="own-name" maxlength="24" placeholder="Their name" autocomplete="off">
+    <label class="file" for="own-file">Choose a picture</label><input id="own-file" type="file" accept="image/*"></div>
+    <p id="own-msg" role="status">The picture stays in this browser. It is not uploaded.</p>
+  </div>
+  <div class="seg" id="filters" role="group" aria-label="Show"></div>
+  <div id="gallery"></div>
+</dialog>
+
+<dialog id="d-rules" aria-labelledby="rules-h">
+  <div class="dh"><h2 id="rules-h">How we play</h2><button type="button" class="x" aria-label="Close">Close</button></div>
+  <dl>
+    <dt>Winning</dt><dd>First player to bring all four pieces home wins.</dd>
+    <dt>Rolling</dt><dd>One roll a turn. A six earns another roll.</dd>
+    <dt>Continue or not</dt><dd>A six means you roll again, automatically. Count all your rolls once you roll something else. To stop early, just start counting: that gives up the extra roll.</dd>
+    <dt>Playing too much</dt><dd>If you roll more than you can move, you forfeit everything from that turn. Say your last piece needs a 3 or less. Roll a 6 and a 2, and you lose both.</dd>
+    <dt>Players</dt><dd>2 to 4. With two players you sit opposite: red faces green, yellow faces blue.</dd>
+    <dt>Coming out</dt><dd>You need a 6 to bring a piece out of your house. Each 6 brings out one piece.</dd>
+    <dt>Waste</dt><dd>With no piece on the field, every roll except a 6 is wasted, unless you are a Laborer.</dd>
+    <dt>Tower</dt><dd>Two or more of your pieces on one square make a tower. Nobody can pass it, not even your own pieces. You can only add to it or take from it.</dd>
+    <dt>Kicking</dt><dd>Land on another colour and that piece goes back to its house. The square is yours. You may join your sixes with your other roll: a 6 and a 1 kick an opponent 7 squares away. A piece that kicks cannot move again in the same turn.</dd>
+    <dt>Back kick</dt><dd>You may count backward, but only when it lands exactly on an opponent. You may back kick out of your own middle lane too.</dd>
+    <dt>Shortcut kick</dt><dd>Your count lands on one side of a row, an opponent sits on the other side, and the middle square is empty: cut across and kick.</dd>
+    <dt>Home kick</dt><dd>A rival may enter your middle lane only to kick a piece of yours there, and only on the exact roll.</dd>
+    <dt>The lazy way</dt><dd>When your piece is on the far side of your own arm from where you came out, it turns into your middle lane to finish. A back kick or a shortcut that puts it there counts too, with no need to go round the board. You may go past your lane only to kick.</dd>
+    <dt>The Laborer</dt><dd>When your last piece on the field is kicked, you become the Laborer of whoever kicked it. That Owner counts your rolls with their own pieces until you roll a 6. The Owner must count your roll before the next player rolls. That roll is held for 10 seconds. If the next player rolls first, the Owner forgot, and you may kick any one of their pieces home. Once you do, they lose the right to count your rolls. With two players the next player is the Owner, so rolling before counting is forgetting.</dd>
+  </dl>
+  <h3>Not settled yet</h3>
+  <p>The written rules do not cover these. This is how the game plays them for now.</p>
+  <ul>
+    <li>A computer Owner forgets to count now and then.</li>
+    <li>If the Owner has no piece that can move, the Laborer's roll is lost and nobody is punished.</li>
+    <li>The Laborer can kick a piece on the field, in a tower or in the lane, but not one in the house or already home. This does not make the Owner a Laborer.</li>
+    <li>After a home kick, your piece walks back out of the lane and carries on round the board.</li>
+    <li>You need the exact number to reach home.</li>
+    <li>A tower cannot be landed on or kicked by another colour.</li>
+    <li>Back kicks, shortcut kicks and home kicks are your choice. If you have an ordinary move, you must play something.</li>
+    <li>After several sixes you may count your rolls in any order, with any of your pieces. If you could have counted them all but your own choice leaves one stuck, only that one is lost.</li>
+    <li>Rolls join up only to kick. Joined rolls pass over a single opponent on the way without kicking, but not over a tower.</li>
+    <li>Assisted move never counts for an Owner, and never decides a kick for you.</li>
+    <li>A piece that goes past its lane to kick must go round again. So must a piece that kicks back to the square just behind its start, because that is still the coming-out side.</li>
+    <li>A Laborer who lets the forgetful Owner off stays their Laborer.</li>
+    <li>There is no limit on sixes in a row.</li>
+    <li>Player 1 starts, and play goes clockwise.</li>
+  </ul>
+</dialog>
+
+<dialog id="d-credits" aria-labelledby="cred-h">
+  <div class="dh"><h2 id="cred-h">Photo credits</h2><button type="button" class="x" aria-label="Close">Close</button></div>
+  <p>From Wikimedia Commons, cropped and resized. Each keeps its own licence.</p><ul id="credits"></ul>
+</dialog>
+
+<dialog id="d-win" aria-labelledby="win-h">
+  <div id="win-pic"></div><h2 id="win-h"></h2><p id="win-p"></p>
+  <div class="row"><button id="b-again" type="button" class="go">Play again</button><button id="b-change" type="button" class="plain">Change players or stars</button></div>
+</dialog>
+<script src="engine.js"></script>
+<script src="stars.js"></script>
+<script src="vendor/three-0.159.0.min.js" defer></script>
+<script src="home3d.js" defer></script>
+<script src="game.js"></script>
+</body>
+</html>
