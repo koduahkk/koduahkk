@@ -2,7 +2,7 @@
 
 **Title card:** `JANUARY 2026` / `THE NIGHT THEY TOOK THE PRESIDENT`
 **YouTube title ideas:** How the US Took a President Out of His Own Fortress · Somebody Bet on This Raid Before It Happened · They Took the President. His Government Stayed
-**Status: draft, waiting for the user's approval (2026-12-26).**
+**Script approved by the user on 2026-12-26.**
 **Format:** 16:9, 1080p, voice Daniel. Four parts, reviewed one at a time.
 
 The viewer's question, held to the end: *how do you lift a president out of the middle of his own army base? And who was so sure it would happen that he put money on it?*
