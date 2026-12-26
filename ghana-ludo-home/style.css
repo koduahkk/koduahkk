@@ -99,12 +99,12 @@ button:hover:not(:disabled){filter:brightness(1.07)}
 #faces .add{background:var(--ink);color:#fff;font-size:14px;line-height:1.2;padding:6px;aspect-ratio:1}
 #faces button:disabled,#houses button:disabled{cursor:default}#faces button:disabled img{filter:grayscale(1);opacity:.55}
 #begin{display:grid;grid-template-columns:minmax(0,1fr)}
-#begin>div{position:relative;overflow:hidden;background:var(--c);color:#fff;padding:clamp(44px,6vw,92px) max(16px,5vw) clamp(150px,17vw,250px)}
+#begin>div{position:relative;overflow:hidden;background:var(--c);color:#fff;padding:clamp(44px,6vw,92px) max(16px,5vw) min(48vw,330px)}
 #begin h2{font-size:clamp(38px,4.8vw,72px);line-height:.98;text-wrap:balance;max-width:9.5em}#begin p{margin:14px 0 24px;font-size:18px;max-width:30em}
-.pcs{position:absolute;inset:auto 0 0;height:clamp(110px,13vw,190px);pointer-events:none}.pcs svg{position:absolute;bottom:0;right:4%;height:100%;overflow:visible}
+.pcs{position:absolute;right:0;bottom:0;width:min(100%,680px);height:auto;pointer-events:none}
 #float{position:fixed;right:max(16px,3vw);bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:5}
 .at-home footer{padding-top:18px}
-@media(min-width:900px){#cast .in{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);row-gap:44px}.lead{grid-column:1/-1}#houses{align-items:stretch}#houses button{display:flex;flex-direction:column}#houses img{flex:1 1 0;min-height:0;aspect-ratio:auto}#houses span{flex:none}#faces{grid-template-columns:repeat(7,minmax(0,1fr))}#begin{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){#cast .in{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);row-gap:44px}.lead{grid-column:1/-1}#houses{align-items:stretch}#houses button{display:flex;flex-direction:column}#houses img{flex:1 1 0;min-height:0;aspect-ratio:auto}#houses span{flex:none}#faces{grid-template-columns:repeat(7,minmax(0,1fr))}#begin{grid-template-columns:repeat(2,minmax(0,1fr))}#begin>div{padding-bottom:min(24vw,350px)}}
 @media(max-aspect-ratio:95/100){.view::after{background:linear-gradient(#3a1206cc,#3a120640 26%,#0000 40%,#0000 58%,#3a1206d9)}
   .act{align-items:flex-end;padding-bottom:calc(26px + 25svh)}.act:last-child{padding-bottom:calc(26px + 18svh)}
   .hero{padding-block:max(26px,4svh) 20px}.hero .say{display:flex;flex-direction:column;min-height:calc(96svh - 46px);max-width:none;width:100%}.hero h1{font-size:min(27vw,14svh)}.hero p{margin-top:auto;font-size:17px;max-width:30em}

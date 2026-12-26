@@ -82,7 +82,8 @@ function Board3D(canvas, { seatOf, svg, photos, calm }) {
   const sides = [3, 4, 1, 6, 2, 5].map(n => new T.MeshPhysicalMaterial({ roughness: .32, clearcoat: .9, clearcoatRoughness: .15, envMapIntensity: .6, map: tex(paper(256, 256, g => {
     g.fillStyle = '#fffaf0'; g.fillRect(0, 0, 256, 256); for (const p of PIP[n]) { g.fillStyle = n === 1 ? '#c4200f' : '#17110e'; g.beginPath(); g.arc(68 + (p % 3) * 60, 68 + Math.floor(p / 3) * 60, n === 1 ? 32 : 23, 0, 7); g.fill(); } })) }));
   const UP = { 3: [0, 0, Math.PI / 2], 4: [0, 0, -Math.PI / 2], 1: [0, 0, 0], 6: [Math.PI, 0, 0], 2: [-Math.PI / 2, 0, 0], 5: [Math.PI / 2, 0, 0] };
-  const dice = [0, 1].map(() => { const d = new T.Mesh(dg, sides); d.scale.setScalar(.92); d.castShadow = d.receiveShadow = true; scene.add(d); return d; });
+  const DIE = .7;
+  const dice = [0, 1].map(() => { const d = new T.Mesh(dg, sides); d.scale.setScalar(DIE); d.castShadow = d.receiveShadow = true; scene.add(d); return d; });
   const turned = (n, yaw) => new T.Quaternion().setFromAxisAngle(V(0, 1, 0), yaw).multiply(new T.Quaternion().setFromEuler(new T.Euler(...UP[n])));
 
   /* ---------- light through the leaves ---------- */
@@ -121,7 +122,7 @@ function Board3D(canvas, { seatOf, svg, photos, calm }) {
   function set(game) { g = game; all.forEach(m => { m.visible = false; }); for (const [m, v] of places()) { m.visible = true; m.position.copy(v); m.rotation.set(0, 0, 0); } }
   const settle = id => { const list = places().map(([m, v]) => [m, m.position.clone(), v]).filter(([, a, b]) => a.distanceTo(b) > .001); return list.length ? tween(id, 180, t => list.forEach(([m, a, b]) => m.position.lerpVectors(a, b, ease(t)))) : 0; };
   const hop = (id, m, to, ms = 210, high = .75) => { const a = m.position.clone(); return tween(id, ms, t => { m.position.lerpVectors(a, to, t); m.position.y += Math.sin(t * Math.PI) * high; }); };
-  function rest(vals, [x, z], y) { dice.forEach((d, i) => { d.visible = i < vals.length; if (d.visible) { d.position.set(x - 7.5 + i * 1.35, y + .5, z - 7.5 + i * .5); d.quaternion.copy(turned(vals[i], .5 - i * .9)); } }); }
+  function rest(vals, [x, z], y) { dice.forEach((d, i) => { d.visible = i < vals.length; if (d.visible) { d.position.set(x - 7.5 + i * 1.35, y + DIE / 2, z - 7.5 + i * .5); d.quaternion.copy(turned(vals[i], .5 - i * .9)); } }); }
   async function toss(id, vals, [x, z], y = .01, from = V(1.6, 2, 3.4)) {
     rest(vals, [x, z], y);
     const ends = vals.map((v, i) => [dice[i].position.clone(), dice[i].quaternion.clone(), V(rnd() - .5, rnd() - .5, rnd() - .5).normalize()]);

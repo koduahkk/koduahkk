@@ -189,8 +189,6 @@
     document.querySelector('.view').style.setProperty('--dim', Math.max(0, 1 - p * 1.6));
     $('float').hidden = p < .6 || inView($('begin'));
   }
-  const pieceArt = (list, w) => `<svg viewBox="0 0 ${w} 100" aria-hidden="true">${list}</svg>`;
-  const tall = (x, c, n, k = 1) => Array.from({ length: n }, (_, i) => `<g transform="translate(${x} ${86 - i * 15 * k}) scale(${k})"><path d="M-30-13v13a30 13 0 0 0 60 0v-13z" fill="${DARK[c]}"/><path d="M-30-13v13a30 13 0 0 0 22 12.500v-13z" fill="#fff3"/><ellipse cy="-13" rx="30" ry="13" fill="${HEX[c]}"/><ellipse cy="-13" rx="23" ry="9.500" fill="none" stroke="#fff" stroke-width="2.600"/></g>`).join('');
   function drawHome() {
     const on = live();
     document.querySelectorAll('[data-lab]').forEach(b => { b.textContent = b.dataset.lab; }); armed = null;
@@ -200,13 +198,6 @@
     $('houses').innerHTML = SLOTS.map(c => { const s = star(S.pics[c]), mid = c === 'centre'; return `<button type="button" data-slot="${c}" data-c="${c}"${mid ? ' style="--c:#231510;--on:#fff"' : ''} aria-pressed="${!on && cast === c}"${on ? ' disabled' : ''} aria-label="${mid ? 'Middle of the board' : NAME[c] + ' house'}: ${esc(s.name)}"><img alt="" src="${esc(s.src)}"><span style="--l:${Math.max(...s.name.split(/\s+/).map(w => w.length), 5)}">${esc(s.name)}</span></button>`; }).join('');
     $('faces').innerHTML = people().map(s => { const c = SLOTS.find(k => S.pics[k] === s.id); return `<button type="button" data-id="${esc(s.id)}"${c ? ` data-in data-c="${c}"${c === 'centre' ? ' style="--c:#231510"' : ''}` : ''}${on ? ' disabled' : ''} aria-label="${esc(s.name)}" title="${esc(s.name)}"><img alt="" loading="lazy" src="${esc(s.src)}"></button>`; }).join('')
       + (on ? '' : '<button type="button" class="add" data-add>Add your own</button>');
-    const art = document.querySelectorAll('.pcs');
-    art[0].innerHTML = pieceArt(tall(40, 'yellow', 3) + `<g transform="translate(86 8) scale(.86)">${isoDie(6, 4, 5)}</g>`, 180);
-    art[1].innerHTML = pieceArt(tall(36, 'red', 1) + tall(104, 'yellow', 3) + tall(172, 'blue', 2) + tall(240, 'green', 1), 275);
-  }
-  function isoDie(top, left, right) {                      // a die seen from above, three faces
-    const pips = (n, m) => PIPS[n].map(i => `<circle cx="${(i % 3) * 27 + 23}" cy="${Math.floor(i / 3) * 27 + 23}" r="9.5" fill="#161616" transform="${m}"/>`).join('');
-    return `<g stroke-linejoin="round" stroke-width="5"><path d="M50 2L100 28L50 54L0 28z" fill="#fffdf5" stroke="#fffdf5"/><path d="M0 28L50 54V110L0 84z" fill="#eadfbe" stroke="#eadfbe"/><path d="M50 54L100 28V84L50 110z" fill="#cfc095" stroke="#cfc095"/></g>${pips(top, 'matrix(.5 .26 -.5 .26 50 2)')}${pips(left, 'matrix(.5 .26 0 .56 0 28)')}${pips(right, 'matrix(.5 -.26 0 .56 50 54)')}`;
   }
   function chase() {                                       // the home page is on screen
     start3D();
