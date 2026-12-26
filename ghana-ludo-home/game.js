@@ -181,7 +181,7 @@
   function startRack() {                                    // the star panels, once they are nearly in view
     if (racks || !board3 || $('home').classList.contains('norack') || $('rack').getBoundingClientRect().top > innerHeight * 1.8) return;
     try {
-      $('home').classList.add('solid'); racks = Houses3D($('h3d'), $('rack'), { kit: board3.kit, calm: calm.matches }); racks.ready();
+      $('home').classList.add('solid'); racks = Houses3D($('h3d'), $('rack'), { calm: calm.matches }); racks.ready();
       $('h3d').addEventListener('webglcontextlost', noRack);
     } catch (e) { noRack(); }
   }
