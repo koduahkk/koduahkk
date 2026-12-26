@@ -281,5 +281,137 @@
    "type": "round",
    "color": "#3a2a1c"
   }
+ },
+ "crew_young": {
+  "name": "Crew, twenty years old",
+  "role": "invented face, stands for the crews",
+  "guess": [
+   "everything"
+  ],
+  "head": "m_shirt",
+  "height": 1.79,
+  "wear": "soldier",
+  "over": {
+   "hat": null,
+   "jacket": "#8a7c58",
+   "trousers": "#8a7c58",
+   "shirt": "#6a6048",
+   "shoes": "#7a6244",
+   "gloves": "#3a372c",
+   "clean": true
+  },
+  "gear": {
+   "helmet": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/helmet_nvg/scene.gltf",
+    "width": 27,
+    "tint": "#8a9080",
+    "lift": 2.0,
+    "cut": 0.2
+   },
+   "vest": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
+    "height": 53,
+    "tint": "#a9ad98",
+    "up": 3.6,
+    "forward": 0.8,
+    "grow": [
+     1.1,
+     1.2
+    ],
+    "lift": 1.5
+   }
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle"
+  }
+ },
+ "crew_old": {
+  "name": "Crew, forty-nine years old",
+  "role": "invented face, stands for the crews",
+  "guess": [
+   "everything"
+  ],
+  "head": "m_grey",
+  "height": 1.79,
+  "wear": "soldier",
+  "over": {
+   "hat": null,
+   "jacket": "#8a7c58",
+   "trousers": "#8a7c58",
+   "shirt": "#6a6048",
+   "shoes": "#7a6244",
+   "gloves": "#3a372c",
+   "clean": true
+  },
+  "gear": {
+   "helmet": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/helmet_nvg/scene.gltf",
+    "width": 27,
+    "tint": "#8a9080",
+    "lift": 2.0,
+    "cut": 0.2
+   },
+   "vest": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
+    "height": 53,
+    "tint": "#a9ad98",
+    "up": 3.6,
+    "forward": 0.8,
+    "grow": [
+     1.1,
+     1.2
+    ],
+    "lift": 1.5
+   }
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle"
+  }
+ },
+ "pilot": {
+  "name": "The pilot of the first helicopter",
+  "role": "flies the first helicopter, wounded in the leg; only from behind, invented",
+  "guess": [
+   "everything"
+  ],
+  "head": "m_worker",
+  "height": 1.79,
+  "wear": "soldier",
+  "over": {
+   "hat": null,
+   "jacket": "#8a7c58",
+   "trousers": "#8a7c58",
+   "shirt": "#6a6048",
+   "shoes": "#7a6244",
+   "gloves": "#3a372c",
+   "clean": true
+  },
+  "gear": {
+   "helmet": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/helmet_nvg/scene.gltf",
+    "width": 27,
+    "tint": "#8a9080",
+    "lift": 2.0
+   },
+   "vest": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
+    "height": 53,
+    "tint": "#a9ad98",
+    "up": 3.6,
+    "forward": 0.8,
+    "grow": [
+     1.1,
+     1.2
+    ],
+    "lift": 1.5
+   }
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle"
+  },
+  "mask": "#2c2f2a"
  }
 }

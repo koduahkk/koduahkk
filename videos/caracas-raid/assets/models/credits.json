@@ -94,5 +94,17 @@
   "licence": "CC0-1.0",
   "credit": "Propane Torch by Jan W, Poly Haven (CC0)",
   "url": "https://polyhaven.com/a/propane_torch"
+ },
+ "bomber": {
+  "source": "sketchfab:c1e8a8e648bf4a1d99c2f22575f4f1bd",
+  "licence": "CC-BY-4.0",
+  "credit": "\"The Rockwell B-1 Lancer\" by vvmilleriii (https://sketchfab.com/vvmilleriii), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/the-rockwell-b-1-lancer-c1e8a8e648bf4a1d99c2f22575f4f1bd"
+ },
+ "fighter": {
+  "source": "sketchfab:561b5c56fbf94636a465f998e9af1224",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Low poly F-35 Lightning II\" by SIpriv (https://sketchfab.com/S1Priv), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/low-poly-f-35-lightning-ii-561b5c56fbf94636a465f998e9af1224"
  }
 }
