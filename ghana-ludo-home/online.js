@@ -14,7 +14,7 @@ function Online(game) {
   /* ---------- words ---------- */
   const WHY = {
     none: 'Online play only works when this page is open on claude.ai and you are signed in.',
-    readonly: 'You can look, but you cannot join yet. Ask the person who shared this game to give you permission to edit it.',
+    readonly: 'You can look, but you cannot join yet. The person who shared this game must open Share and change you to Editor. Then reload this page.',
     slow: 'That took too long. Check your internet and try again.'
   };
   const tell = t => { $('on-msg').textContent = t || ''; };

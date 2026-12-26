@@ -25,7 +25,7 @@ const Link = (() => {
   }
   /* The lock is per phone, so changes made on this phone wait for each other here. */
   let line = Promise.resolve();
-  const change = (code, fn, create) => { const p = line.then(() => alter(code, fn, create)); line = p.catch(() => {}); return p; };
+  const change = (code, fn, create) => { const p = line.then(() => alter(code, fn, create)).catch(e => { throw e.code === 'invalid_argument' ? new Error('readonly') : ['revoked', 'not_granted', 'capability_disabled'].includes(e.code) ? new Error('none') : e; }); line = p.catch(() => {}); return p; };
   async function alter(code, fn, create) {
     const ref = room(code);
     if (!create && !await read(ref)) return { ok: false, room: null };
@@ -40,8 +40,7 @@ const Link = (() => {
         }
         const next = fn(now && copy(now));
         if (!next) return { ok: false, room: now };
-        try { await within(next.gone ? ref.delete() : ref.set(next), 10000); }
-        catch (e) { throw e.code === 'invalid_argument' ? new Error('readonly') : e; }
+        await within(next.gone ? ref.delete() : ref.set(next), 10000);
         return { ok: true, room: next.gone ? null : next };
       }
       await sleep(Math.min(1000, Math.max(60, Date.parse(lock.expiresAt) - Date.now() || 250)) + Math.random() * 80);
