@@ -1,5 +1,6 @@
 /* The celebrities to choose from. Add one: put a square picture in photos/ and a line here. */
 const STARS = [
+  {"id": "sarkodie", "name": "Sarkodie", "kind": "Music", "src": "photos/sarkodie.jpg", "by": "Owula kpakpo", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Sarkodie-1.jpg"},
   {"id": "black-sherif", "name": "Black Sherif", "kind": "Music", "src": "photos/black-sherif.jpg", "by": "Oppong Ashmond", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Black_Sherif_in_Virginia.jpg"},
   {"id": "stonebwoy", "name": "Stonebwoy", "kind": "Music", "src": "photos/stonebwoy.jpg", "by": "Gilbertasante1234", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Stonebwoy_Burniton.JPG"},
   {"id": "shatta-wale", "name": "Shatta Wale", "kind": "Music", "src": "photos/shatta-wale.jpg", "by": "Kofi Amoakoh", "lic": "CC BY-SA 4.0", "licUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:ShataWale_(cropped).svg"},

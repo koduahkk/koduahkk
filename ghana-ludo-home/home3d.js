@@ -145,27 +145,28 @@ function Board3D(canvas, { seatOf, svg, photos, calm }) {
 
   /* ---------- the acts: one for each part of the page ---------- */
   const start = (order, pieces, owner) => { const n = L.newGame(order); for (const c in pieces) pieces[c].forEach((p, i) => { n.pieces[c][i] = p; }); if (owner) n.owner = owner; return n; };
-  const ground2 = () => (w / h > .95 ? [3.4, 18.4] : [9.4, -3.2]);      // the dice lie on the ground beside the board
+  const TRAY = { red: [9.95, 9.95], yellow: [5.05, 9.95], green: [5.05, 5.05], blue: [9.95, 5.05] };   // dice land on the board, in a house, by the middle
+  const ALL = c => { const i = L.COLOURS.indexOf(c); return [0, 1, 2, 3].map(k => L.COLOURS[(i + k) % 4]); };
   const ACTS = [
-    { pose: k => start(L.COLOURS, k), still: [6, 1], get at() { return ground2(); }, y: -.62, async play(id, saved) {   // a real game between four computers
+    { pose: k => start(L.COLOURS, k), still: [6], at: TRAY.red, async play(id, saved) {   // a real game between four computers
       if (saved) return;
       for (;;) {
         for (let turns = 0; g.phase !== 'over' && turns < 70; turns++) {
-          await nap(id, 700); const n = 1 + Math.floor(Math.random() * 6); await toss(id, [n], ground2(), -.62, V(9, 4, 4)); await nap(id, 250); L.roll(g, n);
+          await nap(id, 700); const n = 1 + Math.floor(Math.random() * 6); await toss(id, [n], TRAY[L.current(g)], .01, V(2.5, 3, 3.5)); await nap(id, 250); L.roll(g, n);
           while (g.phase === 'move' || g.phase === 'count') { const m = L.chooseMove(g, true); if (m) await step(id, m); else L.skipMove(g); await nap(id, 250); }
         }
         await nap(id, 1500); set(ACTS[0].pose(DEMO()));
       } } },
-    { pose: () => start(['red', 'green'], { green: [34, 34, 34, null], red: [5, null, null, null] }), still: [5], at: [10.6, 10.6], async play(id) {   // the tower
-      for (;;) { await nap(id, 900); await toss(id, [5], this.at); await nap(id, 300); const m = men.red[0];
-        await hop(id, m, spot('red', 6, 0)); await hop(id, m, spot('red', 7, 0)); await nap(id, 120);
-        const a = m.position.clone(), b = spot('red', 8, 0); await tween(id, 320, t => { m.position.lerpVectors(a, b, Math.sin(t * Math.PI) * .32); men.green.slice(0, 3).forEach((q, i) => { q.position.z = b.z + Math.sin(t * Math.PI * 3) * .05 * (i + 1) * (1 - t); }); });
-        await nap(id, 1000); await hop(id, m, spot('red', 5, 0), 500, 1.2); await nap(id, 900); } } },
-    { pose: () => start(['red', 'green'], { red: [1, null, null, null], green: [19, 30, null, null] }), still: [2], at: [10.7, 10.7], play(id) { return scripted(id, this, [2], m => m.cut); } },
-    { pose: () => start(['red', 'green'], { red: [22, null, null, null], green: [0, null, null, null] }), still: [4], at: [1.4, 10.6], async play(id) {   // the Laborer
+    // the Laborer, at the red house: red kicks green's last piece, then green rolls and red moves
+    { pose: () => start(['red', 'green'], { red: [3, null, null, null], green: [33, null, null, null] }), still: [4], at: TRAY.red, async play(id) {
       for (;;) { await nap(id, 900); await throwAll(id, [4], this.at); await step(id, L.allMoves(g).find(m => m.kicks)); await nap(id, 900);
-        await toss(id, [3], [1.6, 3.6], .01, V(-2.5, 2, -2)); await nap(id, 500); L.roll(g, 3); await step(id, L.allMoves(g).find(m => m.kind === 'forward')); await nap(id, 2200); set(this.pose()); rest(this.still, this.at, .01); } } },
-    { pose: () => start(['red', 'green'], { red: [13, null, null, null], green: [46, 30, null, null] }), still: [6, 1], at: [1.5, 11.4], play(id) { return scripted(id, this, [6, 1], m => m.dice.length > 1); } }
+        await toss(id, [3], this.at); await nap(id, 500); L.roll(g, 3); await step(id, L.allMoves(g).find(m => m.kind === 'forward')); await nap(id, 2200); set(this.pose()); rest(this.still, this.at, .01); } } },
+    // the home kick, in the yellow lane
+    { pose: () => start(ALL('red'), { red: [9, null, null, null], yellow: [53, null, null, null] }), still: [5], at: TRAY.yellow, play(id) { return scripted(id, this, [5], m => m.kicks && !Number.isInteger(m.to)); } },
+    // the side kick, across the green lane
+    { pose: () => start(ALL('yellow'), { yellow: [4, null, null, null], green: [2, null, null, null] }), still: [3], at: TRAY.green, play(id) { return scripted(id, this, [3], m => m.cut); } },
+    // the back kick, on the blue side
+    { pose: () => start(ALL('green'), { green: [17, null, null, null], red: [40, null, null, null] }), still: [3], at: TRAY.blue, play(id) { return scripted(id, this, [3], m => m.kicks && m.kind === 'back' && !m.cut); } }
   ];
   async function throwAll(id, vals, where) { await toss(id, vals, where); await nap(id, 400); vals.forEach(v => L.roll(g, v)); }
   async function scripted(id, act, vals, want) { for (;;) { await nap(id, 900); await throwAll(id, vals, act.at); await step(id, L.allMoves(g).find(want)); await nap(id, 2000); set(act.pose()); rest(act.still, act.at, .01); } }
@@ -179,8 +180,8 @@ function Board3D(canvas, { seatOf, svg, photos, calm }) {
 
   /* ---------- camera ---------- */
   // target x, z on the board; distance; height angle; turn; where the subject sits on screen (0 is the middle)
-  const WIDE = [[7.5, 8.2, 36, 47, 24, .2, -.01], [8.6, 11.6, 13, 33, 34, .2, 0], [10.6, 7.6, 13, 38, 40, .2, 0], [2.6, 7, 15, 40, -26, .2, 0], [5.2, 11.2, 14.5, 38, -30, .2, 0]];
-  const TALL = [[7.4, 7.6, 60, 55, 14, 0, -.005], [8.3, 11.4, 19, 38, 28, 0, -.17], [10.6, 7.6, 19, 42, 34, 0, -.17], [2.8, 7, 21, 44, -22, 0, -.17], [5, 11.2, 21, 42, -26, 0, -.17]];
+  const WIDE = [[7.5, 8.2, 36, 47, 24, .2, -.01], [10.3, 11, 18, 42, 26, .19, .01], [4.9, 11.3, 18.5, 42, -16, .19, .01], [3.4, 5.4, 18.5, 44, -22, .19, .01], [10, 4.6, 18, 46, 20, .19, .01]];
+  const TALL = [[7.4, 7.6, 60, 55, 14, 0, -.005], [10.2, 10.8, 27, 48, 20, 0, -.17], [5.4, 11.2, 27, 48, -14, 0, -.17], [4.6, 5.8, 27, 48, -20, 0, -.17], [10.2, 4.6, 27, 50, 14, 0, -.17]];
   let goal = 0, seen = null, px = 0, py = 0;
   function shot(p) {
     const K = w / h > .95 ? WIDE : TALL, i = Math.min(K.length - 2, Math.floor(p)), t = ease(Math.min(1, Math.max(0, p - i)));
