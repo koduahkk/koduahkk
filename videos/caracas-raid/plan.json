@@ -48,7 +48,8 @@
     }
    ],
    "secs": 3.2,
-   "up": 5
+   "up": 5,
+   "night": true
   },
   {
    "id": 2,
@@ -352,7 +353,7 @@
    "want": "What does he know?",
    "tension": 6,
    "set": "black",
-   "size": "wide",
+   "size": "full",
    "from": "front",
    "move": "still",
    "things": [
@@ -489,7 +490,8 @@
    ],
    "up": 4,
    "hold": 1.0,
-   "hit": true
+   "hit": true,
+   "night": true
   },
   {
    "id": 13,
@@ -642,16 +644,16 @@
     {
      "is": "canister",
      "at": [
-      1.4,
-      0.6
+      2,
+      -1.4
      ],
      "scale": 1.6
     },
     {
      "is": "canister",
      "at": [
-      -1.4,
-      -0.5
+      -1.6,
+      -1.9
      ],
      "scale": 1.6
     },
@@ -1154,7 +1156,7 @@
    "tension": 5,
    "set": "street",
    "size": "wide",
-   "from": 25,
+   "from": 6,
    "move": "pan",
    "things": [
     {
@@ -1633,7 +1635,7 @@
    "want": "Is this a war already?",
    "tension": 6,
    "set": "sea",
-   "size": "wide",
+   "size": "full",
    "from": 60,
    "move": "pull",
    "things": [
@@ -1671,7 +1673,8 @@
    "mood": "cold_sea",
    "hold": 0.8,
    "quiet": true,
-   "up": 16
+   "up": 22,
+   "behind_ok": true
   },
   {
    "id": 35,
@@ -1781,24 +1784,24 @@
    ],
    "mood": "enemy",
    "eye": [
-    0,
-    2.3,
-    1.7
+    0.1,
+    2.9,
+    1.9
    ],
    "eye2": [
-    0.1,
-    1.9,
-    1.4
+    0.15,
+    2.6,
+    1.7
    ],
    "look": [
-    0,
+    0.1,
     0,
     0
    ],
    "look2": [
-    0.1,
+    0.15,
     0,
-    -0.1
+    -0.05
    ],
    "must": true
   },
@@ -2268,7 +2271,7 @@
    "tension": 7,
    "set": "corridor",
    "size": "full",
-   "from": 25,
+   "from": -28,
    "move": "still",
    "things": [
     {
@@ -2284,10 +2287,10 @@
     {
      "is": "person",
      "at": [
-      0.35,
-      1.5
+      0.75,
+      0.9
      ],
-     "turn": 190,
+     "turn": 215,
      "pose": "bend"
     }
    ],
@@ -2309,7 +2312,7 @@
    "set": "road",
    "size": "wide",
    "from": 30,
-   "move": "pan",
+   "move": "follow",
    "things": [
     {
      "is": "car",
@@ -2350,10 +2353,12 @@
      "slide": true
     }
    ],
+   "behind_ok": true,
    "mood": "danger",
    "turn": "on the move, at night",
    "air": 0.6,
-   "up": 10
+   "up": 10,
+   "night": true
   },
   {
    "id": 48,
@@ -2666,9 +2671,9 @@
    "want": "A whole house, just to practise?",
    "tension": 5,
    "set": "field",
-   "size": "wide",
-   "from": 200,
-   "move": "rise",
+   "size": "full",
+   "from": 20,
+   "move": "push",
    "things": [
     {
      "is": "house",
@@ -2906,7 +2911,7 @@
    "tension": 7,
    "set": "none",
    "size": "medium",
-   "from": 40,
+   "from": 215,
    "move": "push",
    "things": [
     {
@@ -2944,7 +2949,8 @@
    "mood": "danger",
    "answers": [
     52
-   ]
+   ],
+   "night": true
   },
   {
    "id": 58,
@@ -3215,7 +3221,8 @@
    "mood": "still_night",
    "turn": "on deck, at night",
    "up": 8,
-   "behind_ok": true
+   "behind_ok": true,
+   "night": true
   },
   {
    "id": 63,
@@ -3247,10 +3254,25 @@
     {
      "is": "flag",
      "at": [
-      0,
+      3,
       -15
      ]
     }
+   ],
+   "eye": [
+    0,
+    1.8,
+    7
+   ],
+   "eye2": [
+    0,
+    1.9,
+    3
+   ],
+   "look": [
+    0,
+    4,
+    -26
    ],
    "mood": "plain_day",
    "turn": "that same day, sunshine",
@@ -3316,7 +3338,7 @@
    "tension": 6,
    "set": "room",
    "size": "wide",
-   "from": 30,
+   "from": -60,
    "move": "pull",
    "things": [
     {
@@ -3363,7 +3385,7 @@
    "set": "sea",
    "size": "full",
    "from": 30,
-   "move": "rise",
+   "move": "push",
    "things": [
     {
      "is": "carrier",
@@ -3382,10 +3404,11 @@
    "mood": "still_night",
    "turn": "night falls, and it is clear",
    "air": 0.6,
-   "sky": 0.5,
+   "sky": 0.35,
    "answers": [
     58
-   ]
+   ],
+   "night": true
   },
   {
    "id": 67,
@@ -3396,7 +3419,7 @@
    "want": "What does it say?",
    "tension": 8,
    "set": "room",
-   "size": "close",
+   "size": "medium",
    "from": 20,
    "move": "push",
    "things": [
@@ -3484,7 +3507,8 @@
      "turn": 20
     }
    ],
-   "mood": "still_night"
+   "mood": "still_night",
+   "night": true
   },
   {
    "id": 69,
@@ -3931,7 +3955,8 @@
    "mood": "danger",
    "air": 0.5,
    "up": 5,
-   "must": true
+   "must": true,
+   "night": true
   },
   {
    "id": 74,
@@ -3944,7 +3969,7 @@
    "set": "sea",
    "size": "full",
    "from": 30,
-   "move": "pan",
+   "move": "follow",
    "things": [
     {
      "is": "plane",
@@ -3987,7 +4012,8 @@
    ],
    "mood": "danger",
    "air": 0.4,
-   "up": -7
+   "up": -7,
+   "night": true
   },
   {
    "id": 75,
@@ -4042,7 +4068,8 @@
     }
    ],
    "mood": "danger",
-   "up": 30
+   "up": 30,
+   "night": true
   },
   {
    "id": 76,
@@ -4103,7 +4130,8 @@
    ],
    "answers": [
     73
-   ]
+   ],
+   "night": true
   },
   {
    "id": 77,
@@ -4163,7 +4191,8 @@
     }
    ],
    "mood": "danger",
-   "up": 9
+   "up": 9,
+   "night": true
   },
   {
    "id": 78,
@@ -4235,7 +4264,8 @@
     10,
     -70
    ],
-   "hold": 0.5
+   "hold": 0.5,
+   "night": true
   },
   {
    "id": 79,
@@ -4279,7 +4309,8 @@
     -90
    ],
    "quiet": true,
-   "must": true
+   "must": true,
+   "night": true
   },
   {
    "id": 80,
@@ -4319,7 +4350,8 @@
    "up": 3,
    "answers": [
     79
-   ]
+   ],
+   "night": true
   },
   {
    "id": 81,
@@ -4607,8 +4639,29 @@
    "turn": "fire",
    "air": 0.5,
    "text": "02:01",
-   "up": -3,
-   "hit": true
+   "hit": true,
+   "eye": [
+    24,
+    2.5,
+    40
+   ],
+   "eye2": [
+    22,
+    2.5,
+    36
+   ],
+   "look": [
+    -1,
+    11,
+    6
+   ],
+   "look2": [
+    -1,
+    9.5,
+    0
+   ],
+   "behind_ok": true,
+   "night": true
   },
   {
    "id": 87,
@@ -4778,7 +4831,8 @@
    "mood": "danger",
    "up": -4,
    "must": true,
-   "behind_ok": true
+   "behind_ok": true,
+   "night": true
   },
   {
    "id": 90,
@@ -4791,7 +4845,7 @@
    "set": "field",
    "size": "full",
    "from": 40,
-   "move": "pan",
+   "move": "follow",
    "things": [
     {
      "is": "soldier",
@@ -4845,7 +4899,8 @@
    "air": 0.3,
    "answers": [
     89
-   ]
+   ],
+   "night": true
   },
   {
    "id": 91,
@@ -5045,6 +5100,21 @@
      "open": 70
     }
    ],
+   "eye": [
+    0.2,
+    1.5,
+    0.5
+   ],
+   "eye2": [
+    0.1,
+    1.5,
+    -1.3
+   ],
+   "look": [
+    0,
+    1.1,
+    -6
+   ],
    "mood": "danger",
    "behind_ok": true
   },
@@ -5231,7 +5301,8 @@
     0,
     0,
     -90
-   ]
+   ],
+   "night": true
   },
   {
    "id": 100,
@@ -5270,13 +5341,14 @@
     }
    ],
    "mood": "danger",
-   "up": -6
+   "up": -6,
+   "night": true
   },
   {
    "id": 101,
    "part": 3,
    "say": "But at twenty-nine minutes past four, the helicopters are over the sea.",
-   "feel": "relief",
+   "feel": "wonder",
    "see": "h",
    "want": "Did everyone get out?",
    "tension": 5,
@@ -5288,7 +5360,7 @@
     {
      "is": "helicopter",
      "id": "h",
-     "name": "over the sea, the first light",
+     "name": "over the dark sea, home",
      "at": [
       0,
       0
@@ -5336,20 +5408,21 @@
      ]
     }
    ],
-   "mood": "victory",
-   "turn": "they are out: the horizon turns gold",
+   "mood": "still_night",
+   "turn": "out over the dark sea: quiet again",
    "text": "04:29",
    "up": 6,
    "answers": [
     69,
     98
-   ]
+   ],
+   "night": true
   },
   {
    "id": 102,
    "part": 3,
    "say": "Two hours and twenty-eight minutes.",
-   "feel": "relief",
+   "feel": "wonder",
    "see": "t",
    "want": "And where is he?",
    "tension": 5,
@@ -5370,7 +5443,7 @@
      "px": 380
     }
    ],
-   "mood": "victory",
+   "mood": "still_night",
    "air": 0.6,
    "hold": 0.8
   },
@@ -5429,8 +5502,8 @@
    "want": "Is that really him?",
    "tension": 7,
    "set": "none",
-   "size": "full",
-   "from": 150,
+   "size": "wide",
+   "from": 165,
    "move": "still",
    "things": [
     {
@@ -5441,7 +5514,7 @@
       0,
       0
      ],
-     "turn": 0,
+     "turn": 180,
      "pose": "stand"
     },
     {
@@ -5479,7 +5552,7 @@
    "want": "Where are they taking him?",
    "tension": 6,
    "set": "none",
-   "size": "close",
+   "size": "full",
    "from": 20,
    "move": "push",
    "things": [
@@ -5599,7 +5672,7 @@
    "tension": 3,
    "set": "street",
    "size": "wide",
-   "from": 30,
+   "from": -30,
    "move": "push",
    "things": [
     {
@@ -5642,8 +5715,8 @@
    "want": "And on the other side?",
    "tension": 3,
    "set": "none",
-   "size": "wide",
-   "from": 40,
+   "size": "full",
+   "from": 25,
    "move": "still",
    "things": [
     {
@@ -6101,7 +6174,7 @@
    "tension": 6,
    "set": "room",
    "size": "full",
-   "from": 25,
+   "from": -28,
    "move": "still",
    "things": [
     {
@@ -6122,11 +6195,12 @@
      ],
      "size": [
       0.7,
-      1.15,
+      1.0,
       0.4
      ]
     }
    ],
+   "behind_ok": true,
    "mood": "enemy",
    "turn": "two statements, cold light",
    "air": 0.4,
@@ -6141,7 +6215,7 @@
    "want": "Whom do you believe?",
    "tension": 4,
    "set": "room",
-   "size": "close",
+   "size": "medium",
    "from": -25,
    "move": "still",
    "things": [
@@ -6257,14 +6331,16 @@
      "is": "mess",
      "at": [
       0,
-      0
+      -0.1
      ],
-     "n": 90,
-     "w": 3
+     "n": 60,
+     "w": 5,
+     "scale": 0.3
     }
    ],
+   "behind_ok": true,
    "mood": "grief",
-   "up": 26
+   "up": 34
   },
   {
    "id": 116,
@@ -7201,7 +7277,7 @@
    "tension": 8,
    "set": "room",
    "size": "medium",
-   "from": 170,
+   "from": 212,
    "move": "push",
    "things": [
     {
@@ -7220,8 +7296,7 @@
      "at": [
       0,
       -0.85
-     ],
-     "scale": 1.3
+     ]
     },
     {
      "is": "table",
@@ -7253,7 +7328,7 @@
    "hold": 1.0,
    "behind_ok": true,
    "must": true,
-   "up": 5
+   "up": 14
   },
   {
    "id": 134,
@@ -7265,7 +7340,7 @@
    "tension": 3,
    "set": "street",
    "size": "full",
-   "from": 30,
+   "from": -65,
    "move": "still",
    "things": [
     {
@@ -7608,7 +7683,7 @@
      "name": "a second courtroom door",
      "at": [
       0,
-      -4
+      -2.6
      ]
     }
    ],
@@ -7705,7 +7780,7 @@
    "want": "Did nobody notice?",
    "tension": 7,
    "set": "black",
-   "size": "wide",
+   "size": "full",
    "from": "front",
    "move": "push",
    "things": [
@@ -7733,7 +7808,7 @@
    "want": "Who was it?",
    "tension": 7,
    "set": "table",
-   "size": "medium",
+   "size": "close",
    "from": 20,
    "move": "push",
    "things": [
@@ -7807,7 +7882,7 @@
    "want": "One of them?",
    "tension": 9,
    "set": "none",
-   "size": "close",
+   "size": "medium",
    "from": 18,
    "move": "still",
    "things": [
@@ -7830,7 +7905,8 @@
    "answers": [
     9,
     10
-   ]
+   ],
+   "night": true
   },
   {
    "id": 149,
@@ -7860,7 +7936,8 @@
     }
    ],
    "mood": "danger",
-   "up": 5
+   "up": 5,
+   "night": true
   },
   {
    "id": 150,
@@ -7902,14 +7979,16 @@
     {
      "is": "helicopter",
      "at": [
-      0,
-      -12
+      5,
+      -15
      ],
-     "y": 1.6
+     "y": 1.6,
+     "turn": 40
     }
    ],
    "mood": "danger",
-   "up": 5
+   "up": 5,
+   "night": true
   },
   {
    "id": 151,
@@ -7953,7 +8032,8 @@
    "answers": [
     12,
     "film"
-   ]
+   ],
+   "night": true
   },
   {
    "id": 152,
@@ -8406,7 +8486,7 @@
    "want": "Was anything changed at all?",
    "tension": 5,
    "set": "room",
-   "size": "vast",
+   "size": "wide",
    "from": "front",
    "move": "still",
    "things": [

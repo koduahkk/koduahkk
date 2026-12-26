@@ -39,6 +39,7 @@ size and the camera, because they follow from 2–4. 6. Rough film; watch it twi
 
 Since *The Impossible Vault* there is also a strongroom: set `vault` (`"open": 0.6` on the shot = share of doors torn open) and `boxes` (`size`, `open`), `vaultdoor` (`"open": [0, 95]` swings),
 `gate`, `camera`, `cover`, `sensor`, `plates` (`tape`, `apart`), `cabinet`, `key`, `bag`, `tape`, `gems` (`n`, `w`, `r`), `gold`, `mess`, `puller`, `card` (torn, comes together), `vacuum`, `food`, `flash`.
+Since *The Night They Took the President*: `mobile` (a phone with a lit screen, `text`), `city` (`dark: true`: its lights go out, `"all"`: they are out), `mountains`, `carrier`, `launcher`, `plan` (`grow`: the rooms rise), `dog`, `bottle`; `"night": true` on a shot outdoors: dark sky and little light.
 In `vault`, `room` and `corridor` the camera stays between the walls. For a long film write the plan as a small script (`videos/antwerp-vault/build_plan.py`): it checks the words against `script.md` and names answers by the
 first words of a shot, so that a shot can be split without breaking the numbers. Never run `rough --only` twice at once: they write the same file names.
 

@@ -4,7 +4,7 @@ out/eyes.json
 out/*.wav
 out/scored.mp4
 maps/*/
-# rebuilt with: make_graphic.py opener -o assets/opener.mp4 --kicker "FEBRUARY 2003" --name "THE IMPOSSIBLE VAULT" --fps 24 --dur 4.2
+# rebuilt with: make_graphic.py opener -o assets/opener.mp4 --kicker "JANUARY 2026" --name "THE NIGHT THEY TOOK THE PRESIDENT" --fps 24 --dur 4.2
 assets/opener.mp4
 assets/sfx/*.mp3
 assets/soundtrack.wav
