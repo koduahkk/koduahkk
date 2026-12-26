@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
+<header id="top">
   <a id="brand" href="#home">Ghana Ludo</a>
   <nav>
     <button id="b-rules" type="button">Rules</button>
@@ -17,28 +17,30 @@
     <button id="b-new" type="button" hidden>New game</button>
   </nav>
 </header>
-<div class="kente" aria-hidden="true"></div>
+<div class="kente" id="top-k" aria-hidden="true"></div>
 <div id="home" hidden>
   <div class="hero">
-    <div class="pitch">
-      <h1>Ghana Ludo</h1>
-      <p>The board from home, with your favourite Ghanaian stars in the houses. Build towers, cut across the middle and make a Laborer of your friends.</p>
-      <div class="cta" id="cta">
-        <button id="h-go" type="button" class="big gold" hidden>Continue your game</button>
-        <button id="h-cpu" type="button" class="big gold">Play the computer</button>
-        <button id="h-pals" type="button" class="big">Play with friends</button>
+    <div class="poster">
+      <h1>Ghana<span class="sr"> Ludo</span></h1>
+      <div class="pitch">
+        <p>The board from home, with your favourite Ghanaian stars in the houses. Build towers, cut across the middle and make a Laborer of your friends.</p>
+        <div class="cta">
+          <button id="h-go" type="button" class="big red" hidden>Continue your game</button>
+          <button id="h-cpu" type="button" class="big red">Play the computer</button>
+          <button id="h-pals" type="button" class="big">Play with friends</button>
+        </div>
       </div>
-      <p class="small">2 to 4 players. Friends share one screen and pass it round.</p>
+      <div id="houses" role="group" aria-label="The four houses"></div>
     </div>
-    <div class="stage" id="stage" aria-hidden="true"></div>
+    <div class="lane" aria-hidden="true"><div id="h-die"></div><div id="run"></div></div>
   </div>
   <div class="kente" aria-hidden="true"></div>
   <div class="ways">
     <div class="head"><h2>How we play it</h2><button id="h-rules" type="button" class="big">Read all the rules</button></div>
-    <div id="ways"></div>
+    <div class="duo"><div id="stage" aria-hidden="true"></div><div id="ways"></div></div>
   </div>
   <div class="wall">
-    <div class="head"><h2 id="wall-h">Who sits in your house?</h2><button id="h-stars" type="button" class="big red">Choose your stars</button></div>
+    <div class="head"><h2 id="wall-h">Who sits in your house?</h2><button id="h-stars" type="button" class="big gold">Choose your stars</button></div>
     <p id="wall-p"></p>
     <div id="wall" tabindex="0" role="group" aria-label="Stars you can choose"></div>
   </div>

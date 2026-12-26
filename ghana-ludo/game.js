@@ -147,7 +147,7 @@
     $('setup').hidden = on; $('play').hidden = !on; $('b-new').hidden = !on;
     $('b-sound').textContent = S.sound ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', S.sound);
     drawBoard();
-    if (home) drawHome(); else if (on) drawPlay(); else drawSetup();
+    if (home) { drawHome(); chase(); } else if (on) drawPlay(); else drawSetup();
   }
   /* The address decides the view: #home, #setup or #play. Leaving a game pauses it. */
   function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
@@ -184,14 +184,51 @@
     ['yellow', 'The joined kick', 'Roll a six and you roll again. Put the two together and kick someone seven squares away.',
       cells(row(8, 2.6, 0), '#fff') + flat(2.6, .3, 6) + '<text x="3.98" y=".95" text-anchor="middle" font-size=".7">+</text>' + flat(4.4, .3, 1) + arrow('M.7 2.45Q4 .55 7.2 2.45') + chip(.5, 3.15, 'yellow', 1) + chip(7.5, 3.15, 'blue', 3)]
   ];
+  const HOUSES = ['red', 'yellow', 'green', 'blue'];         // four letters, four houses
+
+  /* The strip under the houses: a piece rolls, hops its count and kicks whoever it lands on back to their house. */
+  let chaseId = 0;
+  const showDie = n => { const [a, b] = [1, 2, 3].filter(x => x !== n && x !== 7 - n); $('h-die').innerHTML = isoDie(n, a, 7 - b); };
+  async function chase() {
+    const id = ++chaseId, run = $('run'), W = run.clientWidth, n = Math.max(6, Math.round(W / (W < 600 ? 44 : 64))), w = W / n, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    run.style.setProperty('--w', w + 'px');
+    const at = i => `translateX(${i * w}px)`, stop = () => id !== chaseId || view !== 'home', rest = async ms => {
+      await wait(ms); while (!stop() && (document.hidden || run.getBoundingClientRect().bottom < 0)) await wait(400); };
+    for (let r = 0; ; r++) {
+      const me = HOUSES[r % 4], rivals = HOUSES.filter(c => c !== me).map((c, k) => ({ c, i: 3 + k * 5 + r % 2 })).filter(v => v.i < n - 1);
+      run.innerHTML = [{ c: me, i: 0 }, ...rivals].map(v => `<i data-c="${v.c}" style="transform:${at(v.i)}"></i>`).join('');
+      const [piece, ...els] = run.children; showDie(6 - r % 3); if (still) return;
+      for (let p = 0; p < n - 1;) {
+        await rest(700); if (stop()) return;
+        const k = rivals.findIndex(v => v.i > p), gap = k < 0 ? n - 1 - p : rivals[k].i - p, d = Math.min(gap, 1 + Math.floor(Math.random() * 6));
+        $('h-die').animate([{ transform: 'none' }, { transform: 'translateY(-26px) rotate(200deg)' }, { transform: 'rotate(360deg)' }], 420);
+        await wait(300); if (stop()) return; showDie(d); await wait(320);
+        for (let s = 0; s < d; s++, p++) {
+          if (stop()) return;
+          piece.style.transform = at(p + 1);
+          await piece.animate([{ transform: at(p) }, { transform: at(p + .5) + ` translateY(${-w * .5}px)` }, { transform: at(p + 1) }], 190).finished;
+        }
+        if (k >= 0 && d === gap) {                         // kick
+          const el = els[k], home = $('houses').querySelector(`[data-c=${rivals[k].c}]`); if (stop() || !home) return;
+          const a = el.getBoundingClientRect(), b = home.getBoundingClientRect(), x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height * .45 - a.top;
+          await el.animate([{ transform: at(rivals[k].i) }, { transform: `translate(${rivals[k].i * w + x}px,${y}px) rotate(540deg) scale(1.5)` }], { duration: 560, easing: 'cubic-bezier(.2,.7,.4,1)' }).finished;
+          el.remove(); if (stop()) return;
+          home.animate([{ transform: 'none' }, { transform: 'scale(1.05) rotate(-1.5deg)' }, { transform: 'none' }], 260);
+          home.querySelector('em').animate([{ opacity: 0, scale: .6 }, { opacity: 1, scale: 1.1, offset: .15 }, { opacity: 1, scale: 1, offset: .8 }, { opacity: 0, scale: 1 }], 1300);
+        }
+      }
+      await rest(900); if (stop()) return;
+    }
+  }
+  let wide = innerWidth;
+  addEventListener('resize', () => { if (view === 'home' && innerWidth !== wide) { wide = innerWidth; chase(); } });
   function drawHome() {
     const live = S.g && S.g.phase !== 'over';
-    $('h-go').hidden = !live; $('h-cpu').classList.toggle('gold', !live);
+    $('h-go').hidden = !live; $('h-cpu').classList.toggle('red', !live);
     $('h-cpu').textContent = 'Play the computer'; $('h-pals').textContent = 'Play with friends'; $('h-stars').textContent = 'Choose your stars'; armed = null;
-    $('stage').querySelectorAll('.dice').forEach(d => d.remove());
-    $('stage').insertAdjacentHTML('beforeend', isoDie(6, 4, 5) + isoDie(1, 2, 3));
+    $('houses').innerHTML = HOUSES.map((c, i) => { const s = star(S.pics[c]); return `<button type="button" data-c="${c}" data-slot="${c}"${live ? ' disabled' : ''} aria-label="${esc(s.name)}${live ? '' : '. Change this star'}"><span style="--l:${Math.max(...s.name.split(/\s+/).map(w => w.length), 1)}">${esc(s.name)}</span><img alt="" src="${esc(s.src)}"><b aria-hidden="true">${'LUDO'[i]}</b><em aria-hidden="true">Kɔ fie!</em></button>`; }).join('');
     $('ways').innerHTML = WAYS.map(([c, h, p, s]) => `<article data-c="${c}">${scene(s)}<h3>${h}</h3><p>${p}</p></article>`).join('');
-    $('wall-p').textContent = `Pick from ${STARS.length} Ghanaian musicians, footballers, actors and icons, or add a picture of anyone you like.`;
+    $('wall-p').textContent = `Pick from ${STARS.length} Ghanaian musicians, footballers, actors and icons, or add a picture of anyone you like. You can also tap a house at the top.`;
     $('wall').innerHTML = people().map(s => `<figure><img alt="" loading="lazy" src="${esc(s.src)}"><figcaption>${esc(s.name)}</figcaption></figure>`).join('');
   }
   let armed = null;
@@ -201,6 +238,7 @@
     if (cpu !== null) for (const c of L.COLOURS) S.seats[c].cpu = cpu && c !== S.first;
     save(); go('setup');
   }
+  $('houses').onclick = e => { const b = e.target.closest('[data-slot]'); if (b) openPick(b.dataset.slot); };
   $('h-go').onclick = () => go('play');
   $('h-cpu').onclick = e => fromHome(e.currentTarget, true);
   $('h-pals').onclick = e => fromHome(e.currentTarget, false);
