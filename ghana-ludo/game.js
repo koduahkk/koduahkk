@@ -238,10 +238,14 @@
   }
 
   function offer(moves) {
-    const g = S.g, c = L.mover(g), skip = L.canSkip(moves), count = g.phase === 'count';
+    const g = S.g, c = L.mover(g), six = g.phase === 'six', skip = !six && L.canSkip(moves), count = g.phase === 'count';
     const mine = () => moves.filter(m => picked === null || same(m.piece, picked));
     const same = (a, b) => g.pieces[c][a] === g.pieces[c][b] && (g.pieces[c][a] !== null);
-    const pick = m => { clearMoves(); busy = true; play(m, epoch); };
+    const pick = m => {
+      clearMoves(); busy = true;
+      if (six) { L.countNow(g); note(`${who(c)} counts and gives up the extra roll.`); }
+      play(m, epoch);
+    };
     const rings = () => {
       $('dests').innerHTML = mine().map(m => {
         const [x, y] = centreOf(c, m.to, m.piece);
@@ -388,15 +392,10 @@
     if (g.phase === 'penalty') return penalty(ep);
     const six = g.phase === 'six';
     if (human()) {
-      say(six ? 'Nsia, a six! Roll again, or count it now and give up the roll.' : g.owner[L.current(g)] ? `Only a six frees you. ${who(g.owner[L.current(g)])} counts the rest.` : 'Your turn. Tap the die.');
-      if (six) {
-        $('choices').innerHTML = '<button type="button" data-x="1">Roll again</button><button type="button" data-x="0">Count now</button>';
-        $('choices').onclick = e => {
-          const x = e.target.dataset.x; if (x === undefined || busy) return;
-          if (x === '1') return rollNow(epoch);
-          note(`${who(L.current(g))} counts the six and gives up the roll.`); L.countNow(g); save(); next();
-        };
-      }
+      if (six) {                                           // Rule 12: the next roll is theirs, unless they start counting
+        const moves = L.allMoves(g); if (moves.length) offer(moves);
+        say(moves.length ? 'Nsia, a six! Roll again. To stop here, count a piece instead.' : 'Nsia, a six! Roll again.');
+      } else say(g.owner[L.current(g)] ? `Only a six frees you. ${who(g.owner[L.current(g)])} counts the rest.` : 'Your turn. Tap the die.');
       return;
     }
     say(six ? 'Six! Rolling again.' : 'Rolling.');
