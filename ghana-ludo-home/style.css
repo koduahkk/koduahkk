@@ -24,7 +24,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 16px
 #board{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px #0009);touch-action:manipulation;user-select:none}
 #board text{font-family:"Noto Sans",sans-serif;font-weight:800}
 section{border-radius:14px;overflow:hidden;align-self:center}
-#setup{background:var(--cream);color:var(--ink);padding:18px}
+#setup,#online{background:var(--cream);color:var(--ink);padding:18px}
+#online .lab{display:block}#on-code{text-transform:uppercase;letter-spacing:.3em;font-weight:800}#on-code::placeholder{color:#8b7350;opacity:.6}#on-join{flex:0 1 130px}.or{margin:22px 0 8px}#on-make,#on-copy{width:100%}#on-local{margin-top:14px;padding-inline:0;color:inherit}
+#on-code-big{font:400 60px/1 "Lilita One","Arial Black",sans-serif;letter-spacing:.12em;margin:2px 0 14px;user-select:all}#on-inv{width:100%;margin-top:8px;font:inherit;padding:8px;border:2px solid #8b7350;border-radius:8px;background:#fff;color:var(--ink)}
+#on-seats{margin-top:12px}#on-seats .seat{background:var(--c);color:var(--on);border-radius:8px;padding:6px 8px;flex-wrap:wrap}#on-seats img{width:44px;height:44px;object-fit:cover;border-radius:4px;border:2px solid #fff}#on-seats b{flex:1 1 90px;overflow-wrap:anywhere}#on-seats .free img{opacity:.35}#on-seats button{width:auto;background:var(--cream);color:var(--ink)}
+#on-wait,#on-msg{margin-top:12px;font-weight:600}#on-msg:empty{display:none}button:disabled:not(#die){opacity:.5;cursor:default}
+#stall{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f3e3b8;padding:10px 16px}#stall span{flex:1 1 130px;font-weight:600}#stall button{background:var(--ink);color:var(--cream)}
 .lab{font-weight:600;margin:14px 0 6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 #setup .seg{margin-top:8px}
@@ -139,3 +144,4 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 @media(max-width:899px){#msg{font-size:15px}#die{width:80px;height:80px}#die i{width:14px;height:14px}}
 @media(max-width:420px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:10px}header{padding:6px 12px}nav button{padding:8px 7px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.pc.can .halo{opacity:1}}
+@media(max-width:899px){#online{order:-1}}

@@ -1,0 +1,195 @@
+/* Playing from different phones: the Join a Game screen, and keeping this phone level with the room.
+   rooms.js says what is allowed, link-claude.js carries it, game.js shows it. */
+function Online(game) {
+  'use strict';
+  const $ = id => document.getElementById(id), { esc, stars } = game, COL = Ludo.COLOURS;
+  const QUIET = 25000, SPOT = 'ghana-ludo-room-1', WHO = 'ghana-ludo-player-1';
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { /* private window */ } return ''; };
+  const tab = v => { try { if (v === undefined) return sessionStorage.getItem(SPOT); if (v) sessionStorage.setItem(SPOT, '1'); else sessionStorage.removeItem(SPOT); } catch (e) { /* private window */ } return ''; };
+  let id = store(WHO); if (!/^[a-z0-9]{12,40}$/.test(id)) { id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => (b % 36).toString(36)).join(''); store(WHO, id); }
+
+  let room = null, code = '', stop = null, working = false;      // room: the last one the store told us about
+  let seq = 0, inbox = [], pending = [], sending = false, later = null, lost = false, since = Date.now(), opening = null;
+
+  /* ---------- words ---------- */
+  const WHY = {
+    none: 'Online play only works when this page is open on claude.ai and you are signed in.',
+    readonly: 'You can look, but you cannot join yet. Ask the person who shared this game to give you permission to edit it.',
+    slow: 'That took too long. Check your internet and try again.'
+  };
+  const tell = t => { $('on-msg').textContent = t || ''; };
+  const why = e => tell(WHY[e.message] || WHY.slow);
+  const myName = () => $('on-name').value.replace(/\s+/g, ' ').trim();
+
+  /* ---------- in and out ---------- */
+  async function busily(text, f) {
+    if (working) return; working = true; tell(text); draw();
+    try { opening = opening || Link.open(); await opening; await f(); } catch (e) { opening = null; why(e); }
+    working = false; draw();
+  }
+  function enter(c, r) {
+    code = c; store(SPOT, c); tab(1); store(SPOT + '-name', r.seats[Rooms.seatOf(r, id)].name);
+    room = null; later = null; pending = []; inbox = []; lost = false; tell('');
+    game.enter(); take(r); if (stop) stop(); stop = Link.watch(c, take);
+  }
+  function out(text) {
+    if (stop) stop(); stop = null; room = null; later = null; code = ''; pending = []; inbox = []; lost = false; store(SPOT, ''); tab(''); bar();
+    game.exit(); tell(text); draw();
+  }
+  const join = c => busily('Looking for the room…', async () => {
+    let full = false;
+    const r = await Link.change(c, d => { const now = Rooms.clean(d); if (!now) return null; const n = Rooms.join(now, id, myName(), game.wish()); full = !n; return n; });
+    if (r.ok) enter(c, r.room); else tell(full ? 'That game has already started, or all four seats are taken.' : `There is no room called ${c}. Check the code.`);
+  });
+  const make = () => busily('Making a room…', async () => {
+    for (let i = 0; i < 6; i++) {
+      const c = Rooms.code(Math.random), r = await Link.change(c, d => (d ? null : Rooms.make(id, myName(), game.wish(), Date.now())), true);
+      if (!r.ok) continue;
+      enter(c, r.room); Link.sweep(Date.now() - 3 * 864e5).catch(() => {}); return;
+    }
+    throw new Error('slow');
+  });
+  /* The page was closed or reloaded: go back to the seat, if it is still there. */
+  const resume = () => { const c = store(SPOT); if (!c || room || working) return; busily('Going back to your room…', async () => {
+    const r = await Link.change(c, d => { const now = Rooms.clean(d); return now && Rooms.seatOf(now, id) ? Rooms.back(now, id) : null; });
+    if (r.ok) enter(c, r.room); else { store(SPOT, ''); tab(''); tell('Your last room has closed. Start a new one, or type a code.'); }
+  }); };
+  function leave(text) {
+    const c = code; if (c) Link.change(c, d => { const now = Rooms.clean(d); return now && Rooms.leave(now, id); }).catch(() => {});
+    out(text || 'You left the room.');
+  }
+  /* Something done on the waiting screen, or to a seat. */
+  async function ask(f) {
+    const c = code;
+    try { const r = await Link.change(c, d => { const now = Rooms.clean(d); return now && f(now); }); if (c === code && r.room) take(r.room); return r.ok; } catch (e) { if (view() === 'online') why(e); return false; }
+  }
+
+  /* ---------- keeping level ---------- */
+  const view = () => game.view();
+  function take(raw) {
+    if (raw === null) { if (code) out('The room has closed.'); return; }
+    const r = Rooms.clean(raw); if (!r || (room && r.rev <= room.rev)) return;
+    if (sending || pending.length) { if (!later || r.rev > later.rev) later = r; return; }      // ours first; then look again
+    if (!Rooms.seatOf(r, id)) return out('You are no longer in that room.');
+    const old = room; room = r;
+    const seats = !old || JSON.stringify(old.seats) !== JSON.stringify(r.seats);
+    if (!old || old.seq !== r.seq || seats) since = Date.now();
+    if (r.status === 'lobby') { seq = r.seq; inbox = []; game.lobby(); draw(); return; }
+    if (!old || old.status !== 'play' || old.round !== r.round) return adopt(true);
+    if (seats) game.seats();
+    inbox = r.ev.filter(e => e.n > seq);
+    if (r.seq < seq || inbox.length !== r.seq - seq || inbox.length > 8 || (inbox.length && view() !== 'play')) return adopt();
+    bar(); if (inbox.length || seats) game.poke();
+  }
+  function adopt(fresh) { seq = room.seq; inbox = []; since = Date.now(); bar(); game.adopt(JSON.parse(JSON.stringify(room.g)), fresh); }
+  const took = g => {                                      // a play from another phone is now on this board too
+    seq = inbox.shift().n; since = Date.now();
+    if (!inbox.length && room && seq === room.seq && JSON.stringify(Rooms.cleanGame(g)) !== JSON.stringify(room.g)) setTimeout(() => { if (room && room.status === 'play' && seq === room.seq && !pending.length && !sending) adopt(); });
+  };
+  function did(e, g) { pending.push({ e: Object.assign({ k: Math.random().toString(36).slice(2, 10) }, e), g: Rooms.cleanGame(g) }); seq++; since = Date.now(); send(); }
+  async function send() {
+    if (sending) return; sending = true;
+    await null;                                            // plays made in one go travel together
+    while (pending.length && room) {
+      const batch = pending.splice(0), c = code, last = batch[batch.length - 1], base = seq - batch.length, round = room.round, was = JSON.stringify(room.seats);
+      for (;;) {
+        try {
+          let had = false;
+          const r = await Link.change(c, d => {
+            const now = Rooms.clean(d); if (!now) return null;
+            if (now.ev.some(e => e.k === last.e.k)) { had = true; return null; }      // it did arrive, only the answer was lost
+            return Rooms.play(now, id, round, base, batch.map(b => b.e), last.g);
+          });
+          if (c !== code) { sending = false; return; }
+          lost = false; const now = r.room && Rooms.clean(r.room);
+          if (!now) { sending = false; pending = []; return out('The room has closed.'); }
+          if (r.ok) room = now;
+          else if (had && now.seq === base + batch.length) room = now;
+          else { pending = []; later = null; sending = false; seq = -1; room.rev = -1; return take(now); }     // somebody was first: theirs counts
+          if (JSON.stringify(room.seats) !== was) game.seats();
+          break;
+        } catch (e) { if (c !== code) { sending = false; return; } lost = true; bar(); await new Promise(f => setTimeout(f, 2000)); }
+      }
+    }
+    sending = false; bar(); if (later) { const r = later; later = null; take(r); }
+  }
+
+  /* ---------- who does what ---------- */
+  const mine = () => room && Rooms.seatOf(room, id);
+  function role(c) {                                       // me, cpu (this phone plays for the computer) or wait (another phone does)
+    const s = room && room.seats[c]; if (!s) return 'wait';
+    if (s.cpu || s.away) return Rooms.driver(room) === mine() ? 'cpu' : 'wait';
+    return s.id === id ? 'me' : 'wait';
+  }
+  function bar() {                                         // the strip under the die: lost connection, or somebody went quiet
+    const el = $('stall'), g = room && room.g; let t = '', b = '';
+    if (room && room.status === 'play' && g && g.phase !== 'over') {
+      const my = mine(), c = game.turn();
+      if (lost) t = 'No connection. Trying again…';
+      else if (my && room.seats[my].away) { t = 'The computer is playing for you.'; b = 'I am back'; }
+      else if (c && role(c) === 'wait' && Date.now() - since > QUIET) {
+        const s = room.seats[c], quiet = s.cpu || s.away ? Rooms.driver(room) : c;
+        if (quiet && quiet !== my) { t = `${room.seats[quiet].name} has gone quiet.`; b = `Let the computer play for ${room.seats[quiet].name}`; el.dataset.c = quiet; }
+      }
+    }
+    el.hidden = !t; if (el.firstElementChild.textContent !== t) el.firstElementChild.textContent = t;
+    const k = el.lastElementChild; k.hidden = !b; if (k.textContent !== b) k.textContent = b;
+  }
+  setInterval(() => { if (room) bar(); }, 1000);
+  $('stall').lastElementChild.onclick = () => { const c = $('stall').dataset.c, at = seq, my = mine(); if (my && room.seats[my].away) ask(r => Rooms.back(r, id)); else ask(r => Rooms.away(r, id, c, at)); };
+
+  /* ---------- the Join a Game screen ---------- */
+  function pics() {                                        // every house shows a different face, also the empty ones
+    const p = { centre: DEFAULT_PICS.centre }, used = new Set([p.centre]), ok = s => stars.some(x => x.id === s) && !used.has(s);
+    const put = (c, s) => { p[c] = s; used.add(s); };
+    for (const c of COL) { const s = room && room.seats[c]; if (s && ok(s.star)) put(c, s.star); }
+    for (const c of COL) if (!p[c]) put(c, ok(DEFAULT_PICS[c]) ? DEFAULT_PICS[c] : stars.find(s => ok(s.id)).id);
+    return p;
+  }
+  function draw() {
+    if (view() !== 'online') return;
+    const inside = !!room; $('on-door').hidden = inside; $('on-room').hidden = !inside;
+    $('on-join').disabled = $('on-make').disabled = working; $('on-local').hidden = inside;
+    if (!inside) return;
+    const my = mine(), host = room.host === id, p = pics(), hostName = (room.seats[COL.find(c => Rooms.person(room.seats[c]) && room.seats[c].id === room.host)] || {}).name || '';
+    $('on-code-big').textContent = code;
+    const focus = document.activeElement?.dataset?.k;
+    $('on-seats').innerHTML = ['red', 'yellow', 'green', 'blue'].map(c => {
+      const s = room.seats[c], name = s ? esc(s.name) + (c === my ? ' (you)' : s.cpu ? ' (computer)' : s.id === room.host ? ' (host)' : '') : 'Empty';
+      const face = stars.find(x => x.id === p[c]);
+      const b = c === my ? `<button type="button" data-k="star-${c}">Change star</button>` : !s ? `<button type="button" data-k="sit-${c}">Sit here</button>${host ? `<button type="button" data-k="cpu-${c}">Computer</button>` : ''}` : s.cpu && host ? `<button type="button" data-k="cpu-${c}">Remove</button>` : '';
+      return `<div class="seat${s ? '' : ' free'}" data-c="${c}"><img alt="${esc(face.name)}" src="${esc(face.src)}"><b>${name}</b>${b}</div>`;
+    }).join('');
+    if (focus) $('on-seats').querySelector(`[data-k="${focus}"]`)?.focus();
+    const m = Rooms.missing(room);
+    $('on-start').hidden = !host; $('on-start').disabled = !!m;
+    $('on-wait').textContent = m === 'few' ? (host ? 'Waiting for someone to join. You can also give a seat to the computer.' : 'Waiting for more players.')
+      : m === 'opposite' ? 'Two players must sit opposite each other: red with green, or yellow with blue.' : host ? 'Everybody here? Then start.' : `Waiting for ${hostName} to start.`;
+  }
+  $('on-seats').onclick = e => {
+    const k = e.target.dataset.k; if (!k) return; const [what, c] = k.split('-');
+    if (what === 'star') game.pick(c); else ask(r => (what === 'sit' ? Rooms.sit(r, id, c) : Rooms.computer(r, id, c)));
+  };
+  $('on-form').onsubmit = e => {
+    e.preventDefault(); const c = Rooms.readCode($('on-code').value);
+    if (!myName()) { tell('Type your name first.'); return $('on-name').focus(); }
+    if (!c) { tell('The code has four letters. Ask your friend for it.'); return $('on-code').focus(); }
+    join(c);
+  };
+  $('on-make').onclick = () => { if (!myName()) { tell('Type your name first.'); return $('on-name').focus(); } make(); };
+  $('on-start').onclick = () => ask(r => Rooms.start(r, id));
+  $('on-leave').onclick = () => leave();
+  $('on-copy').onclick = async () => {
+    const t = `Come and play Ghana Ludo with me. Open ${Link.PAGE} then tap Join a Game. The code is ${code}.`;
+    try { await navigator.clipboard.writeText(t); $('on-copy').textContent = 'Copied. Paste it in a chat.'; setTimeout(() => { $('on-copy').textContent = 'Copy the invitation'; }, 2500); }
+    catch (e) { $('on-inv').hidden = false; $('on-inv').value = t; $('on-inv').select(); }       // not allowed here: let them copy it by hand
+  };
+  $('on-name').value = store(SPOT + '-name');
+
+  return {
+    get on() { return !!room; }, get code() { return code; }, remembered: () => !!store(SPOT), stay: () => tab(''), here: () => !!tab(),
+    role, did, took, peek: () => inbox[0], fix: () => { if (room && room.status === 'play') adopt(); }, resume, draw, leave, pics,
+    colours: () => COL.filter(c => room && room.seats[c]), mySeat: mine, seats: () => (room ? room.seats : {}),
+    star: s => ask(r => Rooms.star(r, id, s)), again: () => ask(r => Rooms.again(r, id))
+  };
+}

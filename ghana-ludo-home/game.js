@@ -18,11 +18,17 @@
     pics: Object.assign({}, DEFAULT_PICS), g: null, log: []
   });
   let view = 'home', S = fresh(), epoch = 0, busy = false, picked = null, slot = 'green', filter = 'All';
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } };
+  const save = () => { if (S.online) return true; try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } };
   const people = () => S.own.concat(STARS);
   const star = id => people().find(s => s.id === id) || STARS[0];
   const line = () => { const i = L.COLOURS.indexOf(S.first); return S.n === 2 ? [i, i + 2].map(x => L.COLOURS[x % 4]) : Array.from({ length: S.n }, (_, k) => L.COLOURS[(i + k) % 4]); };
   const who = c => S.seats[c].name.trim() || NAME[c];
+
+  const human = () => !S.seats[L.mover(S.g)].cpu;
+  /* Who decides for a colour: me, cpu (played by this device) or wait (another phone, see online.js). */
+  let net = null, offline = null;                          // offline: the game on this device, kept while playing online
+  const role = c => (S.online ? net.role(c) : S.seats[c].cpu ? 'cpu' : 'me');
+  const tell = e => { if (S.online) net.did(e, S.g); };
 
   /* ---------- sound: made here, no files ---------- */
   let ac;
@@ -81,7 +87,7 @@
   }
   // on the home page: your own game if there is one, otherwise a board in the middle of a good fight
   const DEMO = { order: L.COLOURS, pieces: { red: [9, 9, 24, 56], yellow: [0, 17, 52, 56], green: [4, 30, null, 56], blue: [2, 44, 53, null] } };
-  const shown = () => S.g || (view === 'home' ? DEMO : { order: line(), pieces: {} });
+  const shown = () => S.g || (view === 'home' ? DEMO : S.online ? { order: net.colours(), pieces: {} } : { order: line(), pieces: {} });
   function drawPieces() {
     $('pcs').innerHTML = shown().order.map(c => [0, 1, 2, 3].map(i =>
       `<g class="pc" id="p-${c}-${i}" data-c="${c}" data-i="${i}"><g class="halo"><circle r=".6" fill="#111"/><circle r=".53" fill="#fff"/></g>`
@@ -140,19 +146,21 @@
     $('frames').innerHTML = ['green', 'blue', 'centre', 'yellow', 'red'].map(c => `<button type="button" data-slot="${c}" data-c="${c === 'centre' ? 'none' : c}"${c === 'centre' ? ' style="background:#231510"' : ''} aria-label="Change ${esc(star(S.pics[c]).name)}"><img alt="" src="${esc(star(S.pics[c]).src)}"></button>`).join('');
   }
   function show() {
-    const home = view === 'home', on = view === 'play';
+    const home = view === 'home', on = view === 'play', far = view === 'online';
     document.body.classList.toggle('at-home', home); if (!home) onScroll();
     $('home').hidden = !home; $('table').hidden = home;
     if (home) $('stage').prepend($('boardwrap')); else $('table').prepend($('boardwrap'));    // one board, two places
-    $('setup').hidden = on; $('play').hidden = !on; $('b-new').hidden = !on;
+    $('setup').hidden = on || far; $('online').hidden = !far; $('play').hidden = !on; $('b-new').hidden = !on; $('b-new').textContent = newLab();
     $('b-sound').textContent = S.sound ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', S.sound);
     drawBoard();
-    if (home) { drawHome(); chase(); } else if (on) drawPlay(); else drawSetup();
+    if (home) { drawHome(); chase(); } else if (on) drawPlay(); else if (far) { net.draw(); net.resume(); } else drawSetup();
   }
-  /* The address decides the view: #home, #setup or #play. Leaving a game pauses it. */
+  const newLab = () => (S.online ? 'Leave game' : 'New game');
+  /* The address decides the view: #home, #setup, #online or #play. Leaving a game pauses it. */
   function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
   function route() {
-    const want = location.hash.slice(1), v = want === 'setup' || want === 'play' ? (S.g ? 'play' : 'setup') : 'home';
+    const want = location.hash.slice(1), table = want === 'setup' || want === 'play', away = want === 'online' || (table && !S.online && net.here());
+    const v = away || (table && S.online) ? (S.online && S.g ? 'play' : 'online') : table ? (S.g ? 'play' : 'setup') : 'home';
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
     epoch++; busy = false; clearMoves(); $('die').classList.remove('roll');
     view = v; show(); scrollTo(0, 0);
@@ -199,10 +207,11 @@
     $('float').hidden = p < .6 || inView($('begin'));
   }
   function drawHome() {
-    const on = live();
+    const on = live() || !!S.online;
+    $('h-pals').dataset.lab = S.online || net.remembered() ? 'Back to your room' : 'Join a Game';
     document.querySelectorAll('[data-lab]').forEach(b => { b.textContent = b.dataset.lab; }); armed = null;
-    $('h-go').hidden = !on; $('h-cpu').classList.toggle('gold', !on);
-    $('float').textContent = on ? 'Continue your game' : 'Play Now';
+    $('h-go').hidden = !live(); $('h-cpu').classList.toggle('gold', !live());
+    $('float').textContent = live() ? 'Continue your game' : 'Play Now';
     $('cast-p').textContent = on ? 'Your stars stay put until this game is over.' : `Tap a house, then tap a face. There are ${STARS.length} Ghanaian musicians, footballers, actors and icons here, or you can add your own picture.`;
     $('houses').innerHTML = SLOTS.map(c => { const s = star(S.pics[c]), mid = c === 'centre'; return `<button type="button" data-slot="${c}" data-c="${c}"${mid ? ' style="--c:#231510;--on:#fff"' : ''} aria-pressed="${!on && cast === c}"${on ? ' disabled' : ''} aria-label="${mid ? 'Middle of the board' : NAME[c] + ' house'}: ${esc(s.name)}"><img alt="" src="${esc(s.src)}"><span style="--l:${Math.max(...s.name.split(/\s+/).map(w => w.length), 5)}">${esc(s.name)}</span></button>`; }).join('');
     $('faces').innerHTML = people().map(s => { const c = SLOTS.find(k => S.pics[k] === s.id); return `<button type="button" data-id="${esc(s.id)}"${c ? ` data-in data-c="${c}"${c === 'centre' ? ' style="--c:#231510"' : ''}` : ''}${on ? ' disabled' : ''} aria-label="${esc(s.name)}" title="${esc(s.name)}"><img alt="" loading="lazy" src="${esc(s.src)}"></button>`; }).join('')
@@ -215,7 +224,8 @@
     onScroll(); measure();
   }
   function fromHome(btn, cpu) {                            // a second tap is needed to give up an unfinished game
-    if (live() && armed !== btn) { drawHome(); armed = btn; btn.textContent = 'End the old game?'; return; }
+    if ((live() || S.online) && armed !== btn) { drawHome(); armed = btn; btn.textContent = 'End the old game?'; return; }
+    if (S.online) { net.leave(); if (live()) return drawHome(); }      // the game on this device is still there
     S.g = null; S.log = [];
     for (const c of L.COLOURS) S.seats[c].cpu = cpu && c !== S.first;
     save(); go('setup');
@@ -228,7 +238,8 @@
     $('houses').querySelector(`[data-slot=${cast}] img`).animate([{ scale: .8, rotate: '-4deg' }, { scale: 1.06 }, { scale: 1 }], calm.matches ? 0 : 320);
   };
   $('h-go').onclick = () => go('play');
-  for (const k of ['h', 'g']) { $(k + '-cpu').onclick = e => fromHome(e.currentTarget, true); $(k + '-pals').onclick = e => fromHome(e.currentTarget, false); }
+  for (const k of ['h', 'g']) $(k + '-cpu').onclick = e => fromHome(e.currentTarget, true);
+  $('g-pals').onclick = e => fromHome(e.currentTarget, false); $('h-pals').onclick = () => go('online');
   $('h-rules').onclick = () => $('d-rules').showModal();
   const glide = e => e.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
   $('h-down').onclick = e => { e.preventDefault(); glide($('moves')); };
@@ -254,15 +265,18 @@
 
   /* ---------- choosing a star ---------- */
   function openPick(id) {
+    document.querySelector('.own').hidden = !!S.online;
     slot = id; $('pick-h').textContent = id === 'centre' ? 'Star for the middle' : `Star for the ${id} house`;
     $('own-msg').textContent = 'The picture stays in this browser. It is not uploaded.';
     drawGallery(); $('d-pick').showModal();
   }
   function drawGallery() {
     $('filters').innerHTML = ['All', 'Music', 'Sport', 'Screen', 'Icons'].concat(S.own.length ? 'Mine' : []).map(f => `<button type="button" data-f="${f}" aria-pressed="${f === filter}">${f}</button>`).join('');
-    $('gallery').innerHTML = people().filter(s => filter === 'All' || s.kind === filter).map(s => `<button type="button" data-id="${esc(s.id)}" aria-pressed="${S.pics[slot] === s.id}"><img alt="" loading="lazy" src="${esc(s.src)}"><span>${esc(s.name)}</span></button>`).join('');
+    const taken = S.online ? Object.keys(S.pics).filter(k => k !== slot && (k === 'centre' || net.seats()[k])).map(k => S.pics[k]) : [];
+    $('gallery').innerHTML = people().filter(s => !taken.includes(s.id)).filter(s => filter === 'All' || s.kind === filter).map(s => `<button type="button" data-id="${esc(s.id)}" aria-pressed="${S.pics[slot] === s.id}"><img alt="" loading="lazy" src="${esc(s.src)}"><span>${esc(s.name)}</span></button>`).join('');
   }
   function choose(id) {
+    if (S.online) { $('d-pick').close(); net.star(id); return true; }
     const other = Object.keys(S.pics).find(k => k !== slot && S.pics[k] === id);
     if (other) S.pics[other] = S.pics[slot];                             // already on the board: swap places
     S.pics[slot] = id; const ok = save(); $('d-pick').close(); show(); return ok;
@@ -294,23 +308,22 @@
   const throwDie = () => { const b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0] >= 252); return b[0] % 6 + 1; };
   const say = t => { $('msg').textContent = t; };
   const note = t => { S.log.unshift(t); S.log.length = Math.min(S.log.length, 5); $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join(''); };
-  const human = () => !S.seats[L.mover(S.g)].cpu;
   let clock = 0, dieOpen = false;
 
   function drawPlay() {
     const g = S.g, c = L.mover(g);
-    $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : S.seats[c].cpu ? ' (computer)' : '');
+    $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : S.seats[c].cpu ? ' (computer)' : S.online && c === net.mySeat() ? ' (you)' : '');
     $('scores').innerHTML = g.order.map(k => {
       const home = g.pieces[k].filter(p => p === L.HOME).length, out = g.pieces[k].filter(L.inPlay).length;
       return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}</span></div>`;
     }).join('');
     $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join('');
-    const ready = human() && !busy && (g.phase === 'roll' || g.phase === 'six');
+    const ready = role(c) === 'me' && !busy && (g.phase === 'roll' || g.phase === 'six');
     $('die').disabled = !ready; $('die').classList.toggle('ready', ready);
     face(g.phase === 'count' || g.phase === 'move' ? g.dice[g.dice.length - 1] : g.die); drawSpeed();
     drawPool();
   }
-  const drawSpeed = () => { $('speed-box').hidden = !S.g.order.some(c => S.seats[c].cpu); $('b-fast').textContent = S.fast ? 'Computer turns: fast' : 'Computer turns: normal speed'; $('b-fast').setAttribute('aria-pressed', S.fast); };
+  const drawSpeed = () => { $('speed-box').hidden = S.online || !S.g.order.some(c => S.seats[c].cpu); $('b-fast').textContent = S.fast ? 'Computer turns: fast' : 'Computer turns: normal speed'; $('b-fast').setAttribute('aria-pressed', S.fast); };
   const list = d => (d.length > 1 ? d.slice(0, -1).join(', ') + ' and ' : '') + d[d.length - 1];
   function drawPool() {
     const g = S.g;
@@ -346,7 +359,7 @@
     const same = (a, b) => g.pieces[c][a] === g.pieces[c][b] && (g.pieces[c][a] !== null);
     const pick = m => {
       clearMoves(); busy = true;
-      if (six) { L.countNow(g); note(`${who(c)} counts and gives up the extra roll.`); }
+      if (six) { L.countNow(g); tell({ t: 'stop' }); note(`${who(c)} counts and gives up the extra roll.`); }
       play(m, epoch);
     };
     const rings = () => {
@@ -363,7 +376,7 @@
     $('choices').onclick = e => {
       const v = e.target.dataset.m; if (v === undefined || busy) return;
       if (v !== 'skip') return pick(moves[v]);
-      clearMoves(); L.skipMove(g); note(`${who(c)} left the kick.`); save(); next();
+      clearMoves(); L.skipMove(g); tell({ t: 'skip' }); note(`${who(c)} left the kick.`); save(); next();
     };
     rings();
     g.pieces[c].forEach((p, i) => {
@@ -396,11 +409,12 @@
     clock = setInterval(() => {
       const now = Date.now(), gone = now - last; last = now;
       if (ep !== epoch) return clearInterval(clock);
-      if (document.hidden || document.querySelector('dialog[open]')) return;     // the clock waits
-      left -= Math.min(gone, 400); bar.style.width = Math.max(0, left / HOLD * 100) + '%';
+      if (!S.online && (document.hidden || document.querySelector('dialog[open]'))) return;     // the clock waits, but not for one phone of four
+      left -= S.online ? gone : Math.min(gone, 400); bar.style.width = Math.max(0, left / HOLD * 100) + '%';
       if (left > 0) return;
       clearInterval(clock); $('timer').hidden = true;
-      if (S.seats[nxt].cpu) return forgot();               // the computer rolls as soon as it may
+      if (role(nxt) === 'cpu') return forgot();            // the computer rolls as soon as it may
+      if (role(nxt) === 'wait') return;
       dieOpen = true; $('die').disabled = false; $('die').classList.add('ready');
       const own = nxt === L.mover(g);
       say(S.seats[L.mover(g)].cpu ? `${who(L.mover(g))} has not counted. ${who(nxt)}, roll now to catch them!`
@@ -409,29 +423,31 @@
   }
 
   /* Rule 11: the Owner forgot. The Laborer picks one of the Owner's pieces to kick, or lets it go. */
-  function forgot() {
-    const g = S.g; clearMoves(); note(`${who(L.mover(g))} forgot to count for ${who(L.current(g))}!`);
-    L.forget(g); save(); snd.slam(); next();
+  function forgot(far) {
+    const g = S.g; if (g.phase !== 'count') return; clearMoves(); note(`${who(L.mover(g))} forgot to count for ${who(L.current(g))}!`);
+    L.forget(g); far === true ? net.took(g) : tell({ t: 'forget' }); save(); snd.slam(); next();
   }
-  async function penalty(ep) {
-    const g = S.g, c = L.current(g), o = g.owner[c], can = L.penaltyPieces(g);
-    const done = async i => {
+  async function sentence(i, ep, far) {
+      const g = S.g, c = L.current(g), o = g.owner[c];
       if (ep !== epoch || busy) return; busy = true; clearMoves();
-      L.punish(g, i); if (i !== null) forget(o, i); save();
+      L.punish(g, i); far ? net.took(g) : tell({ t: 'punish', i }); if (i !== null) forget(o, i); save();
       if (i === null) note(`${who(c)} lets it go.`);
       else { note(`Kɔ fie! ${who(c)} kicks a piece of ${who(o)}'s to the house. ${who(o)} no longer counts for ${who(c)}.`); save(); snd.slam(); $(`p-${o}-${i}`).classList.add('fly'); layout(); await save(); await wait(560); $(`p-${o}-${i}`)?.classList.remove('fly'); if (ep !== epoch) return; }
       next();
-    };
+  }
+  async function penalty(ep) {
+    const g = S.g, c = L.current(g), o = g.owner[c], can = L.penaltyPieces(g), done = i => sentence(i, ep);
+    if (role(c) === 'wait') { say(`${who(o)} forgot to count. ${who(c)} may kick one of their pieces home.`); return; }
     say(`${who(o)} forgot to count your roll. Kick one of their pieces home!`);
-    if (S.seats[c].cpu) { await wait(900); if (ep === epoch) done(can.reduce((a, b) => (g.pieces[o][b] > g.pieces[o][a] ? b : a))); return; }
+    if (role(c) === 'cpu') { await wait(900); if (ep === epoch) done(can.reduce((a, b) => (g.pieces[o][b] > g.pieces[o][a] ? b : a))); return; }
     $('choices').innerHTML = can.map(i => `<button type="button" class="kick" data-i="${i}">Kick piece ${i + 1}</button>`).join('') + '<button type="button" data-i="none">Let it go</button>';
     $('choices').onclick = e => { const v = e.target.dataset.i; if (v !== undefined) done(v === 'none' ? null : +v); };
     can.forEach(i => { const e = $(`p-${o}-${i}`); e.classList.add('can'); e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', `Kick piece ${i + 1}`); e.onclick = () => done(i); });
   }
 
-  async function play(m, ep) {
+  async function play(m, ep, far) {
     const g = S.g, c = L.mover(g), name = who(c), hit = victim(c, m), die = m.die, lab = g.phase === 'count' ? who(L.current(g)) : '';
-    const over = L.left(g, m), was = g.turn, res = L.applyMove(g, m); save();
+    const over = L.left(g, m), was = g.turn, res = L.applyMove(g, m); far ? net.took(g) : tell({ t: 'move', m: [m.piece, m.die, m.to, m.kind, +m.cut, +m.raid, +m.past] }); save();
     $('die').disabled = true;
     const word = { green: [6.27, 7.5], blue: [7.5, 6.27], red: [8.73, 7.5], yellow: [7.5, 8.73] }[c];
     const at = p => { const [x, y] = p === L.HOME ? word : centreOf(c, p, m.piece); put(c, m.piece, x, y, 1.12); };
@@ -458,11 +474,11 @@
     save(); next();
   }
 
-  async function rollNow(ep) {
+  async function rollNow(ep, far) {
     const g = S.g, c = L.current(g); if (busy || (g.phase !== 'roll' && g.phase !== 'six')) return;
     busy = true; clearMoves(); $('die').disabled = true; $('die').classList.remove('ready'); $('die').classList.add('roll'); snd.roll();
     for (let i = 0; i < 6; i++) { face(1 + (i * 5 + 2) % 6); await wait(85); if (ep !== epoch) return $('die').classList.remove('roll'); }
-    const boss = g.owner[c], n = throwDie(), had = g.dice.concat(n), moves = L.roll(g, n); $('die').classList.remove('roll'); face(n); save();
+    const boss = g.owner[c], n = far ? far.d : throwDie(), had = g.dice.concat(n), moves = L.roll(g, n); far ? net.took(g) : tell({ t: 'roll', d: n }); $('die').classList.remove('roll'); face(n); save();
     if (boss && n === 6) note(`${who(c)} rolls a six and is free!`);
     if (g.phase === 'six') {
       note(`${who(c)} rolls a six.`); await wait(S.seats[c].cpu ? 500 : 250); if (ep !== epoch) return;
@@ -484,14 +500,38 @@
     }
     decide(moves, ep);
   }
+  /* A play that was made on another phone: the same thing happens here, with the same show. */
+  function act(e) {
+    const g = S.g, ep = epoch, i = e.i === null ? null : +e.i, now = g.phase; clearMoves();
+    try {
+      if (e.t === 'roll' && (now === 'roll' || now === 'six') && [1, 2, 3, 4, 5, 6].includes(e.d)) return rollNow(ep, e);
+      if (e.t === 'stop' && now === 'six') { L.countNow(g); net.took(g); note(`${who(L.mover(g))} counts and gives up the extra roll.`); return next(); }
+      if (e.t === 'skip') { const c = L.mover(g); L.skipMove(g); net.took(g); note(`${who(c)} left the kick.`); return next(); }
+      if (e.t === 'forget' && now === 'count') return forgot(true);
+      if (e.t === 'punish' && now === 'penalty' && (i === null || L.penaltyPieces(g).includes(i))) return sentence(i, ep, true);
+      if (e.t === 'move' && Array.isArray(e.m)) {
+        const m = L.allMoves(g).find(x => String([x.piece, x.die, x.to, x.kind, +x.cut, +x.raid, +x.past]) === String(e.m));
+        if (m) { busy = true; return play(m, ep, true); }
+      }
+    } catch (x) { /* does not fit this board */ }
+    net.fix();                                             // take the room's own copy instead
+  }
   async function decide(moves, ep) {
+    if (S.online) {
+      if (net.peek()) { busy = false; return act(net.peek()); }
+      if (role(L.mover(S.g)) === 'wait') {
+        const g = S.g, n = who(L.mover(g)); busy = false; drawPlay();
+        say(g.phase === 'count' ? `${who(L.current(g))}, the Laborer, rolled ${g.die}. ${n} must count it.` : `${n} is counting ${list(g.dice)}.`);
+        if (g.phase === 'count') hold(); return;
+      }
+    }
     const c = L.mover(S.g), count = S.g.phase === 'count';
     if (count) { busy = true; drawPlay(); } else drawPool();
-    if (S.seats[c].cpu) {
+    if (role(c) === 'cpu') {
       busy = true; say(count ? `${who(L.current(S.g))}, the Laborer, rolled ${S.g.die}.` : `Counting ${list(S.g.dice)}.`); await wait(count ? 1000 : 500); if (ep !== epoch) return;
-      if (count && Math.random() < (S.fierce ? 0.04 : 0.1)) return hold();   // even the computer forgets
+      if (count && Math.random() < (S.fierce ? 0.04 : 0.1)) { if (S.online) busy = false; return hold(); }   // even the computer forgets
       const m = L.chooseMove(S.g, S.fierce); if (m) return play(m, ep);
-      L.skipMove(S.g); note(`${who(c)} left the kick.`); save(); return next();
+      L.skipMove(S.g); tell({ t: 'skip' }); note(`${who(c)} left the kick.`); save(); return next();
     }
     if (S.assist && !count && moves.length === 1 && !moves[0].optional) { busy = true; say(`Assisted move: you count ${moves[0].die}.`); await wait(450); if (ep === epoch) play(moves[0], ep); return; }
     busy = false; offer(moves);
@@ -499,17 +539,19 @@
   async function next() {
     const ep = epoch, g = S.g; busy = false; clearMoves(); drawPlay(); layout();
     if (g.phase === 'over') return win();
+    if (S.online && net.peek()) return act(net.peek());
     if (g.phase === 'move' || g.phase === 'count') return decide(L.allMoves(g), ep);
     if (g.phase === 'penalty') return penalty(ep);
-    const six = g.phase === 'six';
-    if (human()) {
+    const six = g.phase === 'six', r = role(L.current(g));
+    if (r === 'wait') return say(six ? `${who(L.current(g))} rolled a six and may roll again.` : `Waiting for ${who(L.current(g))} to roll.`);
+    if (r === 'me') {
       if (six) {                                           // Rule 12: the next roll is theirs, unless they start counting
         const moves = L.canCountAll(g) ? L.allMoves(g) : []; if (moves.length) offer(moves);
         say(moves.length ? 'Nsia, a six! Roll again. To stop here, count a piece instead.' : 'Nsia, a six! Roll again.');
       } else say(g.owner[L.current(g)] ? `Only a six frees you. ${who(g.owner[L.current(g)])} counts the rest.` : 'Your turn. Tap the die.');
       return;
     }
-    if (six && !L.chooseRoll(g)) { note(`${who(L.current(g))} counts and gives up the extra roll.`); L.countNow(g); save(); return next(); }
+    if (six && !L.chooseRoll(g)) { note(`${who(L.current(g))} counts and gives up the extra roll.`); L.countNow(g); tell({ t: 'stop' }); save(); return next(); }
     say(six ? 'Six! Rolling again.' : 'Rolling.');
     await wait(550); if (ep === epoch) rollNow(ep);
   }
@@ -517,19 +559,35 @@
     const c = S.g.winner, p = star(S.pics[c]); snd.win(); say('All four pieces home!');
     $('d-win').dataset.c = c; $('win-pic').innerHTML = `<img alt="${esc(p.name)}" src="${esc(p.src)}">`;
     $('win-h').textContent = `Ayekoo, ${who(c)}!`; $('win-p').textContent = `All four pieces home for the ${c} house and ${p.name}.`;
+    $('b-change').textContent = S.online ? 'Leave the room' : 'Change players or stars';
     if (!$('d-win').open) $('d-win').showModal();
   }
+
+  /* ---------- playing from different phones ---------- */
+  const mirror = () => { const seats = net.seats(); for (const c of L.COLOURS) if (seats[c]) S.seats[c] = { name: seats[c].name, cpu: seats[c].cpu || seats[c].away }; S.pics = net.pics(); };
+  net = Online({
+    esc, stars: STARS, view: () => view, turn: () => { const g = S.online && S.g; return g && (g.phase === 'penalty' ? L.current(g) : L.mover(g)); },
+    wish: () => { const s = (offline || S).pics[(offline || S).first]; return STARS.some(x => x.id === s) && s !== DEFAULT_PICS.centre ? s : ''; },
+    enter() { if (!S.online) { offline = S; S = Object.assign(fresh(), { sound: S.sound, online: true }); } },
+    exit() { if (!S.online) return; const at = view, sound = S.sound; S = offline; S.sound = sound; offline = null; save(); epoch++; busy = false; clearMoves(); if (at !== 'home') { if (at === 'online') show(); else go('online'); } else show(); },
+    lobby() { const had = S.g; S.g = null; mirror(); if (view === 'play' || (had && view === 'online')) go('online'); else if (view === 'online') drawBoard(); else drawHome(); },
+    adopt(g, first) { S.g = g; if (first) { S.log = []; S.spots = {}; } mirror(); if (view === 'home') return show(); if (view !== 'play') return go('play'); epoch++; busy = false; $('die').classList.remove('roll'); clearMoves(); drawBoard(); next(); },
+    seats() { mirror(); if (view === 'play' && busy) drawPlay(); },
+    poke() { if (view !== 'play' || busy) return; next(); },
+    pick: c => openPick(c)
+  });
   function start() { epoch++; busy = false; S.g = L.newGame(line()); S.log = []; S.spots = {}; save(); go('play'); }
   function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); go('setup'); }
 
   $('die').onclick = () => (dieOpen ? forgot() : rollNow(epoch));   // rolling before the Owner has counted catches them
   $('b-start').onclick = start;
-  $('b-again').onclick = () => { $('d-win').close(); start(); };
-  $('b-change').onclick = () => { $('d-win').close(); stop(); };
+  $('b-again').onclick = () => { $('d-win').close(); if (S.online) net.again(); else start(); };
+  $('b-change').onclick = () => { $('d-win').close(); if (S.online) net.leave(); else stop(); };
+  $('on-local').onclick = () => { net.stay(); if (live()) go('play'); else go('setup'); };
   let sure = 0;
   $('b-new').onclick = e => {                             // two taps, so a game is not lost by accident
-    if (sure || S.g.phase === 'over') { clearTimeout(sure); sure = 0; e.target.textContent = 'New game'; return stop(); }
-    e.target.textContent = 'End this game?'; sure = setTimeout(() => { sure = 0; $('b-new').textContent = 'New game'; }, 3000);
+    if (sure || S.g.phase === 'over') { clearTimeout(sure); sure = 0; e.target.textContent = newLab(); return S.online ? net.leave() : stop(); }
+    e.target.textContent = S.online ? 'Really leave?' : 'End this game?'; sure = setTimeout(() => { sure = 0; $('b-new').textContent = newLab(); }, 3000);
   };
   $('b-sound').onclick = () => { S.sound = !S.sound; save(); $('b-sound').textContent = S.sound ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', S.sound); snd.step(); };
   $('b-fast').onclick = () => { S.fast = !S.fast; save(); drawSpeed(); };
@@ -556,6 +614,6 @@
     }
     route();
   }
-  window.claude?.hot?.snapshot?.(() => S);
+  window.claude?.hot?.snapshot?.(() => offline || S);
   if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data);
 }

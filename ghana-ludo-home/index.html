@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ghana Ludo</title>
-<meta name="claude:search" content="A playable Ghanaian Ludo board game that opens on a scrolling 3D home page, with the board on red earth under a tree and a game playing itself, for 2 to 4 people sharing a screen or playing the computer. Players roll a die, race four pieces home, build towers and kick rivals back to their house. The painted yellow wooden board has a Ghanaian celebrity's photo in each corner house and the centre, which can be swapped or replaced with an uploaded picture before the game. Also called Ludu, Parcheesi or Pachisi.">
+<meta name="claude:search" content="A playable Ghanaian Ludo board game that opens on a scrolling 3D home page, with the board on red earth under a tree and a game playing itself, for 2 to 4 people sharing a screen, joining from their own phones with a room code, or playing the computer. Players roll a die, race four pieces home, build towers and kick rivals back to their house. The painted yellow wooden board has a Ghanaian celebrity's photo in each corner house and the centre, which can be swapped or replaced with an uploaded picture before the game. Also called Ludu, Parcheesi or Pachisi.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -72,10 +72,31 @@
     <button id="b-start" type="button" class="go">Start the game</button></div>
   </section>
 
+  <section id="online" aria-label="Join a game" hidden>
+    <div id="on-door"><form id="on-form">
+      <h2>Join a Game</h2>
+      <label class="lab" for="on-name">Your name</label><input id="on-name" maxlength="14" autocomplete="off">
+      <label class="lab" for="on-code">The code your friend sent you</label>
+      <div class="row"><input id="on-code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KXTR"><button id="on-join" type="submit" class="go">Join</button></div>
+      <p class="or">No code? Start a room and send the code to your friends.</p>
+      <button id="on-make" type="button" class="plain">Start a new room</button>
+    </form></div>
+    <div id="on-room" hidden>
+      <p class="lab">Room code</p><p id="on-code-big"></p>
+      <button id="on-copy" type="button" class="plain">Copy the invitation</button><textarea id="on-inv" rows="3" readonly hidden aria-label="Invitation"></textarea>
+      <div id="on-seats"></div>
+      <p id="on-wait" role="status"></p>
+      <div class="row"><button id="on-leave" type="button" class="plain">Leave the room</button><button id="on-start" type="button" class="go">Start the game</button></div>
+    </div>
+    <p id="on-msg" role="status"></p>
+    <button id="on-local" type="button" class="link">Everybody is here? Play on one screen</button>
+  </section>
+
   <section id="play" aria-label="Game" hidden>
     <div id="turn"><div><h2 id="who"></h2><p id="msg" role="status" aria-live="polite"></p><p id="pool"></p></div>
       <button id="die" type="button" aria-label="Roll the die"></button></div>
     <div id="timer" hidden><i></i></div>
+    <div id="stall" role="status" hidden><span></span><button type="button"></button></div>
     <div id="choices"></div>
     <div id="scores"></div>
     <ol id="log" aria-label="What happened"></ol>
@@ -145,6 +166,9 @@
 </dialog>
 <script src="engine.js"></script>
 <script src="stars.js"></script>
+<script src="rooms.js"></script>
+<script src="link-claude.js"></script>
+<script src="online.js"></script>
 <script src="vendor/three-0.159.0.min.js" defer></script>
 <script src="home3d.js" defer></script>
 <script src="houses3d.js" defer></script>
