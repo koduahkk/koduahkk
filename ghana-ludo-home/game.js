@@ -202,7 +202,7 @@
     const on = live();
     document.querySelectorAll('[data-lab]').forEach(b => { b.textContent = b.dataset.lab; }); armed = null;
     $('h-go').hidden = !on; $('h-cpu').classList.toggle('gold', !on);
-    $('float').textContent = on ? 'Continue your game' : 'Play now';
+    $('float').textContent = on ? 'Continue your game' : 'Play Now';
     $('cast-p').textContent = on ? 'Your stars stay put until this game is over.' : `Tap a house, then tap a face. There are ${STARS.length} Ghanaian musicians, footballers, actors and icons here, or you can add your own picture.`;
     $('houses').innerHTML = SLOTS.map(c => { const s = star(S.pics[c]), mid = c === 'centre'; return `<button type="button" data-slot="${c}" data-c="${c}"${mid ? ' style="--c:#231510;--on:#fff"' : ''} aria-pressed="${!on && cast === c}"${on ? ' disabled' : ''} aria-label="${mid ? 'Middle of the board' : NAME[c] + ' house'}: ${esc(s.name)}"><img alt="" src="${esc(s.src)}"><span style="--l:${Math.max(...s.name.split(/\s+/).map(w => w.length), 5)}">${esc(s.name)}</span></button>`; }).join('');
     $('faces').innerHTML = people().map(s => { const c = SLOTS.find(k => S.pics[k] === s.id); return `<button type="button" data-id="${esc(s.id)}"${c ? ` data-in data-c="${c}"${c === 'centre' ? ' style="--c:#231510"' : ''}` : ''}${on ? ' disabled' : ''} aria-label="${esc(s.name)}" title="${esc(s.name)}"><img alt="" loading="lazy" src="${esc(s.src)}"></button>`; }).join('')
