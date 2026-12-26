@@ -207,7 +207,7 @@ function Board3D(canvas, { seatOf, svg, photos, calm }) {
     aim(dt); gl.render(scene, cam);
   }
   return {
-    paint, perform,
+    kit: { men, dg, sides, turned, env }, paint, perform,
     game(x) { saved = x; perform(Math.max(0, now), true); },
     scroll(p) { goal = p; perform(Math.round(p)); },
     point(x, y) { px = x; py = y; },

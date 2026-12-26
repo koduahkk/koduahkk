@@ -164,7 +164,7 @@
   const SLOTS = ['red', 'yellow', 'green', 'blue', 'centre'];
   const live = () => !!S.g && S.g.phase !== 'over';
   const inView = e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-  let board3 = null, cast = 'red', armed = null;
+  let board3 = null, racks = null, cast = 'red', armed = null;
   /* The 3D board. Without WebGL the page keeps the flat board instead. */
   function start3D() {
     if (board3 || document.readyState === 'loading' || $('home').classList.contains('flat')) return;
@@ -178,11 +178,20 @@
       board3.paint().then(() => $('home').classList.add('ready'));
     } catch (e) { flat(); }
   }
+  function startRack() {                                    // the star panels, once they are nearly in view
+    if (racks || !board3 || $('home').classList.contains('norack') || $('rack').getBoundingClientRect().top > innerHeight * 1.8) return;
+    try {
+      $('home').classList.add('solid'); racks = Houses3D($('h3d'), $('rack'), { kit: board3.kit, calm: calm.matches }); racks.ready();
+      $('h3d').addEventListener('webglcontextlost', noRack);
+    } catch (e) { noRack(); }
+  }
+  function noRack() { racks = null; $('home').classList.remove('solid'); $('home').classList.add('norack'); }
   function flat() { board3 = null; $('home').classList.remove('ready'); $('home').classList.add('flat'); }
   function onScroll() {
     const on = view === 'home', y = scrollY;
     if (board3) board3.run(on && !document.hidden && inView($('story')));
     if (!on) return;
+    startRack(); if (racks) racks.look(inView($('rack')));
     const acts = [...document.querySelectorAll('.act')], mid = y + innerHeight / 2, c = acts.map(a => a.offsetTop + a.offsetHeight / 2);
     let p = 0; for (let i = 0; i < c.length - 1; i++) if (mid > c[i]) p = i + Math.min(1, (mid - c[i]) / (c[i + 1] - c[i]));
     if (board3) board3.scroll(p);
@@ -199,10 +208,11 @@
     $('faces').innerHTML = people().map(s => { const c = SLOTS.find(k => S.pics[k] === s.id); return `<button type="button" data-id="${esc(s.id)}"${c ? ` data-in data-c="${c}"${c === 'centre' ? ' style="--c:#231510"' : ''}` : ''}${on ? ' disabled' : ''} aria-label="${esc(s.name)}" title="${esc(s.name)}"><img alt="" loading="lazy" src="${esc(s.src)}"></button>`; }).join('')
       + (on ? '' : '<button type="button" class="add" data-add>Add your own</button>');
   }
+  const measure = () => { if (racks && view === 'home') racks.update(); };
   function chase() {                                       // the home page is on screen
     start3D();
     if (board3) { board3.game(live() ? S.g : null); board3.paint(); }
-    onScroll();
+    onScroll(); measure();
   }
   function fromHome(btn, cpu) {                            // a second tap is needed to give up an unfinished game
     if (live() && armed !== btn) { drawHome(); armed = btn; btn.textContent = 'End the old game?'; return; }
@@ -210,7 +220,7 @@
     for (const c of L.COLOURS) S.seats[c].cpu = cpu && c !== S.first;
     save(); go('setup');
   }
-  $('houses').onclick = e => { const b = e.target.closest('[data-slot]'); if (b) { cast = b.dataset.slot; drawHome(); $('houses').querySelector(`[data-slot=${cast}]`).focus({ preventScroll: true }); } };
+  $('houses').onclick = e => { const b = e.target.closest('[data-slot]'); if (b) { cast = b.dataset.slot; drawHome(); measure(); $('houses').querySelector(`[data-slot=${cast}]`).focus({ preventScroll: true }); } };
   $('faces').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if ('add' in b.dataset) return openPick(cast);
@@ -223,8 +233,8 @@
   const glide = e => e.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'center' });
   $('h-down').onclick = e => { e.preventDefault(); glide($('moves')); };
   $('float').onclick = () => { if (live()) go('play'); else glide($('begin')); };
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); document.addEventListener('visibilitychange', onScroll);
-  addEventListener('pointermove', e => { if (board3 && e.pointerType === 'mouse') board3.point(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); }, { passive: true });
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => { onScroll(); measure(); }); document.addEventListener('visibilitychange', onScroll);
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; if (board3) board3.point(x, y); if (racks) racks.point(x, y); }, { passive: true });
   addEventListener('DOMContentLoaded', () => { if (view === 'home') chase(); });
   $('count').onclick = e => { const v = +e.target.dataset.v; if (v) { S.n = v; save(); drawSetup(); drawPieces(); } };
   $('colour').onclick = e => {

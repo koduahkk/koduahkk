@@ -42,7 +42,7 @@
   <section id="cast" aria-labelledby="cast-h">
     <div class="in">
       <div class="lead"><h2 id="cast-h">Who sits in your house?</h2><p id="cast-p"></p></div>
-      <div id="houses" role="group" aria-label="Choose a house to fill"></div>
+      <div id="rack"><canvas id="h3d" aria-hidden="true"></canvas><div id="houses" role="group" aria-label="Choose a house to fill"></div></div>
       <div id="faces" role="group" aria-label="Stars"></div>
     </div>
   </section>
@@ -51,7 +51,7 @@
     <div data-c="red"><h2>You against the computer</h2><p>Take on one, two or three of them. Choose friendly for a quick game, or fierce if you want to be kicked.</p><button id="g-cpu" type="button" class="big gold" data-lab="Play the computer">Play the computer</button><img class="pcs" alt="" loading="lazy" width="1400" height="700" src="art/computer.webp"></div>
     <div data-c="green"><h2>Everybody round one screen</h2><p>Two, three or four of you. Put the phone in the middle, play your turn and pass it on.</p><button id="g-pals" type="button" class="big" data-lab="Play with friends">Play with friends</button><img class="pcs" alt="" loading="lazy" width="1400" height="700" src="art/friends.webp"></div>
   </section>
-  <button id="float" type="button" class="big gold" hidden>Play now</button>
+  <button id="float" type="button" class="big dark" hidden>Play now</button>
 </div>
 <main id="table">
   <div id="boardwrap"><svg id="board" viewBox="-1.25 -1.25 17.5 17.5" role="group" aria-label="Ludo board"></svg></div>
@@ -147,6 +147,7 @@
 <script src="stars.js"></script>
 <script src="vendor/three-0.159.0.min.js" defer></script>
 <script src="home3d.js" defer></script>
+<script src="houses3d.js" defer></script>
 <script src="game.js"></script>
 </body>
 </html>
