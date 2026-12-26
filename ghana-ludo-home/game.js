@@ -41,7 +41,8 @@
         if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: also with the silent switch on
         ac = new (window.AudioContext || window.webkitAudioContext)();
         const soft = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = 2.2;      // loud enough for a small speaker, without crackling
-        out.connect(soft).connect(ac.destination);
+        const level = ac.createGain(); level.gain.value = .5;      // the volume of the whole game: 1 is full, .5 is half
+        out.connect(soft).connect(level).connect(ac.destination);
       }
       return ac.state === 'running' ? Promise.resolve() : ac.resume();
     } catch (e) { return null; }                           // no sound here
