@@ -20,6 +20,7 @@ Sources: **CAINE** americanrhetoric.com transcript of the briefing of 3 January 
 | CIA team since August; source close to him | NBC, CBS2 | anonymous officials |
 | The general's quote | CAINE | word for word |
 | Copy of the house, blowtorches, steel room | NBC, CBS2 (Trump, officials) | |
+| The copy stood in Kentucky | New York Times and Reuters, as reported by [LEX18](https://www.lex18.com/news/politics/report-u-s-special-ops-built-replica-of-maduros-compound-in-kentucky-to-train-delta-force-commandos) and [WUKY](https://www.wuky.org/wuky-news/2026-01-05/nyt-mock-maduro-compound-in-kentucky-served-as-training-facility) | on screen: "according to news reports" |
 | Fort Tiuna, slept in several places | WP, NBC | location of the house named by a leader of his party |
 | Envoy from China, 2 January | foxnews.com 3 January | |
 | Order 22:46 Washington = 23:46 Caracas; "Good luck, and Godspeed" | CAINE, WP | |

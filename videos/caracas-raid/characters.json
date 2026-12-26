@@ -55,6 +55,21 @@
      "hat": null,
      "shoes": "#7a6244"
     }
+   },
+   "bare": {
+    "gear": {
+     "vest": {
+      "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
+      "height": 52,
+      "up": 3.6,
+      "forward": 0.8,
+      "grow": [
+       1.1,
+       1.2
+      ],
+      "lift": 1.5
+     }
+    }
    }
   },
   "moves": {
@@ -110,6 +125,24 @@
   "moves": {
    "walk": "m_walk_fast",
    "idle": "m_look_around"
+  },
+  "wardrobe": {
+   "bare": {
+    "gear": {
+     "vest": {
+      "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
+      "height": 53,
+      "tint": "#a9ad98",
+      "up": 3.6,
+      "forward": 0.8,
+      "grow": [
+       1.1,
+       1.2
+      ],
+      "lift": 1.5
+     }
+    }
+   }
   }
  },
  "president": {
