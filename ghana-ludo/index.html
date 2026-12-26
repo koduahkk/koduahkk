@@ -36,7 +36,7 @@
   </section>
 
   <section id="play" aria-label="Game" hidden>
-    <div id="turn"><div><h2 id="who"></h2><p id="msg" role="status" aria-live="polite"></p></div>
+    <div id="turn"><div><h2 id="who"></h2><p id="msg" role="status" aria-live="polite"></p><p id="pool"></p></div>
       <button id="die" type="button" aria-label="Roll the die"></button></div>
     <div id="timer" hidden><i></i></div>
     <div id="choices"></div>
@@ -63,7 +63,8 @@
   <div class="dh"><h2 id="rules-h">How we play</h2><button type="button" class="x" aria-label="Close">Close</button></div>
   <dl>
     <dt>Winning</dt><dd>First player to bring all four pieces home wins.</dd>
-    <dt>Rolling</dt><dd>One roll a turn. A six earns another roll. You may take it or leave it.</dd>
+    <dt>Rolling</dt><dd>One roll a turn. A six earns another roll.</dd>
+    <dt>Continue or not</dt><dd>After a six, roll again before you count it. Then count all your rolls. If you count the six first, you give up the extra roll.</dd>
     <dt>Players</dt><dd>2 to 4. With two players you sit opposite: red faces green, yellow faces blue.</dd>
     <dt>Coming out</dt><dd>You need a 6 to bring a piece out of your house. Each 6 brings out one piece.</dd>
     <dt>Waste</dt><dd>With no piece on the field, every roll except a 6 is wasted, unless you are a Laborer.</dd>
@@ -72,7 +73,8 @@
     <dt>Back kick</dt><dd>You may count backward, but only when it lands exactly on an opponent.</dd>
     <dt>Shortcut kick</dt><dd>Your count lands on one side of a row, an opponent sits on the other side, and the middle square is empty: cut across and kick.</dd>
     <dt>Home kick</dt><dd>A rival may enter your middle lane only to kick a piece of yours there, and only on the exact roll.</dd>
-    <dt>The Laborer</dt><dd>When your last piece on the field is kicked, you become the Laborer of whoever kicked it. That Owner counts your rolls with their own pieces until you roll a 6. The Owner must count your roll before the next player rolls. That roll is held for 10 seconds. If the next player rolls first, the Owner forgot, and you may kick any one of their pieces home. With two players the next player is the Owner, so rolling before counting is forgetting.</dd>
+    <dt>The lazy way</dt><dd>When your piece is on the far side of your own arm from where you came out, it turns into your middle lane to finish. A back kick or a shortcut that puts it there counts too, with no need to go round the board. You may go past your lane only to kick.</dd>
+    <dt>The Laborer</dt><dd>When your last piece on the field is kicked, you become the Laborer of whoever kicked it. That Owner counts your rolls with their own pieces until you roll a 6. The Owner must count your roll before the next player rolls. That roll is held for 10 seconds. If the next player rolls first, the Owner forgot, and you may kick any one of their pieces home. Once you do, they lose the right to count your rolls. With two players the next player is the Owner, so rolling before counting is forgetting.</dd>
   </dl>
   <h3>Not settled yet</h3>
   <p>The written rules do not cover these. This is how the game plays them for now.</p>
@@ -84,7 +86,9 @@
     <li>You need the exact number to reach home.</li>
     <li>A tower cannot be landed on or kicked by another colour.</li>
     <li>Back kicks, shortcut kicks and home kicks are your choice. If you have an ordinary move, you must play something.</li>
-    <li>A piece that kicks its way back behind its own start, or cuts past its own home turning, must go round again.</li>
+    <li>After several sixes you may count your rolls in any order, with any of your pieces. A roll you cannot use is lost.</li>
+    <li>A piece that goes past its lane to kick must go round again. So must a piece that kicks back to the square just behind its start, because that is still the coming-out side.</li>
+    <li>A Laborer who lets the forgetful Owner off stays their Laborer.</li>
     <li>There is no limit on sixes in a row.</li>
     <li>Player 1 starts, and play goes clockwise.</li>
   </ul>

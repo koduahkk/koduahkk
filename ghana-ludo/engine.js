@@ -24,7 +24,8 @@
 
   /* A piece is one number, counted from its own start square:
        null = in the house, 0..50 = outer track, 51..55 = own coloured lane, 56 = home.
-     Below 0 = it was moved back behind its own start and must come round again.
+     -1 = the one square behind its start on the same side of the arm: it must come round again.
+     Further back than that it is on the far side of its own arm, so it counts as 44..50 (Rule 13).
      In a rival's lane (Rule 10) it is the rival's turning square less a tenth per step inside,
      so 24 is the turning square and 23.8 is two squares up that lane. */
   const LAST = 50, HOME = 56;
@@ -34,6 +35,7 @@
   const gate = p => Math.ceil(p), depth = p => Math.round((gate(p) - p) * 10);
   const inside = (gatePos, steps) => (steps ? Math.round(gatePos * 10 - steps) / 10 : gatePos);
   const laneAt = (colour, p) => COLOURS.find(c => mod(START[c] + LAST) === mod(START[colour] + p));
+  const settle = p => (p < -1 ? Math.round((p + 52) * 10) / 10 : p);          // Rule 13: the lazy way
   function cellKey(colour, p) {
     if (p === null) return null;
     if (p >= HOME) return 'home-' + colour;
@@ -57,7 +59,7 @@
       throw new Error('Two players must sit opposite each other');
     const pieces = {};
     colours.forEach(c => { pieces[c] = [null, null, null, null]; });
-    return { order: colours.slice(), turn: 0, pieces, phase: 'roll', die: null, winner: null, owner: {} };
+    return { order: colours.slice(), turn: 0, pieces, phase: 'roll', die: null, dice: [], winner: null, owner: {} };
   }
   const current = g => g.order[g.turn];
   // Rule 11: while a Laborer's roll is being counted, the Owner is the one who moves
@@ -87,6 +89,8 @@
       return out;
     }
     if (p > LAST) return out;
+    if (p + die > LAST && p >= 0)                        // Rule 13: past the own lane, only to kick
+      out.push({ dir: 1, past: true, path: steps(die).map(s => (p + s > LAST ? p + s - 52 : p + s)) });
     for (const dir of [1, -1]) for (let a = dir > 0 ? 0 : 1; a < die; a++) {   // Rule 10: turn into a rival's lane
       const t = p + dir * a, host = t <= LAST && laneAt(colour, t);
       if (host && host !== colour && die - a <= 5)
@@ -105,9 +109,9 @@
       const tower = k => at[k] && at[k].n >= 2;
       const enemy = k => at[k] && at[k].colour !== colour;
       const add = m => {
-        const key = [p, m.kind, m.to, m.cut].join();     // stacked pieces give the same play once
+        const key = [p, m.kind, m.to, m.cut, m.past].join();     // stacked pieces give the same play once
         if (seen.has(key)) return;
-        seen.add(key); moves.push(Object.assign({ piece: i, from: p, kicks: false, cut: false, raid: false, optional: false }, m));
+        seen.add(key); moves.push(Object.assign({ piece: i, from: p, kicks: false, cut: false, raid: false, past: false, optional: false, die }, m));
       };
 
       if (p === null) {                                  // Rule 4: a six brings a piece out
@@ -116,17 +120,18 @@
         return;
       }
 
-      for (const { dir, raid, path } of routes(colour, p, die)) {
+      for (const { dir, raid, past, path } of routes(colour, p, die)) {
         const land = path[die - 1], kind = dir > 0 ? 'forward' : 'back';
         if (land > HOME) continue;                       // home needs the exact count
         if (path.slice(0, -1).some(s => tower(cellKey(colour, s)))) continue;   // Rule 6: nobody passes a tower
         const k = cellKey(colour, land);
         if (enemy(k) && tower(k)) continue;              // Rule 6: a tower cannot be kicked
         if (raid) {                                      // Rule 10: only onto the lane owner's own piece
-          if (enemy(k) && at[k].colour === raid) add({ kind, to: land, path, kicks: true, raid: true, optional: true });
+          if (enemy(k) && at[k].colour === raid) add({ kind, to: settle(land), path, kicks: true, raid: true, optional: true });
           continue;
         }
-        if (dir > 0 || enemy(k)) add({ kind, to: land, path, kicks: !!enemy(k), optional: dir < 0 });   // Rules 7, 8
+        const special = dir < 0 || !!past;               // these ways of counting are only for kicking
+        if (!special || enemy(k)) add({ kind, to: settle(land), path, past: !!past, kicks: !!enemy(k), optional: special });   // Rules 7, 8, 13
 
         const row = onTrack(land) && ROW[k];             // Rule 9: cut across the empty middle square
         if (row && !enemy(k) && !at[row.mid] && enemy(row.far) && !tower(row.far)) {
@@ -134,41 +139,47 @@
           if (d > 26) d -= 52;
           let to = land + d;
           if (to > LAST) to -= 52;                       // cut past the own home turning: one more lap
-          add({ kind, to, path, kicks: true, cut: true, optional: true });
+          add({ kind, to: settle(to), path, past: !!past, kicks: true, cut: true, optional: true });
         }
       }
     });
     return moves;
   }
 
-  /* Rule 2: one roll a turn; a six earns another. */
+  /* Every play open now, for all the rolls still to be counted. They may be counted in any order. */
+  function allMoves(g) {
+    return [...new Set(g.dice)].flatMap(d => legalMoves(g, mover(g), d));
+  }
+
+  /* Rules 2 and 12: one roll a turn. After a six the player rolls again before counting it,
+     or counts it at once and gives up the extra roll. */
   function roll(g, die) {
-    if (g.phase !== 'roll' && g.phase !== 'extra') throw new Error('Not time to roll');
-    g.die = die;
+    if (g.phase !== 'roll' && g.phase !== 'six') throw new Error('Not time to roll');
     const me = current(g);
-    if (die === 6) delete g.owner[me];                   // Rule 11: a six sets the Laborer free
+    g.die = die; g.dice.push(die);
+    if (die === 6) {
+      delete g.owner[me];                                // Rule 11: a six sets the Laborer free
+      g.phase = 'six';
+      return allMoves(g);
+    }
     if (g.owner[me]) {
       const count = legalMoves(g, g.owner[me], die);
       if (count.length) g.phase = 'count'; else nextTurn(g);
       return count;
     }
-    const moves = legalMoves(g, me, die);
-    if (moves.length) g.phase = 'move'; else afterMove(g);
+    return countNow(g);
+  }
+  function countNow(g) {                                 // stop rolling and start counting
+    const moves = allMoves(g);
+    if (moves.length) g.phase = 'move'; else nextTurn(g);
     return moves;
   }
-  function afterMove(g) {
-    if (g.die === 6) g.phase = 'extra'; else nextTurn(g);
-  }
-  function nextTurn(g) { g.turn = (g.turn + 1) % g.order.length; g.phase = 'roll'; g.die = null; }
+  function nextTurn(g) { g.turn = (g.turn + 1) % g.order.length; g.phase = 'roll'; g.die = null; g.dice = []; }
 
   const canSkip = moves => moves.length > 0 && moves.every(m => m.optional);
   const moving = g => g.phase === 'move' || g.phase === 'count';
   function skipMove(g) {
-    if (!moving(g) || !canSkip(legalMoves(g, mover(g), g.die))) throw new Error('You must move');
-    afterMove(g);
-  }
-  function declineExtra(g) {                             // Rule 2: the extra roll is optional
-    if (g.phase !== 'extra') throw new Error('No extra roll to decline');
+    if (!moving(g) || !canSkip(allMoves(g))) throw new Error('You must move');
     nextTurn(g);
   }
 
@@ -180,14 +191,17 @@
   const penaltyPieces = g => g.pieces[g.owner[current(g)]].map((p, i) => (inPlay(p) ? i : -1)).filter(i => i >= 0);
   function punish(g, piece) {                            // null: let it go
     if (g.phase !== 'penalty' || (piece !== null && !penaltyPieces(g).includes(piece))) throw new Error('Not allowed');
-    if (piece !== null) g.pieces[g.owner[current(g)]][piece] = null;
+    if (piece !== null) {
+      g.pieces[g.owner[current(g)]][piece] = null;
+      delete g.owner[current(g)];                        // the Owner loses the right to count
+    }
     nextTurn(g);
   }
 
   /* Plays a move from legalMoves(); returns what happened. */
   function applyMove(g, m) {
     const colour = mover(g);
-    if (!moving(g) || !legalMoves(g, colour, g.die).some(x => x.piece === m.piece && x.to === m.to && x.kind === m.kind && x.cut === m.cut))
+    if (!moving(g) || !allMoves(g).some(x => x.die === m.die && x.piece === m.piece && x.to === m.to && x.kind === m.kind && x.cut === m.cut))
       throw new Error('Not a legal move');
     const k = cellKey(colour, m.to), out = { kicked: null, laborer: null, home: false, won: false, tower: false };
     for (const c of g.order) if (c !== colour) g.pieces[c].forEach((p, i) => {
@@ -202,14 +216,17 @@
     out.tower = !!here && here.n >= 2;
     if (g.pieces[colour].every(p => p === HOME)) {       // Rule 1
       g.winner = colour; g.phase = 'over'; out.won = true;
-    } else afterMove(g);
+    } else {
+      g.dice.splice(g.dice.indexOf(m.die), 1);
+      if (g.phase === 'count') nextTurn(g); else countNow(g);
+    }
     return out;
   }
 
   /* Computer player: scores every play and takes the best. Returns null to decline an optional kick.
      Friendly runs for home and keeps out of trouble; fierce hunts for kicks (stronger, longer games). */
   function chooseMove(g, fierce = false) {
-    const colour = mover(g), moves = legalMoves(g, colour, g.die);
+    const colour = mover(g), moves = allMoves(g);
     const risk = (state, p) => {                         // enemy pieces 1-6 squares away in either direction
       if (!onTrack(p)) return 0;
       const at = occupancy(state), here = at[cellKey(colour, p)];
@@ -241,6 +258,6 @@
   }
 
   const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, newGame, current, cellKey, onTrack, inPlay, occupancy,
-    legalMoves, roll, applyMove, skipMove, declineExtra, canSkip, chooseMove, mover, forget, penaltyPieces, punish };
+    legalMoves, allMoves, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, mover, forget, penaltyPieces, punish };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Ludo = api;
 })(typeof self !== 'undefined' ? self : this);

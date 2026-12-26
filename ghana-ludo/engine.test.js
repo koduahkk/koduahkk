@@ -4,7 +4,7 @@ const L = require('./engine.js');
 const setup = (order, pieces, die) => {
   const g = L.newGame(order);
   for (const c in pieces) g.pieces[c] = pieces[c].concat(Array(4 - pieces[c].length).fill(null));
-  if (die) { g.die = die; g.phase = 'move'; }
+  if (die) { g.die = die; g.dice = [die]; g.phase = 'move'; }
   return g;
 };
 const moves = (order, pieces, die) => L.legalMoves(setup(order, pieces), order[0], die);
@@ -29,10 +29,17 @@ test('rules 4 and 5: only a six counts from the house', () => {
   assert.deepEqual(moves(['red', 'green'], {}, 6).map(m => m.kind), ['enter']);
   const g = L.newGame(['red', 'green']); L.roll(g, 3); assert.equal(L.current(g), 'green');
 });
-test('rule 2: a six earns an optional extra roll', () => {
-  const g = L.newGame(['red', 'green']);
-  L.applyMove(g, L.roll(g, 6)[0]); assert.equal(g.phase, 'extra'); assert.equal(L.current(g), 'red');
-  L.declineExtra(g); assert.equal(L.current(g), 'green');
+test('rules 2 and 12: roll again before counting the six, or count it and give up the roll', () => {
+  let g = L.newGame(['red', 'green']);
+  L.roll(g, 6); assert.equal(g.phase, 'six');
+  L.applyMove(g, L.countNow(g)[0]); assert.equal(L.current(g), 'green'); assert.equal(g.pieces.red[0], 0);
+  g = L.newGame(['red', 'green']);
+  L.roll(g, 6); L.roll(g, 6); const m = L.roll(g, 3);
+  assert.deepEqual(g.dice, [6, 6, 3]); assert.ok(m.every(x => x.die === 6 && x.kind === 'enter'));
+  L.applyMove(g, m[0]); assert.deepEqual(g.dice, [6, 3]); assert.equal(L.current(g), 'red');
+  assert.deepEqual(L.allMoves(g).map(x => x.kind + x.die), ['forward6', 'enter6', 'forward3']);
+  L.applyMove(g, L.allMoves(g)[2]); L.applyMove(g, L.allMoves(g).find(x => x.kind === 'enter'));
+  assert.deepEqual(g.pieces.red.slice(0, 2), [3, 0]); assert.equal(L.current(g), 'green');
 });
 test('rule 6: towers block everyone, the owner may join', () => {
   // green 0 = track 0; red 26 = track 0
@@ -58,7 +65,7 @@ test('rule 9: the example in the document', () => {
   // yellow on its start (track 39), red one square behind (track 38 = red 12)
   const got = moves(['yellow', 'red', 'green'], { yellow: [0], red: [12] }, 3).find(m => m.cut);
   assert.equal(got.kind, 'back'); assert.equal(got.path.at(-1), -3);
-  assert.equal(L.cellKey('yellow', got.to), L.cellKey('red', 12));
+  assert.equal(L.cellKey('yellow', got.to), L.cellKey('red', 12)); assert.equal(got.to, -1);
   // a piece on the middle square closes it (track 37 = red 11)
   assert.ok(!moves(['yellow', 'red', 'green'], { yellow: [0], red: [12, 11] }, 3).some(m => m.cut));
 });
@@ -86,12 +93,26 @@ test('rule 11: the Laborer', () => {
   L.applyMove(g, L.roll(g, 1)[0]);
   L.roll(g, 3); L.forget(g); assert.deepEqual(L.penaltyPieces(g), [0]); L.punish(g, 0);
   assert.equal(g.pieces.red[0], null); assert.equal(L.current(g), 'red');
-  L.roll(g, 2);
-  assert.equal(L.roll(g, 6)[0].kind, 'enter'); assert.equal(g.owner.green, undefined);
+  assert.equal(g.owner.green, undefined);          // the kick ends the Owner's right to count
+  const h = L.newGame(['red', 'green']); h.pieces.green[0] = 5; h.owner.red = 'green';
+  assert.equal(L.roll(h, 6)[0].kind, 'enter'); assert.equal(h.owner.red, undefined); assert.equal(L.current(h), 'red');
 });
 test('rule 11: keeping another piece on the field avoids it', () => {
   const g = setup(['red', 'green'], { red: [24], green: [0, 9] }, 2);
   assert.equal(L.applyMove(g, L.legalMoves(g, 'red', 2).find(x => x.kind === 'forward')).laborer, null);
+});
+test('rule 13: the lazy way', () => {
+  // red kicks 3 back from its start: it is now on the far side of its own arm and finishes from there
+  const back = moves(['red', 'green'], { red: [0], green: [23] }, 3).find(m => m.kind === 'back' && !m.cut);
+  assert.equal(back.to, 49); assert.equal(L.cellKey('red', 49), L.cellKey('green', 23));
+  // a shortcut from the entry side to the far side: red 2 + 1 = 3, far side is red 45
+  const cut = moves(['red', 'green'], { red: [2], green: [19] }, 1).find(m => m.cut);
+  assert.equal(cut.to, 45); assert.equal(L.cellKey('red', 45), L.cellKey('green', 19));
+  // 49 + 3 goes up the lane; past the lane only to kick (green 26 stands on red's start)
+  assert.deepEqual(moves(['red', 'green'], { red: [49] }, 3).map(m => m.to), [52]);
+  const two = moves(['red', 'green'], { red: [49], green: [26] }, 3);
+  assert.deepEqual(two.map(m => [m.to, m.kicks, m.optional]), [[52, false, false], [0, true, true]]);
+  for (const c of [0, -1]) assert.equal(L.settle(c), c);
 });
 test('home needs the exact count, all four home wins', () => {
   assert.equal(moves(['red', 'green'], { red: [54] }, 3).filter(m => m.kind === 'forward').length, 0);
@@ -105,11 +126,12 @@ test('computer games finish and never break the board', () => {
     const order = [['red', 'green'], ['yellow', 'blue'], ['red', 'yellow', 'green'], L.COLOURS][n % 4];
     const g = L.newGame(order); let t = 0;
     while (g.phase !== 'over' && t++ < 20000) {
-      if (L.roll(g, die()).length) { const m = L.chooseMove(g, n % 8 > 3); 
+      if (L.roll(g, die()), g.phase === 'move' || g.phase === 'count') while (g.phase === 'move' || g.phase === 'count') { const m = L.chooseMove(g, n % 8 > 3); 
         if (g.phase === 'count' && die() === 1) { L.forget(g); L.punish(g, L.penaltyPieces(g)[0]); }
         else m ? L.applyMove(g, m) : L.skipMove(g); }
       const at = {};
       for (const c of order) for (const p of g.pieces[c]) if (L.inPlay(p)) {
+        assert.ok(p >= -1);
         const k = L.cellKey(c, p); assert.ok(!at[k] || at[k] === c, 'two colours on one square'); at[k] = c;
       }
     }
