@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ghana Ludo</title>
-<meta name="claude:search" content="A playable Ghanaian Ludo board game for 2 to 4 people sharing a screen or playing the computer. Players roll a die, race four pieces home, build towers and kick rivals back to their house. The painted yellow wooden board has a Ghanaian celebrity's photo in each corner house and the centre, which can be swapped or replaced with an uploaded picture before the game. Also called Ludu, Parcheesi or Pachisi.">
+<meta name="claude:search" content="A playable Ghanaian Ludo board game that opens on a poster-style home page for 2 to 4 people sharing a screen or playing the computer. Players roll a die, race four pieces home, build towers and kick rivals back to their house. The painted yellow wooden board has a Ghanaian celebrity's photo in each corner house and the centre, which can be swapped or replaced with an uploaded picture before the game. Also called Ludu, Parcheesi or Pachisi.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Noto+Sans:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1>Ghana Ludo</h1>
+  <a id="brand" href="#home">Ghana Ludo</a>
   <nav>
     <button id="b-rules" type="button">Rules</button>
     <button id="b-sound" type="button" aria-pressed="true">Sound on</button>
@@ -18,7 +18,32 @@
   </nav>
 </header>
 <div class="kente" aria-hidden="true"></div>
-<main>
+<div id="home" hidden>
+  <div class="hero">
+    <div class="pitch">
+      <h1>Ghana Ludo</h1>
+      <p>The board from home, with your favourite Ghanaian stars in the houses. Build towers, cut across the middle and make a Laborer of your friends.</p>
+      <div class="cta" id="cta">
+        <button id="h-go" type="button" class="big gold" hidden>Continue your game</button>
+        <button id="h-cpu" type="button" class="big gold">Play the computer</button>
+        <button id="h-pals" type="button" class="big">Play with friends</button>
+      </div>
+      <p class="small">2 to 4 players. Friends share one screen and pass it round.</p>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true"></div>
+  </div>
+  <div class="kente" aria-hidden="true"></div>
+  <div class="ways">
+    <div class="head"><h2>How we play it</h2><button id="h-rules" type="button" class="big">Read all the rules</button></div>
+    <div id="ways"></div>
+  </div>
+  <div class="wall">
+    <div class="head"><h2 id="wall-h">Who sits in your house?</h2><button id="h-stars" type="button" class="big red">Choose your stars</button></div>
+    <p id="wall-p"></p>
+    <div id="wall" tabindex="0" role="group" aria-label="Stars you can choose"></div>
+  </div>
+</div>
+<main id="table">
   <div id="boardwrap"><svg id="board" viewBox="-1.25 -1.25 17.5 17.5" role="group" aria-label="Ludo board"></svg></div>
 
   <section id="setup" aria-label="Set up the game">

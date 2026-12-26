@@ -9,6 +9,7 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)');
   const wait = ms => new Promise(r => setTimeout(r, calm.matches ? Math.min(ms, 350) : S.fast && S.g && !human() ? ms * .3 : ms));
   const KEY = 'ghana-ludo-1';
+  const PIPS = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
 
   /* ---------- saved state ---------- */
   const fresh = () => ({
@@ -16,7 +17,7 @@
     seats: { red: { name: 'Kofi', cpu: false }, yellow: { name: 'Ama', cpu: true }, green: { name: 'Akosua', cpu: true }, blue: { name: 'Kwame', cpu: true } },
     pics: Object.assign({}, DEFAULT_PICS), g: null, log: []
   });
-  let S = fresh(), epoch = 0, busy = false, picked = null, slot = 'green', filter = 'All';
+  let view = 'home', S = fresh(), epoch = 0, busy = false, picked = null, slot = 'green', filter = 'All';
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } };
   const people = () => S.own.concat(STARS);
   const star = id => people().find(s => s.id === id) || STARS[0];
@@ -60,7 +61,7 @@
     for (let i = 0; i <= 15; i++) if (i <= 6 || i >= 9) grid += `M${i} 6V9M6 ${i}H9`;
     s += `<path d="${grid}" stroke="#1a1a1a" stroke-width=".045" fill="none"/>`;
     for (let q = 0; q < 4; q++) s += `<g transform="rotate(${q * 90} 7.5 7.5)" stroke="#111" stroke-width=".07"><path marker-end="url(#ar)" d="M.15 7.5H.8"/><path marker-end="url(#ar)" d="M2.25 6.5H3.7"/><path marker-end="url(#ar)" d="M5.55 6.45L6.45 5.55"/></g>`;
-    const edit = !S.g;
+    const edit = view === 'setup';
     const act = (id, label) => edit ? ` class="house edit" data-slot="${id}" tabindex="0" role="button" aria-label="Change ${esc(label)}"` : ' class="house"';
     for (const c of L.COLOURS) {
       const [x, y] = CORNER[c], p = star(S.pics[c]), top = y === 0, py = y + (top ? .9 : .75);   // the name sits against the frame
@@ -78,8 +79,11 @@
     $('board').innerHTML = s;
     drawPieces();
   }
+  // on the home page: your own game if there is one, otherwise a board in the middle of a good fight
+  const DEMO = { order: L.COLOURS, pieces: { red: [9, 9, 24, 56], yellow: [0, 17, 52, 56], green: [4, 30, null, 56], blue: [2, 44, 53, null] } };
+  const shown = () => S.g || (view === 'home' ? DEMO : { order: line(), pieces: {} });
   function drawPieces() {
-    $('pcs').innerHTML = (S.g ? S.g.order : line()).map(c => [0, 1, 2, 3].map(i =>
+    $('pcs').innerHTML = shown().order.map(c => [0, 1, 2, 3].map(i =>
       `<g class="pc" id="p-${c}-${i}" data-c="${c}" data-i="${i}"><g class="halo"><circle r=".6" fill="#111"/><circle r=".53" fill="#fff"/></g>`
       + `<circle cy=".09" r=".42" fill="#0007"/><circle r=".42" fill="${DARK[c]}"/><circle cy="-.05" r=".38" fill="${HEX[c]}" stroke="#fff" stroke-width=".05"/><path d="M-.25-.2A.32.32 0 0 1 .1-.35" stroke="#fffb" stroke-width=".07" fill="none" stroke-linecap="round"/>`
       + `<text y=".13" text-anchor="middle" font-size=".46" fill="${c === 'yellow' ? '#231510' : '#fff'}">${i + 1}</text></g>`).join('')).join('');
@@ -112,7 +116,7 @@
   }
   const put = (c, i, x, y, k = 1) => { const e = $(`p-${c}-${i}`); if (e) e.style.transform = `translate(${x}px,${y}px) scale(${k})`; };
   function layout() {
-    const g = S.g || { order: line(), pieces: {} }, pile = {}, els = [];
+    const g = shown(), pile = {}, els = [];
     for (const c of g.order) (g.pieces[c] || [null, null, null, null]).forEach((p, i) => {
       let [x, y] = centreOf(c, p, i), up = 0;
       if (p !== null && p < L.HOME) { const k = L.cellKey(c, p); up = pile[k] = (pile[k] || 0) + 1; y += .12 - (up - 1) * .24; x += (up - 1) * .05; }
@@ -136,11 +140,72 @@
     $('frames').innerHTML = ['green', 'blue', 'centre', 'yellow', 'red'].map(c => `<button type="button" data-slot="${c}" data-c="${c === 'centre' ? 'none' : c}"${c === 'centre' ? ' style="background:#231510"' : ''} aria-label="Change ${esc(star(S.pics[c]).name)}"><img alt="" src="${esc(star(S.pics[c]).src)}"></button>`).join('');
   }
   function show() {
-    const on = !!S.g;
+    const home = view === 'home', on = view === 'play';
+    document.body.classList.toggle('at-home', home);
+    $('home').hidden = !home; $('table').hidden = home;
+    if (home) $('stage').prepend($('boardwrap')); else $('table').prepend($('boardwrap'));    // one board, two places
     $('setup').hidden = on; $('play').hidden = !on; $('b-new').hidden = !on;
     $('b-sound').textContent = S.sound ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', S.sound);
-    drawBoard(); if (on) drawPlay(); else drawSetup();
+    drawBoard();
+    if (home) drawHome(); else if (on) drawPlay(); else drawSetup();
   }
+  /* The address decides the view: #home, #setup or #play. Leaving a game pauses it. */
+  function go(v) { if (location.hash === '#' + v) route(); else location.hash = v; }
+  function route() {
+    const want = location.hash.slice(1), v = want === 'setup' || want === 'play' ? (S.g ? 'play' : 'setup') : 'home';
+    document.querySelectorAll('dialog[open]').forEach(d => d.close());
+    epoch++; busy = false; clearMoves(); $('die').classList.remove('roll');
+    view = v; show(); scrollTo(0, 0);
+    if (v === 'play') next();
+  }
+  addEventListener('hashchange', route);
+
+  /* ---------- home page ---------- */
+  function isoDie(top, left, right) {                      // a die seen from above, three faces
+    const pips = (n, m) => PIPS[n].map(i => `<circle cx="${(i % 3) * 27 + 23}" cy="${Math.floor(i / 3) * 27 + 23}" r="9.5" fill="#161616" transform="${m}"/>`).join('');
+    const T = 'matrix(.5 .26 -.5 .26 50 2)', A = 'matrix(.5 .26 0 .56 0 28)', B = 'matrix(.5 -.26 0 .56 50 54)';
+    return `<svg class="dice" viewBox="-4 -2 108 118"><ellipse cx="46" cy="98" rx="50" ry="15" fill="#0003"/><g stroke-linejoin="round" stroke-width="5"><path d="M50 2L100 28L50 54L0 28z" fill="#fffdf5" stroke="#fffdf5"/><path d="M0 28L50 54V110L0 84z" fill="#eadfbe" stroke="#eadfbe"/><path d="M50 54L100 28V84L50 110z" fill="#cfc095" stroke="#cfc095"/></g>${pips(top, T)}${pips(left, A)}${pips(right, B)}</svg>`;
+  }
+  const chip = (x, y, c, n = '') => `<g transform="translate(${x} ${y})"><circle cy=".09" r=".42" fill="#0005"/><circle r=".42" fill="${DARK[c]}"/><circle cy="-.05" r=".38" fill="${HEX[c]}" stroke="#fff" stroke-width=".05"/><text y=".13" text-anchor="middle" font-size=".46" fill="${c === 'yellow' ? '#231510' : '#fff'}">${n}</text></g>`;
+  const cells = (list, f) => list.map(([x, y]) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${f}" stroke="#1a1a1a" stroke-width=".045"/>`).join('');
+  const row = (n, y, x = 0) => Array.from({ length: n }, (_, i) => [x + i, y]);
+  const flat = (x, y, n) => `<g transform="translate(${x} ${y})"><rect width=".9" height=".9" y=".06" rx=".17" fill="#0004"/><rect width=".9" height=".9" rx=".17" fill="#fff" stroke="#1a1a1a" stroke-width=".04"/>${PIPS[n].map(i => `<circle cx="${.22 + (i % 3) * .23}" cy="${.22 + Math.floor(i / 3) * .23}" r=".085" fill="#161616"/>`).join('')}</g>`;
+  const arrow = d => `<path d="${d}" fill="none" stroke="#111" stroke-width=".09" stroke-dasharray=".2 .12" marker-end="url(#ah)"/>`;
+  const scene = s => `<svg viewBox="0 0 8 4.6" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 6 6" refX="4" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6L1.5 3z"/></marker></defs>${s}</svg>`;
+  const WAYS = [
+    ['green', 'The tower', 'Two or more of your pieces on one square, and nobody gets past. Not even you.',
+      cells(row(7, 2.3, .5), '#fff') + arrow('M1.6 2.2Q2.6 1.2 3.75 1.85') + chip(1, 2.85, 'red', 1) + chip(4.95, 2.9, 'green', 1) + chip(5, 2.64, 'green', 2) + chip(5.05, 2.38, 'green', 3)
+      + '<path d="M3.85 1.6l.55 .55M4.4 1.6l-.55 .55" stroke="#cf2a1c" stroke-width=".16" stroke-linecap="round"/>'],
+    ['blue', 'The shortcut kick', 'Your count lands across from an opponent and the middle is empty. Cut across and send them home.',
+      [0, 1, 2, 3].map(r => cells([[2.5, r + .3], [4.5, r + .3]], '#fff') + cells([[3.5, r + .3]], HEX.yellow)).join('') + arrow('M5.55 3.8Q6.5 2.8 5.6 1.95') + arrow('M4.55 1.8H3.5') + chip(5, 3.8, 'blue', 2) + chip(3, 1.8, 'red', 4)],
+    ['red', 'The Laborer', 'Lose your last piece on the field and you roll for whoever kicked it, until you get a six.',
+      `<rect x=".4" y=".9" width="2.6" height="2.6" fill="${HEX.green}" stroke="#1a1a1a" stroke-width=".05"/><rect x=".75" y="1.25" width="1.9" height="1.9" fill="#fff"/>` + chip(1.25, 1.75, 'green', 1) + chip(2.1, 1.95, 'green', 2) + chip(1.35, 2.65, 'green', 3) + chip(2.2, 2.75, 'green', 4)
+      + flat(3.35, .75, 3) + cells(row(4, 2.5, 3.6), '#fff') + arrow('M4.2 2.4Q5.6 1.1 7 2.3') + chip(4.1, 3.05, 'red', 1)],
+    ['yellow', 'The joined kick', 'Roll a six and you roll again. Put the two together and kick someone seven squares away.',
+      cells(row(8, 2.6, 0), '#fff') + flat(2.6, .3, 6) + '<text x="3.98" y=".95" text-anchor="middle" font-size=".7">+</text>' + flat(4.4, .3, 1) + arrow('M.7 2.45Q4 .55 7.2 2.45') + chip(.5, 3.15, 'yellow', 1) + chip(7.5, 3.15, 'blue', 3)]
+  ];
+  function drawHome() {
+    const live = S.g && S.g.phase !== 'over';
+    $('h-go').hidden = !live; $('h-cpu').classList.toggle('gold', !live);
+    $('h-cpu').textContent = 'Play the computer'; $('h-pals').textContent = 'Play with friends'; $('h-stars').textContent = 'Choose your stars'; armed = null;
+    $('stage').querySelectorAll('.dice').forEach(d => d.remove());
+    $('stage').insertAdjacentHTML('beforeend', isoDie(6, 4, 5) + isoDie(1, 2, 3));
+    $('ways').innerHTML = WAYS.map(([c, h, p, s]) => `<article data-c="${c}">${scene(s)}<h3>${h}</h3><p>${p}</p></article>`).join('');
+    $('wall-p').textContent = `Pick from ${STARS.length} Ghanaian musicians, footballers, actors and icons, or add a picture of anyone you like.`;
+    $('wall').innerHTML = people().map(s => `<figure><img alt="" loading="lazy" src="${esc(s.src)}"><figcaption>${esc(s.name)}</figcaption></figure>`).join('');
+  }
+  let armed = null;
+  function fromHome(btn, cpu) {                            // a second tap is needed to give up an unfinished game
+    if (S.g && S.g.phase !== 'over' && armed !== btn) { drawHome(); armed = btn; btn.textContent = 'End the old game?'; return; }
+    S.g = null; S.log = [];
+    if (cpu !== null) for (const c of L.COLOURS) S.seats[c].cpu = cpu && c !== S.first;
+    save(); go('setup');
+  }
+  $('h-go').onclick = () => go('play');
+  $('h-cpu').onclick = e => fromHome(e.currentTarget, true);
+  $('h-pals').onclick = e => fromHome(e.currentTarget, false);
+  $('h-stars').onclick = e => fromHome(e.currentTarget, null);
+  $('h-rules').onclick = () => $('d-rules').showModal();
   $('count').onclick = e => { const v = +e.target.dataset.v; if (v) { S.n = v; save(); drawSetup(); drawPieces(); } };
   $('colour').onclick = e => {
     const v = e.target.dataset.v; if (!v || v === S.first) return;
@@ -194,7 +259,6 @@
   };
 
   /* ---------- play ---------- */
-  const PIPS = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
   const face = n => { $('die').innerHTML = Array.from({ length: 9 }, (_, i) => `<i class="${PIPS[n || 6].includes(i) ? 'on' : ''}"></i>`).join(''); };
   const mini = n => `<i class="mini">${Array.from({ length: 9 }, (_, i) => `<b class="${PIPS[n].includes(i) ? 'on' : ''}"></b>`).join('')}</i>`;
   const throwDie = () => { const b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0] >= 252); return b[0] % 6 + 1; };
@@ -225,7 +289,7 @@
   }
   function clearMoves() {
     clearInterval(clock); $('timer').hidden = true; dieOpen = false;
-    picked = null; $('choices').innerHTML = ''; $('dests').innerHTML = '';
+    picked = null; $('choices').innerHTML = ''; if ($('dests')) $('dests').innerHTML = '';
     document.querySelectorAll('.pc.can').forEach(e => { e.classList.remove('can'); e.onclick = null; e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); });
   }
   const victim = (c, m) => { const k = L.cellKey(c, m.to), o = L.occupancy(S.g)[k]; return o ? who(o.colour) : ''; };
@@ -425,8 +489,8 @@
     $('win-h').textContent = `Ayekoo, ${who(c)}!`; $('win-p').textContent = `All four pieces home for the ${c} house and ${p.name}.`;
     if (!$('d-win').open) $('d-win').showModal();
   }
-  function start() { epoch++; busy = false; S.g = L.newGame(line()); S.log = []; S.spots = {}; save(); show(); next(); scrollTo(0, 0); }
-  function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); show(); }
+  function start() { epoch++; busy = false; S.g = L.newGame(line()); S.log = []; S.spots = {}; save(); go('play'); }
+  function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); go('setup'); }
 
   $('die').onclick = () => (dieOpen ? forgot() : rollNow(epoch));   // rolling before the Owner has counted catches them
   $('b-start').onclick = start;
@@ -442,7 +506,7 @@
   $('b-rules').onclick = () => $('d-rules').showModal();
   $('b-credits').onclick = () => $('d-credits').showModal();
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d && d.id !== 'd-win' || e.target.closest('.x')) d.close(); }));
-  $('board').onclick = e => { const h = e.target.closest('[data-slot]'); if (h && !S.g) openPick(h.dataset.slot); };
+  $('board').onclick = e => { const h = e.target.closest('[data-slot]'); if (h && view === 'setup') openPick(h.dataset.slot); };
   $('board').onkeydown = e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const t = e.target.closest('[data-slot],.pc.can'); if (!t) return;
@@ -460,7 +524,7 @@
       for (const c of S.g.order) S.g.pieces[c] = S.g.pieces[c].map(p => (p === null ? p : L.settle(p)));
       if (S.g.phase === 'move' || S.g.phase === 'count') S.g.dice = [S.g.die]; else if (S.g.phase !== 'over') S.g.phase = 'roll';
     }
-    show(); if (S.g) next();
+    route();
   }
   window.claude?.hot?.snapshot?.(() => S);
   if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot(window.claude?.hot?.data);
