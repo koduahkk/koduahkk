@@ -194,6 +194,20 @@
      "plain": true,
      "even": true
     }
+   },
+   "court": {
+    "outfit": null,
+    "over": {
+     "wear": "sport",
+     "jacket": "#2a3348",
+     "trousers": "#2a3348",
+     "shirt": "#3a4256",
+     "tie": null,
+     "hat": null,
+     "shoes": "#d8d6d0",
+     "plain": true,
+     "even": true
+    }
    }
   },
   "moves": {

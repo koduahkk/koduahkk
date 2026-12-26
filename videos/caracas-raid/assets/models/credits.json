@@ -106,5 +106,23 @@
   "licence": "CC-BY-4.0",
   "credit": "\"Low poly F-35 Lightning II\" by SIpriv (https://sketchfab.com/S1Priv), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/low-poly-f-35-lightning-ii-561b5c56fbf94636a465f998e9af1224"
+ },
+ "tanker": {
+  "source": "sketchfab:96ebf61af42b4062ae98a6ad848e1a25",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Tanker Ship\" by Art Blender (https://sketchfab.com/ArtBlender), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/tanker-ship-96ebf61af42b4062ae98a6ad848e1a25"
+ },
+ "wreck": {
+  "source": "sketchfab:bb538b4a384d4a71a39b4eb49be0039d",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Burnt Truck\" by Digitage (https://sketchfab.com/digitage), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/burnt-truck-bb538b4a384d4a71a39b4eb49be0039d"
+ },
+ "handcuffs": {
+  "source": "sketchfab:878b88610d10411bbb674358ecef5547",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Simple Handcuffs\" by Blender3D (https://sketchfab.com/Blender3D), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/simple-handcuffs-878b88610d10411bbb674358ecef5547"
  }
 }
