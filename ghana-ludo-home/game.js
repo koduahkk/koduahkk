@@ -212,7 +212,7 @@
     document.querySelectorAll('[data-lab]').forEach(b => { b.textContent = b.dataset.lab; }); armed = null;
     $('h-go').hidden = !live(); $('h-cpu').classList.toggle('gold', !live());
     $('float').textContent = live() ? 'Continue your game' : 'Play Now';
-    $('cast-p').textContent = on ? 'Your stars stay put until this game is over.' : `Tap a house, then tap a face. There are ${STARS.length} Ghanaian musicians, footballers, actors and leaders here, or you can add your own picture.`;
+    $('cast-p').textContent = on ? 'Your stars stay put until this game is over.' : `Tap a house, then tap a face. There are ${STARS.length} Ghanaian musicians, footballers, actors, online stars and leaders here, or you can add your own picture.`;
     $('houses').innerHTML = SLOTS.map(c => { const s = star(S.pics[c]), mid = c === 'centre'; return `<button type="button" data-slot="${c}" data-c="${c}"${mid ? ' style="--c:#231510;--on:#fff"' : ''} aria-pressed="${!on && cast === c}"${on ? ' disabled' : ''} aria-label="${mid ? 'Middle of the board' : NAME[c] + ' house'}: ${esc(s.name)}"><img alt="" src="${esc(s.src)}"><span style="--l:${Math.max(...s.name.split(/\s+/).map(w => w.length), 5)}">${esc(s.name)}</span></button>`; }).join('');
     $('faces').innerHTML = people().map(s => { const c = SLOTS.find(k => S.pics[k] === s.id); return `<button type="button" data-id="${esc(s.id)}"${c ? ` data-in data-c="${c}"${c === 'centre' ? ' style="--c:#231510"' : ''}` : ''}${on ? ' disabled' : ''} aria-label="${esc(s.name)}" title="${esc(s.name)}"><img alt="" loading="lazy" src="${esc(s.src)}"></button>`; }).join('')
       + (on ? '' : '<button type="button" class="add" data-add>Add your own</button>');
@@ -271,7 +271,7 @@
     drawGallery(); $('d-pick').showModal();
   }
   function drawGallery() {
-    $('filters').innerHTML = ['All', 'Music', 'Sport', 'Screen', 'Leaders'].concat(S.own.length ? 'Mine' : []).map(f => `<button type="button" data-f="${f}" aria-pressed="${f === filter}">${f}</button>`).join('');
+    $('filters').innerHTML = ['All', 'Music', 'Sport', 'Screen', 'Online', 'Leaders'].concat(S.own.length ? 'Mine' : []).map(f => `<button type="button" data-f="${f}" aria-pressed="${f === filter}">${f}</button>`).join('');
     const taken = S.online ? Object.keys(S.pics).filter(k => k !== slot && (k === 'centre' || net.seats()[k])).map(k => S.pics[k]) : [];
     $('gallery').innerHTML = people().filter(s => !taken.includes(s.id)).filter(s => filter === 'All' || s.kind === filter).map(s => `<button type="button" data-id="${esc(s.id)}" aria-pressed="${S.pics[slot] === s.id}"><img alt="" loading="lazy" src="${esc(s.src)}"><span>${esc(s.name)}</span></button>`).join('');
   }
@@ -603,7 +603,7 @@
     const t = e.target.closest('[data-slot],.pc.can'); if (!t) return;
     e.preventDefault(); if (t.dataset.slot) openPick(t.dataset.slot); else if (t.onclick) t.onclick();
   };
-  $('credits').innerHTML = STARS.map(s => `<li>${esc(s.name)}: <a href="${esc(s.page)}">photo by ${esc(s.by)}</a>, ${s.licUrl ? `<a href="${esc(s.licUrl)}">${esc(s.lic)}</a>` : esc(s.lic)}</li>`).join('');
+  $('credits').innerHTML = STARS.map(s => !s.by ? `<li>${esc(s.name)}: photographer not known</li>` : `<li>${esc(s.name)}: <a href="${esc(s.page)}">photo by ${esc(s.by)}</a>, ${s.licUrl ? `<a href="${esc(s.licUrl)}">${esc(s.lic)}</a>` : esc(s.lic)}</li>`).join('');
 
   function boot(hot) {
     let old = hot && hot.seats ? hot : null;
