@@ -86,7 +86,7 @@ button:hover:not(:disabled){filter:brightness(1.07)}
 #cast,#begin{border-radius:0;overflow:visible}
 #cast{position:relative;overflow-x:clip;background:var(--yellow);color:var(--ink);padding:clamp(48px,7vw,104px) max(16px,5vw)}
 #cast .in{max-width:1320px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
-.lead h2{font-size:clamp(42px,6vw,84px);line-height:.95;text-wrap:balance}.lead p{margin-top:14px;font-size:18px;max-width:36em}
+.lead h2{text-shadow:0 .016em 0 #8a5a2b,0 .032em 0 #7d4f24,0 .048em 0 #6e441d,0 .068em 0 #5c3716,0 .12em .09em #5a300088;font-size:clamp(42px,6vw,84px);line-height:.95;text-wrap:balance}.lead p{margin-top:14px;font-size:18px;max-width:36em}
 #houses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,.8vw,12px);align-items:end}
 #rack{position:relative;display:grid}#h3d{position:absolute;inset:-60px -90px -120px;width:calc(100% + 180px);height:calc(100% + 180px);display:none;pointer-events:none}
 .solid #h3d{display:block}.solid #houses{gap:clamp(10px,1.7vw,28px)}.solid #houses button{background:none;border-color:#0000;box-shadow:none;transform:none;filter:none}.solid #houses button>*{visibility:hidden}.solid #houses img{aspect-ratio:3/6}.solid #rack{margin-bottom:24px}
