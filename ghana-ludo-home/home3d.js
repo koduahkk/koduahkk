@@ -185,7 +185,7 @@ function Board3D(canvas, { seatOf, svg, photos, calm }) {
   function shot(p) {
     const K = w / h > .95 ? WIDE : TALL, i = Math.min(K.length - 2, Math.floor(p)), t = ease(Math.min(1, Math.max(0, p - i)));
     const s = K[i].map((v, k) => v + (K[i + 1][k] - v) * t); s[2] += Math.sin(t * Math.PI) * (i ? 5 : 0);
-    if (K === WIDE) s[2] *= Math.max(1, 1.5 / (w / h)); else s[2] *= Math.max(.8, .46 / (w / h)); if (K === TALL && !i) s[6] -= (1 - t) * Math.max(0, w / h - .55) * .22; return s;
+    if (K === WIDE) s[2] *= Math.max(1, 1.5 / (w / h)); else s[2] *= Math.max(.8, .46 / (w / h)); if (K === TALL && !i) s[6] -= (1 - t) * Math.max(0, w / h - .55) * .11; return s;
   }
   function aim(dt) {
     const want = shot(goal); seen = seen && !calm ? seen.map((v, k) => v + (want[k] - v) * (1 - Math.exp(-dt / 170))) : want;
