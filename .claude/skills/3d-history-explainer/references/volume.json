@@ -35,6 +35,13 @@
    "gap": 13.8,
    "hit": 8.0,
    "fx": 21.3
+  },
+  "antwerp-vault": {
+   "minutes": 12.6,
+   "under": 17.3,
+   "gap": 11.5,
+   "hit": 9.5,
+   "fx": 17.7
   }
  },
  "said": []

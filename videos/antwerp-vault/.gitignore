@@ -16,3 +16,6 @@ out/final*.mp4
 out/preview.mp4
 out/the-impossible-vault_*.mp4
 out/*.log
+youtube/out/
+youtube/models/*/
+__pycache__/

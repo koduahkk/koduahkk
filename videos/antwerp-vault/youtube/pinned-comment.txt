@@ -1,0 +1,34 @@
+They had an answer for every lock, camera and sensor, and forgot about the rubbish. Do you believe the thief's story of the empty boxes, or the detective? Tell us which withheld story we should open next.
+
+Links to the 3D models in this film (Sketchfab, CC BY 4.0, recolored and altered):
+90s Retro Office Pack by MadeByYeshe: https://sketchfab.com/3d-models/90s-retro-office-pack-dadca97505214b9481d35e22c48e18df
+Briefcase empty (low poly, game ready) by TampaJoey: https://sketchfab.com/3d-models/briefcase-empty-low-poly-game-ready-a655a45905a4463d8a390def53a9a25e
+Cardboard Boxes - set Of 3 by POLYTRICITY: https://sketchfab.com/3d-models/cardboard-boxes-set-of-3-bf3efede2d1d434db05955ed0661984e
+Coat Rack by Whostea: https://sketchfab.com/3d-models/coat-rack-72e821fc75d9473183a63d548959693b
+Flashlight by Glitch5970: https://sketchfab.com/3d-models/flashlight-8c82abdd1f394d2f8ac3c1a843796b4a
+Murphy '92 - Low poly model by Daniel Zhabotinsky: https://sketchfab.com/3d-models/murphy-92-low-poly-model-bae7fbb58bc04de1ab2d62cd056a4652
+Office Chair by AK STUDIO: https://sketchfab.com/3d-models/office-chair-2206e982ea5f40b5be49390308de2db3
+Office Plant by Gumiie: https://sketchfab.com/3d-models/office-plant-85c03c01a73a45de9bd9f92e0f48c942
+Old Bicycle by Tidominer: https://sketchfab.com/3d-models/old-bicycle-17ab00cb733443a2b552a2b620a68087
+Plain Mug by LightSwitch: https://sketchfab.com/3d-models/plain-mug-19c8fe5702b544d0a1409d3dac1cf90e
+Realistic Gold Bar by Seth Santos: https://sketchfab.com/3d-models/realistic-gold-bar-194d2227c82549fcba14a37342ea3d08
+Sports bag by GokouFG: https://sketchfab.com/3d-models/sports-bag-5628078733054ecfb4a0d7e816e3bf7b
+Variety of Books by Spookyghostboo: https://sketchfab.com/3d-models/variety-of-books-9ecd80af3b7e4cd59efb4c141511a55b
+Wall Clock by FelipeMSX: https://sketchfab.com/3d-models/wall-clock-2e964ac0242e4b1789adfd9549c653dc
+White Van by Dark011: https://sketchfab.com/3d-models/white-van-c5803413b54a473bbfcdec4e0189e33b
+cctv camera by ASHISH: https://sketchfab.com/3d-models/cctv-camera-4d33a847fcb04bc5a4f1cbacc5c09a03
+Flashlight by donnichols: https://sketchfab.com/3d-models/flashlight-98f0519806ff4c4bbfcb9c1c7a922896
+1940s Fountain Pen by HossamElrayes: https://sketchfab.com/3d-models/1940s-fountain-pen-fd21f4b935954da3aa9bfe242d3f92d6
+
+Heights on the maps, Terrain Tiles on AWS (Mapzen / Tilezen Joerd):
+ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736
+Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017
+Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich
+Canada terrain data contains information licensed under the Open Government Licence – Canada
+Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers
+Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+Mexico terrain data source: INEGI, Continental relief, 2016
+New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)
+Norway terrain data © Kartverket
+United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved
+United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey
