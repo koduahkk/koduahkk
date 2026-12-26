@@ -1,0 +1,124 @@
+{
+ "id": "cabin",
+ "name": "The cabin on the ship",
+ "real": false,
+ "inside": true,
+ "lat": 10.5,
+ "lon": -66.9,
+ "when": "2025-12-27T22:00",
+ "zone": "America/Caracas",
+ "weather": "at sea, by night",
+ "size_m": [
+  2.7,
+  2.25,
+  3.4
+ ],
+ "facts": [],
+ "unknown": [
+  "Nobody has published a picture of the cabin: an ordinary two-berth cabin",
+  "Whether he placed the bets there: the film only shows somebody with a phone"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "the green reading lamp on the table",
+   "the red night lamp over the hatch",
+   "the screen of the phone"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "walls",
+   "texture": "code:painted steel"
+  },
+  {
+   "what": "floor",
+   "texture": "code:painted deck"
+  },
+  {
+   "what": "ceiling",
+   "texture": "code:painted steel"
+  }
+ ],
+ "things": [
+  {
+   "what": "bunk bed",
+   "n": 1,
+   "model": "videos/caracas-raid/assets/models/bunk",
+   "why": "two men live here"
+  },
+  {
+   "what": "steel hatch",
+   "n": 1,
+   "model": "videos/caracas-raid/assets/models/shipdoor",
+   "why": "it is a ship"
+  },
+  {
+   "what": "locker",
+   "n": 1,
+   "model": "videos/caracas-raid/assets/models/locker",
+   "why": "all he owns on board"
+  },
+  {
+   "what": "table with raised edge",
+   "n": 1,
+   "model": "code:table",
+   "why": "nothing slides off at sea"
+  },
+  {
+   "what": "reading lamp",
+   "n": 1,
+   "model": "code:lamp",
+   "why": "the only warm light"
+  },
+  {
+   "what": "mug",
+   "n": 1,
+   "model": "videos/animation-test/assets/models/mug",
+   "why": "long evening"
+  },
+  {
+   "what": "notebook",
+   "n": 1,
+   "model": "code:book",
+   "why": "he counts"
+  },
+  {
+   "what": "kit bag",
+   "n": 1,
+   "model": "videos/bin-laden-raid/assets/models/duffel",
+   "why": "ready to go"
+  },
+  {
+   "what": "jacket on a hook",
+   "n": 1,
+   "model": "code:cloth",
+   "why": "swings with the ship"
+  },
+  {
+   "what": "pipes and cables",
+   "n": 7,
+   "model": "code:pipe",
+   "why": "inside a machine"
+  }
+ ],
+ "wear": [
+  "scratches on the walls",
+  "grime along the frames",
+  "worn deck paint by the hatch"
+ ],
+ "life": [
+  "the jacket swings slowly with the ship",
+  "he breathes and reads"
+ ],
+ "contact": [
+  "shadow under the bunk and the bag",
+  "the bag stands where he dropped it"
+ ],
+ "avoid": [
+  "name of the ship",
+  "unit badges",
+  "logo of the betting site"
+ ],
+ "approved": null
+}

@@ -71,3 +71,13 @@ In a crowd: `keep: [{ r: 0.85, follow }]` for the lead, two or three more of the
 - A big belly pushes arms outwards a little; hands on hips or in pockets may cut into it. Bending is not adapted.
 - Sliders do not make a child, and no very old skin.
 - A character costs 1–2 s of loading and no extra time per picture.
+
+## Real gear: helmets and vests (`lib/gear.js`)
+
+In the cast list, on the entry or in a wardrobe (`"gear": null` takes it off):
+`"gear": { "helmet": { "file": "/fs/…/scene.gltf", "width": 27, "tint": "#ffe9c4", "lift": 2.6 }, "vest": { "file": "…", "height": 52, "up": 3.6, "forward": 0.8, "grow": [1.1, 1.2] } }`.
+Any found model works; the helmet turns with the head, the vest goes with the chest. Centimetres. Example: `videos/caracas-raid/characters.json`.
+
+- The head `m_soldier` wears a cap with a readable name on it: with a real, unnamed soldier take another head and `wear: "soldier"`.
+- `over.clean: true` paints straps and buckles of the old water pack out of the field uniform; `over.even: true` (with `plain`) makes cloth of two colours one colour (hoodie → tracksuit).
+- `hold.prop('mobile')`: a telephone to hold, poses `read low lens`.

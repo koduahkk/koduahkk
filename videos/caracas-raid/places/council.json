@@ -1,0 +1,117 @@
+{
+ "id": "council",
+ "name": "The long table and the chair",
+ "real": false,
+ "inside": true,
+ "lat": 10.5,
+ "lon": -66.9,
+ "when": "2026-01-05T20:00",
+ "zone": "America/Caracas",
+ "weather": "warm evening",
+ "size_m": [
+  10,
+  4.2,
+  6.8
+ ],
+ "facts": [],
+ "unknown": [
+  "Not a copy of a real room in the palace: a free rebuild of a state room",
+  "The chair is a symbol of the film"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "two pairs of wall lamps",
+   "the chandelier"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "carpet",
+   "texture": "videos/animation-test/assets/textures/carpet"
+  },
+  {
+   "what": "table",
+   "texture": "code:boards"
+  },
+  {
+   "what": "walls",
+   "texture": "code:panels"
+  }
+ ],
+ "things": [
+  {
+   "what": "the big chair",
+   "n": 1,
+   "model": "videos/caracas-raid/assets/models/chair",
+   "why": "who sits in it is the question of the film"
+  },
+  {
+   "what": "plain chairs",
+   "n": 4,
+   "model": "videos/caracas-raid/assets/models/chair02",
+   "why": "for those who stay"
+  },
+  {
+   "what": "table of 6.6 m",
+   "n": 1,
+   "model": "code:table",
+   "why": "power has a long side"
+  },
+  {
+   "what": "microphones",
+   "n": 5,
+   "model": "videos/102-warnings/assets/models/deskmic",
+   "why": "everything said here is sent out"
+  },
+  {
+   "what": "folders and papers",
+   "n": 5,
+   "model": "code:papers",
+   "why": "business goes on"
+  },
+  {
+   "what": "water glasses",
+   "n": 5,
+   "model": "code:glass",
+   "why": "a long meeting"
+  },
+  {
+   "what": "chandelier",
+   "n": 1,
+   "model": "videos/caracas-raid/assets/models/chandelier",
+   "why": "a state room"
+  },
+  {
+   "what": "landscape painting",
+   "n": 1,
+   "model": "code:picture",
+   "why": "the mountain above the city, invented"
+  },
+  {
+   "what": "curtains",
+   "n": 4,
+   "model": "code:cloth",
+   "why": "high windows"
+  }
+ ],
+ "wear": [
+  "soft marks on the walls",
+  "worn carpet",
+  "papers left in disorder"
+ ],
+ "life": [
+  "the chandelier moves a little",
+  "the lamps go out in the last picture"
+ ],
+ "contact": [
+  "shadows of the chairs",
+  "papers not quite straight"
+ ],
+ "avoid": [
+  "coats of arms",
+  "portraits",
+  "flags with emblems"
+ ],
+ "approved": null
+}

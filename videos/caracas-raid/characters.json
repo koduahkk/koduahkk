@@ -1,0 +1,252 @@
+{
+ "_": "Cast of The Night They Took the President. Types, not portraits: no picture of a real person was used for a face or a figure. The four real people are only ever seen from behind or in shadow.",
+ "soldier": {
+  "name": "The soldier who bet",
+  "role": "opens the account on the ship, bets thirteen times, flies to the house himself; never named, face always in shadow",
+  "real": true,
+  "seen": "back",
+  "known": [
+   "American master sergeant, eighteen years in the army (facts.md)"
+  ],
+  "guess": [
+   "height",
+   "build",
+   "the sand-coloured helmet: his sign, so that a careful viewer can find him in the raid"
+  ],
+  "head": "m_shirt",
+  "height": 1.79,
+  "wear": "soldier",
+  "over": {
+   "hat": null,
+   "jacket": "#8a7c58",
+   "trousers": "#8a7c58",
+   "shirt": "#6a6048",
+   "shoes": "#7a6244",
+   "gloves": "#57503c",
+   "clean": true
+  },
+  "gear": {
+   "helmet": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/helmet_nvg/scene.gltf",
+    "width": 27,
+    "tint": "#ffe9c4",
+    "lift": 2.6
+   },
+   "vest": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
+    "height": 52,
+    "up": 3.6,
+    "forward": 0.8,
+    "grow": [
+     1.1,
+     1.2
+    ],
+    "lift": 1.5
+   }
+  },
+  "wardrobe": {
+   "cabin": {
+    "gear": null,
+    "outfit": "docker_1940s",
+    "over": {
+     "jacket": "#55543c",
+     "trousers": "#5f5a40",
+     "shirt": "#4c4a34",
+     "hat": null,
+     "shoes": "#7a6244"
+    }
+   }
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle"
+  },
+  "hair": {
+   "color": "#4a3524"
+  }
+ },
+ "operator": {
+  "name": "The others",
+  "role": "the men who go in with him: masked, all alike",
+  "guess": [
+   "everything"
+  ],
+  "head": "m_worker",
+  "height": 1.87,
+  "wear": "soldier",
+  "over": {
+   "hat": null,
+   "jacket": "#8a7c58",
+   "trousers": "#8a7c58",
+   "shirt": "#6a6048",
+   "shoes": "#7a6244",
+   "gloves": "#3a372c",
+   "clean": true
+  },
+  "mask": "#2c2f2a",
+  "build": {
+   "broad": 0.4
+  },
+  "gear": {
+   "helmet": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/helmet_nvg/scene.gltf",
+    "width": 27,
+    "tint": "#7f8a78",
+    "lift": 1.3
+   },
+   "vest": {
+    "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
+    "height": 53,
+    "tint": "#a9ad98",
+    "up": 3.6,
+    "forward": 0.8,
+    "grow": [
+     1.1,
+     1.2
+    ],
+    "lift": 1.5
+   }
+  },
+  "moves": {
+   "walk": "m_walk_fast",
+   "idle": "m_look_around"
+  }
+ },
+ "president": {
+  "name": "The president",
+  "role": "Nicolás Maduro, always from behind or in shadow",
+  "real": true,
+  "seen": "back",
+  "known": [
+   "the grey tracksuit of the photograph (facts.md)"
+  ],
+  "guess": [
+   "suit and tie",
+   "bearing",
+   "exact height"
+  ],
+  "head": "m_casual",
+  "height": 1.92,
+  "outfit": "businessman_1950s",
+  "over": {
+   "jacket": "#2c3038",
+   "trousers": "#2c3038",
+   "shirt": "#e9e6de",
+   "tie": "#1c1715",
+   "hat": null,
+   "shoes": "#1c1715"
+  },
+  "hair": {
+   "color": "#17130f",
+   "strips": false
+  },
+  "build": {
+   "broad": 0.8,
+   "belly": 0.7
+  },
+  "bearing": {
+   "slump": -0.3
+  },
+  "wardrobe": {
+   "tracksuit": {
+    "outfit": null,
+    "over": {
+     "wear": "sport",
+     "jacket": "#64686d",
+     "trousers": "#64686d",
+     "shirt": "#5c6065",
+     "tie": null,
+     "hat": null,
+     "shoes": "#d8d6d0",
+     "plain": true,
+     "even": true
+    }
+   }
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle"
+  }
+ },
+ "wife": {
+  "name": "His wife",
+  "role": "Cilia Flores: hears the aircraft first; always from behind",
+  "real": true,
+  "seen": "back",
+  "guess": [
+   "everything"
+  ],
+  "head": "f_cardigan",
+  "height": 1.61,
+  "outfit": "secretary_1950s",
+  "over": {
+   "jacket": "#7d4a5c",
+   "skirt": null,
+   "trousers": "#4a4450"
+  },
+  "wear": "cardigan",
+  "hair": {
+   "color": "#94703f",
+   "strips": false
+  },
+  "moves": {
+   "walk": "f_walk",
+   "idle": "f_idle"
+  },
+  "known": [
+   "wife of the president, taken with him (facts.md); nothing about her looks was used"
+  ]
+ },
+ "successor": {
+  "name": "Next in the chair",
+  "role": "Delcy Rodríguez, vice president, sworn in on 5 January; always from behind",
+  "real": true,
+  "seen": "back",
+  "guess": [
+   "everything: the ivory suit is her sign"
+  ],
+  "head": "f_long",
+  "height": 1.69,
+  "outfit": "woman_1940s",
+  "over": {
+   "jacket": "#e8dfca",
+   "skirt": null,
+   "trousers": "#e8dfca",
+   "shirt": "#cfc4ac",
+   "hat": null
+  },
+  "hair": {
+   "color": "#1d1613"
+  },
+  "moves": {
+   "walk": "f_walk",
+   "idle": "f_idle"
+  },
+  "known": [
+   "vice president, sworn in on 5 January 2026 (facts.md)"
+  ]
+ },
+ "witness": {
+  "name": "The witness",
+  "role": "one of the many who collected the paper receipts of the voting machines; an invented person who stands for all of them, and the only face we see close",
+  "guess": [
+   "everything: an invented person"
+  ],
+  "head": "f_dark",
+  "height": 1.7,
+  "wear": "casual",
+  "over": {
+   "jacket": "#d09a2c",
+   "trousers": "#3b4f6b"
+  },
+  "age": 0.3,
+  "moves": {
+   "walk": "f_walk",
+   "idle": "f_listen"
+  },
+  "glasses": {
+   "type": "round",
+   "color": "#3a2a1c"
+  }
+ }
+}

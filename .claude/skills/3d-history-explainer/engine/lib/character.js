@@ -13,7 +13,7 @@
 //   wardrobe: { coat: { outfit, over } },  known: [facts with source], guess: [what we chose ourselves] }
 // These are types, not portraits: never set the sliders from a photo of the real person.
 import * as THREE from 'three';
-import * as cast from './cast.js'; import * as dress from './dress.js';
+import * as cast from './cast.js'; import * as dress from './dress.js'; import * as gear from './gear.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cl = THREE.MathUtils.clamp, ss = (a, b, x) => { const t = cl((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, bump = (x, m, w) => Math.exp(-(((x - m) / w) ** 2));
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); }, vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g); return (h2(i, j) * (1 - u) + h2(i + 1, j) * u) * (1 - v) + (h2(i, j + 1) * (1 - u) + h2(i + 1, j + 1) * u) * v; };
 // the heads of the cast share their landmarks: eyes, mouth, nose sit in the same place (cm, in the bound pose). q = distance eye line to mouth
@@ -112,7 +112,7 @@ function bearingOn(man, B) { const U = man.userData, chestRest = U.restWorld().s
 export async function person(D, { wardrobe = null, seed, sway } = {}) {
   const W = wardrobe ? D.wardrobe?.[wardrobe] || (() => { throw new Error(`character ${D.name}: no wardrobe "${wardrobe}" (${Object.keys(D.wardrobe || {}).join(' ')})`); })() : {}, sex = (cast.LEADS[D.head] || D.head)[0], F = FACE[sex], S = D.face || {}, outfit = W.outfit ?? D.outfit, over = { ...(D.over || {}), ...(W.over || {}) }; if (W.outfit && !W.keep) for (const k in D.over || {}) if (!(k in (W.over || {})) && k !== 'hat') delete over[k];
   const pre = async (man, reshape) => { const hd = man.userData.model.children.find((o) => o.isSkinnedMesh && o.name === 'head'), plain = hd.geometry; if (Object.values(S).some(Boolean)) reshapeHead(man, S, F); paint(man, D, F, plain); if (D.build) buildOn(man, reshape, D.build); };
-  const man = await dress.person({ who: D.head, outfit, ...(D.wear && !outfit && { wear: D.wear }), height: D.height, seed: seed ?? D.seed ?? 11, pre, ...(sway === undefined ? {} : { sway }), ...over }); if (D.glasses) glassesOn(man, D.glasses, F, S); if (D.bearing) bearingOn(man, D.bearing); man.name = D.id || D.name; man.userData.character = D; man.userData.update(0); return man;
+  const man = await dress.person({ who: D.head, outfit, ...(D.wear && !outfit && { wear: D.wear }), height: D.height, seed: seed ?? D.seed ?? 11, pre, ...(sway === undefined ? {} : { sway }), ...over }); if (D.glasses) glassesOn(man, D.glasses, F, S); if (D.bearing) bearingOn(man, D.bearing); const kit = W.gear !== undefined ? W.gear : D.gear; if (kit) await gear.wear(man, kit); man.name = D.id || D.name; man.userData.character = D; man.userData.update(0); return man;
 }
 export async function company(src) { const L = typeof src === 'string' ? await fetch(src).then((r) => { if (!r.ok) throw new Error('character: no list at ' + src); return r.json(); }) : src, C = {}; let i = 0; for (const [id, d] of Object.entries(L)) if (id[0] !== '_') C[id] = { id, seed: 11 + 7 * i++, ...d };
   const of = (id) => C[id] || (() => { throw new Error(`character: no "${id}" (${Object.keys(C).join(' ')})`); })();

@@ -1,0 +1,117 @@
+{
+ "id": "house",
+ "name": "The corridor and the steel door",
+ "real": false,
+ "inside": true,
+ "lat": 10.5,
+ "lon": -66.9,
+ "when": "2026-01-03T02:03",
+ "zone": "America/Caracas",
+ "weather": "clear night, the city dark",
+ "size_m": [
+  2.5,
+  2.9,
+  9
+ ],
+ "facts": [],
+ "unknown": [
+  "There are no pictures of the rooms of the house: a free rebuild",
+  "The steel room is known only from what American officials said"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "torches of the men",
+   "a trace of moonlight from behind"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "videos/antwerp-vault/assets/textures/tiles"
+  },
+  {
+   "what": "runner",
+   "texture": "videos/animation-test/assets/textures/carpet"
+  },
+  {
+   "what": "walls",
+   "texture": "code:plaster"
+  }
+ ],
+ "things": [
+  {
+   "what": "steel door, 14 cm thick, with five bolts and a wheel",
+   "n": 1,
+   "model": "code:door",
+   "why": "the thing he has to reach"
+  },
+  {
+   "what": "steel room with bench and water",
+   "n": 1,
+   "model": "code:room",
+   "why": "what is behind it"
+  },
+  {
+   "what": "wooden doors",
+   "n": 3,
+   "model": "code:door",
+   "why": "one was pushed open"
+  },
+  {
+   "what": "chest of drawers",
+   "n": 1,
+   "model": "videos/caracas-raid/assets/models/dresser",
+   "why": "a home"
+  },
+  {
+   "what": "mirror",
+   "n": 1,
+   "model": "videos/caracas-raid/assets/models/mirror",
+   "why": "a home"
+  },
+  {
+   "what": "pictures",
+   "n": 2,
+   "model": "code:picture",
+   "why": "one hangs askew since the blast"
+  },
+  {
+   "what": "wall lamps, dead",
+   "n": 4,
+   "model": "code:lamp",
+   "why": "no power in the city"
+  },
+  {
+   "what": "carpet runner",
+   "n": 1,
+   "model": "code:runner",
+   "why": "pushed into a fold"
+  },
+  {
+   "what": "slippers left behind",
+   "n": 2,
+   "model": "code:shoe",
+   "why": "somebody ran"
+  }
+ ],
+ "wear": [
+  "pieces of plaster on the floor",
+  "fold in the runner",
+  "grime"
+ ],
+ "life": [
+  "dust in the beams of the torches",
+  "the torches search"
+ ],
+ "contact": [
+  "shadow under the chest",
+  "pieces of plaster lie on the floor"
+ ],
+ "avoid": [
+  "blood",
+  "bodies",
+  "faces of the couple"
+ ],
+ "approved": null
+}

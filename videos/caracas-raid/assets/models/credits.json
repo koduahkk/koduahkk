@@ -1,0 +1,62 @@
+{
+ "helmet_nvg": {
+  "source": "sketchfab:40e62b75a2744adcae668a5dcebc5a02",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Tactical Combat Helmet Dual NVG & 3D Camo Scrim\" by yey_1 (https://sketchfab.com/yey_1), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/tactical-combat-helmet-dual-nvg-3d-camo-scrim-40e62b75a2744adcae668a5dcebc5a02"
+ },
+ "vest": {
+  "source": "sketchfab:a7cfea08e71a4765842c0a1abee84946",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Tactical Plate Carrier Vest\" by yey_1 (https://sketchfab.com/yey_1), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/tactical-plate-carrier-vest-a7cfea08e71a4765842c0a1abee84946"
+ },
+ "bunk": {
+  "source": "sketchfab:8d98d0ea981f49ec95be0b94083abe55",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Metal Bunkbeds\" by Khoa Nguyen (https://sketchfab.com/ngdkh), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/metal-bunkbeds-8d98d0ea981f49ec95be0b94083abe55"
+ },
+ "locker": {
+  "source": "sketchfab:c13fc43eacb44595b7f4265e34800564",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Brazilian Army Olive green Steel Locker\" by Leovsilva (https://sketchfab.com/Leovsilva), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/brazilian-army-olive-green-steel-locker-c13fc43eacb44595b7f4265e34800564"
+ },
+ "shipdoor": {
+  "source": "sketchfab:514cf4b2872d484497425033eeec9c0a",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Naval Ship Door/Hatch\" by Digital Goblin (https://sketchfab.com/DigitalGoblin), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/naval-ship-doorhatch-514cf4b2872d484497425033eeec9c0a"
+ },
+ "chair": {
+  "source": "sketchfab:f0fc141ea1dd4018a3134846a3a950b9",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Grand Classic Edwardian Dining Armchair\" by Michaela Blanchfield (https://sketchfab.com/michaelablanchfield), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/grand-classic-edwardian-dining-armchair-f0fc141ea1dd4018a3134846a3a950b9"
+ },
+ "dresser": {
+  "source": "sketchfab:0a46621504c24197b5653608f474f73b",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Antique Dresser\" by Darren McNerney 3D (https://sketchfab.com/DarrenMcnerney3D), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/antique-dresser-0a46621504c24197b5653608f474f73b"
+ },
+ "chandelier": {
+  "source": "sketchfab:a2209f4e95de4ea6b76d0523c3eff86c",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Chandelier\" by myhalchuk2000 (https://sketchfab.com/myhalchuk2000), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/chandelier-a2209f4e95de4ea6b76d0523c3eff86c"
+ },
+ "chair02": {
+  "source": "polyhaven:dining_chair_02",
+  "licence": "CC0-1.0",
+  "credit": "Dining Chair 02 by James Ray Cock, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/dining_chair_02"
+ },
+ "mirror": {
+  "source": "polyhaven:ornate_mirror_01",
+  "licence": "CC0-1.0",
+  "credit": "Ornate Mirror 01 by James Ray Cock, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/ornate_mirror_01"
+ }
+}
