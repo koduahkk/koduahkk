@@ -1,0 +1,5 @@
+{ "title": "Caribbean", "center": [-69.5, 13.5], "width_km": 5200, "aspect": 1.6, "pixels": 6144, "year": 2025, "borders": "now", "style": "land", "palette": "south",
+  "places": [
+    { "name": "Caracas", "lon": -66.92, "lat": 10.49, "kind": "city", "source": "Natural Earth" },
+    { "name": "Puerto Rico", "lon": -66.4, "lat": 18.2, "kind": "point", "source": "Natural Earth" },
+    { "name": "Bogota", "lon": -74.08, "lat": 4.6, "kind": "city", "source": "Natural Earth" } ] }

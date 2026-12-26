@@ -1,0 +1,4 @@
+{ "title": "Atlantic", "center": [-18, 27], "width_km": 17000, "aspect": 1.6, "pixels": 6144, "year": 2025, "borders": "now", "style": "land", "palette": "night",
+  "places": [
+    { "name": "Caracas", "lon": -66.92, "lat": 10.49, "kind": "city", "source": "Natural Earth" },
+    { "name": "Turkey", "lon": 32.85, "lat": 39.93, "kind": "city", "source": "Natural Earth" } ] }

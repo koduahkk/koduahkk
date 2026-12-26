@@ -58,5 +58,17 @@
   "licence": "CC0-1.0",
   "credit": "Ornate Mirror 01 by James Ray Cock, Poly Haven (CC0)",
   "url": "https://polyhaven.com/a/ornate_mirror_01"
+ },
+ "pumpjack": {
+  "source": "sketchfab:73e9e419df5748ceb1bbbd333c5ce8d1",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Oil Pump Jack\" by Machine Meza (https://sketchfab.com/maurib98), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/oil-pump-jack-73e9e419df5748ceb1bbbd333c5ce8d1"
+ },
+ "gavel": {
+  "source": "sketchfab:4f9d83140a4f45fa8f9a8f98a29e7586",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Gavel from Poly by Google\" by IronEqual (https://sketchfab.com/ie-niels), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/gavel-from-poly-by-google-4f9d83140a4f45fa8f9a8f98a29e7586"
  }
 }
