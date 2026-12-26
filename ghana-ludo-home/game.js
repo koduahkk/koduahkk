@@ -31,20 +31,42 @@
   const tell = e => { if (S.online) net.did(e, S.g); };
 
   /* ---------- sound: made here, no files ---------- */
-  let ac;
-  function hit(freq, len, vol, at = 0, type = 'triangle') {
-    if (!S.sound) return;
+  /* Phones keep sound asleep until a finger lifts off the screen, and put it back to sleep after a call, a lock
+     or another app. So every touch wakes it if it has to, and nothing is played into a sleeping one. */
+  let ac = null, out = null;
+  function wake() {
+    if (!S.sound) return null;
     try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      const t = ac.currentTime + at, o = ac.createOscillator(), v = ac.createGain();
+      if (!ac || ac.state === 'closed') {
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: also with the silent switch on
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        const soft = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = 2.2;      // loud enough for a small speaker, without crackling
+        out.connect(soft).connect(ac.destination);
+      }
+      return ac.state === 'running' ? Promise.resolve() : ac.resume();
+    } catch (e) { return null; }                           // no sound here
+  }
+  let touched = false;
+  for (const k of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(k, () => {
+    touched = true; if (ac && ac.state === 'running') return;
+    const up = wake(); if (!up) return; up.catch(() => {});
+    try { const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0); } catch (e) { /* older phones want a first, silent sound */ }
+  }, { capture: true, passive: true });
+  function hit(freq, len, vol, at = 0, type = 'triangle') {
+    if (!S.sound || !touched || document.hidden) return;
+    const asked = Date.now(), up = wake(); if (!up) return;
+    const go = () => {
+      if (ac.state !== 'running' || Date.now() - asked > 400) return;                  // too late: better silent than out of step
+      const t = ac.currentTime + at + .005, o = ac.createOscillator(), v = ac.createGain();
       o.type = type; o.frequency.setValueAtTime(freq, t); if (type === 'triangle') o.frequency.exponentialRampToValueAtTime(freq * 0.5, t + len);
       v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.001, t + len);
-      o.connect(v).connect(ac.destination); o.start(t); o.stop(t + len);
-    } catch (e) { /* no sound here */ }
+      o.connect(v).connect(out); o.start(t); o.stop(t + len);
+    };
+    if (ac.state === 'running') go(); else up.then(go).catch(() => {});
   }
   const snd = {
     roll: () => [0, .09, .2, .28, .4, .47].forEach((d, i) => hit(700 + i % 3 * 220, .05, .22, d)),
-    step: () => hit(420, .06, .2), slam: () => { hit(150, .28, .7); hit(520, .07, .4); },
+    step: () => { hit(420, .06, .2); hit(1050, .03, .1); }, slam: () => { hit(150, .28, .7); hit(330, .2, .4); hit(620, .08, .4); },
     home: () => [523, 659, 784].forEach((f, i) => hit(f, .22, .2, i * .1, 'sine')),
     win: () => [523, 659, 784, 659, 784, 1047, 784, 1047].forEach((f, i) => hit(f, .3, .22, i * .15, 'sine'))
   };
