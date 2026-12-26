@@ -306,7 +306,7 @@
     "width": 27,
     "tint": "#8a9080",
     "lift": 2.0,
-    "cut": 0.2
+    "cut": 0.08
    },
    "vest": {
     "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
@@ -350,7 +350,7 @@
     "width": 27,
     "tint": "#8a9080",
     "lift": 2.0,
-    "cut": 0.2
+    "cut": 0.08
    },
    "vest": {
     "file": "/fs/home/user/koduahkk/videos/caracas-raid/assets/models/vest/scene.gltf",
