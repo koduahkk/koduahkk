@@ -116,7 +116,11 @@
 
       if (p === null) {                                  // Rule 4: a six brings a piece out
         const k = cellKey(colour, 0);
-        if (die === 6 && !(enemy(k) && tower(k))) add({ kind: 'enter', to: 0, path: [0], kicks: !!enemy(k) });
+        if (die !== 6 || (enemy(k) && tower(k))) return;
+        add({ kind: 'enter', to: 0, path: [0], kicks: !!enemy(k) });
+        const row = ROW[k];                              // Rule 18, the heaven way: out and straight across the arm
+        if (!enemy(k) && !at[row.mid] && enemy(row.far) && !tower(row.far))
+          add({ kind: 'enter', to: settle(mod(TRACK_INDEX[row.far] - TRACK_INDEX[k]) - 52), path: [0], kicks: true, cut: true, optional: true });
         return;
       }
 

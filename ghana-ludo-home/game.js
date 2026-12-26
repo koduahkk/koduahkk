@@ -345,6 +345,7 @@
   };
   function label(c, m) {
     const p = `Piece ${m.piece + 1}: `;
+    if (m.kind === 'enter' && m.cut) return p + `heaven way, come out and kick ${victim(c, m)}`;
     if (m.kind === 'enter') return p + (m.kicks ? `come out and kick ${victim(c, m)}` : 'come out');
     const lap = m.kind === 'forward' && m.to < m.from ? ' (then one more lap)' : '';
     const way = m.kind === 'back' ? `back ${sum(m)}` : `forward ${sum(m)}${m.past ? ' past your lane' : ''}`;
@@ -356,7 +357,7 @@
   function offer(moves) {
     const g = S.g, c = L.mover(g), six = g.phase === 'six', skip = !six && L.canSkip(moves), count = g.phase === 'count';
     const mine = () => moves.filter(m => picked === null || same(m.piece, picked));
-    const same = (a, b) => g.pieces[c][a] === g.pieces[c][b] && (g.pieces[c][a] !== null);
+    const same = (a, b) => a === b || g.pieces[c][a] === g.pieces[c][b] && (g.pieces[c][a] !== null);
     const pick = m => {
       clearMoves(); busy = true;
       if (six) { L.countNow(g); tell({ t: 'stop' }); note(`${who(c)} counts and gives up the extra roll.`); }
@@ -464,7 +465,7 @@
     if (ep !== epoch) return;
     document.querySelectorAll('.fly').forEach(e => e.classList.remove('fly'));
     const n = g.pieces[c].filter(p => p === L.HOME).length;
-    note(res.kicked ? `Kɔ fie! ${name} ${m.raid ? 'goes into the lane and kicks' : m.cut ? 'cuts across and kicks' : m.kind === 'back' ? 'back-kicks' : 'kicks'} ${hit} to the house.`
+    note(res.kicked ? `Kɔ fie! ${name} ${m.kind === 'enter' && m.cut ? 'takes the heaven way and kicks' : m.raid ? 'goes into the lane and kicks' : m.cut ? 'cuts across and kicks' : m.kind === 'back' ? 'back-kicks' : 'kicks'} ${hit} to the house.`
       : res.home ? `${name} brings a piece home. ${n} of 4.`
       : m.kind === 'enter' ? `Akwaaba! ${name} brings a piece out${res.tower ? ' and has a tower' : ''}.`
       : res.tower ? `${name} rolls ${die} and builds a tower.` : lab ? `${name} counts ${lab}'s ${die}.` : `${name} rolls ${die}.`);
