@@ -1,0 +1,22 @@
+out/rough*
+out/_*
+out/eyes.json
+out/*.wav
+out/scored.mp4
+maps/*/
+# rebuilt with: make_graphic.py opener -o assets/opener.mp4 --kicker "FEBRUARY 2003" --name "THE IMPOSSIBLE VAULT" --fps 24 --dur 4.2
+assets/opener.mp4
+assets/sfx/*.mp3
+assets/soundtrack.wav
+out/cues/
+out/tmp*/
+out/draft*.mp4
+out/sound*.mp4
+out/final*.mp4
+out/preview.mp4
+out/the-night-they-took-the-president_*.mp4
+out/*.log
+youtube/out/
+youtube/models/*/
+__pycache__/
+youtube/thumbnail-*.json
