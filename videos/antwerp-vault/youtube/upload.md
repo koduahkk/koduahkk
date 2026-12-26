@@ -15,7 +15,7 @@
 
 **Thumbnails:** made in 3D for this film, no photographs, no real person.
 - `thumbnail-1-trail.jpg` (my choice): he walks into the dark and does not see what he leaves behind
-- `thumbnail-2-hundred-million.jpg`: a fortune and a rubbish bag
+- `thumbnail-2-hundred-million.jpg`: two empty boxes from the vault, a rubbish bag, a few diamonds
 - `thumbnail-3-mistake.jpg`: the open vault, and what is wrong with the picture
 
 Put two or three of them into YouTube's "Test & compare". The green stones stand for the tiny emeralds that police found in the vault, the wood and the flat. The vault door is drawn freely.

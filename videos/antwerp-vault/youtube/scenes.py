@@ -27,12 +27,34 @@ def crumbs(n, at, spread, m, lo=.012, hi=.03, seed=1, cut="step", z=0):
     return out
 
 
+def only(lamp, objs):
+    """this lamp lights these things and nothing else"""
+    c = bpy.data.collections.new("lit"); [c.objects.link(o) for o in objs]; lamp.light_linking.receiver_collection = c
+
+
+def empty_box(at, yaw, swing=1.9, w=.62, h=.295, d=.55):
+    """one deposit box out of the vault: open at the front, its little door hanging wide, nothing inside"""
+    S = steel("#aab0b7", .3); IN = steel("#7c838b", .42); K = steel("#e2e4e8", .18); t = .018; P = [box((w, t, h), (0, d, h / 2), IN, .002)]
+    P += [box((t, d, h), (x * (w - t) / 2, d / 2, h / 2), S, .004) for x in (-1, 1)] + [box((w - 2 * t, d, t), (0, d / 2, z), S, .004) for z in (t / 2, h - t / 2)]
+    D = [box((w - .01, .026, h - .01), (0, -.016, h / 2), S, .006), box((w - .10, .012, h - .09), (0, -.034, h / 2), IN, .004), tube(.036, .04, (w * .32, -.052, h / 2), K, "y", .004, 32)] + [tube(.02, .03, (w * (.14 - k * .11), -.048, h / 2), K, "y", .003, 24) for k in range(3)]
+    bpy.context.view_layer.update(); p = Vector((-w / 2, -.016, 0)); M = Matrix.Translation(p) @ Matrix.Rotation(-swing, 4, "Z") @ Matrix.Translation(-p); G = Matrix.Translation(at) @ Matrix.Rotation(yaw, 4, "Z")
+    for q in D: q.matrix_world = M @ q.matrix_world
+    for q in P + D: q.matrix_world = G @ q.matrix_world
+    return P + D
+
+
 def shot_bag():
-    """one rubbish bag, lit like a jewel"""
+    """one rubbish bag, lit like a jewel; empty boxes on one side, a few stones on the other"""
     studio(110); floor("gloss", "#08090a"); b = load(BAG, height=1.15, yaw=.35)
     key(b, 120, -1, size=1.0); rim(b, 520, 1, size=.8); rim(b, 420, -1, size=.8); lamp((0, 1.6, 3.2), b, 260, 1.4)
-    em = mat("em", "#06c257", .03, glass=.7, ior=1.58, glow=GREEN, power=.10, coat=1)
-    crumbs(4, (.95, -.55, 0), .16, em, .07, .11, seed=5); lamp((.95, -.6, .4), (.95, -.55, 0), 6, .1, GREEN); camera((0, -5.8, .66), (0, 0, .87), 56); shoot("bag", [b])
+    B = empty_box((-1.09, -.16, 0), -.34, 1.42) + empty_box((-1.09, .02, .30), .12, 1.72)
+    for l in (lamp((-.7, -3.0, 1.5), (-1.15, 0, .3), 62, .35, "#e6eeff"), lamp((-1.5, -2.6, .45), (-1.05, .2, .14), 22, .2, "#dfe9ff"), lamp((-2.4, .9, 1.5), (-1.2, 0, .3), 120, .4, "#cfe0ff"), lamp((-1.1, .5, 1.7), (-1.1, .1, .3), 60, .5, "#e6eeff")): only(l, B)
+    em = mat("em", "#06c257", .03, glass=.7, ior=1.58, glow=GREEN, power=.10, coat=1); di = mat("di", "#ffffff", 0., glass=1., ior=2.0, glow="#dcebff", power=.02)
+    crumbs(3, (.84, -.90, 0), .09, em, .06, .085, seed=5); lamp((.88, -.9, .4), (.86, -.84, 0), 3, .1, GREEN)
+    D = [stone(z, (x, y, z * .40), (r, t, q), di, "round") for z, x, y, r, t, q in [(.37, .90, -.20, 1.0, .25, .3), (.27, 1.24, .10, .85, -.5, 1.4), (.20, .63, -.62, 1.1, .5, 2.4), (.17, 1.08, -.66, .8, -.2, .9)]]
+    for k in range(9): a = k * .7; only(lamp((.95 + 1.1 * math.cos(a), -.35 + 1.1 * math.sin(a), .35 + .22 * (k % 4)), (.95, -.25, .12), 44, None, shape=(.09, .5), color="#ffffff" if k % 3 else "#a9d0ff"), D)
+    lamp((1.1, .7, 1.0), (1.1, -.4, 0), 14, .3, "#dbe8ff")
+    camera((0, -5.8, .66), (0, 0, .87), 56); shoot("bag", [b, *B])
 
 
 def shot_door():
