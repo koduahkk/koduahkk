@@ -70,5 +70,29 @@
   "licence": "CC-BY-4.0",
   "credit": "\"Gavel from Poly by Google\" by IronEqual (https://sketchfab.com/ie-niels), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/gavel-from-poly-by-google-4f9d83140a4f45fa8f9a8f98a29e7586"
+ },
+ "m4": {
+  "source": "sketchfab:32b01172259540da8d291d1599547051",
+  "licence": "CC-BY-4.0",
+  "credit": "\"M4 Carbine\" by PipeOyarzun (https://sketchfab.com/pipeoyarzun), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/m4-carbine-32b01172259540da8d291d1599547051"
+ },
+ "dogsit": {
+  "source": "sketchfab:6e52a930b88c4580aa721f386998aa9b",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Realistic Sitting Dog 3D Model | High Quality\" by 3D MODEL  Available • Custom Orders 👍 (https://sketchfab.com/Areebacat123), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/realistic-sitting-dog-3d-model-high-quality-6e52a930b88c4580aa721f386998aa9b"
+ },
+ "weldcart": {
+  "source": "polyhaven:portable_welding_cart",
+  "licence": "CC0-1.0",
+  "credit": "Portable Welding Cart by Georgii Gorbunov, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/portable_welding_cart"
+ },
+ "torchcut": {
+  "source": "polyhaven:propane_torch",
+  "licence": "CC0-1.0",
+  "credit": "Propane Torch by Jan W, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/propane_torch"
  }
 }
