@@ -135,6 +135,26 @@ def pose(root, aims, sink=True, at=None):
     return root
 
 
+def curl(root, side="R", bend=70):
+    """close a hand round something thin"""
+    arm = next(o for o in root.children_recursive if o.type == "ARMATURE"); W = arm.matrix_world; P = arm.pose.bones; hand = next(b for b in P if b.name.endswith(side + " Hand")); fs = [b for b in P if f"{side} Finger" in b.name and not b.name.split("Finger")[1].startswith("0")]
+    at = lambda b: W @ b.head; base = [b for b in fs if len(b.name.split("Finger")[1]) == 1]; row = (at(base[-1]) - at(base[0])).normalized(); th = next(b for b in P if b.name.endswith(side + " Finger0")); out = (sum((at(b) for b in base), Vector()) / len(base) - at(hand)).normalized(); palm = row.cross(out).normalized()
+    if palm.dot(at(th) - at(hand)) < 0 and abs(palm.dot(at(th) - at(hand))) > .004: palm = -palm
+    sgn = 1 if (Matrix.Rotation(.3, 3, row) @ out).dot(palm) > 0 else -1
+    for b in fs: bpy.context.view_layer.update(); h = at(b); b.matrix = W.inverted() @ Matrix.Translation(h) @ Matrix.Rotation(sgn * math.radians(bend), 4, row) @ Matrix.Translation(-h) @ W @ b.matrix
+    bpy.context.view_layer.update(); return sum((at(b) for b in base), Vector()) / len(base) + palm * .025
+def hold(root, thing, side="R", down=.05, bend=70):
+    """hang a thing by its top from the closed hand"""
+    p = curl(root, side, bend); a, b = bounds(thing); top = [o.evaluated_get(bpy.context.evaluated_depsgraph_get()) for o in thing.children_recursive if o.type == "MESH"]; V = [o.matrix_world @ v.co for o in top for v in o.data.vertices]; z = b.z - down; N = [v for v in V if abs(v.z - z) < .03] or [v for v in V if v.z > b.z - .06]; c = sum(N, Vector()) / len(N)
+    thing.location += p - Vector((c.x, c.y, z)); bpy.context.view_layer.update(); return thing
+def smooth(root, levels=2):
+    for o in root.children_recursive:
+        if o.type == "MESH":
+            m = o.modifiers.new("s", "SUBSURF"); m.levels = m.render_levels = levels
+            for p in o.data.polygons: p.use_smooth = True
+    return root
+
+
 # ---------- light and camera
 def aimed(o, target): o.rotation_euler = (Vector(target) - o.location).to_track_quat("-Z", "Y").to_euler()
 def middle(t): a, b = bounds(t) if not isinstance(t, (tuple, Vector)) else (Vector(t), Vector(t)); return (a + b) / 2
@@ -147,8 +167,8 @@ def lamp(at, target, power=300, size=1., color="#ffffff", spot=None, soft=.3, sh
 def key(t, power=260, side=-1, color="#ffffff", size=1.6, far=3.2): c = middle(t); return lamp(c + Vector((side * far * .75, -far * .7, far * .8)), t, power, size, color)
 def rim(t, power=500, side=1, color="#ffffff", size=1.2, far=3.2, high=.6): c = middle(t); return lamp(c + Vector((side * far * .7, far * .8, far * high)), t, power, size, color)
 def fog(density=.02, size=(14, 14, 6), at=(0, 0, 3), color="#ffffff", aniso=.35):
-    """air that shows the beams of light; keep the camera inside the box or well outside it"""
-    o = box(size, at, bevel=0); m = bpy.data.materials.new("fog"); m.use_nodes = True; N = m.node_tree; N.nodes.clear(); v = N.nodes.new("ShaderNodeVolumePrincipled"); v.inputs["Density"].default_value = density; v.inputs["Color"].default_value = (*rgb(color), 1); v.inputs["Anisotropy"].default_value = aniso; u = N.nodes.new("ShaderNodeOutputMaterial"); N.links.new(v.outputs[0], u.inputs["Volume"]); o.data.materials.append(m); o["fog"] = 1; return o
+    """air that shows the beams of light; keep the camera inside the box or well outside it; its underside stays off the floor, or dark wedges appear"""
+    o = box(size, (at[0], at[1], at[2] + .013), bevel=0); m = bpy.data.materials.new("fog"); m.use_nodes = True; N = m.node_tree; N.nodes.clear(); v = N.nodes.new("ShaderNodeVolumePrincipled"); v.inputs["Density"].default_value = density; v.inputs["Color"].default_value = (*rgb(color), 1); v.inputs["Anisotropy"].default_value = aniso; u = N.nodes.new("ShaderNodeOutputMaterial"); N.links.new(v.outputs[0], u.inputs["Volume"]); o.data.materials.append(m); o["fog"] = 1; return o
 def camera(at, look, lens=50, blur=None, focus=None, roll=0):
     d = bpy.data.cameras.new("c"); d.lens = lens; o = bpy.data.objects.new("c", d); bpy.context.collection.objects.link(o); o.location = at; aimed(o, look); o.rotation_euler.rotate_axis("Z", roll); bpy.context.scene.camera = o
     if blur: d.dof.use_dof = True; d.dof.aperture_fstop = blur; d.dof.focus_distance = (Vector(focus or look) - Vector(at)).length

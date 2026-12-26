@@ -19,3 +19,4 @@ out/*.log
 youtube/out/
 youtube/models/*/
 __pycache__/
+youtube/thumbnail-*.json

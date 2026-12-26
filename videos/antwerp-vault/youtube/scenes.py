@@ -31,7 +31,7 @@ def shot_bag():
     """one rubbish bag, lit like a jewel"""
     studio(110); floor("gloss", "#08090a"); b = load(BAG, height=1.15, yaw=.35)
     key(b, 120, -1, size=1.0); rim(b, 520, 1, size=.8); rim(b, 420, -1, size=.8); lamp((0, 1.6, 3.2), b, 260, 1.4)
-    em = mat("em", "#04a848", .04, glass=.25, ior=1.6, glow=GREEN, power=.22, coat=1)
+    em = mat("em", "#06c257", .03, glass=.7, ior=1.58, glow=GREEN, power=.10, coat=1)
     crumbs(4, (.95, -.55, 0), .16, em, .07, .11, seed=5); lamp((.95, -.6, .4), (.95, -.55, 0), 6, .1, GREEN); camera((0, -5.8, .66), (0, 0, .87), 56); shoot("bag", [b])
 
 
@@ -41,8 +41,8 @@ def shot_door():
     W, HH, T = 1.5, 2.5, .42
     for x in (-1, 1): box((5, .7, 6), (x * (W / 2 + 2.5), .35, 3), wall, 0)
     box((W + .02, .7, 3.5), (0, .35, HH + 1.75), wall, 0)
-    for x in (-1, 1): box((.16, .8, HH + .16), (x * (W / 2 + .08), .32, HH / 2 + .08), S, .02)
-    box((W + .32, .8, .16), (0, .32, HH + .08), S, .02)
+    for x in (-1, 1): box((.16, .8, HH + .17), (x * (W / 2 + .08), .32, HH / 2 + .08), S, .02)
+    box((W - .005, .8, .16), (0, .32, HH + .08), S, .02)
     hinge = Vector((W / 2 + .05, -.1, 0)); parts = [box((W + .1, T, HH), (0, -T / 2 - .1, HH / 2 + .02), D, .03), box((W - .2, .12, HH - .24), (0, .02, HH / 2 + .02), S, .03)]
     f = -T - .1
     parts += [box((W - .22, .05, HH - .3), (0, f - .02, HH / 2 + .02), S, .02), tube(.30, .06, (0, f - .07, 1.35), D, "y", .01), tube(.07, .26, (0, f - .16, 1.35), B, "y", .01), ring(.27, .022, (0, f - .24, 1.35), B, (math.pi / 2, 0, 0))]
@@ -59,9 +59,9 @@ def shot_door():
 
 def shot_trail():
     """he walks away with the rubbish, and does not see what he leaves behind"""
-    studio(110); floor("concrete", "#15181c"); em = mat("em", "#04a848", .04, glass=.25, ior=1.6, glow=GREEN, power=.22, coat=1)
+    studio(110); floor("concrete", "#15181c"); em = mat("em", "#06c257", .03, glass=.7, ior=1.58, glow=GREEN, power=.10, coat=1)
     p = person("Male_Adult_18", at=(1.15, 2.1, 0), yaw=math.pi, m=mat("cloth", "#1c2027", .8, bump=.25, scale=40), act="all_animations_max_motextr_xy/m_walk_neutral_01", frame=WALK, aims={"R UpperArm": (.5, -.05, -1), "R Forearm": (.42, .12, -1), "L UpperArm": (-.22, .3, -1), "L Forearm": (-.12, .6, -1)})
-    b = load(BAG, height=.80, at=(1.82, 2.12, .08), yaw=.4)
+    b = hold(p, load(BAG, height=.78, yaw=.4)); smooth(p, 1); print("bag bottom", bounds(b)[0].z)
     R = random.Random(12)
     for k in range(24):
         t = (k / 23) ** 1.15; y = -2.0 + t * 3.95; x = -1.25 + 2.3 * t + .42 * math.sin(t * 7.5) + R.uniform(-.07, .07); s = R.uniform(.055, .085); stone(s, (x, y, s * .32), (R.uniform(1.1, 1.9), R.uniform(-.4, .4), R.uniform(0, 6)), em, "step")

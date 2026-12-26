@@ -12,7 +12,7 @@ A thumbnail is a question nobody can leave alone. It is not a summary, not a pos
 1. **Find the question.** Read the script. Write one line: *what is strange here?* Usually two things that do not belong together ($100 million and a rubbish bag). If there is no such line, the thumbnail will not save the video.
 2. **Study the shelf.** `scripts/study.py @channel ... -o SCRATCH` shows what works for the channels next to this one, best and weakest. Output stays outside the repository; learn from it, copy nothing.
 3. **Write 10 ideas, each in one sentence**, from at least five of the types in the method. Throw away every idea that needs explaining. Keep 4 or 5 that are different ideas, not one idea in different colours.
-4. **Draft in 3D.** `scripts/setup.sh` once, then a scene file with `scripts/stage.py` (`--draft`: about 10-20 s a picture). Look at every draft and change it: three rounds are normal.
+4. **Draft in 3D.** `scripts/setup.sh` once, then a scene file with `scripts/stage.py` (`--draft`: about 10-20 s a picture). Look at every draft and change it: three rounds are normal. At full size check hands, feet, contact with the ground, and corners: faults that a draft hides.
 5. **Finish.** `scripts/finish.mjs`: words behind the subject, glow, colour, one mark at the most.
 6. **Test.** `scripts/check.py *.jpg --title "..." --rivals SCRATCH -o sheet.png`. Then look at the sheet and answer the six questions of the method honestly. Drop the weak ones. Three strong options beat six.
 7. **Full quality**, then show the user the thumbnails, the phone-size sheet, and one sentence on why each works. Say which one you would choose.
@@ -35,7 +35,7 @@ A thumbnail is a question nobody can leave alone. It is not a summary, not a pos
 | `references/method.md` | the method: the question, the types of idea, light and layout, words, titles, the honest test, what the numbers say |
 | `scripts/setup.sh` | Blender's renderer in `/opt/bpy`, outside the repository (needed again in every new container) |
 | `scripts/study.py` | videos of a channel by views against its own middle, with their thumbnails |
-| `scripts/stage.py` | the studio: materials, gems, boxes, found models, people in recorded poses, lamps, fog, camera, `shoot()` |
+| `scripts/stage.py` | the studio: materials, gems, boxes, found models, people in recorded poses, a hand that really holds a thing (`hold`), lamps, fog, camera, `shoot()` |
 | `scripts/finish.mjs` | words behind the subject, glow, colour, arrow or ring, 1920x1080 under 2 MB |
 | `scripts/check.py` | numbers and a YouTube page on computer and phone, dark and light, with rivals |
 
