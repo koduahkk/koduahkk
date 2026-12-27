@@ -1,0 +1,1769 @@
+{
+ "title": "The Night They Took the President",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "soundtrack": "assets/soundtrack.wav",
+ "shots": [
+  {
+   "part": 1,
+   "src": "scenes/sea_p1.js",
+   "dur": 3.2,
+   "at": 0.0,
+   "say": "",
+   "params": {
+    "shot": 1
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 5.83333,
+   "at": 3.2,
+   "say": "Two days after Christmas, 2025. Somewhere in the Caribbean,",
+   "params": {
+    "shot": 2
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 4.1,
+   "at": 9.03333,
+   "say": "somebody opens a new account on a betting website.",
+   "params": {
+    "shot": 3
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 3.1,
+   "at": 13.13333,
+   "say": "You can bet on almost anything there.",
+   "params": {
+    "shot": 4
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/president_p1.js",
+   "dur": 3.33333,
+   "at": 16.23333,
+   "say": "This person bets on a president.",
+   "params": {
+    "shot": 5
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 4.56667,
+   "at": 19.56667,
+   "say": "The question is simple. Will Nicolás Maduro, the leader of Venezuela,",
+   "params": {
+    "shot": 6
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/president_p1.js",
+   "dur": 3.46667,
+   "at": 24.13333,
+   "say": "be out of power by the end of January?",
+   "params": {
+    "shot": 7
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 3.0,
+   "at": 27.6,
+   "say": "Most people say no. The odds are long.",
+   "params": {
+    "shot": 8
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 5.33333,
+   "at": 30.6,
+   "say": "But this person says yes. And then again. Yes. Yes.",
+   "params": {
+    "shot": 9
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 6.0,
+   "at": 35.93333,
+   "say": "Thirteen bets in seven days. About thirty-three thousand dollars.",
+   "params": {
+    "shot": 10
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 3.43333,
+   "at": 41.93333,
+   "say": "The last one is placed on the second of January.",
+   "params": {
+    "shot": 11
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/sea_p1.js",
+   "dur": 4.86667,
+   "at": 45.36667,
+   "say": "A few hours later, helicopters cross the coast.",
+   "params": {
+    "shot": 12
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "assets/opener.mp4",
+   "dur": 4.4,
+   "at": 50.23333,
+   "say": "",
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/president_p1.js",
+   "dur": 4.3,
+   "at": 54.63333,
+   "say": "To see why most people said no, look at the man himself.",
+   "params": {
+    "shot": 14
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/map_p1.js",
+   "dur": 3.96667,
+   "at": 58.93333,
+   "say": "Nicolás Maduro had ruled Venezuela since 2013.",
+   "params": {
+    "shot": 15
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 3.63333,
+   "at": 62.9,
+   "say": "The country has more proven oil than any other on Earth,",
+   "params": {
+    "shot": 16
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 4.36667,
+   "at": 66.53333,
+   "say": "and yet millions of its people had left, because they could not live there.",
+   "params": {
+    "shot": 17
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rooms_p1.js",
+   "dur": 6.26667,
+   "at": 70.9,
+   "say": "In 2024, he held an election. The election office said he won.",
+   "params": {
+    "shot": 18
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 2.13333,
+   "at": 77.16667,
+   "say": "It never showed the full count.",
+   "params": {
+    "shot": 19
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 1.63333,
+   "at": 79.3,
+   "say": "The opposition did.",
+   "params": {
+    "shot": 20
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 3.5,
+   "at": 80.93333,
+   "say": "They had collected the paper receipts from most of the voting machines,",
+   "params": {
+    "shot": 21
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 3.7,
+   "at": 84.43333,
+   "say": "and those said he had lost, by more than two to one.",
+   "params": {
+    "shot": 22
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rooms_p1.js",
+   "dur": 4.53333,
+   "at": 88.13333,
+   "say": "Independent experts looked at the receipts, and called them real.",
+   "params": {
+    "shot": 23
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 4.43333,
+   "at": 92.66667,
+   "say": "He stayed anyway. He had the army. He had the courts.",
+   "params": {
+    "shot": 24
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rooms_p1.js",
+   "dur": 5.4,
+   "at": 97.1,
+   "say": "And he had bodyguards from Cuba, which his government had always denied.",
+   "params": {
+    "shot": 25
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 2.66667,
+   "at": 102.5,
+   "say": "He was also a wanted man.",
+   "params": {
+    "shot": 26
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rooms_p1.js",
+   "dur": 8.03333,
+   "at": 105.16667,
+   "say": "In 2020, an American court had charged him with drug trafficking. He denies it.",
+   "params": {
+    "shot": 27
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 6.36667,
+   "at": 113.2,
+   "say": "By the summer of 2025, there was a price on his head. Fifty million dollars.",
+   "params": {
+    "shot": 28
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 5.06667,
+   "at": 119.56667,
+   "say": "A bigger reward than America had once offered for Osama bin Laden.",
+   "params": {
+    "shot": 29
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 4.1,
+   "at": 124.63333,
+   "say": "And still, nobody came to collect.",
+   "params": {
+    "shot": 30
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/sea_p1.js",
+   "dur": 3.83333,
+   "at": 128.73333,
+   "say": "Then, that autumn, the ships arrived.",
+   "params": {
+    "shot": 31
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/sea_p1.js",
+   "dur": 5.8,
+   "at": 132.56667,
+   "say": "America's largest aircraft carrier. Destroyers. Thousands of men.",
+   "params": {
+    "shot": 32
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/sea_p1.js",
+   "dur": 6.03333,
+   "at": 138.36667,
+   "say": "American forces began to sink small boats, which they said were carrying drugs.",
+   "params": {
+    "shot": 33
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/sea_p1.js",
+   "dur": 3.6,
+   "at": 144.4,
+   "say": "More than a hundred people were killed.",
+   "params": {
+    "shot": 34
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 5.3,
+   "at": 148.0,
+   "say": "There were phone calls. President Trump told Maduro he had to go.",
+   "params": {
+    "shot": 35
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/map_p1.js",
+   "dur": 5.96667,
+   "at": 153.3,
+   "say": "There were reports of an offer: leave, and live quietly in Turkey.",
+   "params": {
+    "shot": 36
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/president_p1.js",
+   "dur": 3.46667,
+   "at": 159.26667,
+   "say": "Maduro went on television, and danced.",
+   "params": {
+    "shot": 37
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rooms_p1.js",
+   "dur": 4.8,
+   "at": 162.73333,
+   "say": "No war, said the song. Crazy war, no.",
+   "params": {
+    "shot": 38
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/president_p1.js",
+   "dur": 4.8,
+   "at": 167.53333,
+   "say": "He thought it was a bluff. That was his bet.",
+   "params": {
+    "shot": 39
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.76667,
+   "at": 172.33333,
+   "say": "What he didn't know was that they were already inside.",
+   "params": {
+    "shot": 40
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.7,
+   "at": 177.1,
+   "say": "In August, months before, a small team from the CIA had slipped into Venezuela.",
+   "params": {
+    "shot": 41
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/hall_p2.js",
+   "dur": 6.26667,
+   "at": 183.8,
+   "say": "And according to American officials, somebody close to Maduro was talking to them.",
+   "params": {
+    "shot": 42
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 6.0,
+   "at": 190.06667,
+   "say": "America's top general, Dan Caine, later said what they were looking for.",
+   "params": {
+    "shot": 43
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 3.66667,
+   "at": 196.06667,
+   "say": "\"How he moved, where he lived, where he traveled,",
+   "params": {
+    "shot": 44
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.5,
+   "at": 199.73333,
+   "say": "what he ate, what he wore, what were his pets.\"",
+   "params": {
+    "shot": 45
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/hall_p2.js",
+   "dur": 4.56667,
+   "at": 204.23333,
+   "say": "Think about that last one. His pets.",
+   "params": {
+    "shot": 46
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 4.06667,
+   "at": 208.8,
+   "say": "He was careful. He slept in different places.",
+   "params": {
+    "shot": 47
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 5.66667,
+   "at": 212.86667,
+   "say": "Often they only learned late in the evening where he would spend the night.",
+   "params": {
+    "shot": 48
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 4.53333,
+   "at": 218.53333,
+   "say": "But one of those places was a house inside Fort Tiuna.",
+   "params": {
+    "shot": 49
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 3.76667,
+   "at": 223.06667,
+   "say": "That is the biggest military base in Caracas.",
+   "params": {
+    "shot": 50
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/hall_p2.js",
+   "dur": 4.96667,
+   "at": 226.83333,
+   "say": "The President of the United States called it a fortress. Steel doors.",
+   "params": {
+    "shot": 51
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 5.46667,
+   "at": 231.8,
+   "say": "And, he said, a safe room, with walls of solid steel.",
+   "params": {
+    "shot": 52
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.1,
+   "at": 237.26667,
+   "say": "So they built the house again. In America. A full copy.",
+   "params": {
+    "shot": 53
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 6.73333,
+   "at": 243.36667,
+   "say": "They had done this once before, in 2011, for a house in Pakistan.",
+   "params": {
+    "shot": 54
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/hall_p2.js",
+   "dur": 5.56667,
+   "at": 250.1,
+   "say": "Soldiers of Delta Force ran through that copy again and again.",
+   "params": {
+    "shot": 55
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/hall_p2.js",
+   "dur": 3.86667,
+   "at": 255.66667,
+   "say": "Through the doors. Up to the bedroom. Faster.",
+   "params": {
+    "shot": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/hall_p2.js",
+   "dur": 5.5,
+   "at": 259.53333,
+   "say": "And in case he reached the steel room, they brought torches, to cut him out.",
+   "params": {
+    "shot": 57
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 6.16667,
+   "at": 265.03333,
+   "say": "By early December, they were ready. All they needed was the right night.",
+   "params": {
+    "shot": 58
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 2.46667,
+   "at": 271.2,
+   "say": "He had to be in the right house.",
+   "params": {
+    "shot": 59
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/map_p2.js",
+   "dur": 7.23333,
+   "at": 273.66667,
+   "say": "And the sky had to be clear, because the way in led over the sea, and through the mountains.",
+   "params": {
+    "shot": 60
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/deck_p2.js",
+   "dur": 5.96667,
+   "at": 280.9,
+   "say": "Christmas passed. Clouds. New Year passed. Clouds.",
+   "params": {
+    "shot": 61
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/deck_p2.js",
+   "dur": 3.6,
+   "at": 286.86667,
+   "say": "",
+   "params": {
+    "shot": 62
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 5.0,
+   "at": 290.46667,
+   "say": "Friday, the second of January. In the palace in Caracas,",
+   "params": {
+    "shot": 63
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 6.23333,
+   "at": 295.46667,
+   "say": "Maduro receives a guest: a special envoy from China. They smile for the cameras.",
+   "params": {
+    "shot": 64
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/rooms_p2.js",
+   "dur": 5.73333,
+   "at": 301.7,
+   "say": "As far as we know, it is his last meeting as a free man.",
+   "params": {
+    "shot": 65
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/deck_p2.js",
+   "dur": 3.53333,
+   "at": 307.43333,
+   "say": "That evening, the clouds break.",
+   "params": {
+    "shot": 66
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 6.3,
+   "at": 310.96667,
+   "say": "At fourteen minutes to midnight, Caracas time, the order comes from Florida.",
+   "params": {
+    "shot": 67
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/deck_p2.js",
+   "dur": 5.8,
+   "at": 317.26667,
+   "say": "And with it, a short message, passed on to every crew.",
+   "params": {
+    "shot": 68
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.73333,
+   "at": 323.06667,
+   "say": "\"Good luck, and Godspeed.\"",
+   "params": {
+    "shot": 69
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/map_p3.js",
+   "dur": 3.4,
+   "at": 327.8,
+   "say": "",
+   "params": {
+    "shot": 70
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 5.6,
+   "at": 331.2,
+   "say": "More than a hundred and fifty aircraft, from twenty bases, on land and at sea.",
+   "params": {
+    "shot": 71
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/cockpit_p3.js",
+   "dur": 5.96667,
+   "at": 336.8,
+   "say": "The youngest crew member is twenty years old. The oldest is forty-nine.",
+   "params": {
+    "shot": 72
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 8.2,
+   "at": 342.76667,
+   "say": "And at the centre of it all, a few helicopters, flying in the dark, thirty metres above the water.",
+   "params": {
+    "shot": 73
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 6.83333,
+   "at": 350.96667,
+   "say": "They are the reason for everything else. The bombers, the fighters, the drones:",
+   "params": {
+    "shot": 74
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 5.96667,
+   "at": 357.8,
+   "say": "all of it is there to keep those helicopters alive for one hour.",
+   "params": {
+    "shot": 75
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 5.5,
+   "at": 363.76667,
+   "say": "At the coast, there is a wall. The mountains rise straight out of the sea,",
+   "params": {
+    "shot": 76
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 6.63333,
+   "at": 369.26667,
+   "say": "and Caracas lies behind them. The pilots stay low, and hide in the valleys.",
+   "params": {
+    "shot": 77
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 8.6,
+   "at": 375.9,
+   "say": "Then they cross the last ridge. And below them is a city of three million people, asleep.",
+   "params": {
+    "shot": 78
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 5.0,
+   "at": 384.5,
+   "say": "",
+   "params": {
+    "shot": 79
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 4.83333,
+   "at": 389.5,
+   "say": "Around two in the morning, the bombs begin to fall. On radars.",
+   "params": {
+    "shot": 80
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 5.63333,
+   "at": 394.33333,
+   "say": "On missile launchers. On antennas. People run to their windows.",
+   "params": {
+    "shot": 81
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 4.06667,
+   "at": 399.96667,
+   "say": "In a house at Fort Tiuna, a woman lies awake.",
+   "params": {
+    "shot": 82
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 5.63333,
+   "at": 404.03333,
+   "say": "The American defence secretary later told it like this. Maduro's wife said:",
+   "params": {
+    "shot": 83
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 4.36667,
+   "at": 409.66667,
+   "say": "\"I think I hear aircraft outside.\"",
+   "params": {
+    "shot": 84
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 2.73333,
+   "at": 414.03333,
+   "say": "He said they had three minutes.",
+   "params": {
+    "shot": 85
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 6.06667,
+   "at": 416.76667,
+   "say": "One minute past two. The helicopters are over the house, and the guards open fire.",
+   "params": {
+    "shot": 86
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/cockpit_p3.js",
+   "dur": 4.86667,
+   "at": 422.83333,
+   "say": "The first helicopter flies straight into it. Fifteen bullets hit the cockpit.",
+   "params": {
+    "shot": 87
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/cockpit_p3.js",
+   "dur": 4.3,
+   "at": 427.7,
+   "say": "Four of them go into the pilot's leg. He keeps it steady.",
+   "params": {
+    "shot": 88
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 4.63333,
+   "at": 432.0,
+   "say": "If he goes down now, everyone behind him goes down too.",
+   "params": {
+    "shot": 89
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 4.93333,
+   "at": 436.63333,
+   "say": "The soldiers get out. Behind him, another crew. Another.",
+   "params": {
+    "shot": 90
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 5.7,
+   "at": 441.56667,
+   "say": "The bodyguards fight. Venezuela says most of them were killed.",
+   "params": {
+    "shot": 91
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 4.73333,
+   "at": 447.26667,
+   "say": "Inside, it is dark. The soldiers have never been here.",
+   "params": {
+    "shot": 92
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 3.1,
+   "at": 452.0,
+   "say": "And yet they know every door.",
+   "params": {
+    "shot": 93
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 3.03333,
+   "at": 455.1,
+   "say": "In the bedroom, two people are running.",
+   "params": {
+    "shot": 94
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 3.53333,
+   "at": 458.13333,
+   "say": "The steel room is only a few steps away.",
+   "params": {
+    "shot": 95
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 6.1,
+   "at": 461.66667,
+   "say": "Trump said later that Maduro tried to reach it, and didn't make it in time.",
+   "params": {
+    "shot": 96
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 5.8,
+   "at": 467.76667,
+   "say": "General Caine used two words. They \"gave up\".",
+   "params": {
+    "shot": 97
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hall_p3.js",
+   "dur": 3.4,
+   "at": 473.56667,
+   "say": "",
+   "params": {
+    "shot": 98
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 4.63333,
+   "at": 476.96667,
+   "say": "Now they have to get out again. And the whole city is awake.",
+   "params": {
+    "shot": 99
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 2.26667,
+   "at": 481.6,
+   "say": "There is more shooting on the way.",
+   "params": {
+    "shot": 100
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/fly_p3.js",
+   "dur": 5.23333,
+   "at": 483.86667,
+   "say": "But at twenty-nine minutes past four, the helicopters are over the sea.",
+   "params": {
+    "shot": 101
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 4.3,
+   "at": 489.1,
+   "say": "Two hours and twenty-eight minutes.",
+   "params": {
+    "shot": 102
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 5.96667,
+   "at": 493.4,
+   "say": "Less than an hour later, the world finds out, from a post on a phone.",
+   "params": {
+    "shot": 103
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 6.53333,
+   "at": 499.36667,
+   "say": "And then comes a photograph. A man in a grey tracksuit, on board an American ship.",
+   "params": {
+    "shot": 104
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 6.96667,
+   "at": 505.9,
+   "say": "Blindfolded. Headphones over his ears. A bottle of water in his hand.",
+   "params": {
+    "shot": 105
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 4.13333,
+   "at": 512.86667,
+   "say": "In the morning, he was the president of Venezuela.",
+   "params": {
+    "shot": 106
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 5.46667,
+   "at": 517.0,
+   "say": "That night, he slept in a jail in Brooklyn.",
+   "params": {
+    "shot": 107
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 3.4,
+   "at": 522.46667,
+   "say": "",
+   "params": {
+    "shot": 108
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/deck_p4.js",
+   "dur": 4.36667,
+   "at": 525.86667,
+   "say": "Not one American was killed. Seven were wounded.",
+   "params": {
+    "shot": 109
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 4.9,
+   "at": 530.23333,
+   "say": "On the other side, Venezuela counted eighty-three dead.",
+   "params": {
+    "shot": 110
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 7.5,
+   "at": 535.13333,
+   "say": "Forty-seven of its soldiers, nine of them women. Thirty-two Cubans. And four civilians.",
+   "params": {
+    "shot": 111
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 5.6,
+   "at": 542.63333,
+   "say": "Its defence minister said that much of the security team was killed in cold blood.",
+   "params": {
+    "shot": 112
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 3.56667,
+   "at": 548.23333,
+   "say": "The Americans say the guards fired first.",
+   "params": {
+    "shot": 113
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 5.53333,
+   "at": 551.8,
+   "say": "One woman was seventy-nine years old. She lived in a block of flats near the coast.",
+   "params": {
+    "shot": 114
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 3.5,
+   "at": 557.33333,
+   "say": "Researchers found parts of an American missile in the building.",
+   "params": {
+    "shot": 115
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 7.26667,
+   "at": 560.83333,
+   "say": "It is a type made to hunt radars. Nobody has explained why it came through her wall.",
+   "params": {
+    "shot": 116
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 2.83333,
+   "at": 568.1,
+   "say": "So what was this?",
+   "params": {
+    "shot": 117
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 7.53333,
+   "at": 570.93333,
+   "say": "Washington said: an arrest. There was a charge, there was a court, and there were federal agents in the helicopters.",
+   "params": {
+    "shot": 118
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.23333,
+   "at": 578.46667,
+   "say": "The human rights office of the United Nations said: a breach of international law.",
+   "params": {
+    "shot": 119
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/map_p4.js",
+   "dur": 4.4,
+   "at": 583.7,
+   "say": "No country may use force like this against another.",
+   "params": {
+    "shot": 120
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 4.93333,
+   "at": 588.1,
+   "say": "The United States Congress only heard about it when it had already started.",
+   "params": {
+    "shot": 121
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 6.03333,
+   "at": 593.03333,
+   "say": "Eleven days later, senators tried to limit what the president could do next in Venezuela.",
+   "params": {
+    "shot": 122
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.56667,
+   "at": 599.06667,
+   "say": "They lost, by one vote.",
+   "params": {
+    "shot": 123
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 8.46667,
+   "at": 602.63333,
+   "say": "And Venezuelans? In Miami, in Madrid, in Santiago, they danced in the streets, and cried.",
+   "params": {
+    "shot": 124
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 6.56667,
+   "at": 611.1,
+   "say": "In Caracas, some celebrated. Others marched with his picture, and called it a kidnapping.",
+   "params": {
+    "shot": 125
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 5.23333,
+   "at": 617.66667,
+   "say": "And many stayed at home, and waited to see who would come next.",
+   "params": {
+    "shot": 126
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 3.1,
+   "at": 622.9,
+   "say": "This is who came next.",
+   "params": {
+    "shot": 127
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 2.6,
+   "at": 626.0,
+   "say": "",
+   "params": {
+    "shot": 128
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 3.7,
+   "at": 628.6,
+   "say": "Two days later, a new leader was sworn in.",
+   "params": {
+    "shot": 129
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.16667,
+   "at": 632.3,
+   "say": "It was not the opposition, who had shown the receipts.",
+   "params": {
+    "shot": 130
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 8.63333,
+   "at": 635.46667,
+   "say": "It was Delcy Rodríguez. Maduro's own vice president. The man who swore her in was her brother.",
+   "params": {
+    "shot": 131
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 2.86667,
+   "at": 644.1,
+   "say": "The same ministers. The same generals.",
+   "params": {
+    "shot": 132
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 4.06667,
+   "at": 646.96667,
+   "say": "One chair, with somebody else in it.",
+   "params": {
+    "shot": 133
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 7.16667,
+   "at": 651.03333,
+   "say": "Hundreds of political prisoners were freed. That is real, and for their families it is everything.",
+   "params": {
+    "shot": 134
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/sea_p1.js",
+   "dur": 3.46667,
+   "at": 658.2,
+   "say": "American companies got a new way in to the oil.",
+   "params": {
+    "shot": 135
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.06667,
+   "at": 661.66667,
+   "say": "In August, Trump announced a deal over sixty-five billion barrels.",
+   "params": {
+    "shot": 136
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 7.23333,
+   "at": 666.73333,
+   "say": "And the election? At the end of 2026, there is still no date.",
+   "params": {
+    "shot": 137
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p3.js",
+   "dur": 3.46667,
+   "at": 673.96667,
+   "say": "Maduro sits in a cell in New York.",
+   "params": {
+    "shot": 138
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 4.46667,
+   "at": 677.43333,
+   "say": "On his first day in court, he said: \"I'm a decent man.\"",
+   "params": {
+    "shot": 139
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 2.86667,
+   "at": 681.9,
+   "say": "And that he was still the president of his country.",
+   "params": {
+    "shot": 140
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 8.66667,
+   "at": 684.76667,
+   "say": "In December, his lawyers argued that a president cannot be put on trial. The judge has not yet decided.",
+   "params": {
+    "shot": 141
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hall_p4.js",
+   "dur": 6.06667,
+   "at": 693.43333,
+   "say": "And that same week, in the courthouse next door, there was another trial.",
+   "params": {
+    "shot": 142
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p1.js",
+   "dur": 2.8,
+   "at": 699.5,
+   "say": "",
+   "params": {
+    "shot": 143
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p1.js",
+   "dur": 6.73333,
+   "at": 702.3,
+   "say": "You remember the bet. Two days after Christmas, a new account. Thirteen times yes.",
+   "params": {
+    "shot": 144
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.0,
+   "at": 709.03333,
+   "say": "It paid out more than four hundred thousand dollars.",
+   "params": {
+    "shot": 145
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 4.46667,
+   "at": 712.03333,
+   "say": "That was so strange that the website itself reported it.",
+   "params": {
+    "shot": 146
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p1.js",
+   "dur": 3.13333,
+   "at": 716.5,
+   "say": "So who was it?",
+   "params": {
+    "shot": 147
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/deck_p4.js",
+   "dur": 2.36667,
+   "at": 719.63333,
+   "say": "It was a soldier.",
+   "params": {
+    "shot": 148
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/sea_p1.js",
+   "dur": 6.93333,
+   "at": 722.0,
+   "say": "An American master sergeant, eighteen years in the army. He had opened the account on board the ship.",
+   "params": {
+    "shot": 149
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/deck_p4.js",
+   "dur": 4.6,
+   "at": 728.93333,
+   "say": "And about an hour and a half after his last bet, he got into a helicopter,",
+   "params": {
+    "shot": 150
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/fly_p3.js",
+   "dur": 3.7,
+   "at": 733.53333,
+   "say": "and flew to Maduro's house.",
+   "params": {
+    "shot": 151
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 4.7,
+   "at": 737.23333,
+   "say": "He said he had only read the news, like anybody else.",
+   "params": {
+    "shot": 152
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 4.73333,
+   "at": 741.93333,
+   "say": "He said: \"I wanted to bet on my own life.\"",
+   "params": {
+    "shot": 153
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p4.js",
+   "dur": 6.53333,
+   "at": 746.66667,
+   "say": "The jury found him not guilty of using secrets. But guilty of fraud.",
+   "params": {
+    "shot": 154
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 7.66667,
+   "at": 753.2,
+   "say": "He will hear his sentence in June 2027. In the same month, in the same city,",
+   "params": {
+    "shot": 155
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hall_p4.js",
+   "dur": 4.4,
+   "at": 760.86667,
+   "say": "the trial of Nicolás Maduro is supposed to begin.",
+   "params": {
+    "shot": 156
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 3.66667,
+   "at": 765.26667,
+   "say": "One man was sure he would never be taken.",
+   "params": {
+    "shot": 157
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/deck_p4.js",
+   "dur": 3.5,
+   "at": 768.93333,
+   "say": "The other was sure he would.",
+   "params": {
+    "shot": 158
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 6.23333,
+   "at": 772.43333,
+   "say": "And in Caracas, the chair is not empty.",
+   "params": {
+    "shot": 159
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/council_p4.js",
+   "dur": 4.0,
+   "at": 778.66667,
+   "say": "",
+   "params": {
+    "shot": 160
+   },
+   "grade": "none"
+  }
+ ]
+}
