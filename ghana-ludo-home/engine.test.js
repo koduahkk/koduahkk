@@ -233,3 +233,31 @@ test('a six that finishes with rolls still to count hands the turn on', () => {
   const H = L.HOME, g = L.newGame(['red', 'yellow', 'green']); g.pieces.red = [50, H, H, H]; g.phase = 'move'; g.die = 6; g.dice = [6]; 
   assert.ok(L.applyMove(g, L.allMoves(g).find(m => m.to === H)).won); assert.equal(L.current(g), 'yellow'); assert.deepEqual(g.dice, []);
 });
+
+test('giving up: the pieces go, the others play on, and the places are right', () => {
+  const H = L.HOME, g = L.newGame(['red', 'yellow', 'green', 'blue']); g.pieces.red = [5, 5, H, null]; g.owner = { blue: 'red', red: 'green' };
+  L.giveUp(g, 'red'); assert.deepEqual(g.pieces.red, [null, null, H, null]); assert.equal(L.current(g), 'yellow'); assert.deepEqual(g.owner, {});
+  assert.throws(() => L.giveUp(g, 'red'));
+  L.giveUp(g, 'green'); assert.equal(L.current(g), 'yellow'); L.roll(g, 2); assert.equal(L.current(g), 'blue');
+  g.pieces.blue = [55, H, H, H]; L.roll(g, 1); assert.ok(L.applyMove(g, L.allMoves(g)[0]).won);
+  assert.equal(g.phase, 'over'); assert.deepEqual(L.ranking(g), ['blue', 'yellow', 'green', 'red']); assert.equal(g.winner, 'blue');
+  const w = L.newGame(['red', 'green', 'blue'].slice(0, 2)); L.giveUp(w, 'red'); assert.equal(w.winner, 'green'); assert.equal(w.phase, 'over');
+  const k = L.newGame(['red', 'yellow', 'green']);                                // the only move was a kick on whoever leaves
+  k.pieces.red = [10, H, H, H]; k.pieces.yellow = [null, null, null, null]; k.phase = 'count'; k.owner = { red: 'yellow' }; k.die = 3; k.dice = [3];
+  L.giveUp(k, 'yellow'); assert.equal(k.phase, 'roll'); assert.equal(L.current(k), 'green');
+});
+test('random games with people giving up always end, and always pass the room check', () => {
+  const R = require('./rooms.js'); let s = 5; const rnd = n => (s = s * 48271 % 2147483647) % n;
+  for (let n = 0; n < 120; n++) {
+    const g = L.newGame([['red', 'green'], ['red', 'yellow', 'green'], L.COLOURS][n % 3]); let t = 0;
+    while (g.phase !== 'over' && t++ < 20000) {
+      if (rnd(120) === 0) { const p = L.playing(g); L.giveUp(g, p[rnd(p.length)]); }
+      else if (g.phase === 'roll' || g.phase === 'six') L.roll(g, rnd(6) + 1);
+      else if (g.phase === 'penalty') L.punish(g, L.penaltyPieces(g)[0] ?? null);
+      else if (g.phase === 'count' && rnd(6) === 0) L.forget(g);
+      else { const m = L.chooseMove(g, true); if (m) L.applyMove(g, m); else L.skipMove(g); }
+      assert.deepEqual(R.cleanGame(JSON.parse(JSON.stringify(g))), JSON.parse(JSON.stringify(g)));
+    }
+    assert.equal(g.phase, 'over'); assert.equal(new Set(L.ranking(g)).size, g.order.length); assert.equal(L.ranking(g)[0], g.winner);
+  }
+});

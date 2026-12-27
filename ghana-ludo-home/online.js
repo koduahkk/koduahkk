@@ -12,6 +12,9 @@ function Online(game) {
   let seq = 0, inbox = [], pending = [], sending = false, later = null, lost = false, since = Date.now(), opening = null;
   let key = '', stored = { rev: -1, seq: 0 }, deaf = null;       // key: the play this board stands at; it may be ahead of the store for a moment
 
+  const shown = new Map();                                 // play number -> key, for what this board has shown
+  const mark = () => { shown.set(seq, key); shown.delete(seq - 60); };
+
   /* ---------- words ---------- */
   const WHY = {
     none: 'Online play only works when this page is open on claude.ai and you are signed in.',
@@ -80,36 +83,47 @@ function Online(game) {
     if (!old || old.status !== 'play' || old.round !== r.round) return adopt(true);
     if (seats) game.seats();
     if (r.seq >= seq) {                                    // below that, the store has yet to hear what we already saw
+      const mine = r.ev.find(e => e.n === seq); if (mine && mine.k !== key) return adopt();      // our last play is not the one that counted
       const next = r.ev.filter(e => e.n > seq);
       if (next.length !== r.seq - seq || next.length > 8 || (next.length && view() !== 'play')) return adopt();
       if (r.seq === seq && !level()) return adopt();
       if (next.length >= inbox.length || next.some((e, i) => e.k !== inbox[i].k)) inbox = next;
     }
+    else if (shown.has(r.seq) && shown.get(r.seq) !== Rooms.lastKey(r)) return adopt();      // another play got there first: ours never counted
     bar(); if (inbox.length || seats) game.poke();
   }
   const level = () => JSON.stringify(Rooms.cleanGame(game.now())) === JSON.stringify(room.g);
   /* Straight from the other phone, before the store has it. The store has the last word: see take() and the watch below. */
   function hear(d) {
     if (!room || room.status !== 'play' || d.round !== room.round || view() !== 'play' || !d.e || d.n !== seq + inbox.length + 1) return;
+    if (d.a !== undefined && d.a !== (inbox.length ? inbox[inbox.length - 1].k : key)) return;      // it follows a play that did not count
     inbox.push(Object.assign({}, d.e, { n: d.n })); game.poke();
   }
+  /* The safety net: a board that stays different from the room for three seconds, with nothing under way, takes the room's. */
+  let odd = 0;
+  setInterval(() => {
+    const quiet = room && room.status === 'play' && view() === 'play' && !sending && !pending.length && !inbox.length;
+    odd = quiet && (room.seq > seq || (room.seq === seq && !level())) ? odd + 1 : 0;
+    if (odd > 2) { odd = 0; adopt(); }
+  }, 1000);
   setInterval(() => { if (room && room.status === 'play' && room.seq < seq && !sending && !pending.length && Date.now() - since > 6000) adopt(); }, 1000);
-  function adopt(fresh) { key = Rooms.lastKey(room); seq = room.seq; inbox = []; since = Date.now(); bar(); game.adopt(JSON.parse(JSON.stringify(room.g)), fresh); }
+  function adopt(fresh) { key = Rooms.lastKey(room); seq = room.seq; shown.clear(); mark(); inbox = []; since = Date.now(); bar(); game.adopt(JSON.parse(JSON.stringify(room.g)), fresh); }
   const took = () => {                                      // a play from another phone is now on this board too
-    const e = inbox.shift(); seq = e.n; key = e.k; since = Date.now();
+    const e = inbox.shift(); seq = e.n; key = e.k; mark(); since = Date.now();
     if (!inbox.length && room && seq === room.seq && !level()) setTimeout(() => { if (room && room.status === 'play' && seq === room.seq && !pending.length && !sending) adopt(); });
   };
   function did(e, g) {
     const play = Object.assign({ k: Math.random().toString(36).slice(2, 10) }, e);
-    pending.push({ e: play, after: key, g: Rooms.cleanGame(g) }); seq++; key = play.k; since = Date.now();
-    Link.shout(code, { round: room.round, n: seq, e: play }); send();
+    pending.push({ e: play, after: key, g: Rooms.cleanGame(g) }); seq++; key = play.k; mark(); since = Date.now();
+    Link.shout(code, { round: room.round, n: seq, a: pending[pending.length - 1].after, e: play }); send();
   }
   async function send() {
     if (sending) return; sending = true;
     await null;                                            // plays made in one go travel together
     while (pending.length && room) {
       const batch = pending.splice(0), c = code, last = batch[batch.length - 1], base = seq - batch.length, round = room.round, was = JSON.stringify(room.seats);
-      for (let i = 0; stored.seq < base && i < 60 && c === code; i++) await new Promise(f => setTimeout(f, 100));   // the play before ours is still on its way
+      const lostOut = () => later && shown.has(later.seq) && shown.get(later.seq) !== Rooms.lastKey(later);      // somebody was first
+      for (let i = 0; stored.seq < base && i < 60 && c === code && !lostOut(); i++) await new Promise(f => setTimeout(f, 100));   // the play before ours is still on its way
       for (;;) {
         try {
           let had = false;
@@ -123,7 +137,7 @@ function Online(game) {
           if (!now) { sending = false; pending = []; return out('The room has closed.'); }
           if (r.ok) room = now;
           else if (had && now.seq === base + batch.length) room = now;
-          else { pending = []; later = null; sending = false; seq = -1; room.rev = -1; return take(now); }     // somebody was first: theirs counts
+          else { const best = later && later.rev > now.rev ? later : now; pending = []; later = null; sending = false; seq = -1; room.rev = -1; return take(best); }     // somebody was first: theirs counts
           if (JSON.stringify(room.seats) !== was) game.seats();
           break;
         } catch (e) { if (c !== code) { sending = false; return; } lost = true; bar(); await new Promise(f => setTimeout(f, 2000)); }
@@ -136,20 +150,21 @@ function Online(game) {
   const mine = () => room && Rooms.seatOf(room, id);
   function role(c) {                                       // me, cpu (this phone plays for the computer) or wait (another phone does)
     const s = room && room.seats[c]; if (!s) return 'wait';
+    if (s.auto && !s.away) return s.id === id ? 'cpu' : 'wait';      // asked for, and played by their own phone
     if (s.cpu || s.away) return Rooms.driver(room) === mine() ? 'cpu' : 'wait';
     return s.id === id ? 'me' : 'wait';
   }
   function bar() {                                         // the strip under the die: lost connection, or somebody went quiet
     const el = $('stall'), g = room && room.g; let t = '', b = '';
     if (room && room.status === 'play' && g && g.phase !== 'over') {
-      const my = mine(), c = game.turn(), won = my && game.place(my);
+      const my = mine(), c = game.turn(), won = my && game.place(my), quit = won === 'Gave up';
       if (lost) t = 'No connection. Trying again…';
       else if (my && room.seats[my].away && !won) { t = 'The computer is playing for you.'; b = 'I am back'; }
       else if (c && role(c) === 'wait' && Date.now() - since > QUIET) {
         const s = room.seats[c], quiet = s.cpu || s.away ? Rooms.driver(room) : c;
         if (quiet && quiet !== my) { t = `${room.seats[quiet].name} has gone quiet.`; b = `Let the computer play for ${room.seats[quiet].name}`; el.dataset.c = quiet; }
       }
-      if (!t && won) t = `${won === '3rd' ? 'You came 3rd' : `You are the ${won.toLowerCase()}`}. Stay and watch the others finish.`;
+      if (!t && won) t = quit ? 'You gave up. You can still watch the others.' : `${won === '3rd' ? 'You came 3rd' : `You are the ${won.toLowerCase()}`}. Stay and watch the others finish.`;
     }
     el.hidden = !t; if (el.firstElementChild.textContent !== t) el.firstElementChild.textContent = t;
     const k = el.lastElementChild; k.hidden = !b; if (k.textContent !== b) k.textContent = b;
@@ -237,6 +252,7 @@ function Online(game) {
     get on() { return !!room; }, get code() { return code; }, remembered: () => !!store(SPOT), stay: () => tab(''), here: () => !!tab(),
     role, did, took, peek: () => inbox[0], fix: () => { if (room && room.status === 'play') adopt(); }, resume, draw, leave, pics,
     colours: () => COL.filter(c => room && room.seats[c]), mySeat: mine, seats: () => (room ? room.seats : {}),
+    auto: on => ask(r => Rooms.auto(r, id, on)), giveUp: () => ask(r => Rooms.giveUp(r, id, Math.random().toString(36).slice(2, 10))),
     off: () => (room ? room.off : []), host, star: s => ask(r => Rooms.star(r, id, s)), again: () => ask(r => Rooms.again(r, id))
   };
 }

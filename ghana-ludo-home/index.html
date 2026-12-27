@@ -117,8 +117,10 @@
       <button id="die" type="button" aria-label="Roll the die"></button></div>
     <div id="timer" hidden><i></i></div>
     <div id="stall" role="status" hidden><span></span><button type="button"></button></div>
+    <div id="lent" role="status"></div>
     <div id="choices"></div>
     <div id="scores"></div>
+    <div id="hand"></div>
     <ol id="log" aria-label="What happened"></ol>
     <div class="row foot" id="speed-box"><button id="b-fast" type="button" class="plain"></button></div>
   </section>
@@ -173,6 +175,8 @@
     <li>A piece that goes past its lane to kick must go round again. So must a piece that kicks back to the square just behind its start, because that is still the coming-out side.</li>
     <li>A Laborer who lets the forgetful Owner off stays their Laborer.</li>
     <li>When an Owner has all four pieces home, their Laborer is free.</li>
+    <li>You may forfeit at any time. Your pieces leave the field and you take the last place that is still open. If only one player is left, they win.</li>
+    <li>The computer can play for you for a while. You can take over again whenever you like.</li>
     <li>There is no limit on sixes in a row.</li>
     <li>Player 1 starts, and play goes clockwise.</li>
   </ul>
@@ -181,6 +185,12 @@
 <dialog id="d-credits" aria-labelledby="cred-h">
   <div class="dh"><h2 id="cred-h">Photo credits</h2><button type="button" class="x" aria-label="Close">Close</button></div>
   <p>Photos with a link are from Wikimedia Commons, cropped and resized, and each keeps its own licence. The others were added by the person who made this game.</p><ul id="credits"></ul>
+</dialog>
+
+<dialog id="d-hand" aria-labelledby="hand-h">
+  <div class="dh"><h2 id="hand-h">Need a break?</h2><button type="button" class="x" aria-label="Close">Close</button></div>
+  <p>The computer can play for someone until they take over again. Whoever forfeits is out of this game.</p>
+  <div id="hand-list"></div>
 </dialog>
 
 <dialog id="d-win" aria-labelledby="win-h">

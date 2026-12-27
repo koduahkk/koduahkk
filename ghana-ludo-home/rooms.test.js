@@ -51,7 +51,7 @@ test('clean() keeps a real game as it is, all the way to the end', () => {
 test('clean() refuses rooms that make no sense', () => {
   const ok = R.start(two(), 'a'), bad = f => { const r = JSON.parse(JSON.stringify(ok)); f(r); return R.clean(r); };
   assert.ok(R.clean(ok));
-  for (const f of [r => { r.g.pieces.red[0] = 'x'; }, r => { r.g.pieces.red[0] = 12.5; }, r => { r.g.order = ['red', '<b>']; }, r => { r.g.turn = 7; }, r => { r.g.phase = 'count'; }, r => { r.seats.red = null; }, r => { r.v = 4; }]) assert.equal(bad(f), null);
+  for (const f of [r => { r.g.pieces.red[0] = 'x'; }, r => { r.g.pieces.red[0] = 12.5; }, r => { r.g.order = ['red', '<b>']; }, r => { r.g.turn = 7; }, r => { r.g.phase = 'count'; }, r => { r.seats.red = null; }, r => { r.v = 5; }]) assert.equal(bad(f), null);
   assert.equal(bad(r => { r.seats.red.name = 'x'.repeat(99); }).seats.red.name.length, 14);
   assert.equal(R.readCode(' kx-tr '), 'KXTR'); assert.equal(R.readCode('AB'), '');
 });
@@ -70,4 +70,13 @@ test('the host can free a seat, and a computer makes room for a person', () => {
   let r = R.computer(R.remove(wait2(), 'a', 'green'), 'a', 'green'); assert.equal(R.missing(r), '');
   r = R.sit(r, 'a', 'yellow'); assert.ok(r.seats.blue.cpu); assert.equal(r.seats.green, null); assert.equal(R.missing(r), '');
   r = R.sit(r, 'a', 'blue'); assert.ok(r.seats.yellow.cpu); assert.equal(R.seatOf(r, 'a'), 'blue');
+});
+
+test('the computer can play for you until you take over, and giving up is a play like any other', () => {
+  let r = R.start(two(), 'a'); assert.equal(R.auto(r, 'a', false), null);
+  r = R.auto(r, 'a', true); assert.ok(R.clean(r).seats.red.auto); r = R.auto(r, 'a', false); assert.ok(!r.seats.red.auto);
+  assert.equal(R.giveUp(r, 'x', 'k'), null);
+  r = R.giveUp(r, 'b', 'k'); assert.equal(r.seq, 1); assert.equal(r.ev[0].t, 'quit'); assert.equal(r.g.phase, 'over'); assert.equal(r.g.winner, 'red');
+  const c = R.clean(JSON.parse(JSON.stringify(r))); assert.ok(c); assert.deepEqual(c.g, r.g);
+  assert.equal(R.giveUp(r, 'a', 'k'), null); assert.ok(R.again(r, 'a'));
 });

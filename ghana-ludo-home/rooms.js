@@ -28,28 +28,28 @@
         if (g.owner && g.owner[c]) { if (!is(g.owner[c]) || g.owner[c] === c) return null; owner[c] = g.owner[c]; }
       }
       const out = { order, turn: g.turn, pieces, phase: g.phase, die: g.die, dice: g.dice.slice(), spent: g.spent.slice(), winner: g.winner, owner };
-      if (g.done && g.done.length) {
-        if (new Set(g.done).size !== g.done.length || !g.done.every(c => is(c) && pieces[c].every(p => p === L.HOME))) return null;
-        out.done = g.done.slice(); if (g.phase !== 'over' && out.done.includes(order[g.turn])) return null;
+      for (const k of ['done', 'out']) if (g[k] && g[k].length) {      // who is home, and who gave up
+        if (new Set(g[k]).size !== g[k].length || !g[k].every(c => is(c) && pieces[c].every(p => p === L.HOME || (k === 'out' && p === null)))) return null;
+        out[k] = g[k].slice();
       }
-      if (order.some(c => !(out.done || []).includes(c) && pieces[c].every(p => p === L.HOME))) return null;
-      if (g.phase === 'over' && (!out.done || out.done[0] !== g.winner || out.done.length !== order.length - 1)) return null;
-      if (g.phase !== 'over' && (out.done || []).length >= order.length - 1) return null;
+      const left = L.playing(out);
+      if ((out.done || []).some(c => (out.out || []).includes(c)) || left.some(c => pieces[c].every(p => p === L.HOME))) return null;
+      if (g.phase === 'over' ? left.length > 1 || g.winner !== L.ranking(Object.assign({}, out, { winner: null }))[0] : left.length < 2 || !left.includes(order[g.turn])) return null;
       if (L.offList(g.off).length) out.off = L.offList(g.off);
       if ((g.phase === 'count' || g.phase === 'penalty') && !owner[order[g.turn]]) return null;
       return out;
     } catch (e) { return null; }
   }
   function clean(d) {
-    if (!d || d.v !== 3 || !d.seats || !['lobby', 'play'].includes(d.status) || !int(d.seq, 0, 1e9) || !int(d.rev, 0, 1e9) || !int(d.round, 0, 1e9)) return null;
+    if (!d || d.v !== 4 || !d.seats || !['lobby', 'play'].includes(d.status) || !int(d.seq, 0, 1e9) || !int(d.rev, 0, 1e9) || !int(d.round, 0, 1e9)) return null;
     const seats = {};
     for (const c of L.COLOURS) {
       const s = d.seats[c];
-      seats[c] = s ? { id: text(s.id, 40), name: text(s.name, 14) || NAME[c], star: text(s.star, 40), cpu: !!s.cpu, away: !!s.away, ok: !!s.ok } : null;
+      seats[c] = s ? { id: text(s.id, 40), name: text(s.name, 14) || NAME[c], star: text(s.star, 40), cpu: !!s.cpu, away: !!s.away, ok: !!s.ok, auto: !s.cpu && !!s.auto } : null;
     }
     const g = d.status === 'play' ? cleanGame(d.g) : null;
     if (d.status === 'play' && (!g || g.order.some(c => !seats[c]))) return null;
-    return { v: 3, off: L.offList(d.off), made: +d.made || 0, rev: d.rev, host: text(d.host, 40), status: d.status, round: d.round, seq: d.seq, seats, g,
+    return { v: 4, off: L.offList(d.off), made: +d.made || 0, rev: d.rev, host: text(d.host, 40), status: d.status, round: d.round, seq: d.seq, seats, g,
       ev: (Array.isArray(d.ev) ? d.ev : []).filter(e => e && int(e.n, 1, 1e9)).slice(-KEEP) };
   }
 
@@ -60,7 +60,7 @@
   const driver = r => people(r).find(c => !r.seats[c].away) || null;
   const done = r => { r.rev++; return r; };
 
-  const make = (id, name, star, now) => join({ v: 3, off: [], made: now, rev: 0, host: id, status: 'lobby', round: 0, seq: 0, seats: { red: null, yellow: null, green: null, blue: null }, g: null, ev: [] }, id, name, star);
+  const make = (id, name, star, now) => join({ v: 4, off: [], made: now, rev: 0, host: id, status: 'lobby', round: 0, seq: 0, seats: { red: null, yellow: null, green: null, blue: null }, g: null, ev: [] }, id, name, star);
   const taken = (r, star, id) => L.COLOURS.some(c => r.seats[c] && r.seats[c].id !== id && r.seats[c].star === star);
   function join(r, id, name, star) {
     if (seatOf(r, id)) return done(r);                     // coming back
@@ -105,7 +105,7 @@
   function start(r, id) {
     if (r.status !== 'lobby' || r.host !== id || missing(r)) return null;
     const k = L.COLOURS.indexOf(seatOf(r, id)), order = [0, 1, 2, 3].map(i => L.COLOURS[(Math.max(0, k) + i) % 4]).filter(c => r.seats[c]);
-    r.g = L.newGame(order, r.off); r.status = 'play'; r.round++; r.ev = []; return done(r);
+    r.g = L.newGame(order, r.off); r.status = 'play'; for (const c of people(r)) r.seats[c].auto = false; r.round++; r.ev = []; return done(r);
   }
   /* Plays made on one phone, on top of play number `base`. Anything that came in first wins. */
   const lastKey = r => (r.ev.length ? r.ev[r.ev.length - 1].k : '');
@@ -120,6 +120,15 @@
     r.seats[c].away = true; return done(r);
   }
   function back(r, id) { const c = seatOf(r, id); if (!c) return null; r.seats[c].away = false; return done(r); }
+  function auto(r, id, on) {                               // the computer plays for you, on your own phone, until you take over again
+    const c = seatOf(r, id); if (r.status !== 'play' || !c || !L.playing(r.g).includes(c) || r.seats[c].auto === on) return null;
+    r.seats[c].auto = on; r.seats[c].away = false; return done(r);
+  }
+  function giveUp(r, id, key) {                            // counts as a play, so every board does it in the same order
+    const c = seatOf(r, id); if (r.status !== 'play' || !c || r.g.phase === 'over' || !L.playing(r.g).includes(c)) return null;
+    L.giveUp(r.g, c); r.seats[c].auto = false; r.seq++;
+    r.ev = r.ev.concat({ t: 'quit', c, k: key, n: r.seq }).slice(-KEEP); return done(r);
+  }
   function again(r, id) {
     if (r.status !== 'play' || r.g.phase !== 'over' || !seatOf(r, id)) return null;
     r.status = 'lobby'; r.g = null; r.ev = [];
@@ -134,6 +143,6 @@
     return done(r);
   }
 
-  const api = { lastKey, NAME, code, readCode, clean, cleanGame, seatOf, person, people, driver, make, join, sit, star, computer, rule, agree, agreed, remove, missing, start, play, away, back, again, leave };
+  const api = { lastKey, NAME, code, readCode, clean, cleanGame, seatOf, person, people, driver, make, join, sit, star, computer, rule, agree, agreed, remove, missing, start, play, away, back, auto, giveUp, again, leave };
   if (node) module.exports = api; else root.Rooms = api;
 })(typeof self !== 'undefined' ? self : this);

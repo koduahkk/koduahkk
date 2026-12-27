@@ -219,10 +219,22 @@
     return moves;
   }
   /* g.done lists who has all four home, first to last. It is not there until somebody has. */
-  const isDone = (g, c) => !!g.done && g.done.includes(c);
+  /* g.out lists who gave up, first to last. Same there. */
+  const isDone = (g, c) => (!!g.done && g.done.includes(c)) || (!!g.out && g.out.includes(c));
+  const playing = g => g.order.filter(c => !isDone(g, c));
   function nextSeat(g) { let t = g.turn; do t = (t + 1) % g.order.length; while (isDone(g, g.order[t]) && t !== g.turn); return t; }
-  /* Everybody's place: those who are home in the order they came, then the rest. */
-  const ranking = g => { const d = g.done || (g.winner ? [g.winner] : []); return d.concat(g.order.filter(c => !d.includes(c))); };
+  /* Everybody's place: those who are home in the order they came, then the rest, then those who gave up: the first to go is last. */
+  const ranking = g => { const d = g.done || (g.winner ? [g.winner] : []); const o = g.out || []; return d.concat(g.order.filter(c => !d.includes(c) && !o.includes(c)), o.slice().reverse()); };
+  /* Somebody gives up, at any moment of the game. Their pieces leave the field and the others play on. */
+  function giveUp(g, c) {
+    if (g.phase === 'over' || !g.order.includes(c) || isDone(g, c)) throw new Error('Not playing');
+    const me = current(g), theirs = c === me || ((g.phase === 'count' || g.phase === 'penalty') && g.owner[me] === c);
+    (g.out = g.out || []).push(c);
+    g.pieces[c] = g.pieces[c].map(p => (p === HOME ? HOME : null));
+    for (const k of g.order) if (k === c || g.owner[k] === c) delete g.owner[k];       // nobody works for them, or they for nobody
+    if (playing(g).length < 2) { g.winner = ranking(g)[0]; g.phase = 'over'; }
+    else if (theirs || (moving(g) && !allMoves(g).length)) nextTurn(g);
+  }
   function nextTurn(g) { g.turn = nextSeat(g); g.phase = 'roll'; g.die = null; g.dice = []; g.spent = []; }
 
   const canSkip = moves => moves.length > 0 && moves.every(m => m.optional);
@@ -256,8 +268,8 @@
     if (g.pieces[colour].every(p => p === HOME)) {       // Rule 1
       out.won = true; (g.done = g.done || []).push(colour);
       for (const c of g.order) if (g.owner[c] === colour) delete g.owner[c];       // nobody left to count for them
-      if (g.done.length < g.order.length - 1) nextTurn(g);                         // the others play on for the next place
-      else { g.winner = g.done[0]; g.phase = 'over'; }
+      if (playing(g).length > 1) nextTurn(g);                         // the others play on for the next place
+      else { g.winner = ranking(g)[0]; g.phase = 'over'; }
     } else if (g.phase === 'count') nextTurn(g); else keepCounting(g);
     return out;
   }
@@ -320,7 +332,7 @@
     return [1, 2, 3, 4, 5].filter(d => canCountAll(Object.assign(copyOf(g), { dice: g.dice.concat(d) }))).length >= 3;
   }
 
-  const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, nextSeat, ranking, RULES, offList, newGame, current, cellKey, onTrack, inPlay, occupancy,
+  const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, nextSeat, ranking, playing, giveUp, RULES, offList, newGame, current, cellKey, onTrack, inPlay, occupancy,
     legalMoves, allMoves, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, chooseRoll, canCountAll, left, mover, forget, penaltyPieces, punish };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Ludo = api;
 })(typeof self !== 'undefined' ? self : this);

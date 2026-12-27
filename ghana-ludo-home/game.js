@@ -24,10 +24,11 @@
   const line = () => { const i = L.COLOURS.indexOf(S.first); return S.n === 2 ? [i, i + 2].map(x => L.COLOURS[x % 4]) : Array.from({ length: S.n }, (_, k) => L.COLOURS[(i + k) % 4]); };
   const who = c => S.seats[c].name.trim() || NAME[c];
 
-  const human = () => !S.seats[L.mover(S.g)].cpu;
+  const auto = c => !!(S.seats[c].cpu || S.seats[c].auto);  // the computer decides, for good or for a while
+  const human = () => !auto(L.mover(S.g));
   /* Who decides for a colour: me, cpu (played by this device) or wait (another phone, see online.js). */
   let net = null, offline = null;                          // offline: the game on this device, kept while playing online
-  const role = c => (S.online ? net.role(c) : S.seats[c].cpu ? 'cpu' : 'me');
+  const role = c => (S.online ? net.role(c) : auto(c) ? 'cpu' : 'me');
   const tell = e => { if (S.online) net.did(e, S.g); };
 
   /* ---------- sound: made here, no files ---------- */
@@ -358,18 +359,47 @@
 
   function drawPlay() {
     const g = S.g, c = L.mover(g);
-    $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : S.seats[c].cpu ? ' (computer)' : S.online && c === net.mySeat() ? ' (you)' : '');
+    $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : auto(c) ? ' (computer)' : S.online && c === net.mySeat() ? ' (you)' : '');
     $('scores').innerHTML = g.order.map(k => {
       const home = g.pieces[k].filter(p => p === L.HOME).length, out = g.pieces[k].filter(L.inPlay).length;
-      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.phase === 'over' && g.order.length > 2 ? 'Loser' : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span></div>`;
+      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.out && g.out.includes(k) ? 'Gave up' : g.phase === 'over' && g.order.length > 2 ? place(g, k) : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span></div>`;
     }).join('');
     $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join('');
     const ready = role(c) === 'me' && !busy && (g.phase === 'roll' || g.phase === 'six');
     $('die').disabled = !ready; $('die').classList.toggle('ready', ready);
-    face(g.phase === 'count' || g.phase === 'move' ? g.dice[g.dice.length - 1] : g.die); drawSpeed();
+    face(g.phase === 'count' || g.phase === 'move' ? g.dice[g.dice.length - 1] : g.die); drawSpeed(); drawHand();
     drawPool();
   }
-  const drawSpeed = () => { $('speed-box').hidden = S.online || !S.g.order.some(c => S.seats[c].cpu); $('b-fast').textContent = S.fast ? 'Computer turns: fast' : 'Computer turns: normal speed'; $('b-fast').setAttribute('aria-pressed', S.fast); };
+  const drawSpeed = () => { $('speed-box').hidden = S.online || !S.g.order.some(auto); $('b-fast').textContent = S.fast ? 'Computer turns: fast' : 'Computer turns: normal speed'; $('b-fast').setAttribute('aria-pressed', S.fast); };
+  /* Letting the computer play for you for a while, and giving up. Round one phone this is asked for each person. */
+  const mineNow = () => (!S.g || S.g.phase === 'over' ? [] : L.playing(S.g).filter(c => (S.online ? c === net.mySeat() : !S.seats[c].cpu)));
+  let quitting = null, waiting = false;                    // quitting: who has tapped Forfeit once
+  function drawHand() {
+    const all = mineNow(), one = all.length === 1, lent = all.filter(c => S.seats[c].auto && !S.seats[c].cpu);
+    const btn = (what, c, t, cls) => `<button type="button" class="${cls}" data-do="${what}-${c}"${waiting ? ' disabled' : ''}>${t}</button>`;
+    const quit = (c, t) => btn('quit', c, quitting === c ? 'Tap again to forfeit' : t, quitting === c ? 'plain sure' : 'plain');
+    const put = (id, html) => { const e = $(id); if (e.dataset.was === html) return; const at = e.contains(document.activeElement) && document.activeElement.dataset.do; e.innerHTML = e.dataset.was = html; if (at) (e.querySelector(`[data-do="${at}"]`) || e.querySelector('button'))?.focus({ preventScroll: true }); };
+    put('lent', lent.map(c => `<div data-c="${c}"><span>The computer is playing for ${one ? 'you' : esc(who(c))}.</span>${btn('back', c, 'Take back control', 'back')}</div>`).join(''));
+    put('hand', !all.length ? '' : one ? (lent.length ? '' : btn('lend', all[0], 'Let the computer play for me', 'plain')) + quit(all[0], 'Forfeit the game') : '<button type="button" class="plain" data-do="open">Hand over to the computer, or forfeit</button>');
+    put('hand-list', one ? '' : all.map(c => `<div class="pl" data-c="${c}">${Settings.photo(star(S.pics[c]))}<div><b>${esc(who(c))}</b>${S.seats[c].auto ? btn('back', c, 'Take back control', 'plain') : btn('lend', c, 'Let the computer play', 'plain')}${quit(c, 'Forfeit')}</div></div>`).join(''));
+    if (all.length < 2 && $('d-hand').open) $('d-hand').close();
+  }
+  async function hand(e) {
+    const b = e.target.closest('[data-do]'); if (!b || waiting) return; const [what, c] = b.dataset.do.split('-');
+    if (what === 'open') return $('d-hand').showModal();
+    if (!mineNow().includes(c)) return;
+    if (what === 'quit' && quitting !== c) { quitting = c; drawHand(); setTimeout(() => { if (quitting === c) { quitting = null; if (view === 'play' && S.g) drawHand(); } }, 4000); return; }
+    quitting = null; if ($('d-hand').open) $('d-hand').close();
+    if (S.online) { waiting = true; drawHand(); await (what === 'quit' ? net.giveUp() : net.auto(what === 'lend')); waiting = false; if (view === 'play' && S.g) drawHand(); return; }
+    if (what === 'quit') return quit(c);
+    S.seats[c].auto = what === 'lend'; note(what === 'lend' ? `The computer plays for ${who(c)}.` : `${who(c)} is back in control.`); save();
+    if (busy) drawHand(); else { epoch++; next(); }        // in the middle of a move it counts from the next one
+  }
+  function quit(c) {                                       // their pieces leave the field, whoever's turn it is
+    epoch++; busy = false; clearMoves(); $('die').classList.remove('roll');
+    L.giveUp(S.g, c); S.seats[c].auto = false; S.spots[c] = []; if (S.online) net.took(S.g);
+    note(`${who(c)} gives up. Their pieces leave the field.`); save(); snd.slam(); drawBoard(); next();
+  }
   const list = d => (d.length > 1 ? d.slice(0, -1).join(', ') + ' and ' : '') + d[d.length - 1];
   function drawPool() {
     const g = S.g;
@@ -464,7 +494,7 @@
       if (role(nxt) === 'wait') return;
       dieOpen = true; $('die').disabled = false; $('die').classList.add('ready');
       const own = nxt === L.mover(g);
-      say(S.seats[L.mover(g)].cpu ? `${who(L.mover(g))} has not counted. ${who(nxt)}, roll now to catch them!`
+      say(auto(L.mover(g)) ? `${who(L.mover(g))} has not counted. ${who(nxt)}, roll now to catch them!`
         : own ? `Count ${who(L.current(g))}'s ${g.die} before you roll!` : `${who(nxt)} may roll now. Count the ${g.die} first!`);
     }, 100);
   }
@@ -486,7 +516,7 @@
     const g = S.g, c = L.current(g), o = g.owner[c], can = L.penaltyPieces(g), done = i => sentence(i, ep);
     if (role(c) === 'wait') { say(`${who(o)} forgot to count. ${who(c)} may kick one of their pieces home.`); return; }
     say(`${who(o)} forgot to count your roll. Kick one of their pieces home!`);
-    if (role(c) === 'cpu') { await wait(900); if (ep === epoch) done(can.reduce((a, b) => (g.pieces[o][b] > g.pieces[o][a] ? b : a))); return; }
+    if (role(c) === 'cpu') { await wait(900); if (ep !== epoch) return; if (role(c) !== 'cpu') return next(); done(can.reduce((a, b) => (g.pieces[o][b] > g.pieces[o][a] ? b : a))); return; }
     $('choices').innerHTML = can.map(i => `<button type="button" class="kick" data-i="${i}">Kick piece ${i + 1}</button>`).join('') + '<button type="button" data-i="none">Let it go</button>';
     $('choices').onclick = e => { const v = e.target.dataset.i; if (v !== undefined) done(v === 'none' ? null : +v); };
     can.forEach(i => { const e = $(`p-${o}-${i}`); e.classList.add('can'); e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', `Kick piece ${i + 1}`); e.onclick = () => done(i); });
@@ -534,7 +564,7 @@
     $('die').classList.remove('roll'); face(n);
     if (boss && n === 6) note(`${who(c)} rolls a six and is free!`);
     if (g.phase === 'six') {
-      note(`${who(c)} rolls a six.`); await wait(S.seats[c].cpu ? 500 : 250); if (ep !== epoch) return;
+      note(`${who(c)} rolls a six.`); await wait(auto(c) ? 500 : 250); if (ep !== epoch) return;
       busy = false; save(); return next();
     }
     if (!moves.length) {
@@ -542,13 +572,13 @@
         note(`${who(c)} played ${list(had)}. Too much to move, so all of it is lost.`);
         $('pool').innerHTML = '';
         say(`${list(had)} is more than you can move. You forfeit all of it.`);
-        await wait(S.seats[c].cpu ? 1200 : 2200); if (ep !== epoch) return;
+        await wait(auto(c) ? 1200 : 2200); if (ep !== epoch) return;
         busy = false; save(); return next();
       }
       const serf = boss && n !== 6, none = !serf && n !== 6 && g.pieces[c].every(p => !L.inPlay(p));
       note(`${who(c)} rolls ${n}. ${serf ? who(boss) + ' has nothing to count.' : none ? 'Wasted: only a six counts.' : 'No move.'}`);
       say(`${TWI[n]}! ${n}. ` + (serf ? who(boss) + ' has nothing to count.' : none ? 'Only a six brings a piece out.' : 'No piece can move.'));
-      await wait(S.seats[c].cpu ? 800 : 1100); if (ep !== epoch) return;
+      await wait(auto(c) ? 800 : 1100); if (ep !== epoch) return;
       busy = false; save(); return next();
     }
     decide(moves, ep);
@@ -560,6 +590,7 @@
       if (e.t === 'roll' && (now === 'roll' || now === 'six') && [1, 2, 3, 4, 5, 6].includes(e.d)) return rollNow(ep, e);
       if (e.t === 'stop' && now === 'six') { L.countNow(g); net.took(g); note(`${who(L.mover(g))} counts and gives up the extra roll.`); return next(); }
       if (e.t === 'skip') { const c = L.mover(g); L.skipMove(g); net.took(g); note(`${who(c)} left the kick.`); return next(); }
+      if (e.t === 'quit' && L.playing(g).includes(e.c)) return quit(e.c);
       if (e.t === 'forget' && now === 'count') return forgot(true);
       if (e.t === 'punish' && now === 'penalty' && (i === null || L.penaltyPieces(g).includes(i))) return sentence(i, ep, true);
       if (e.t === 'move' && Array.isArray(e.m)) {
@@ -581,7 +612,7 @@
     const c = L.mover(S.g), count = S.g.phase === 'count';
     if (count) { busy = true; drawPlay(); } else drawPool();
     if (role(c) === 'cpu') {
-      busy = true; say(count ? `${who(L.current(S.g))}, the Laborer, rolled ${S.g.die}.` : `Counting ${list(S.g.dice)}.`); await wait(count ? 1000 : 500); if (ep !== epoch) return;
+      busy = true; say(count ? `${who(L.current(S.g))}, the Laborer, rolled ${S.g.die}.` : `Counting ${list(S.g.dice)}.`); await wait(count ? 1000 : 500); if (ep !== epoch) return; if (role(c) !== 'cpu') return next();      // they took over again
       if (count && Math.random() < (S.fierce ? 0.04 : 0.1)) { if (S.online) busy = false; return hold(); }   // even the computer forgets
       const m = L.chooseMove(S.g, S.fierce); if (m) return play(m, ep);
       L.skipMove(S.g); tell({ t: 'skip' }); note(`${who(c)} left the kick.`); save(); return next();
@@ -606,34 +637,35 @@
     }
     if (six && !L.chooseRoll(g)) { note(`${who(L.current(g))} counts and gives up the extra roll.`); L.countNow(g); tell({ t: 'stop' }); save(); return next(); }
     say(six ? 'Six! Rolling again.' : 'Rolling.');
-    await wait(550); if (ep === epoch) rollNow(ep);
+    await wait(550); if (ep !== epoch) return; if (role(L.current(g)) !== 'cpu') return next(); rollNow(ep);
   }
   /* Winner, runner-up, 3rd and loser. */
-  const place = (g, c) => { const i = L.ranking(g).indexOf(c); return i === 0 ? 'Winner' : i === g.order.length - 1 ? 'Loser' : i === 1 ? 'Runner-up' : '3rd'; };
+  const place = (g, c) => { const i = L.ranking(g).indexOf(c); return g.out && g.out.includes(c) ? 'Gave up' : i === 0 ? 'Winner' : i === g.order.length - 1 ? 'Loser' : i === 1 ? 'Runner-up' : '3rd'; };
   /* Somebody is home, but the game is not over yet. Resolves when the message is closed. */
   let cheering = 0;
   function cheer(c) {
     const g = S.g, d = $('d-win'), p = star(S.pics[c]), n = g.done.length; snd.win();
     d.dataset.c = c; $('win-pic').innerHTML = `<img alt="${esc(p.name)}" src="${esc(p.src)}">`; $('win-list').innerHTML = '';
     $('win-h').textContent = n === 1 ? `Ayekoo, ${who(c)}!` : `${who(c)} is ${n === 2 ? 'the runner-up' : '3rd'}!`;
-    $('win-p').textContent = (n === 1 ? `${who(c)} wins the game. ` : 'All four pieces home. ') + `Now ${list(L.ranking(g).slice(n).map(who))} play for ${n === 1 ? 'runner-up' : '3rd'}.`;
+    $('win-p').textContent = (n === 1 ? `${who(c)} wins the game. ` : 'All four pieces home. ') + `Now ${list(L.playing(g).map(who))} play for ${n === 1 ? 'runner-up' : '3rd'}.`;
     $('b-again').textContent = S.online && g.done.includes(net.mySeat()) ? 'Stay and watch' : 'Keep playing'; $('b-change').textContent = S.online ? 'Leave the room' : 'End the game here';
     if (!d.open) d.showModal(); clearTimeout(cheering);
     if (S.online) cheering = setTimeout(() => { if (S.g && S.g.phase !== 'over') d.close(); }, 7000);     // the other phones do not wait
     return new Promise(r => d.addEventListener('close', r, { once: true }));
   }
   function win() {
-    const c = S.g.winner, p = star(S.pics[c]); clearTimeout(cheering); snd.win(); say(S.g.order.length > 2 ? 'The game is over.' : 'All four pieces home!');
+    const c = S.g.winner, p = star(S.pics[c]); clearTimeout(cheering); snd.win(); say(S.g.order.length > 2 || S.g.out ? 'The game is over.' : 'All four pieces home!');
     $('win-list').innerHTML = S.g.order.length < 3 ? '' : L.ranking(S.g).map(k => `<li data-c="${k}"><img alt="" src="${esc(star(S.pics[k]).src)}"><b>${esc(who(k))}</b><span>${place(S.g, k)}</span></li>`).join('');
     $('b-again').textContent = 'Play again';
     $('d-win').dataset.c = c; $('win-pic').innerHTML = `<img alt="${esc(p.name)}" src="${esc(p.src)}">`;
-    $('win-h').textContent = `Ayekoo, ${who(c)}!`; $('win-p').textContent = `All four pieces home for the ${c} house and ${p.name}.`;
+    $('win-h').textContent = `Ayekoo, ${who(c)}!`; const o = S.g.out || [], all = S.g.pieces[c].every(p => p === L.HOME);
+    $('win-p').textContent = all ? `All four pieces home for the ${c} house and ${p.name}.` : `${list(o.map(who))} gave up.`;
     $('b-change').textContent = S.online ? 'Leave the room' : 'Change players or stars';
     if (!$('d-win').open) $('d-win').showModal();
   }
 
   /* ---------- playing from different phones ---------- */
-  const mirror = () => { const seats = net.seats(); for (const c of L.COLOURS) if (seats[c]) S.seats[c] = { name: seats[c].name, cpu: seats[c].cpu || seats[c].away }; S.pics = net.pics(); };
+  const mirror = () => { const seats = net.seats(); for (const c of L.COLOURS) if (seats[c]) S.seats[c] = { name: seats[c].name, cpu: seats[c].cpu || seats[c].away, auto: seats[c].auto }; S.pics = net.pics(); };
   net = Online({
     esc, stars: STARS, view: () => view, now: () => S.g, turn: () => { const g = S.online && S.g; return g && (g.phase === 'penalty' ? L.current(g) : L.mover(g)); },
     wish: () => { const s = (offline || S).pics[(offline || S).first]; return STARS.some(x => x.id === s) && s !== DEFAULT_PICS.centre ? s : ''; },
@@ -643,7 +675,7 @@
     adopt(g, first) { S.g = g; if (first) { S.log = without(g); S.spots = {}; } mirror(); if (view === 'home') return show(); if (view !== 'play') return go('play'); epoch++; busy = false; $('die').classList.remove('roll'); clearMoves(); drawBoard(); next(); },
     seats() { mirror(); if (view === 'play' && busy) drawPlay(); },
     poke() { if (view !== 'play' || busy) return; next(); },
-    place: c => (S.g && S.g.phase !== 'over' && S.g.done && S.g.done.includes(c) ? place(S.g, c) : ''),      // home already, and watching the others
+    place: c => (S.g && S.g.phase !== 'over' && !L.playing(S.g).includes(c) ? place(S.g, c) : ''),      // home already, and watching the others
     pick: c => openPick(c), frame
   });
   function openRules() {
@@ -651,9 +683,10 @@
     $('rules-off').hidden = !off.length; $('rules-off').textContent = `Switched off in this game: ${Settings.names(off)}.`; $('d-rules').showModal();
   }
   const without = g => (g.off ? [`Playing without the ${Settings.names(g.off)}.`] : []);
-  function start() { epoch++; busy = false; S.g = L.newGame(line(), S.off); S.log = without(S.g); S.spots = {}; save(); go('play'); }
+  function start() { epoch++; busy = false; for (const c of L.COLOURS) S.seats[c].auto = false; S.g = L.newGame(line(), S.off); S.log = without(S.g); S.spots = {}; save(); go('play'); }
   function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); go('setup'); }
 
+  $('hand').onclick = $('lent').onclick = $('hand-list').onclick = hand;
   $('die').onclick = () => (dieOpen ? forgot() : rollNow(epoch));   // rolling before the Owner has counted catches them
   $('b-start').onclick = start;
   $('b-again').onclick = () => { const on = S.g && S.g.phase !== 'over'; $('d-win').close(); if (on) return; if (S.online) net.again(); else start(); };
