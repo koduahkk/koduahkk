@@ -36,7 +36,7 @@ A group may have its own `look` and share of `women`. Voices, cheering, applause
 ## Rules
 - **Nearer than about 4 metres: a real `dress.person`** (faces act, coats swing). Crowd people have still faces and stiff cloth. Give the lead a place with `keep: follow`.
 - Numbers: a quiet street 0.05 people on a square metre, a busy pavement 0.2 to 0.4, a rally 1 to 2, more than 3 is a crush. A low camera needs a quarter of the people a high one does.
-- Path ends must be out of sight: walkers go off one end and come in at the other.
+- Path ends must be out of sight: walkers go off one end and come in at the other. People who walk towards the camera: lead the path on well behind it and say with `fill: [0, 0.7]` which part of the path is full at the start. `--check` counts who vanishes or appears in the picture.
 - Kerbs, doorsteps, lamp posts, cars go into `keep`, or people walk through them. `ground` gives the height.
 - **No waving in the 1940s**: one arm straight up can look like a salute in a still picture. Cheer or clap.
 - Real events: numbers and behaviour come from sources. Do not show a crowd cheering, fleeing or angry if nobody reports it. No party signs, flags or slogans in anyone's hands.
