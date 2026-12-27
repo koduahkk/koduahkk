@@ -617,7 +617,7 @@
     d.dataset.c = c; $('win-pic').innerHTML = `<img alt="${esc(p.name)}" src="${esc(p.src)}">`; $('win-list').innerHTML = '';
     $('win-h').textContent = n === 1 ? `Ayekoo, ${who(c)}!` : `${who(c)} is ${n === 2 ? 'the runner-up' : '3rd'}!`;
     $('win-p').textContent = (n === 1 ? `${who(c)} wins the game. ` : 'All four pieces home. ') + `Now ${list(L.ranking(g).slice(n).map(who))} play for ${n === 1 ? 'runner-up' : '3rd'}.`;
-    $('b-again').textContent = 'Keep playing'; $('b-change').textContent = S.online ? 'Leave the room' : 'End the game here';
+    $('b-again').textContent = S.online && g.done.includes(net.mySeat()) ? 'Stay and watch' : 'Keep playing'; $('b-change').textContent = S.online ? 'Leave the room' : 'End the game here';
     if (!d.open) d.showModal(); clearTimeout(cheering);
     if (S.online) cheering = setTimeout(() => { if (S.g && S.g.phase !== 'over') d.close(); }, 7000);     // the other phones do not wait
     return new Promise(r => d.addEventListener('close', r, { once: true }));
@@ -643,6 +643,7 @@
     adopt(g, first) { S.g = g; if (first) { S.log = without(g); S.spots = {}; } mirror(); if (view === 'home') return show(); if (view !== 'play') return go('play'); epoch++; busy = false; $('die').classList.remove('roll'); clearMoves(); drawBoard(); next(); },
     seats() { mirror(); if (view === 'play' && busy) drawPlay(); },
     poke() { if (view !== 'play' || busy) return; next(); },
+    place: c => (S.g && S.g.phase !== 'over' && S.g.done && S.g.done.includes(c) ? place(S.g, c) : ''),      // home already, and watching the others
     pick: c => openPick(c), frame
   });
   function openRules() {

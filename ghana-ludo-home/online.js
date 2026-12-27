@@ -142,19 +142,20 @@ function Online(game) {
   function bar() {                                         // the strip under the die: lost connection, or somebody went quiet
     const el = $('stall'), g = room && room.g; let t = '', b = '';
     if (room && room.status === 'play' && g && g.phase !== 'over') {
-      const my = mine(), c = game.turn();
+      const my = mine(), c = game.turn(), won = my && game.place(my);
       if (lost) t = 'No connection. Trying again…';
-      else if (my && room.seats[my].away) { t = 'The computer is playing for you.'; b = 'I am back'; }
+      else if (my && room.seats[my].away && !won) { t = 'The computer is playing for you.'; b = 'I am back'; }
       else if (c && role(c) === 'wait' && Date.now() - since > QUIET) {
         const s = room.seats[c], quiet = s.cpu || s.away ? Rooms.driver(room) : c;
         if (quiet && quiet !== my) { t = `${room.seats[quiet].name} has gone quiet.`; b = `Let the computer play for ${room.seats[quiet].name}`; el.dataset.c = quiet; }
       }
+      if (!t && won) t = `${won === '3rd' ? 'You came 3rd' : `You are the ${won.toLowerCase()}`}. Stay and watch the others finish.`;
     }
     el.hidden = !t; if (el.firstElementChild.textContent !== t) el.firstElementChild.textContent = t;
     const k = el.lastElementChild; k.hidden = !b; if (k.textContent !== b) k.textContent = b;
   }
   setInterval(() => { if (room) bar(); }, 1000);
-  $('stall').lastElementChild.onclick = () => { const c = $('stall').dataset.c, at = seq, my = mine(); if (my && room.seats[my].away) ask(r => Rooms.back(r, id)); else ask(r => Rooms.away(r, id, c, at)); };
+  $('stall').lastElementChild.onclick = () => { const c = $('stall').dataset.c, at = seq, my = mine(); if (my && room.seats[my].away && !game.place(my)) ask(r => Rooms.back(r, id)); else ask(r => Rooms.away(r, id, c, at)); };
 
   /* ---------- the Join a Game screen ---------- */
   function pics() {                                        // every house shows a different face, also the empty ones
