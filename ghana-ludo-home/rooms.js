@@ -41,7 +41,7 @@
     } catch (e) { return null; }
   }
   function clean(d) {
-    if (!d || d.v !== 4 || !d.seats || !['lobby', 'play'].includes(d.status) || !int(d.seq, 0, 1e9) || !int(d.rev, 0, 1e9) || !int(d.round, 0, 1e9)) return null;
+    if (!d || d.v !== 5 || !d.seats || !['lobby', 'play'].includes(d.status) || !int(d.seq, 0, 1e9) || !int(d.rev, 0, 1e9) || !int(d.round, 0, 1e9)) return null;
     const seats = {};
     for (const c of L.COLOURS) {
       const s = d.seats[c];
@@ -49,7 +49,7 @@
     }
     const g = d.status === 'play' ? cleanGame(d.g) : null;
     if (d.status === 'play' && (!g || g.order.some(c => !seats[c]))) return null;
-    return { v: 4, off: L.offList(d.off), made: +d.made || 0, rev: d.rev, host: text(d.host, 40), status: d.status, round: d.round, seq: d.seq, seats, g,
+    return { v: 5, off: L.offList(d.off), made: +d.made || 0, rev: d.rev, host: text(d.host, 40), status: d.status, round: d.round, seq: d.seq, seats, g,
       ev: (Array.isArray(d.ev) ? d.ev : []).filter(e => e && int(e.n, 1, 1e9)).slice(-KEEP) };
   }
 
@@ -60,7 +60,7 @@
   const driver = r => people(r).find(c => !r.seats[c].away) || null;
   const done = r => { r.rev++; return r; };
 
-  const make = (id, name, star, now) => join({ v: 4, off: [], made: now, rev: 0, host: id, status: 'lobby', round: 0, seq: 0, seats: { red: null, yellow: null, green: null, blue: null }, g: null, ev: [] }, id, name, star);
+  const make = (id, name, star, now) => join({ v: 5, off: [], made: now, rev: 0, host: id, status: 'lobby', round: 0, seq: 0, seats: { red: null, yellow: null, green: null, blue: null }, g: null, ev: [] }, id, name, star);
   const taken = (r, star, id) => L.COLOURS.some(c => r.seats[c] && r.seats[c].id !== id && r.seats[c].star === star);
   function join(r, id, name, star) {
     if (seatOf(r, id)) return done(r);                     // coming back

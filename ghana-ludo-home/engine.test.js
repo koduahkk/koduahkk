@@ -261,3 +261,29 @@ test('random games with people giving up always end, and always pass the room ch
     assert.equal(g.phase, 'over'); assert.equal(new Set(L.ranking(g)).size, g.order.length); assert.equal(L.ranking(g)[0], g.winner);
   }
 });
+
+test('every number must be counted: no kick that leaves one stuck', () => {
+  const at = (pieces) => { const g = L.newGame(['red', 'green']); Object.assign(g.pieces, pieces); L.roll(g, 6); L.roll(g, 6); L.roll(g, 3); return g; };
+  const twelve = L.cellKey('red', 14), foe = [...Array(51).keys()].find(p => L.cellKey('green', p) === twelve);
+  let g = at({ red: [2, 56, 56, 56], green: [foe, null, null, null] });            // one piece, the double six lands on green
+  assert.equal(g.phase, 'move'); assert.ok(!L.allMoves(g).some(m => m.kicks && m.to === 14));
+  assert.ok(L.blockedKicks(g).some(m => m.to === 14));
+  while (g.phase === 'move') L.applyMove(g, L.allMoves(g)[0]);                     // 6 + 6 + 3, but the 12 is walked over
+  assert.equal(g.pieces.red[0], 17); assert.equal(g.pieces.green[0], foe);
+  g = at({ red: [2, 20, 56, 56], green: [foe, null, null, null] });                // a second piece can count the 3
+  assert.ok(L.allMoves(g).some(m => m.kicks && m.to === 14 && m.dice.length === 2)); assert.equal(L.blockedKicks(g).length, 0);
+});
+test('every number must be counted: once counting starts, nothing is ever left over', () => {
+  for (let n = 0; n < 60; n++) {
+    const g = L.newGame(['red', 'yellow', 'green', 'blue']); let total = 0;
+    for (let i = 0; i < 400 && g.phase !== 'over'; i++) {
+      if (g.phase === 'roll' || g.phase === 'six') { L.roll(g, g.dice.length > 3 ? 1 + Math.floor(Math.random() * 5) : Math.random() < .35 ? 6 : 1 + Math.floor(Math.random() * 6)); continue; }
+      if (g.phase === 'move') {
+        const ms = L.allMoves(g), m = ms[Math.floor(Math.random() * ms.length)], left = g.dice.length - m.dice.length, me = L.current(g); assert.throws(() => L.skipMove(g));
+        L.applyMove(g, m); total++;
+        if (left) assert.ok(g.phase === 'move' && L.current(g) === me && g.dice.length === left);
+      } else { const m = L.allMoves(g)[0]; L.applyMove(g, m); }
+    }
+    assert.ok(total);
+  }
+});

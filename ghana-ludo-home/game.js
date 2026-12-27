@@ -413,12 +413,11 @@
   }
   const victim = (c, m) => { const k = L.cellKey(c, m.to), o = L.occupancy(S.g)[k]; return o ? who(o.colour) : ''; };
   const sum = m => (m.dice.length > 1 ? `${m.die} (${m.dice.join(' + ')})` : m.die);
-  const wasted = m => {                                    // rolls that this move would leave impossible to count
-    const t = JSON.parse(JSON.stringify(S.g)); if (t.phase === 'six') t.phase = 'move';
-    if (t.phase !== 'move' || t.dice.length === m.dice.length) return '';
-    L.applyMove(t, m);
-    return t.phase === 'roll' && t.turn !== S.g.turn ? `. Then your ${list(L.left(S.g, m))} is lost` : '';
-  };
+  /* Every number must be counted: why a kick the player can see on the board is not in the list. */
+  function whyNot(g, c) {
+    const lines = L.blockedKicks(g).map(m => `You can't kick ${victim(c, m)} with your ${sum(m)}: your ${list(L.left(g, m))} could not be counted after it.`);
+    return [...new Set(lines)].slice(0, 2).map(x => `<p>${esc(x)}</p>`).join('');
+  }
   function label(c, m) {
     const p = `Piece ${m.piece + 1}: `;
     if (m.kind === 'enter' && m.cut) return p + `heaven way, come out and kick ${victim(c, m)}`;
@@ -431,7 +430,7 @@
   }
 
   function offer(moves) {
-    const g = S.g, c = L.mover(g), six = g.phase === 'six', skip = !six && L.canSkip(moves), count = g.phase === 'count';
+    const g = S.g, c = L.mover(g), six = g.phase === 'six', skip = L.canSkip(g, moves), count = g.phase === 'count';
     const mine = () => moves.filter(m => picked === null || same(m.piece, picked));
     const same = (a, b) => a === b || g.pieces[c][a] === g.pieces[c][b] && (g.pieces[c][a] !== null);
     const pick = m => {
@@ -446,8 +445,8 @@
       }).join('');
     };
     say(count ? `${who(L.current(g))}, your Laborer, rolled ${g.die}. Count it!` : g.dice.length > 1 ? `Count your ${list(g.dice)}, in any order.` : skip ? `${TWI[g.dice[0]]}! Kick with your ${g.dice[0]}, or leave it?` : `${TWI[g.dice[0]]}! Count your ${g.dice[0]}. Choose a piece.`);
-    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="${m.kicks ? 'kick' : ''}">${esc(label(c, m) + wasted(m))}</button>`).join('')
-      + (skip ? '<button type="button" data-m="skip">Leave it</button>' : '');
+    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="${m.kicks ? 'kick' : ''}">${esc(label(c, m))}</button>`).join('')
+      + (skip ? '<button type="button" data-m="skip">Leave it</button>' : '') + (count ? '' : whyNot(g, c));
     const near = b => { const m = moves[b.dataset.m]; if (m) { picked = m.piece; rings(); } };
     $('choices').querySelectorAll('button').forEach(b => { b.onpointerenter = b.onfocus = () => near(b); });
     $('choices').onclick = e => {
@@ -721,6 +720,7 @@
       for (const c of S.g.order) S.g.pieces[c] = S.g.pieces[c].map(p => (p === null ? p : L.settle(p)));
       if (S.g.phase === 'move' || S.g.phase === 'count') S.g.dice = [S.g.die]; else if (S.g.phase !== 'over') S.g.phase = 'roll';
     }
+    if (S.g && S.g.phase === 'move' && !L.allMoves(S.g).length) L.countNow(S.g);     // saved before every number had to be counted
     route();
   }
   window.claude?.hot?.snapshot?.(() => offline || S);

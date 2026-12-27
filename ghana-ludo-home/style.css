@@ -47,7 +47,7 @@ button:hover:not(:disabled){filter:brightness(1.07)}
 @keyframes tumble{to{transform:rotate(360deg)}}
 #timer{height:12px;background:#e3d2a0}#timer i{display:block;height:100%;background:var(--ink);transition:width .1s linear}
 #choices{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0}
-#choices:empty{display:none}
+#choices:empty{display:none}#choices p{flex:1 1 100%;margin:2px 0 0;font-size:.95rem}
 #choices button{background:var(--ink);color:var(--cream);flex:1 1 46%;text-align:start}#choices .kick{background:var(--red);color:#fff}
 #scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;padding:12px 16px}
 .score{border-radius:8px;background:var(--c);color:var(--on);padding:6px 10px;font-weight:600}

@@ -160,8 +160,23 @@
     return moves;
   }
 
-  /* Every play open now, for all the rolls still to be counted. They may be counted in any order. */
+  /* Every play open now, for all the rolls still to be counted. They may be counted in any order,
+     but every number must be counted: a play that leaves one stuck is not allowed. */
   function allMoves(g) {
+    const seen = new Set();
+    return rawMoves(g).filter(m => leavesRoom(g, m, seen));
+  }
+  /* The kicks that rule takes away, so that the player can be told why. */
+  function blockedKicks(g) {
+    const seen = new Set(), raw = rawMoves(g).filter(m => m.kicks), ok = raw.map(m => leavesRoom(g, m, seen));
+    return raw.filter((m, i) => !ok[i]);
+  }
+  function leavesRoom(g, m, seen) {
+    if (g.dice.length === m.dice.length) return true;
+    const next = copyOf(g); place(next, m);
+    return countable(next, seen);
+  }
+  function rawMoves(g) {
     const who = mover(g);                                                // g.spent: pieces that kicked rest until the next turn
     const single = [...new Set(g.dice)].flatMap(d => legalMoves(g, who, d, g.spent));
     const sixes = g.dice.filter(d => d === 6), other = g.dice.find(d => d !== 6), joined = [];
@@ -177,16 +192,13 @@
   const left = (g, m) => { const d = g.dice.slice(); m.dice.forEach(x => d.splice(d.indexOf(x), 1)); return d; };
 
   /* Can every roll be counted, in some order, with some pieces? If not, the player has played too much. */
-  function canCountAll(g) {
-    const seen = new Set();
-    const search = s => {
-      if (!s.dice.length) return true;
-      const key = JSON.stringify([s.pieces, s.dice, s.spent]);
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return allMoves(s).some(m => { const next = copyOf(s); place(next, m); return search(next); });
-    };
-    return search(copyOf(g));
+  const canCountAll = g => countable(copyOf(g), new Set());
+  function countable(s, stuck) {                         // stuck: positions already found to have no way out
+    if (!s.dice.length) return true;
+    const key = JSON.stringify([s.pieces, s.dice, s.spent]);
+    if (stuck.has(key)) return false;
+    if (rawMoves(s).some(m => { const next = copyOf(s); place(next, m); return countable(next, stuck); })) return true;
+    stuck.add(key); return false;
   }
   const copyOf = g => JSON.parse(JSON.stringify(g));
 
@@ -237,10 +249,11 @@
   }
   function nextTurn(g) { g.turn = nextSeat(g); g.phase = 'roll'; g.die = null; g.dice = []; g.spent = []; }
 
-  const canSkip = moves => moves.length > 0 && moves.every(m => m.optional);
+  /* Only an Owner may leave a kick alone: a player must count every number of their own. */
+  const canSkip = (g, moves) => g.phase === 'count' && moves.length > 0 && moves.every(m => m.optional);
   const moving = g => g.phase === 'move' || g.phase === 'count';
   function skipMove(g) {
-    if (!moving(g) || !canSkip(allMoves(g))) throw new Error('You must move');
+    if (!moving(g) || !canSkip(g, allMoves(g))) throw new Error('You must move');
     nextTurn(g);
   }
 
@@ -313,17 +326,16 @@
     for (const m of moves) {
       const copy = JSON.parse(JSON.stringify(g));
       let score = danger(g);
-      const res = applyMove(copy, m);
+      const res = place(copy, m);
       score += worth(m.to) - worth(m.from) - danger(copy);
       if (res.kicked) { const w = worth(g.pieces[res.kicked.colour][res.kicked.piece]); score += fierce ? 20 + w : 0.2 * w; }
       if (res.laborer) score += 10;
       if (res.home) score += 25;
       if (res.tower) score += 8;
       if (m.kind === 'enter') score += 12;
-      if (g.dice.length > m.dice.length && copy.phase === 'move' && !canCountAll(copy)) score -= 15;   // would waste a roll
       if (score > top) { top = score; best = m; }
     }
-    return canSkip(moves) && top < 0 ? null : best;
+    return canSkip(g, moves) && top < 0 ? null : best;
   }
 
   /* After a six the computer rolls on, unless most rolls would leave it with more than it can count. */
@@ -333,6 +345,6 @@
   }
 
   const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, nextSeat, ranking, playing, giveUp, RULES, offList, newGame, current, cellKey, onTrack, inPlay, occupancy,
-    legalMoves, allMoves, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, chooseRoll, canCountAll, left, mover, forget, penaltyPieces, punish };
+    legalMoves, allMoves, blockedKicks, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, chooseRoll, canCountAll, left, mover, forget, penaltyPieces, punish };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Ludo = api;
 })(typeof self !== 'undefined' ? self : this);
