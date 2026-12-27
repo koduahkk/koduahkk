@@ -81,3 +81,4 @@ Studies disagree about faces and text ([vidIQ, 500 breakout thumbnails](https://
 ## 8. What we learned (add after every video)
 
 - The Impossible Vault: not yet uploaded.
+- The Night They Took the President: not yet uploaded. A figure in one light colour between dark ones read best at phone size; a cut-open house beside it looked like a toy and was dropped.

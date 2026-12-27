@@ -1,0 +1,47 @@
+How do you lift a president out of the middle of his own army base? And who was so sure it would happen that he put money on it?
+
+On 3 January 2026, American helicopters flew into Caracas, Venezuela, and took Nicolás Maduro out of a guarded house. The raid lasted 2 hours and 28 minutes. Days before, somebody on a ship had bet thirteen times that he would soon be gone. This is the story of that night, of that bet, and of the chair he left behind.
+
+CHAPTERS
+0:00 Somebody bets on a president
+0:54 The man nobody could move
+2:08 The ships arrive
+2:52 "What were his pets"
+3:57 The house, built twice
+4:50 The last evening
+5:27 150 aircraft
+6:29 The bombs begin to fall
+6:56 One minute past two
+7:27 Inside the house
+7:56 The way out
+8:42 The dead of both sides
+9:28 An arrest or a kidnapping?
+10:28 The empty chair
+11:13 Maduro in court
+11:39 Who placed the bet
+12:33 Two dates in June
+
+SOURCES
+General Caine, briefing of 3 January 2026: https://www.americanrhetoric.com/speeches/dancainepressopabsoluteresolve.htm
+NBC News, timeline: https://www.nbcnews.com/politics/donald-trump/us-venezuela-strike-nicolas-maduro-captured-how-timeline-trump-rcna252041
+CBS News, the operation: https://www.cbsnews.com/news/u-s-officials-reveal-new-details-on-the-covert-operation-to-capture-maduro
+CNN, the pilot: https://www.cnn.com/2026/02/27/politics/slover-trump-medal-of-honor-state-of-the-union
+Venezuela's count of the dead: https://guacamayave.com/en/padrino-lopez-reveals-death-toll-of-83-in-u-s-operation-on-january-3/
+Bellingcat, the missile: https://www.bellingcat.com/news/2026/01/07/inside-the-strike-the-us-munition-that-hit-a-residential-building-in-venezuela/
+UN human rights office: https://news.un.org/en/story/2026/01/1166707
+CBS News, the 2024 receipts: https://www.cbsnews.com/miami/news/experts-legitimize-tally-sheets-venezuelas-election
+ABC News, the verdict on the bet: https://abcnews.com/US/soldier-polymarket-bets-maduro-raid-convicted-wire-fraud/story?id=139022648
+MercoPress, the immunity hearing: https://en.mercopress.com/2026/12/17/new-york-judge-to-rule-on-whether-maduro-has-head-of-state-immunity
+
+As of 27 December 2026. Some things are only known from one side; the film says who says them. Maduro denies the charges and has not been convicted. All scenes are animated reconstructions, not real footage; no real person is shown as a likeness. The narration is a synthetic voice (ElevenLabs).
+
+CREDITS
+3D models from Sketchfab, altered, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Links: see the pinned comment.
+1:1 Low poly US NAVY DDG-51 USS Arleigh Burke by Yi Tsung Lee; 90s Retro Office Pack by MadeByYeshe; Antique Dresser by Darren McNerney 3D; Boeing 707 by Zihan Chi; Brazilian Army Olive green Steel Locker by Leovsilva; Burnt Truck by Digitage; Chandelier by myhalchuk2000; Desk Microphone by Doverlock; Gavel from Poly by Google by IronEqual; Grand Classic Edwardian Dining Armchair by Michaela Blanchfield; Headset by Eveston - Elite Big Speakerman - Hugo; LCT 3000 '95 by Daniel Zhabotinsky; Low poly F-35 Lightning II by SIpriv; Low-poly Duffel Bag by Station_09_studios; M4 Carbine by PipeOyarzun; MQ-9 Reaper by Tyler V Howell; Metal Bunkbeds by Khoa Nguyen; Murphy '92 by Daniel Zhabotinsky; My Speed Boat by MeRockNRollin...; Naval Ship Door/Hatch by Digital Goblin; Office Plant by Gumiie; Oil Pump Jack by Machine Meza; Plain Mug by LightSwitch; Realistic Sitting Dog by 3D MODEL  Available  Custom Orders; Several Folders by janexx (looking for work); Simple Handcuffs by Blender3D; Tactical Combat Helmet Dual NVG & 3D Camo Scrim by yey_1; Tactical Plate Carrier Vest by yey_1; Tanker Ship by Art Blender; The Rockwell B-1 Lancer by vvmilleriii; US Army UH-60M Black Hawk by Yi Tsung Lee; USS TARAWA LHA-1 AMPHIBIOUS ASSAULT SHIP by Muhamad Mirza Arrafi; cinema camera with simple tripod by SILVER KEY; walkie_talkie by sevai; Flashlight by donnichols; 1940s Fountain Pen by HossamElrayes
+
+Characters: Microsoft Rocketbox, (c) 2020 Microsoft, MIT License.
+Some movement data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.
+Maps: Natural Earth, Terrain Tiles (credits in the pinned comment).
+Public domain: Quaternius, Poly Haven, VSCO 2 orchestra, Freesound recordists. Music made for this film.
+
+#Documentary #Venezuela #Maduro
