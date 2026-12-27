@@ -45,12 +45,13 @@ test('clean() keeps a real game as it is, all the way to the end', () => {
     else { const m = L.chooseMove(g, true); if (m) L.applyMove(g, m); else L.skipMove(g); }
     assert.deepEqual(R.cleanGame(JSON.parse(JSON.stringify(g))), JSON.parse(JSON.stringify(g)));
   }
-  assert.equal(g.phase, 'over');
+  assert.equal(g.phase, 'over'); assert.equal(g.done.length, 3);
+  for (const f of [x => { x.done.pop(); }, x => { delete x.done; }, x => { x.done[2] = L.ranking(g)[3]; }, x => { x.done.reverse(); }]) { const bad = JSON.parse(JSON.stringify(g)); f(bad); assert.equal(R.cleanGame(bad), null); }
 });
 test('clean() refuses rooms that make no sense', () => {
   const ok = R.start(two(), 'a'), bad = f => { const r = JSON.parse(JSON.stringify(ok)); f(r); return R.clean(r); };
   assert.ok(R.clean(ok));
-  for (const f of [r => { r.g.pieces.red[0] = 'x'; }, r => { r.g.pieces.red[0] = 12.5; }, r => { r.g.order = ['red', '<b>']; }, r => { r.g.turn = 7; }, r => { r.g.phase = 'count'; }, r => { r.seats.red = null; }, r => { r.v = 3; }]) assert.equal(bad(f), null);
+  for (const f of [r => { r.g.pieces.red[0] = 'x'; }, r => { r.g.pieces.red[0] = 12.5; }, r => { r.g.order = ['red', '<b>']; }, r => { r.g.turn = 7; }, r => { r.g.phase = 'count'; }, r => { r.seats.red = null; }, r => { r.v = 4; }]) assert.equal(bad(f), null);
   assert.equal(bad(r => { r.seats.red.name = 'x'.repeat(99); }).seats.red.name.length, 14);
   assert.equal(R.readCode(' kx-tr '), 'KXTR'); assert.equal(R.readCode('AB'), '');
 });

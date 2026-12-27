@@ -128,6 +128,7 @@ dialog::backdrop{background:#120804cc}
 dl{margin:0;display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);gap:10px 14px}dt{font-weight:800}dd{margin:0}
 dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywhere}dialog a{color:#8d1b10}
 #d-win{text-align:center;max-width:420px}#win-pic img{width:200px;aspect-ratio:1;object-fit:cover;border:12px solid var(--c);border-radius:6px}#win-h{margin:12px 0 6px;font-size:36px}
+#win-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px;text-align:start}#win-list:empty{display:none}#win-list li{display:flex;align-items:center;gap:12px;margin:0;padding:6px 14px 6px 6px;border-radius:10px;background:var(--c);color:var(--on)}#win-list img{width:44px;height:44px;object-fit:cover;border:2px solid #fff;border-radius:5px}#win-list b{flex:1;font:400 20px/1.1 "Lilita One","Arial Black",sans-serif;overflow-wrap:anywhere}#win-list span{font-weight:800}#win-list li:first-child{padding-block:10px}#win-list li:first-child span{font:400 22px/1 "Lilita One","Arial Black",sans-serif}#d-win:has(#win-list:not(:empty)) #win-pic img{width:130px;border-width:8px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,1.35fr) minmax(340px,1fr);gap:28px;padding:20px 3vw}
   #boardwrap{max-width:min(720px,calc(100vh - 130px))}}
 @media(max-width:899px){#msg{font-size:15px}#die{width:80px;height:80px}#die i{width:14px;height:14px}}

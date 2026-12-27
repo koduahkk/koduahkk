@@ -218,7 +218,12 @@
     if (moves.length) g.phase = 'move'; else nextTurn(g);
     return moves;
   }
-  function nextTurn(g) { g.turn = (g.turn + 1) % g.order.length; g.phase = 'roll'; g.die = null; g.dice = []; g.spent = []; }
+  /* g.done lists who has all four home, first to last. It is not there until somebody has. */
+  const isDone = (g, c) => !!g.done && g.done.includes(c);
+  function nextSeat(g) { let t = g.turn; do t = (t + 1) % g.order.length; while (isDone(g, g.order[t]) && t !== g.turn); return t; }
+  /* Everybody's place: those who are home in the order they came, then the rest. */
+  const ranking = g => { const d = g.done || (g.winner ? [g.winner] : []); return d.concat(g.order.filter(c => !d.includes(c))); };
+  function nextTurn(g) { g.turn = nextSeat(g); g.phase = 'roll'; g.die = null; g.dice = []; g.spent = []; }
 
   const canSkip = moves => moves.length > 0 && moves.every(m => m.optional);
   const moving = g => g.phase === 'move' || g.phase === 'count';
@@ -249,7 +254,10 @@
       throw new Error('Not a legal move');
     const out = place(g, m);
     if (g.pieces[colour].every(p => p === HOME)) {       // Rule 1
-      g.winner = colour; g.phase = 'over'; out.won = true;
+      out.won = true; (g.done = g.done || []).push(colour);
+      for (const c of g.order) if (g.owner[c] === colour) delete g.owner[c];       // nobody left to count for them
+      if (g.done.length < g.order.length - 1) nextTurn(g);                         // the others play on for the next place
+      else { g.winner = g.done[0]; g.phase = 'over'; }
     } else if (g.phase === 'count') nextTurn(g); else keepCounting(g);
     return out;
   }
@@ -312,7 +320,7 @@
     return [1, 2, 3, 4, 5].filter(d => canCountAll(Object.assign(copyOf(g), { dice: g.dice.concat(d) }))).length >= 3;
   }
 
-  const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, RULES, offList, newGame, current, cellKey, onTrack, inPlay, occupancy,
+  const api = { COLOURS, TRACK, START, LANE, HOME, LAST, ROW, nextSeat, ranking, RULES, offList, newGame, current, cellKey, onTrack, inPlay, occupancy,
     legalMoves, allMoves, settle, roll, countNow, applyMove, skipMove, canSkip, chooseMove, chooseRoll, canCountAll, left, mover, forget, penaltyPieces, punish };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Ludo = api;
 })(typeof self !== 'undefined' ? self : this);

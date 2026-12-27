@@ -361,7 +361,7 @@
     $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : S.seats[c].cpu ? ' (computer)' : S.online && c === net.mySeat() ? ' (you)' : '');
     $('scores').innerHTML = g.order.map(k => {
       const home = g.pieces[k].filter(p => p === L.HOME).length, out = g.pieces[k].filter(L.inPlay).length;
-      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}</span></div>`;
+      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.phase === 'over' && g.order.length > 2 ? 'Loser' : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span></div>`;
     }).join('');
     $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join('');
     const ready = role(c) === 'me' && !busy && (g.phase === 'roll' || g.phase === 'six');
@@ -450,7 +450,7 @@
      After that the Owner may still count, but only until the next player rolls. */
   const HOLD = 10000;
   function hold() {
-    const g = S.g, ep = epoch, nxt = g.order[(g.turn + 1) % g.order.length], bar = $('timer').firstElementChild;
+    const g = S.g, ep = epoch, nxt = g.order[L.nextSeat(g)], bar = $('timer').firstElementChild;
     let left = HOLD, last = Date.now();
     bar.style.width = '100%'; $('timer').hidden = false;
     clock = setInterval(() => {
@@ -517,7 +517,11 @@
       : res.tower ? `${name} rolls ${die} and builds a tower.` : lab ? `${name} counts ${lab}'s ${die}.` : `${name} rolls ${die}.`);
     if (res.laborer) note(`${who(res.laborer)} is now ${name}'s Laborer.`);
     if (over.length && !lab && !res.won && g.turn !== was) note(`${name} cannot count the ${list(over)}. It is lost.`);
-    if (res.won) { busy = false; save(); drawPlay(); return win(); }
+    if (res.won) {
+      busy = false; save(); drawPlay(); if (g.phase === 'over') return win();
+      note(`${name} is home: ${place(g, c).toLowerCase()}. The others play on.`); const seen = cheer(c);
+      if (!S.online) { await seen; if (ep !== epoch) return; }                     // round one phone everybody looks first
+    }
     save(); next();
   }
 
@@ -604,8 +608,24 @@
     say(six ? 'Six! Rolling again.' : 'Rolling.');
     await wait(550); if (ep === epoch) rollNow(ep);
   }
+  /* Winner, runner-up, 3rd and loser. */
+  const place = (g, c) => { const i = L.ranking(g).indexOf(c); return i === 0 ? 'Winner' : i === g.order.length - 1 ? 'Loser' : i === 1 ? 'Runner-up' : '3rd'; };
+  /* Somebody is home, but the game is not over yet. Resolves when the message is closed. */
+  let cheering = 0;
+  function cheer(c) {
+    const g = S.g, d = $('d-win'), p = star(S.pics[c]), n = g.done.length; snd.win();
+    d.dataset.c = c; $('win-pic').innerHTML = `<img alt="${esc(p.name)}" src="${esc(p.src)}">`; $('win-list').innerHTML = '';
+    $('win-h').textContent = n === 1 ? `Ayekoo, ${who(c)}!` : `${who(c)} is ${n === 2 ? 'the runner-up' : '3rd'}!`;
+    $('win-p').textContent = (n === 1 ? `${who(c)} wins the game. ` : 'All four pieces home. ') + `Now ${list(L.ranking(g).slice(n).map(who))} play for ${n === 1 ? 'runner-up' : '3rd'}.`;
+    $('b-again').textContent = 'Keep playing'; $('b-change').textContent = S.online ? 'Leave the room' : 'End the game here';
+    if (!d.open) d.showModal(); clearTimeout(cheering);
+    if (S.online) cheering = setTimeout(() => { if (S.g && S.g.phase !== 'over') d.close(); }, 7000);     // the other phones do not wait
+    return new Promise(r => d.addEventListener('close', r, { once: true }));
+  }
   function win() {
-    const c = S.g.winner, p = star(S.pics[c]); snd.win(); say('All four pieces home!');
+    const c = S.g.winner, p = star(S.pics[c]); clearTimeout(cheering); snd.win(); say(S.g.order.length > 2 ? 'The game is over.' : 'All four pieces home!');
+    $('win-list').innerHTML = S.g.order.length < 3 ? '' : L.ranking(S.g).map(k => `<li data-c="${k}"><img alt="" src="${esc(star(S.pics[k]).src)}"><b>${esc(who(k))}</b><span>${place(S.g, k)}</span></li>`).join('');
+    $('b-again').textContent = 'Play again';
     $('d-win').dataset.c = c; $('win-pic').innerHTML = `<img alt="${esc(p.name)}" src="${esc(p.src)}">`;
     $('win-h').textContent = `Ayekoo, ${who(c)}!`; $('win-p').textContent = `All four pieces home for the ${c} house and ${p.name}.`;
     $('b-change').textContent = S.online ? 'Leave the room' : 'Change players or stars';
@@ -635,7 +655,7 @@
 
   $('die').onclick = () => (dieOpen ? forgot() : rollNow(epoch));   // rolling before the Owner has counted catches them
   $('b-start').onclick = start;
-  $('b-again').onclick = () => { $('d-win').close(); if (S.online) net.again(); else start(); };
+  $('b-again').onclick = () => { const on = S.g && S.g.phase !== 'over'; $('d-win').close(); if (on) return; if (S.online) net.again(); else start(); };
   $('b-change').onclick = () => { $('d-win').close(); if (S.online) net.leave(); else stop(); };
   $('on-local').onclick = () => { net.stay(); if (live()) go('play'); else go('setup'); };
   let sure = 0;

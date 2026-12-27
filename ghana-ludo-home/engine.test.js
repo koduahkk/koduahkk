@@ -213,3 +213,23 @@ test('rules can be switched off, and a game with every rule on is the same as ev
   }
   for (const k in seen) assert.ok(seen[k] > 0, k + ' came up');
 });
+
+test('with three or four players the game goes on until only one is left', () => {
+  const H = L.HOME, near = () => [55, H, H, H];
+  const g = L.newGame(['red', 'yellow', 'green', 'blue']);
+  g.pieces = { red: near(), yellow: near(), green: [3, null, null, null], blue: near() }; g.owner = { green: 'red' };
+  g.pieces.green = [null, null, null, null];
+  const finish = () => { L.roll(g, 1); const r = L.applyMove(g, L.allMoves(g)[0]); assert.ok(r.won); };
+  finish(); assert.deepEqual(g.done, ['red']); assert.equal(g.phase, 'roll'); assert.equal(g.winner, null);
+  assert.equal(L.current(g), 'yellow'); assert.deepEqual(g.owner, {});          // the Laborer is free
+  finish(); assert.equal(L.current(g), 'green');
+  L.roll(g, 2); assert.equal(L.current(g), 'blue'); L.roll(g, 3); assert.equal(L.current(g), 'green');   // red and yellow are passed over
+  L.roll(g, 2); finish(); assert.equal(g.phase, 'over'); assert.equal(g.winner, 'red');
+  assert.deepEqual(L.ranking(g), ['red', 'yellow', 'blue', 'green']);
+  const two = L.newGame(['red', 'green']); two.pieces.red = near(); L.roll(two, 1); L.applyMove(two, L.allMoves(two)[0]);
+  assert.equal(two.phase, 'over'); assert.equal(two.winner, 'red');
+});
+test('a six that finishes with rolls still to count hands the turn on', () => {
+  const H = L.HOME, g = L.newGame(['red', 'yellow', 'green']); g.pieces.red = [50, H, H, H]; g.phase = 'move'; g.die = 6; g.dice = [6]; 
+  assert.ok(L.applyMove(g, L.allMoves(g).find(m => m.to === H)).won); assert.equal(L.current(g), 'yellow'); assert.deepEqual(g.dice, []);
+});

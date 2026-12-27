@@ -141,7 +141,7 @@
   <div class="dh"><h2 id="rules-h">How we play</h2><button type="button" class="x" aria-label="Close">Close</button></div>
   <p id="rules-off" hidden></p>
   <dl>
-    <dt>Winning</dt><dd>First player to bring all four pieces home wins.</dd>
+    <dt>Winning</dt><dd>First player to bring all four pieces home wins. With three or four players the others play on for runner-up and 3rd. The last one left is the loser.</dd>
     <dt>Rolling</dt><dd>One roll a turn. A six earns another roll.</dd>
     <dt>Continue or not</dt><dd>A six means you roll again, automatically. Count all your rolls once you roll something else. To stop early, just start counting: that gives up the extra roll.</dd>
     <dt>Playing too much</dt><dd>If you roll more than you can move, you forfeit everything from that turn. Say your last piece needs a 3 or less. Roll a 6 and a 2, and you lose both.</dd>
@@ -172,6 +172,7 @@
     <li>Assisted move never counts for an Owner, and never decides a kick for you.</li>
     <li>A piece that goes past its lane to kick must go round again. So must a piece that kicks back to the square just behind its start, because that is still the coming-out side.</li>
     <li>A Laborer who lets the forgetful Owner off stays their Laborer.</li>
+    <li>When an Owner has all four pieces home, their Laborer is free.</li>
     <li>There is no limit on sixes in a row.</li>
     <li>Player 1 starts, and play goes clockwise.</li>
   </ul>
@@ -183,7 +184,7 @@
 </dialog>
 
 <dialog id="d-win" aria-labelledby="win-h">
-  <div id="win-pic"></div><h2 id="win-h"></h2><p id="win-p"></p>
+  <div id="win-pic"></div><h2 id="win-h"></h2><p id="win-p"></p><ol id="win-list"></ol>
   <div class="row"><button id="b-again" type="button" class="go">Play again</button><button id="b-change" type="button" class="plain">Change players or stars</button></div>
 </dialog>
 <script src="engine.js"></script>
