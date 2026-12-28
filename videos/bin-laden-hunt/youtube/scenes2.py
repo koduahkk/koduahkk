@@ -59,7 +59,7 @@ def shot_window():
     for z in (2.0, 5.4):
         for x in (-4.6, 0, 4.6): box((1.7, .1, 1.5), (x, y - .27, z), D, .02); box((1.95, .08, 1.75), (x, y - .24, z), F, .02); box((.08, .14, 1.5), (x, y - .3, z), F, .01)
     for x in (-4.6, 4.6): box((1.7, .1, 1.9), (x, y - .27, 8.7), D, .02); box((1.95, .08, 2.15), (x, y - .24, 8.7), F, .02)
-    box((6, .1, 5), (wx, y + 3, wz), mat("lit", "#ffc873", .9, glow="#ffb24d", power=2.2), 0); [box((.12, .6, wh + .2), (wx + s * (ww / 2 + .03), y - .05, wz), F, .02) for s in (-1, 1)]; [box((ww + .3, .6, .12), (wx, y - .05, wz + s * (wh / 2 + .03)), F, .02) for s in (-1, 1)]
+    box((8, .1, 10), (wx, y + 3, wz + 1.5), mat("lit", "#ffc873", .9, glow="#ffb24d", power=2.2), 0); [box((.12, .6, wh + .2), (wx + s * (ww / 2 + .03), y - .05, wz), F, .02) for s in (-1, 1)]; [box((ww + .3, .6, .12), (wx, y - .05, wz + s * (wh / 2 + .03)), F, .02) for s in (-1, 1)]
     K = mat("dark", "#050505", .95); P = (wx, y + .7, wz - wh / 2 - .55); p = person("Male_Adult_05", height=3.05, at=P, yaw=0, act=STAT, frame=12, m=K, aims={"L UpperArm": (.17, .02, -1), "R UpperArm": (-.17, .02, -1), "L Forearm": (.05, -.12, -1), "R Forearm": (-.05, -.12, -1)}); rb = robe(P, 2.36, .5, K, .37, .26, 1.1)
     lamp((wx, y - .6, wz), (wx * .3, 0, 0), 900, 1.4, "#ffb45a"); S = []; k = mat("kit", "#2b2f24", .8, bump=.3, scale=40)
     for at, yw, fr in (((-1.55, .35, 0), math.pi - .1, 10), ((0, -.35, 0), math.pi, 24), ((1.55, .35, 0), math.pi + .1, 40)): S += soldier(at, yw, fr, k)
