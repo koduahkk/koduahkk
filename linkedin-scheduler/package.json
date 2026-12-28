@@ -4,10 +4,16 @@
   "description": "Write, schedule and publish LinkedIn posts with text, images and documents.",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
     "practice": "node --disable-warning=ExperimentalWarning server.js --practice",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.13.0",
+    "pg": "^8.23.1"
   }
 }

@@ -1,21 +1,12 @@
-import { loadConfig } from './lib/config.js';
-import { openDb } from './lib/db.js';
-import { openSecrets } from './lib/secrets.js';
-import { linkedIn } from './lib/linkedin.js';
-import { createScheduler } from './lib/scheduler.js';
-import { createApp } from './lib/app.js';
+import { createServer } from 'node:http';
+import { boot } from './lib/boot.js';
 
-let cfg;
+let app;
 try {
-  cfg = loadConfig();
-  if (process.argv.includes('--practice')) cfg.practice = true;
+  app = await boot({ practice: process.argv.includes('--practice') });
 } catch (e) { console.error(e.message); process.exit(1); }
-
-const db = openDb(cfg.dataDir);
-const secrets = openSecrets(cfg.dataDir, cfg.password);
-const api = linkedIn(cfg);
-const scheduler = createScheduler({ cfg, db, secrets, api });
-const server = createApp({ cfg, db, secrets, api, scheduler });
+const { cfg, db, scheduler, handler } = app;
+const server = createServer(handler);
 
 server.listen(cfg.port, cfg.host, () => {
   scheduler.start();
@@ -27,7 +18,7 @@ for (const sig of ['SIGINT', 'SIGTERM']) {
     server.close();
     server.closeIdleConnections();
     await scheduler.stop();
-    db.close();
+    await db.close();
     process.exit(0);
   });
 }

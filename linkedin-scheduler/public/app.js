@@ -9,7 +9,7 @@ const NOTICE = {
   denied: 'LinkedIn sign-in was cancelled.',
   state: 'That sign-in link expired. Try connecting again.',
   signin: 'LinkedIn sign-in failed. Check the client ID, secret and redirect address, then try again.',
-  setup: 'Add your LinkedIn client ID and secret to .env, then restart the app.',
+  setup: 'Add your LinkedIn client ID and secret first. The banner above says where.',
 };
 let state = { posts: [], account: null };
 let view = new Date(); view.setDate(1);
@@ -32,7 +32,7 @@ async function call(method, path, body) {
   let res;
   try {
     res = await fetch(path, { method, headers: { 'X-Scheduler': '1', ...(body && { 'Content-Type': 'application/json' }) }, body: body && JSON.stringify(body) });
-  } catch { throw new Error('Could not reach the scheduler. Check that it is still running.'); }
+  } catch { throw new Error('Could not reach the scheduler. Check your connection, and that the app is running.'); }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== '/api/login') showLogin();
   if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again.');
@@ -143,20 +143,36 @@ function drop(m) {
   drawFiles(); changed();
 }
 
-function upload(target, m, file) {
+/** Sends one piece with progress. XHR, because fetch cannot report upload progress. */
+const sendPart = (m, url, blob, onBytes) => new Promise((ok, bad) => {
   const x = m.xhr = new XMLHttpRequest();
-  const failed = (msg) => { target.media = target.media.filter((y) => y !== m); if (!target.media.length) target.kind = 'none'; if (target === post) { drawFiles(); changed(); $('form-error').textContent = msg; } };
-  x.open('POST', `/api/media?name=${encodeURIComponent(file.name)}`);
+  x.open('PUT', url);
   x.setRequestHeader('X-Scheduler', '1');
-  x.upload.onprogress = (e) => { if (m.bar && e.lengthComputable) m.bar.value = e.loaded / e.total; };
+  x.upload.onprogress = (e) => onBytes(e.loaded);
   x.onload = () => {
-    let r = {}; try { r = JSON.parse(x.responseText); } catch { /* handled below */ }
-    if (x.status !== 201) return failed(r.error || `"${file.name}" could not be uploaded.`);
-    Object.assign(m, r, { xhr: undefined, bar: undefined });
-    if (target === post) { drawFiles(); changed(); }
+    if (x.status === 200) return ok();
+    let r = {}; try { r = JSON.parse(x.responseText); } catch { /* not JSON */ }
+    bad(new Error(r.error || `"${m.name}" could not be uploaded.`));
   };
-  x.onerror = () => failed(`"${file.name}" could not be uploaded. Check that the scheduler is running, and that the file is within the size limit.`);
-  x.send(file);
+  x.onerror = () => bad(new Error(`"${m.name}" could not be uploaded. Check your connection and add it again.`));
+  x.onabort = () => bad(new Error(''));
+  x.send(blob);
+});
+
+async function upload(target, m, file) {
+  try {
+    const { id } = await call('POST', '/api/media', { name: file.name, size: file.size });
+    for (let at = 0, n = 0; at < file.size; at += state.part, n++) {
+      if (!target.media.includes(m)) return;
+      await sendPart(m, `/api/media/${id}/${n}`, file.slice(at, at + state.part), (b) => { if (m.bar) m.bar.value = (at + b) / file.size; });
+    }
+    Object.assign(m, await call('POST', `/api/media/${id}/done`), { xhr: undefined, bar: undefined });
+    if (target === post) { drawFiles(); changed(); }
+  } catch (e) {
+    target.media = target.media.filter((y) => y !== m);
+    if (!target.media.length) target.kind = 'none';
+    if (target === post) { drawFiles(); changed(); if (e.message) $('form-error').textContent = e.message; }
+  }
 }
 
 function addFiles(list) {
@@ -304,14 +320,22 @@ function drawShell() {
   const b = $('banner');
   b.replaceChildren();
   if (state.practice) b.append('Practice mode: posts run through the schedule, but nothing is sent to LinkedIn.');
-  else if (!state.configured) b.append('To connect LinkedIn, create an app at linkedin.com/developers and put its client ID and secret in .env. Redirect address: ', el('code', {}, state.callback));
+  else if (!state.configured) b.append(`To connect LinkedIn, create an app at linkedin.com/developers and put its client ID and secret in ${state.hosted ? 'your Vercel project settings, then redeploy' : '.env, then restart'}. Redirect address: `, el('code', {}, state.callback));
   else if (a && days < 0) b.append('Your LinkedIn sign-in has expired. Reconnect so scheduled posts can go out.');
   else if (a && (days < 10 || late)) b.append(`Your LinkedIn sign-in expires on ${when(a.expires_at)}. ${late ? 'Some posts are scheduled after that. ' : ''}Reconnect before then.`);
+  const clock = {
+    missing: 'Scheduled posts will not go out on time yet: connect Upstash QStash to this Vercel project, then redeploy. ',
+    stale: 'The timer is not checking in, so scheduled posts may be late. Check QStash in your Vercel project. ',
+  }[state.timer];
+  if (clock) b.prepend(clock);
   b.hidden = !b.childNodes.length;
 }
 
 async function refresh() {
-  const next = await call('GET', '/api/state').catch((e) => { if ($('login').hidden) toast(e.message); return null; });
+  const next = await call('GET', '/api/state').catch((e) => {
+    if ($('login').hidden && $('bar').hidden) { $('banner').textContent = e.message; $('banner').hidden = false; } else if ($('login').hidden) toast(e.message);
+    return null;
+  });
   if (!next) return false;
   if (JSON.stringify(next) === JSON.stringify(state)) return true;
   state = next;
@@ -362,5 +386,12 @@ $('login').onsubmit = async (e) => {
   try { await call('POST', '/api/login', { password: $('password').value }); $('password').value = ''; state = { posts: [], account: null }; await boot(); } catch (x) { $('login-error').textContent = x.message; }
 };
 addEventListener('beforeunload', (e) => { if (post.media.some((m) => !m.id)) e.preventDefault(); });
-setInterval(() => { if (!document.hidden && $('login').hidden) refresh(); }, 10_000);
+// Quick checks only while something is about to go out: each one wakes a hosted database.
+let checked = Date.now();
+setInterval(() => {
+  const soon = state.posts.some((p) => p.status === 'publishing' || (p.status === 'scheduled' && Math.abs(p.scheduled_at - Date.now()) < 120_000));
+  if (document.hidden || !$('login').hidden || $('bar').hidden || Date.now() - checked < (soon ? 4000 : 60_000)) return;
+  checked = Date.now(); refresh();
+}, 2000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - checked > 10_000) checked = 0; });
 boot();

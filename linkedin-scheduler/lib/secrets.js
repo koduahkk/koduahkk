@@ -1,19 +1,31 @@
-import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { createCipheriv, createDecipheriv, createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SESSION_MS = 30 * 864e5;
 const sha = (s) => createHash('sha256').update(s).digest();
 
-export function openSecrets(dataDir, password) {
-  const file = join(dataDir, 'secret.key');
+/** On your computer the key is a private file. Hosted, it comes from the LinkedIn client secret, which is never stored in the database. */
+function loadKey(cfg) {
+  if (cfg.hosted) return Buffer.from(hkdfSync('sha256', cfg.clientSecret || cfg.databaseUrl, '', 'linkedin-scheduler', 32));
+  const file = join(cfg.dataDir, 'secret.key');
+  mkdirSync(cfg.dataDir, { recursive: true, mode: 0o700 });
   if (!existsSync(file)) writeFileSync(file, randomBytes(32), { mode: 0o600 });
-  const key = readFileSync(file);
+  return readFileSync(file);
+}
+
+export function openSecrets(cfg) {
+  const { password } = cfg;
+  const key = loadKey(cfg);
   // Including the password means changing it signs everyone out.
   const sign = (s) => createHmac('sha256', key).update(`${password}\0${s}`).digest('base64url');
   const same = (a, b) => timingSafeEqual(sha(a), sha(b));
 
+  const cronKey = createHmac('sha256', key).update('cron').digest('base64url');
+
   return {
+    cronKey,
+    cronOk: (header = '') => same(header, `Bearer ${cronKey}`),
     encrypt(text) {
       const iv = randomBytes(12);
       const c = createCipheriv('aes-256-gcm', key, iv);

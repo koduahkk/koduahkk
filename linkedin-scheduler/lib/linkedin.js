@@ -1,6 +1,4 @@
-import { openAsBlob } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { mediaPath } from './media.js';
 
 export const SCOPES = 'openid profile w_member_social';
 
@@ -47,7 +45,8 @@ async function call(url, init = {}, timeout = 30_000) {
   });
 }
 
-export function linkedIn(cfg) {
+/** `readFile(id)` returns an attachment's bytes. */
+export function linkedIn(cfg, readFile) {
   const redirectUri = `${cfg.baseUrl}/auth/callback`;
   const headers = (token) => ({
     Authorization: `Bearer ${token}`,
@@ -76,8 +75,8 @@ export function linkedIn(cfg) {
     await call(value.uploadUrl, {
       method: 'PUT',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/octet-stream' },
-      body: await openAsBlob(mediaPath(cfg, file.id)),
-    }, 300_000);
+      body: await readFile(file.id),
+    }, 120_000);
     await waitUntilReady(token, `${base}/${encodeURIComponent(urn)}`, file.name);
     return urn;
   }

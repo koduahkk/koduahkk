@@ -1,11 +1,9 @@
-import { createWriteStream } from 'node:fs';
-import { open, readdir, rm, stat } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
-import { pipeline } from 'node:stream/promises';
-import { Transform } from 'node:stream';
-import { extname, join } from 'node:path';
+import { extname } from 'node:path';
 
 export const LIMITS = { image: 10 * 2 ** 20, document: 100 * 2 ** 20, images: 20 };
+/** Files travel and are stored in pieces this big, because Vercel refuses requests over 4.5 MB. */
+export const PART = 4_000_000;
 
 const TYPES = {
   '.jpg': ['image', 'image/jpeg', 'ffd8ff'],
@@ -18,53 +16,57 @@ const TYPES = {
   '.ppt': ['document', 'application/vnd.ms-powerpoint', 'd0cf11e0'],
   '.doc': ['document', 'application/msword', 'd0cf11e0'],
 };
+const typeOf = (name) => TYPES[extname(name).toLowerCase()];
 
 export class UserError extends Error {
   constructor(message, status = 400) { super(message); this.status = status; }
 }
 
-export const mediaPath = (cfg, id) => join(cfg.dataDir, 'media', id);
-
-/** Streams an upload to disk and checks that the bytes match the file name. */
-export async function saveUpload(cfg, db, req, rawName) {
+export async function startUpload(db, { name: rawName, size }) {
   const name = String(rawName || '').replace(/[\x00-\x1f/\\]/g, '_').slice(-200);
-  const type = TYPES[extname(name).toLowerCase()];
+  const type = typeOf(name);
   if (!type) throw new UserError('That file type is not supported. Use JPG, PNG or GIF for images, or PDF, PowerPoint or Word for documents.', 415);
-  const [kind, mime, magic] = type;
-  const max = LIMITS[kind];
-  const tooBig = () => new UserError(`That ${kind} is too large. The limit is ${max / 2 ** 20} MB.`, 413);
-  if (Number(req.headers['content-length']) > max) throw tooBig();
-
+  const [kind, mime] = type;
+  if (!Number.isInteger(size) || size < 1) throw new UserError(`"${name}" is empty.`);
+  if (size > LIMITS[kind]) throw new UserError(`That ${kind} is too large. The limit is ${LIMITS[kind] / 2 ** 20} MB.`, 413);
   const id = randomUUID();
-  const path = mediaPath(cfg, id);
-  let size = 0;
-  const meter = new Transform({
-    transform(chunk, _enc, cb) { size += chunk.length; cb(size > max ? tooBig() : null, chunk); },
-  });
-  try {
-    await pipeline(req, meter, createWriteStream(path, { mode: 0o600 }));
-    const fh = await open(path);
-    const head = Buffer.alloc(4);
-    await fh.read(head, 0, 4, 0);
-    await fh.close();
-    if (!head.toString('hex').startsWith(magic)) throw new UserError(`"${name}" is damaged, or is not really a ${extname(name).slice(1).toUpperCase()} file.`, 415);
-  } catch (e) {
-    await rm(path, { force: true });
-    throw e;
+  await db.run('INSERT INTO media (id, name, mime, kind, size, created_at) VALUES (?,?,?,?,?,?)', id, name, mime, kind, size, Date.now());
+  return { id };
+}
+
+export async function putPart(db, id, n, data) {
+  const m = await db.get('SELECT name, size FROM media WHERE id = ? AND ready = 0', id);
+  if (!m) throw new UserError('That upload is no longer open. Add the file again.', 404);
+  const want = Math.min(PART, m.size - n * PART);
+  if (!(n >= 0) || data.length !== want) throw new UserError(`"${m.name}" did not arrive in full. Add it again.`);
+  if (n === 0 && !data.subarray(0, 4).toString('hex').startsWith(typeOf(m.name)[2])) {
+    throw new UserError(`"${m.name}" is damaged, or is not really a ${extname(m.name).slice(1).toUpperCase()} file.`, 415);
   }
-  const row = { id, name, mime, kind, size };
-  db.prepare('INSERT INTO media (id, name, mime, kind, size, created_at) VALUES (?,?,?,?,?,?)').run(id, name, mime, kind, size, Date.now());
-  return row;
+  await db.run('INSERT INTO media_parts (media_id, n, data) VALUES (?,?,?) ON CONFLICT (media_id, n) DO UPDATE SET data = excluded.data', id, n, data);
+  return { ok: true };
+}
+
+export async function finishUpload(db, id) {
+  const m = await db.get('SELECT id, name, mime, kind, size FROM media WHERE id = ?', id);
+  const got = await db.get('SELECT COUNT(*) AS n FROM media_parts WHERE media_id = ?', id);
+  if (!m || got.n !== Math.ceil(m.size / PART)) throw new UserError('The file did not arrive in full. Add it again.');
+  await db.run('UPDATE media SET ready = 1 WHERE id = ?', id);
+  return m;
+}
+
+export async function readMedia(db, id) {
+  const parts = await db.all('SELECT data FROM media_parts WHERE media_id = ? ORDER BY n', id);
+  return Buffer.concat(parts.map((p) => p.data));
 }
 
 /** Deletes uploads no post uses, once they are two days old. */
-export async function sweepMedia(cfg, db) {
-  const used = new Set();
-  for (const p of db.prepare('SELECT media FROM posts').all()) for (const m of JSON.parse(p.media)) used.add(m.id);
-  const cutoff = Date.now() - 2 * 864e5;
-  for (const file of await readdir(join(cfg.dataDir, 'media'))) {
-    if (used.has(file) || (await stat(mediaPath(cfg, file))).mtimeMs > cutoff) continue;
-    db.prepare('DELETE FROM media WHERE id = ?').run(file);
-    await rm(mediaPath(cfg, file), { force: true });
+export async function sweepMedia(db) {
+  const old = await db.all('SELECT id FROM media WHERE created_at < ?', Date.now() - 2 * 864e5);
+  if (!old.length) return;
+  const used = new Set((await db.all('SELECT media FROM posts')).flatMap((p) => JSON.parse(p.media).map((m) => m.id)));
+  for (const { id } of old) {
+    if (used.has(id)) continue;
+    await db.run('DELETE FROM media WHERE id = ?', id);
+    await db.run('DELETE FROM media_parts WHERE media_id = ?', id);
   }
 }
