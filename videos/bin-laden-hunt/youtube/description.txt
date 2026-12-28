@@ -1,0 +1,44 @@
+Behind high walls in Pakistan, a tall man walks in circles. The CIA watches from above, and nobody can say for sure who he is.
+
+This is the ten-year hunt for Osama bin Laden: the courier with a rhinoceros on his spare tyre, the house with no telephone and no internet, and the night of 2 May 2011, when two helicopters flew in without permission and without certainty. It ends with a dead man on the floor of a hangar, and nobody who has brought a tape measure.
+
+CHAPTERS
+0:00 A rare event
+0:49 2001: he disappears
+1:37 The courier
+2:06 The white jeep
+2:31 The house that made no sense
+3:30 The man who walks in circles
+4:12 Bombs, a missile, or people
+4:42 McRaven's plan
+5:34 One dark week
+5:52 Forty to sixty percent
+6:18 Two Black Hawks take off
+7:01 The helicopter falls
+7:45 Inside the house
+8:39 "Geronimo"
+8:57 Thirty minutes
+9:45 Not enough fuel
+10:21 Is it him?
+11:06 The questions that stay open
+11:23 The letter in the rubbish bags
+11:54 What is left
+
+SOURCES
+Adm. William McRaven, interview, CTC Sentinel, West Point (2021): https://ctc.westpoint.edu/a-view-from-the-ct-foxhole-admiral-retired-william-h-mcraven-former-commander-u-s-special-operations-command-and-nicholas-rasmussen-former-national-counterterrorism-center-director-reflect/
+CIA, "Minutes and Years: The Bin Ladin Operation": https://www.cia.gov/stories/story/minutes-and-years-the-bin-ladin-operation
+White House, "The Weight of One Mission" (2016): https://obamawhitehouse.archives.gov/blog/2016/05/02/weight-one-mission-recounting-death-usama-bin-laden-five-years-later
+9/11 Memorial & Museum, "Revealed: The Hunt for Bin Laden": https://911memorial.org/visit/museum/exhibitions/digital-exhibition-revealed-hunt-bin-laden/president-considers
+
+Accounts of the raid differ, and the film says so where it matters. Times inside the house follow the CIA's own timeline; 48 minutes is McRaven's count. All scenes are animated reconstructions, not real footage; no real person is shown as a likeness. The narration is a synthetic voice (ElevenLabs).
+
+CREDITS
+3D models from Sketchfab, altered, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Links: see the pinned comment.
+AK-47 by iedalton; Belgian/German Shepherd - Sat Pose [MESHY] by Ethan Cox; Boeing B-52 Stratofortress by bohmerang; Boeing CH-47 Chinook Military Transport Aircraft by Muhamad Mirza Arrafi; Cardboard Boxes - set Of 3 by POLYTRICITY; Computer Components by crimsonfalcon; Door Of The Solitary Cell Of The Prison 14MB by Mehdi Shahsavan; GBU-31 JDAM Bomb - Low Poly, Textured by xFORTUNAx; Indian Rhino (Smoothie 3D) by Thomas Flynn; Lockheed Martin F-16e/f "Fighting Falcon" by andertan; Low-poly Duffel Bag by Station_09_studios; Low-poly Uss nimitz by SIpriv; M4 Carbine by PipeOyarzun; MQ-9 Reaper by Tyler V Howell; Makarov Pistol Handgun Free by Danya; Medieval Market Stall Asset Model 1/4 by Uğur Yakışık; Military Radio by curichenkow; Murphy '92 by Daniel Zhabotinsky; Office Chair by artvolodskikh; Office Plant by Gumiie; Old Low-Poly Laptop | PSX Retro Prop by ZwiebelGames; Old Metal Folding Chair by MaX3Dd; Osama bin laden House/compound - Abbottabad by Abdullah5007; Pakistani Rickshaw by aminzafar; Paper Stack by Vivify Productions; Plain Mug by LightSwitch; Red Indian Motorbike - ARUNUSO by ARUNUSO; SUZUKI Jimny JA11 by higan69; Tactical Combat Helmet Dual NVG & 3D Camo Scrim by yey_1; Tactical Plate Carrier Vest by yey_1; Tape Measure by Exact; Teddy Bear by Schmoldt5000; Trash Bag by bikravnis; US Army UH-60M Black Hawk by Yi Tsung Lee; Variety of Books by Spookyghostboo; Victorian Desk Lamp by Faheem Yusuf; White Van by Dark011; Willy Jeep by AnilG; market stall by Kisielev Mikhail; photographic camera by mostafahussein; Flashlight by donnichols; 1940s Fountain Pen by HossamElrayes
+
+Characters: Microsoft Rocketbox, (c) 2020 Microsoft, MIT License.
+Some movement data from mocap.cs.cmu.edu, created with funding from NSF EIA-0196217.
+Maps: Natural Earth, Terrain Tiles (credits in the pinned comment).
+Public domain: Quaternius, Poly Haven, VSCO 2 orchestra, Freesound recordists. Music made for this film.
+
+#Documentary #BinLaden #TrueStory
