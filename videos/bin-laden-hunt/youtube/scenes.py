@@ -52,10 +52,27 @@ def slab(root, z):
         b = bmesh.new(); b.from_mesh(o.data); b.transform(o.matrix_world); b.normal_update(); bmesh.ops.delete(b, geom=[f for f in b.faces if max(v.co.z for v in f.verts) < z or (max(v.co.z for v in f.verts) < z + .18 and abs(f.normal.z) > .55)], context="FACES"); b.transform(o.matrix_world.inverted()); b.to_mesh(o.data); b.free()
 
 
-def patch(px, py, size, m, turn=0):
-    """a plain piece over a sign, a sticker or a number plate, laid on whatever the camera sees at that point (0-1, from the top left)"""
-    sc = bpy.context.scene; bpy.context.view_layer.update(); c = sc.camera; f = c.data.view_frame(scene=sc); a, b, d, e = f; o = c.matrix_world.translation; q = c.matrix_world @ Vector((d.x + (a.x - d.x) * px, a.y + (b.y - a.y) * py, a.z)); hit, at, n, *_ = sc.ray_cast(bpy.context.evaluated_depsgraph_get(), o, (q - o).normalized()); assert hit
-    return box(size, at + Vector((0, -.018, 0)), m, .004, (0, turn, 0))
+def wipe(root, jobs):
+    """paint signs, stickers and brand names out of a scanned model. jobs: (x0, y0, x1, y1, x, y) on the picture, 0-1 from the top left: the area, and the place whose colour covers it"""
+    import numpy as np, random; from mathutils.interpolate import poly_3d_calc
+    sc = bpy.context.scene; bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); c = sc.camera; a, b, d, e = c.data.view_frame(scene=sc); o = c.matrix_world.translation; own = {x.name for x in root.children_recursive}; q = random.Random(2)
+    img = next(n.image for x in root.children_recursive if x.type == "MESH" for m in x.data.materials for n in m.node_tree.nodes if n.type == "TEX_IMAGE"); W, H = img.size; P = np.array(img.pixels[:], np.float32).reshape(H, W, 4); Q = P.copy()
+    def uv(px, py):
+        t = c.matrix_world @ Vector((d.x + (a.x - d.x) * px, a.y + (b.y - a.y) * py, a.z)); hit, at, n, f, ob, M = sc.ray_cast(dg, o, (t - o).normalized())
+        if not hit or ob.name not in own: return None
+        me = ob.data; g = me.polygons[f]; w = poly_3d_calc([me.vertices[v].co for v in g.vertices], M.inverted() @ at); L = me.uv_layers.active.data; return sum(w[k] * L[l].uv.x for k, l in enumerate(g.loop_indices)) * W, sum(w[k] * L[l].uv.y for k, l in enumerate(g.loop_indices)) * H
+    for x0, y0, x1, y1, rx, ry in jobs:
+        S = [P[int(u[1]) % H, int(u[0]) % W, :3] for _ in range(60) if (u := uv(rx + q.uniform(-.008, .008), ry + q.uniform(-.008, .008)))]; col = np.median(S, 0); nx, ny = int((x1 - x0) * 1100), int((y1 - y0) * 620)
+        for ix in range(nx + 1):
+            for iy in range(ny + 1):
+                u = uv(x0 + (x1 - x0) * ix / nx, y0 + (y1 - y0) * iy / ny)
+                if u: X, Y = int(u[0]), int(u[1]); r = 5; Q[max(0, Y - r):Y + r + 1, max(0, X - r):X + r + 1, :3] = col * q.uniform(.97, 1.03)
+    n = bpy.data.images.new("clean", W, H); n.colorspace_settings.name = img.colorspace_settings.name; n.pixels = Q.ravel().tolist(); n.pack()
+    for x in root.children_recursive:
+        if x.type == "MESH":
+            for m in x.data.materials:
+                for k in m.node_tree.nodes:
+                    if k.type == "TEX_IMAGE" and k.image == img: k.image = n
 
 
 def cover(at, r, yaw=0):
@@ -73,9 +90,9 @@ def shot_rhino():
     """the back of a white jeep, caught in the headlights of the car that follows it"""
     studio(120); floor("concrete", "#16130f"); j = load(A + "jimny/scene.gltf", length=4.32, at=(0, 2.2, -.42), yaw=E("YAW", -math.pi / 2)); slab(j, .06); a, b = bounds(j); print("jeep", a, b)
     X = cover((.33, a.y - .02, 1.06), .43)
-    for x in (-.43, .52): box((.13, .03, .085), (x, a.y + .1, .645), neon("#ff1208", 3.2), .012); lamp((x, a.y - .05, .645), (x, a.y - 2, .4), 9, .12, "#ff2010")
+    for x in (-.43, .52): box((.13, .03, .085), (x, a.y + .1, .645), neon("#d00500", 1.5), .012); lamp((x, a.y - .05, .645), (x, a.y - 2, .4), 9, .12, "#ff2010")
     lamp((-1.2, -9, 1.3), (0, a.y, .9), 2600, .2, "#fff0cf", spot=26, soft=.5); lamp((1.6, -9, 1.2), (0, a.y, .9), 1200, .2, "#fff0cf", spot=26, soft=.5); lamp((-3, 7, 3), (0, 1, 1.4), 900, 1.2, "#5d86d6"); lamp((3, 7, 3), (0, 1, 1.4), 900, 1.2, "#5d86d6")
-    fog(.018, (20, 24, 8), (0, 5, 4.02), "#d8c6a4"); camera((E("PX", -.35), a.y - 3.1, 1.0), (.14, a.y, 1.03), 50); W = mat("panel", "#c9cac4", .6); D = mat("pane", "#071318", .6); X += [patch(.314, .652, (.35, .02, .2), mat("plate", "#26282b", .6, bump=.1)), patch(.283, .348, (.15, .012, .11), D), patch(.319, .358, (.05, .012, .05), D), patch(.258, .438, (.15, .012, .05), W), patch(.413, .872, (.17, .02, .09), mat("rubber", "#0d0d0e", .7))]; shoot("rhino", [j, *X])
+    fog(.018, (20, 24, 8), (0, 5, 4.02), "#d8c6a4"); camera((E("PX", -.35), a.y - 3.1, 1.0), (.14, a.y, 1.03), 50); wipe(j, [(.235, .57, .39, .735, .232, .6), (.25, .3, .335, .392, .35, .3), (.225, .415, .29, .46, .236, .49), (.287, .41, .318, .478, .33, .43), (.368, .28, .415, .5, .372, .56), (.375, .835, .455, .915, .5, .87)]); shoot("rhino", [j, *X])
 
 
 def shot_tape():
