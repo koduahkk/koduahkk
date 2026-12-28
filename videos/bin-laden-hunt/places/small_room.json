@@ -1,0 +1,127 @@
+{
+ "id": "small_room",
+ "lat": 38.897,
+ "lon": -77.038,
+ "zone": "America/New_York",
+ "real": true,
+ "name": "The small room in Washington",
+ "inside": true,
+ "when": "2011-05-01T16:00",
+ "weather": "afternoon, no window",
+ "size_m": [
+  5.4,
+  2.6,
+  4.6
+ ],
+ "facts": [
+  {
+   "fact": "The President and his officials followed the raid in the Situation Room rooms of the White House; the corner of a small room is from the approved script",
+   "source": "https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden",
+   "sure": false
+  },
+  {
+   "fact": "They watched night pictures taken by a drone",
+   "source": "https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden",
+   "sure": true
+  },
+  {
+   "fact": "It was Sunday afternoon in Washington",
+   "source": "https://www.cia.gov/stories/story/minutes-and-years-the-bin-ladin-operation",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "Furniture and walls are a free rebuild",
+  "The people at the table are types, no portraits"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "the screen",
+   "ceiling light"
+  ],
+  "dark_room": true
+ },
+ "surfaces": [
+  {
+   "what": "walls",
+   "texture": "code:panels"
+  },
+  {
+   "what": "floor",
+   "texture": "code:carpet"
+  },
+  {
+   "what": "table",
+   "texture": "code:wood"
+  }
+ ],
+ "things": [
+  {
+   "what": "screen with a picture from above",
+   "n": 1,
+   "model": "code:screen",
+   "why": "what they watch"
+  },
+  {
+   "what": "table",
+   "n": 1,
+   "model": "code:table",
+   "why": "too small for everyone"
+  },
+  {
+   "what": "office chairs",
+   "n": 4,
+   "model": "videos/102-warnings/assets/models/leatherchair",
+   "why": "for the others"
+  },
+  {
+   "what": "plain chair in the corner",
+   "n": 1,
+   "model": "code:chair",
+   "why": "where the President sat"
+  },
+  {
+   "what": "laptops",
+   "n": 3,
+   "model": "videos/bin-laden-raid/assets/models/laptop",
+   "why": "work"
+  },
+  {
+   "what": "paper cups",
+   "n": 4,
+   "model": "code:cup",
+   "why": "a long afternoon"
+  },
+  {
+   "what": "papers",
+   "n": 9,
+   "model": "code:papers",
+   "why": "plans"
+  },
+  {
+   "what": "door",
+   "n": 1,
+   "model": "code:door",
+   "why": "people come and go"
+  }
+ ],
+ "wear": [
+  "papers left about",
+  "half-empty cups",
+  "chairs pushed about"
+ ],
+ "life": [
+  "the picture on the screen moves",
+  "people breathe and shift"
+ ],
+ "contact": [
+  "cups stand on the table",
+  "shadow under the chairs"
+ ],
+ "avoid": [
+  "seal",
+  "flags",
+  "likeness of any real person"
+ ]
+}

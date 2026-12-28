@@ -81,3 +81,9 @@ Any found model works; the helmet turns with the head, the vest goes with the ch
 - The head `m_soldier` wears a cap with a readable name on it: with a real, unnamed soldier take another head and `wear: "soldier"`.
 - `over.clean: true` paints straps and buckles of the old water pack out of the field uniform; `over.even: true` (with `plain`) makes cloth of two colours one colour (hoodie → tracksuit).
 - `hold.prop('mobile')`: a telephone to hold, poses `read low lens`.
+
+## Clothes and hats of Pakistan and Afghanistan
+
+- `wear: "kurta"`: long shirt, wide trousers, sandals; any colour through `over.jacket` and `over.trousers`. The head `m_kurta` has its own small cap.
+- Hats: `turban`, `pakol`, `sun` (wide soft brim); `drop: 2.6` sets a hat lower, over a cap. A pale head gives pale or red hands: `over.gloves` in the colour of the skin.
+- Example: `videos/bin-laden-hunt/characters.json`.

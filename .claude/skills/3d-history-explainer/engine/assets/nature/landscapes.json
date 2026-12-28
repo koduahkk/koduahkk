@@ -923,5 +923,280 @@
   },
   "tropic": true,
   "months": {}
+ },
+ "abbottabad": {
+  "name": "Hill town in northern Pakistan (Abbottabad), green",
+  "relief": [
+   4,
+   160
+  ],
+  "where": [
+   "PK"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "A farmer's field with cabbages and potatoes lay round the house on three sides; wild cannabis grew up to its side",
+    "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+    "sure": true
+   },
+   {
+    "fact": "A small garden with poplar trees on the north side of the house",
+    "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+    "sure": true
+   },
+   {
+    "fact": "The house stood at the end of a dirt road",
+    "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+    "sure": true
+   },
+   {
+    "fact": "Hill town at about 1,250 m with mountains all round",
+    "source": "",
+    "sure": false,
+    "note": "general knowledge"
+   }
+  ],
+  "avoid": [
+   "palm trees",
+   "sand dunes",
+   "cactuses",
+   "high-rise blocks"
+  ],
+  "rough": 0.1,
+  "tropic": false,
+  "lane": {
+   "kind": "track",
+   "width": 3.6,
+   "middle": 0.2,
+   "ruts": 0.9,
+   "color": "#b59a72",
+   "hedge": false,
+   "ditch": 0.1
+  },
+  "wood": [
+   [
+    "poplar",
+    6
+   ],
+   [
+    "birch",
+    1
+   ]
+  ],
+  "under": [
+   [
+    "bush",
+    1
+   ]
+  ],
+  "months": {},
+  "ground": [
+   "grass",
+   "#7a7a4a"
+  ],
+  "second": [
+   "dry",
+   "#a08a62",
+   0.42,
+   12
+  ],
+  "fields": {
+   "size": 44,
+   "from": 46,
+   "colors": [
+    "#7c8a4a",
+    "#6e8244",
+    "#a99a5c",
+    "#8b8d50",
+    "#8a7350",
+    "#5f7a42",
+    "#b3a263"
+   ],
+   "hedge": "#6b6a3e",
+   "edge": 1.0
+  },
+  "scatter": {
+   "edge": 420,
+   "wood": 0
+  },
+  "grasses": [
+   {
+    "kind": "rough",
+    "n": 7000,
+    "color": "#7f8a4c",
+    "foot": "#5a5a34",
+    "falloff": 16,
+    "clump": 0.5,
+    "dry": 0.3,
+    "offRoad": 0.4
+   },
+   {
+    "kind": "dry",
+    "n": 2500,
+    "color": "#b09a62",
+    "foot": "#86703f",
+    "falloff": 18,
+    "clump": 0.6,
+    "offRoad": 0.3
+   }
+  ],
+  "stones": [
+   {
+    "n": 70,
+    "size": [
+     0.05,
+     0.25
+    ],
+    "tint": "0xcfc0a4"
+   }
+  ],
+  "hills": {
+   "from": 700,
+   "layers": 3,
+   "step": 230,
+   "h": 85,
+   "color": "#4c6248",
+   "haze": "#a7b6b2"
+  }
+ },
+ "abbottabad_dry": {
+  "name": "The same town told as dry country (not as it really is)",
+  "relief": [
+   4,
+   160
+  ],
+  "where": [
+   "PK"
+  ],
+  "months_ok": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "facts": [
+   {
+    "fact": "A farmer's field with cabbages and potatoes lay round the house on three sides; wild cannabis grew up to its side",
+    "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+    "sure": true
+   },
+   {
+    "fact": "A small garden with poplar trees on the north side of the house",
+    "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+    "sure": true
+   },
+   {
+    "fact": "The house stood at the end of a dirt road",
+    "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+    "sure": true
+   },
+   {
+    "fact": "Hill town at about 1,250 m with mountains all round",
+    "source": "",
+    "sure": false,
+    "note": "general knowledge"
+   }
+  ],
+  "avoid": [
+   "palm trees",
+   "sand dunes",
+   "cactuses",
+   "high-rise blocks"
+  ],
+  "rough": 0.1,
+  "tropic": false,
+  "lane": {
+   "kind": "track",
+   "width": 3.6,
+   "middle": 0.2,
+   "ruts": 0.9,
+   "color": "#b59a72",
+   "hedge": false,
+   "ditch": 0.1
+  },
+  "wood": [
+   [
+    "poplar",
+    1
+   ]
+  ],
+  "under": [
+   [
+    "bush",
+    1
+   ]
+  ],
+  "months": {},
+  "ground": [
+   "dry",
+   "#b99c74"
+  ],
+  "second": [
+   "rocky",
+   "#a78a64",
+   0.3,
+   14
+  ],
+  "scatter": {
+   "wood": 16,
+   "from": 70,
+   "to": 300,
+   "under": 30,
+   "underFrom": 50,
+   "underTo": 240,
+   "clump": 0
+  },
+  "grasses": [
+   {
+    "kind": "dry",
+    "n": 2400,
+    "color": "#b79c62",
+    "foot": "#8b7044",
+    "falloff": 24,
+    "clump": 0.6,
+    "dry": 0.6,
+    "offRoad": 0.5
+   }
+  ],
+  "stones": [
+   {
+    "n": 120,
+    "size": [
+     0.12,
+     0.45
+    ],
+    "tint": "0xe9d6b8"
+   }
+  ],
+  "hills": {
+   "from": 700,
+   "layers": 3,
+   "step": 230,
+   "h": 85,
+   "color": "#8f6f4a",
+   "haze": "#cdbb9f"
+  }
  }
 }

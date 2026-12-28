@@ -1,0 +1,126 @@
+{
+ "id": "stairs",
+ "lat": 34.169,
+ "lon": 73.243,
+ "zone": "Asia/Karachi",
+ "real": true,
+ "name": "The stairs",
+ "inside": true,
+ "when": "2011-05-02T01:08",
+ "weather": "no light in the house",
+ "size_m": [
+  2.6,
+  5.2,
+  7
+ ],
+ "facts": [
+  {
+   "fact": "Bin Laden lived on the top floors; he looked out of a doorway as the SEALs came up the stairs",
+   "source": "https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden",
+   "sure": true
+  },
+  {
+   "fact": "The house was large and modestly furnished",
+   "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+   "sure": true
+  },
+  {
+   "fact": "Bin Laden was found on the third floor",
+   "source": "https://www.cia.gov/stories/story/minutes-and-years-the-bin-ladin-operation",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The staircase itself is a free rebuild",
+  "Real night goggles show a rounder, grainier picture"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "none a naked eye could see: night goggles"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "walls and steps",
+   "texture": "code:plaster"
+  },
+  {
+   "what": "doors",
+   "texture": "code:wood"
+  },
+  {
+   "what": "landing",
+   "texture": "code:concrete"
+  }
+ ],
+ "things": [
+  {
+   "what": "ten concrete steps",
+   "n": 1,
+   "model": "code:stairs",
+   "why": "the only way up"
+  },
+  {
+   "what": "doorway",
+   "n": 1,
+   "model": "code:door",
+   "why": "he looks out"
+  },
+  {
+   "what": "half-open door",
+   "n": 1,
+   "model": "code:door",
+   "why": "somebody was awake"
+  },
+  {
+   "what": "bulb without light",
+   "n": 1,
+   "model": "code:lamp",
+   "why": "the power is off"
+  },
+  {
+   "what": "sandals",
+   "n": 2,
+   "model": "code:shoe",
+   "why": "people live here"
+  },
+  {
+   "what": "bucket",
+   "n": 1,
+   "model": "code:bucket",
+   "why": "a home"
+  },
+  {
+   "what": "handrail",
+   "n": 1,
+   "model": "code:rail",
+   "why": "stairs"
+  },
+  {
+   "what": "carbines",
+   "n": 2,
+   "model": "videos/caracas-raid/assets/models/m4",
+   "why": "their weapons"
+  }
+ ],
+ "wear": [
+  "bare plaster",
+  "chipped steps",
+  "sandals left behind"
+ ],
+ "life": [
+  "the men look about",
+  "grain of the goggles"
+ ],
+ "contact": [
+  "boots on the steps",
+  "hands on the weapons"
+ ],
+ "avoid": [
+  "his face",
+  "children",
+  "blood",
+  "the moment a shot hits"
+ ]
+}

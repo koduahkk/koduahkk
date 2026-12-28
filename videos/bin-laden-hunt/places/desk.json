@@ -1,0 +1,116 @@
+{
+ "id": "desk",
+ "lat": 34.169,
+ "lon": 73.243,
+ "zone": "Asia/Karachi",
+ "real": false,
+ "name": "The man at the computer",
+ "inside": true,
+ "when": "2011-05-02T00:58",
+ "weather": "night",
+ "size_m": [
+  3.6,
+  2.8,
+  3.8
+ ],
+ "facts": [],
+ "unknown": [
+  "His real room is not known to us: a free rebuild"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "the screen",
+   "moonlight from the window"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "videos/animation-test/assets/textures/floor"
+  },
+  {
+   "what": "walls",
+   "texture": "code:plaster"
+  },
+  {
+   "what": "desk",
+   "texture": "code:wood"
+  }
+ ],
+ "things": [
+  {
+   "what": "screen",
+   "n": 1,
+   "model": "code:screen",
+   "why": "he writes to the world; no real page or logo is shown"
+  },
+  {
+   "what": "desk",
+   "n": 1,
+   "model": "code:desk",
+   "why": "work"
+  },
+  {
+   "what": "chair",
+   "n": 1,
+   "model": "code:chair",
+   "why": "he sits up late"
+  },
+  {
+   "what": "keyboard and mouse",
+   "n": 1,
+   "model": "code:keys",
+   "why": "he types"
+  },
+  {
+   "what": "glass of tea",
+   "n": 1,
+   "model": "code:cup",
+   "why": "it is late"
+  },
+  {
+   "what": "router",
+   "n": 1,
+   "model": "code:box",
+   "why": "he is on line"
+  },
+  {
+   "what": "books and radio",
+   "n": 1,
+   "model": "code:shelf",
+   "why": "a home"
+  },
+  {
+   "what": "ceiling fan",
+   "n": 1,
+   "model": "code:fan",
+   "why": "warm night"
+  },
+  {
+   "what": "rolled mat",
+   "n": 1,
+   "model": "code:mat",
+   "why": "a home"
+  }
+ ],
+ "wear": [
+  "marks on the wall",
+  "worn chair",
+  "tangled cables"
+ ],
+ "life": [
+  "the fan turns",
+  "steam from the tea",
+  "the router blinks"
+ ],
+ "contact": [
+  "feet on the floor",
+  "shadow under the desk"
+ ],
+ "avoid": [
+  "his face",
+  "logos",
+  "the bird of the website"
+ ]
+}

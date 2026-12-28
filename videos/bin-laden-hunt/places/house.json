@@ -1,0 +1,149 @@
+{
+ "id": "house",
+ "lat": 34.169,
+ "lon": 73.243,
+ "zone": "Asia/Karachi",
+ "real": true,
+ "name": "The house in Abbottabad",
+ "inside": false,
+ "when": "2011-05-01T13:00",
+ "weather": "warm, dry and clear (guess)",
+ "size_m": [
+  74,
+  38,
+  11
+ ],
+ "facts": [
+  {
+   "fact": "Outer walls 12 to 18 feet high, barbed wire on top",
+   "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+   "sure": true
+  },
+  {
+   "fact": "Three storeys, few windows; a 7-foot wall along the top balcony",
+   "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+   "sure": true
+  },
+  {
+   "fact": "Plot about eight times larger than the neighbours', at the end of a dirt road",
+   "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+   "sure": true
+  },
+  {
+   "fact": "Fields with cabbages and potatoes on three sides, poplars at the north side; a well-kept vegetable garden, some 100 chickens and a cow",
+   "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+   "sure": true
+  },
+  {
+   "fact": "Built about 2003 to 2005, badly in need of paint; pulled down in February 2012",
+   "source": "https://en.wikipedia.org/wiki/Osama_bin_Laden%27s_compound_in_Abbottabad",
+   "sure": true
+  },
+  {
+   "fact": "High walls topped with barbed wire, double entry gates, opaque windows, no telephone or internet to be seen, rubbish burned",
+   "source": "https://www.cia.gov/stories/story/minutes-and-years-the-bin-ladin-operation",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The ground plan is that of the found model, which is close but not measured",
+  "Neighbours' homes, trees and fields are types",
+  "Weather of a certain day",
+  "Hour of the day scenes: no certain day is meant; the sun is set for good shadows"
+ ],
+ "light": {
+  "preset": "noon",
+  "sources": [
+   "sun from the west"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "ground",
+   "texture": "code:grass"
+  },
+  {
+   "what": "yard",
+   "texture": "code:gravelroad"
+  },
+  {
+   "what": "garden",
+   "texture": "code:sparsegrass"
+  }
+ ],
+ "things": [
+  {
+   "what": "house with walls",
+   "n": 1,
+   "model": "videos/bin-laden-raid/assets/models/compound",
+   "why": "the house that makes no sense"
+  },
+  {
+   "what": "barbed wire",
+   "n": 1,
+   "model": "code:barbed",
+   "why": "18-foot walls were not enough"
+  },
+  {
+   "what": "neighbours' homes",
+   "n": 150,
+   "model": "code:homes",
+   "why": "to show how much larger it is"
+  },
+  {
+   "what": "water tanks",
+   "n": 150,
+   "model": "code:homes",
+   "why": "every home has one"
+  },
+  {
+   "what": "poplars",
+   "n": 4,
+   "model": "code:trees",
+   "why": "north side of the house"
+  },
+  {
+   "what": "fruit trees",
+   "n": 4,
+   "model": "code:trees",
+   "why": "the garden"
+  },
+  {
+   "what": "beds of cabbage",
+   "n": 4,
+   "model": "code:garden",
+   "why": "the farmer next door was paid to plant"
+  },
+  {
+   "what": "dirt road",
+   "n": 1,
+   "model": "code:road",
+   "why": "ends here"
+  },
+  {
+   "what": "trodden ring",
+   "n": 1,
+   "model": "code:garden",
+   "why": "he walks round and round"
+  }
+ ],
+ "wear": [
+  "faded walls",
+  "trodden ring in the grass",
+  "bald earth in the fields"
+ ],
+ "life": [
+  "clouds",
+  "grass and leaves in the wind",
+  "he walks"
+ ],
+ "contact": [
+  "walls stand in the ground",
+  "shadow of the wall on the field"
+ ],
+ "avoid": [
+  "the face of bin Laden",
+  "children's faces",
+  "flags"
+ ]
+}

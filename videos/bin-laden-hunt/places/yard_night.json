@@ -1,0 +1,126 @@
+{
+ "id": "yard_night",
+ "lat": 34.169,
+ "lon": 73.243,
+ "zone": "Asia/Karachi",
+ "real": true,
+ "name": "The yard on the night of the raid",
+ "inside": false,
+ "when": "2011-05-02T01:00",
+ "weather": "warm; almost no moon",
+ "size_m": [
+  28,
+  34,
+  5.5
+ ],
+ "facts": [
+  {
+   "fact": "The tail hit one of the outer walls and the helicopter came down in the yard; this source says it rolled onto its side, our script follows McRaven's own account (facts.md)",
+   "source": "https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden",
+   "sure": false
+  },
+  {
+   "fact": "The raid was set for a night with little moonlight",
+   "source": "https://en.wikipedia.org/wiki/Killing_of_Osama_bin_Laden",
+   "sure": true
+  },
+  {
+   "fact": "High walls with barbed wire",
+   "source": "https://www.cia.gov/stories/story/minutes-and-years-the-bin-ladin-operation",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The two helicopters were specially modified; no picture of a whole one exists: a normal Black Hawk is shown",
+  "It was darker than we show it"
+ ],
+ "light": {
+  "preset": "moon",
+  "sources": [
+   "starlight, made brighter for the viewer",
+   "red light of the cockpit"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "yard",
+   "texture": "code:gravelroad"
+  },
+  {
+   "what": "outer walls",
+   "texture": "code:plaster"
+  },
+  {
+   "what": "fields outside",
+   "texture": "code:grass"
+  }
+ ],
+ "things": [
+  {
+   "what": "Black Hawk",
+   "n": 1,
+   "model": "code:vehicles",
+   "why": "lost its lift above the yard"
+  },
+  {
+   "what": "outer wall",
+   "n": 1,
+   "model": "videos/bin-laden-raid/assets/models/compound",
+   "why": "caught the tail"
+  },
+  {
+   "what": "barbed wire",
+   "n": 1,
+   "model": "code:barbed",
+   "why": "wall"
+  },
+  {
+   "what": "SEALs",
+   "n": 3,
+   "model": "code:cast",
+   "why": "climb out and keep going"
+  },
+  {
+   "what": "carbines",
+   "n": 3,
+   "model": "videos/caracas-raid/assets/models/m4",
+   "why": "their weapons"
+  },
+  {
+   "what": "dust",
+   "n": 1,
+   "model": "code:effects",
+   "why": "from the fall"
+  },
+  {
+   "what": "poplars",
+   "n": 4,
+   "model": "code:trees",
+   "why": "behind the wall"
+  },
+  {
+   "what": "sheds",
+   "n": 1,
+   "model": "videos/bin-laden-raid/assets/models/compound",
+   "why": "animals"
+  }
+ ],
+ "wear": [
+  "dust over everything",
+  "patched plaster",
+  "tracks in the gravel"
+ ],
+ "life": [
+  "dust drifts",
+  "clouds",
+  "the men walk"
+ ],
+ "contact": [
+  "wheels in the ground",
+  "tail on the wall"
+ ],
+ "avoid": [
+  "bodies",
+  "blood"
+ ]
+}
