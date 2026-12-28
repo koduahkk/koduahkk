@@ -45,3 +45,5 @@ Sources: **[CTC]** Adm. W. McRaven and N. Rasmussen, *CTC Sentinel*, West Point,
 
 - Picture choice: the ground round the house is drawn as dry, sandy desert (requested look). The real Abbottabad is a green hill town with farm fields; the script never calls it a desert.
 - Part 4 pictures: the body is never shown, only a curtain and an empty dashed outline; the 0.8 mile map is not to scale; the jets and the carrier are typical types, not the exact ones; the last shot shows bare ground, to match the rest of the film.
+
+- Part 3 pictures: a normal Black Hawk with a covered tail rotor stands for the changed machine (a note in shot 79 says that its full shape was never published); the gate, the corridor, the stairs and the rooms are invented; the coin of shot 75 is only a picture for the odds; the stopwatch of shot 102 follows the CIA timeline (3:30 to 3:39 p.m.). The moonlight is stronger than it was that night, so that something can be seen.
