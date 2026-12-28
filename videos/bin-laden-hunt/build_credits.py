@@ -8,7 +8,7 @@ for f in (("assets",), ("..", "animation-test", "assets")):
         if re.search(rf"\b{k}\b", code): seen[v["credit"]] = line(v)
 for k, v in J("..", "..", ".claude", "skills", "3d-history-explainer", "engine", "assets", "vehicles", "credits.json").items():
     if re.search(rf"'{k}'|\"{k}\"", code): seen[v["credit"]] = line(v)
-for f, k in sorted(set(re.findall(r"([\w-]+)/assets/models/(\w+)", code))) + [("bin-laden-raid", "blackhawk")]:          # models that live with an earlier film
+for f, k in sorted(set(re.findall(r"([\w-]+)/assets/models/(\w+)", code))) + [("bin-laden-raid", k) for k in ("blackhawk", "cvn", "jimny", "rhino", "stall1", "stall2")]:          # models that live with an earlier film
     if f == "bin-laden-hunt": continue
     c = J("..", f, "assets", "models", "credits.json")
     if k in c: seen[c[k]["credit"]] = line(c[k])

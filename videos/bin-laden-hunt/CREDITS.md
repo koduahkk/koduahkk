@@ -10,11 +10,14 @@
 - "Computer Components" by crimsonfalcon (https://sketchfab.com/crimsonfalcon), CC-BY-4.0: https://sketchfab.com/3d-models/computer-components-4daeb72925d140809bdfd51634a1908e
 - "Door Of The Solitary Cell Of The Prison 14MB" by Mehdi Shahsavan (https://sketchfab.com/ahmagh2e), CC-BY-4.0: https://sketchfab.com/3d-models/door-of-the-solitary-cell-of-the-prison-14mb-23db3362debb4d98a56856416e1e9c58
 - "GBU-31 JDAM Bomb - Low Poly, Textured" by xFORTUNAx (https://sketchfab.com/xFORTUNAx), CC-BY-4.0: https://sketchfab.com/3d-models/gbu-31-jdam-bomb-low-poly-textured-8dedf70020a540558b75e21eb78870dd
+- "Indian Rhino (Smoothie 3D)" by Thomas Flynn (https://sketchfab.com/nebulousflynn), CC-BY-4.0: https://sketchfab.com/3d-models/indian-rhino-smoothie-3d-7e9695868ed64f419e09efdfe3120cb4
 - "Lockheed Martin F-16e/f "Fighting Falcon"" by andertan (https://sketchfab.com/andertan), CC-BY-4.0: https://sketchfab.com/3d-models/lockheed-martin-f-16ef-fighting-falcon-d54c72e055a647ad9173e01548e50db3
 - "Low-poly Duffel Bag" by Station_09_studios (https://sketchfab.com/tristanshearman2012), CC-BY-4.0: https://sketchfab.com/3d-models/low-poly-duffel-bag-6058bb33f14c4d86a4c45ee0e57499d7
+- "Low-poly Uss nimitz" by SIpriv (https://sketchfab.com/S1Priv), CC-BY-4.0: https://sketchfab.com/3d-models/low-poly-uss-nimitz-acc8e2ab9cff4f6aa41c7f6db5e59abb
 - "M4 Carbine" by PipeOyarzun (https://sketchfab.com/pipeoyarzun), CC-BY-4.0: https://sketchfab.com/3d-models/m4-carbine-32b01172259540da8d291d1599547051
 - "MQ-9 Reaper" by Tyler V Howell (https://sketchfab.com/TVHowell), CC-BY-4.0: https://sketchfab.com/3d-models/mq-9-reaper-eff549610fee4f20904f7b388a3a0830
 - "Makarov Pistol Handgun Free" by Danya (https://sketchfab.com/dsamuta), CC-BY-4.0: https://sketchfab.com/3d-models/makarov-pistol-handgun-free-fc8763e751234b80a4ab9168576ec658
+- "Medieval Market Stall Asset Model 1/4" by Uğur Yakışık (https://sketchfab.com/UgurYksk), CC-BY-4.0: https://sketchfab.com/3d-models/medieval-market-stall-asset-model-14-ee541c999b8a419ebc540d9461b2f693
 - "Military Radio" by curichenkow (https://sketchfab.com/curichenkow), CC-BY-4.0: https://sketchfab.com/3d-models/military-radio-f5c8f0420f054b32a2e977fbcd248d84
 - "Murphy '92 - Low poly model" by Daniel Zhabotinsky (https://sketchfab.com/DanielZhabotinsky), CC-BY-4.0: https://sketchfab.com/3d-models/murphy-92-low-poly-model-bae7fbb58bc04de1ab2d62cd056a4652
 - "Office Chair" by artvolodskikh (https://sketchfab.com/artvolodskikh), CC-BY-4.0: https://sketchfab.com/3d-models/office-chair-a7fefb5dde954c84896949246dde5be6
@@ -26,6 +29,7 @@
 - "Paper Stack" by Vivify Productions (https://sketchfab.com/vivifyproductions.co), CC-BY-4.0: https://sketchfab.com/3d-models/paper-stack-e8b337d31a5a44eaa7265c2dbc63fc1c
 - "Plain Mug" by LightSwitch (https://sketchfab.com/edwardlewis450), CC-BY-4.0: https://sketchfab.com/3d-models/plain-mug-19c8fe5702b544d0a1409d3dac1cf90e
 - "Red Indian Motorbike - ARUNUSO" by ARUNUSO (https://sketchfab.com/uarunkumar99), CC-BY-4.0: https://sketchfab.com/3d-models/red-indian-motorbike-arunuso-0a86b0f7600c4b3f81ecb95450b04235
+- "SUZUKI Jimny JA11" by higan69 (https://sketchfab.com/higan69), CC-BY-4.0: https://sketchfab.com/3d-models/suzuki-jimny-ja11-9f53946a57484cee9da85dc6694cbca5
 - "Tactical Combat Helmet Dual NVG & 3D Camo Scrim" by yey_1 (https://sketchfab.com/yey_1), CC-BY-4.0: https://sketchfab.com/3d-models/tactical-combat-helmet-dual-nvg-3d-camo-scrim-40e62b75a2744adcae668a5dcebc5a02
 - "Tactical Plate Carrier Vest" by yey_1 (https://sketchfab.com/yey_1), CC-BY-4.0: https://sketchfab.com/3d-models/tactical-plate-carrier-vest-a7cfea08e71a4765842c0a1abee84946
 - "Tape Measure" by Exact (https://sketchfab.com/yason001), CC-BY-4.0: https://sketchfab.com/3d-models/tape-measure-dc9f5433db9f4bec8ce573e5ca8fbb19
@@ -36,6 +40,7 @@
 - "Victorian Desk Lamp" by Faheem Yusuf (https://sketchfab.com/FameProductions), CC-BY-4.0: https://sketchfab.com/3d-models/victorian-desk-lamp-11bcb1c2e9264457814bcfdca6860ad8
 - "White Van" by Dark011 (https://sketchfab.com/Dark011), CC-BY-4.0: https://sketchfab.com/3d-models/white-van-c5803413b54a473bbfcdec4e0189e33b
 - "Willy Jeep" by AnilG (https://sketchfab.com/AnilkumarG), CC-BY-4.0: https://sketchfab.com/3d-models/willy-jeep-b635f6d5a7a045cf9bae3cc71952cd23
+- "market stall" by Kisielev Mikhail (https://sketchfab.com/kiselevmiki), CC-BY-4.0: https://sketchfab.com/3d-models/market-stall-6bb15dc7056241bfac6ee747fc866e45
 - "photographic camera" by mostafahussein (https://sketchfab.com/mostafahussein293), CC-BY-4.0: https://sketchfab.com/3d-models/photographic-camera-7ad805b5c8914e5e9ef69c77f484a92c
 - Dead Quiver Branch 01 by Greg Zaal, Jenelle van Heerden, Poly Haven (CC0): https://polyhaven.com/a/dead_quiver_branch_01
 - Dining Chair 02 by James Ray Cock, Poly Haven (CC0): https://polyhaven.com/a/dining_chair_02
