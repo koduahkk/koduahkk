@@ -75,7 +75,7 @@
    "want": "Why show us a child?",
    "tension": 4,
    "set": "room",
-   "size": "medium",
+   "size": "full",
    "from": 150,
    "move": "orbit",
    "things": [
@@ -128,7 +128,8 @@
      ],
      "y": 0.55,
      "scale": 0.7,
-     "text": "■"
+     "text": "♟",
+     "px": 620
     },
     {
      "is": "lamp",
@@ -149,7 +150,7 @@
    "want": "How can she know him?",
    "tension": 7,
    "set": "room",
-   "size": "close",
+   "size": "medium",
    "from": 155,
    "move": "push",
    "things": [
@@ -173,7 +174,8 @@
      ],
      "y": 0.55,
      "scale": 0.7,
-     "text": "■"
+     "text": "♟",
+     "px": 620
     }
    ],
    "mood": "black",
@@ -289,6 +291,19 @@
      "y": 0.55,
      "scale": 0.7,
      "text": " "
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -1.36
+     ],
+     "y": 0.62,
+     "size": [
+      1.3,
+      0.6,
+      0.03
+     ]
     },
     {
      "is": "chair",
@@ -762,7 +777,7 @@
    "see": "him",
    "want": "Where did he go?",
    "tension": 5,
-   "set": "field",
+   "set": "none",
    "size": "vast",
    "from": 170,
    "move": "still",
@@ -892,7 +907,7 @@
    "want": "What did she see?",
    "tension": 4,
    "set": "room",
-   "size": "close",
+   "size": "medium",
    "from": 165,
    "move": "still",
    "things": [
@@ -927,7 +942,7 @@
    "want": "Would you have recognised him?",
    "tension": 5,
    "set": "room",
-   "size": "medium",
+   "size": "wide",
    "from": 15,
    "move": "push",
    "things": [
@@ -1000,6 +1015,13 @@
       0.2
      ],
      "turn": 195
+    },
+    {
+     "is": "car",
+     "at": [
+      0,
+      -3.2
+     ]
     },
     {
      "is": "man",
@@ -1123,10 +1145,10 @@
     {
      "is": "man",
      "at": [
-      1.6,
-      0.4
+      1.45,
+      -0.4
      ],
-     "turn": -80,
+     "turn": -90,
      "pose": "bend"
     }
    ],
@@ -1208,8 +1230,8 @@
     {
      "is": "man",
      "at": [
-      1.9,
-      -3
+      3.2,
+      -1
      ],
      "turn": 0
     }
@@ -1788,7 +1810,7 @@
    "want": "How do they talk to anyone?",
    "tension": 4,
    "set": "room",
-   "size": "medium",
+   "size": "full",
    "from": 20,
    "move": "still",
    "things": [
@@ -2177,7 +2199,7 @@
    "want": "Is this how a rich man lives?",
    "tension": 3,
    "set": "room",
-   "size": "full",
+   "size": "wide",
    "from": 15,
    "move": "pan",
    "things": [
@@ -2394,6 +2416,7 @@
       0
      ],
      "text": "~~~~\n~~~~\n~~~~",
+     "px": 190,
      "turn": 6
     },
     {
@@ -2505,7 +2528,7 @@
    "tension": 5,
    "set": "corridor",
    "size": "full",
-   "from": 20,
+   "from": -65,
    "move": "still",
    "things": [
     {
@@ -2594,8 +2617,8 @@
     {
      "is": "man",
      "at": [
-      0.2,
-      -1.1
+      0.75,
+      -1.0
      ],
      "turn": 0,
      "pose": "sit"
@@ -2603,8 +2626,8 @@
     {
      "is": "chair",
      "at": [
-      0.2,
-      -1.2
+      0.75,
+      -1.1
      ]
     }
    ],
@@ -2725,10 +2748,106 @@
      "turn": 180
     },
     {
+     "is": "box",
+     "at": [
+      0,
+      -2.2
+     ],
+     "size": [
+      2.4,
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.5500000000000003
+     ],
+     "size": [
+      2.4,
+      0.4,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.9000000000000004
+     ],
+     "size": [
+      2.4,
+      0.6000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.25
+     ],
+     "size": [
+      2.4,
+      0.8,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.6
+     ],
+     "size": [
+      2.4,
+      1.0,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.95
+     ],
+     "size": [
+      2.4,
+      1.2000000000000002,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -4.3
+     ],
+     "size": [
+      2.4,
+      1.4000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -4.65
+     ],
+     "size": [
+      2.4,
+      1.6,
+      0.35
+     ]
+    },
+    {
      "is": "man",
      "at": [
       0,
-      -4
+      -4.2
      ],
      "scale": 1.1,
      "y": 1.2,
@@ -2765,7 +2884,8 @@
      ],
      "y": 0.55,
      "scale": 0.7,
-     "text": "■"
+     "text": "♟",
+     "px": 620
     }
    ],
    "mood": "still_night",
@@ -2864,7 +2984,7 @@
    "tension": 7,
    "set": "room",
    "size": "full",
-   "from": 25,
+   "from": -48,
    "move": "still",
    "things": [
     {
@@ -2910,7 +3030,7 @@
    "want": "What does he say to that?",
    "tension": 6,
    "set": "room",
-   "size": "close",
+   "size": "medium",
    "from": 40,
    "move": "push",
    "things": [
@@ -2950,6 +3070,7 @@
       0
      ],
      "text": "~~~~\n~~~~\n~~",
+     "px": 190,
      "turn": -4
     },
     {
@@ -3042,7 +3163,7 @@
    "see": "w",
    "want": "Who is over there?",
    "tension": 5,
-   "set": "street",
+   "set": "field",
    "size": "wide",
    "from": 20,
    "move": "pan",
@@ -3246,7 +3367,7 @@
    "move": "push",
    "things": [
     {
-     "is": "gate",
+     "is": "door",
      "id": "p",
      "name": "two cell doors",
      "at": [
@@ -3255,12 +3376,11 @@
      ]
     },
     {
-     "is": "gate",
+     "is": "door",
      "at": [
       0.62,
       -2
-     ],
-     "scale": 0.98
+     ]
     }
    ],
    "mood": "enemy",
@@ -3887,8 +4007,6 @@
    "things": [
     {
      "is": "plan",
-     "id": "pl",
-     "name": "small wooden figures in the model: one, two, three families",
      "at": [
       0,
       0
@@ -3896,43 +4014,87 @@
     },
     {
      "is": "person",
+     "id": "pl",
+     "name": "small wooden figures in the model: one, two, three families",
+     "at": [
+      0.05,
+      0.1
+     ],
+     "y": 0.03,
+     "scale": 0.3
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.8,
+      0.4
+     ],
+     "y": 0.03,
+     "scale": 0.26
+    },
+    {
+     "is": "person",
      "at": [
       -0.6,
-      0.3
+      0.35
      ],
      "y": 0.03,
-     "scale": 0.14
+     "scale": 0.18
     },
     {
      "is": "person",
      "at": [
-      -0.45,
-      0.3
+      0.6,
+      0.35
      ],
      "y": 0.03,
-     "scale": 0.1
+     "scale": 0.26
     },
     {
      "is": "person",
      "at": [
-      0.7,
+      0.8,
       0.3
      ],
      "y": 0.03,
-     "scale": 0.14
+     "scale": 0.18
     },
     {
      "is": "person",
      "at": [
-      0.1,
-      -0.3
+      0.2,
+      0.12
      ],
      "y": 0.03,
-     "scale": 0.15
+     "scale": 0.17
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.1,
+      0.16
+     ],
+     "y": 0.03,
+     "scale": 0.2
     }
    ],
    "air": 0.3,
-   "up": 30
+   "eye": [
+    1.0,
+    1.5,
+    2.3
+   ],
+   "eye2": [
+    0.7,
+    1.15,
+    1.7
+   ],
+   "look": [
+    0,
+    0.15,
+    0.1
+   ],
+   "behind_ok": true
   },
   {
    "id": 83,
@@ -4289,8 +4451,8 @@
    "want": "What is left to try?",
    "tension": 5,
    "set": "street",
-   "size": "wide",
-   "from": 20,
+   "size": "full",
+   "from": 200,
    "move": "still",
    "things": [
     {
@@ -4350,7 +4512,7 @@
    "want": "Then what do they know?",
    "tension": 7,
    "set": "table",
-   "size": "medium",
+   "size": "wide",
    "from": 10,
    "move": "push",
    "things": [
@@ -4493,7 +4655,7 @@
    "want": "Would you risk it?",
    "tension": 8,
    "set": "black",
-   "size": "full",
+   "size": "medium",
    "from": "front",
    "move": "pan",
    "things": [
@@ -4729,7 +4891,22 @@
    "air": 0.4,
    "hold": 1.0,
    "quiet": true,
-   "up": 14
+   "eye": [
+    0.5,
+    0.55,
+    1.5
+   ],
+   "eye2": [
+    0.35,
+    0.42,
+    1.1
+   ],
+   "look": [
+    0.1,
+    0.17,
+    0
+   ],
+   "behind_ok": true
   },
   {
    "id": 98,
@@ -5249,7 +5426,7 @@
    "see": "cr",
    "want": "Did he laugh too?",
    "tension": 4,
-   "set": "room",
+   "set": "none",
    "size": "wide",
    "from": "front",
    "move": "still",
@@ -5266,7 +5443,21 @@
     }
    ],
    "mood": "warm_office",
-   "up": 14
+   "eye": [
+    0,
+    2.2,
+    7
+   ],
+   "eye2": [
+    0,
+    2.2,
+    6.4
+   ],
+   "look": [
+    0,
+    1.1,
+    -4
+   ]
   },
   {
    "id": 107,
@@ -5650,13 +5841,13 @@
     {
      "is": "helicopter",
      "at": [
-      -12,
-      26
+      -24,
+      -10
      ],
-     "y": 11,
+     "y": 13,
      "to": [
-      -12,
-      -54
+      -24,
+      -90
      ]
     },
     {
@@ -5711,7 +5902,8 @@
      "to": [
       0,
       9
-     ]
+     ],
+     "turn": 70
     },
     {
      "is": "building",
@@ -5830,7 +6022,8 @@
       11
      ],
      "y": 15,
-     "toY": 5
+     "toY": 5,
+     "turn": 70
     },
     {
      "is": "building",
@@ -5940,7 +6133,7 @@
    "want": "And here?",
    "tension": 5,
    "set": "table",
-   "size": "wide",
+   "size": "full",
    "from": 15,
    "move": "push",
    "things": [
@@ -6344,7 +6537,8 @@
      ],
      "y": 0.77,
      "scale": 0.4,
-     "text": "…"
+     "text": "…",
+     "px": 420
     },
     {
      "is": "table",
@@ -6457,7 +6651,7 @@
    "want": "And the children?",
    "tension": 7,
    "set": "room",
-   "size": "medium",
+   "size": "full",
    "from": 15,
    "move": "still",
    "things": [
@@ -6473,6 +6667,19 @@
      "size": [
       1.4,
       1.5,
+      0.05
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.55,
+      -2.95
+     ],
+     "y": 0.8,
+     "size": [
+      0.22,
+      1.9,
       0.05
      ]
     }
@@ -6815,8 +7022,8 @@
      ],
      "y": 1.4,
      "size": [
-      0.35,
-      0.35,
+      0.2,
+      0.2,
       0.02
      ]
     }
@@ -7084,7 +7291,7 @@
    "feel": "wonder",
    "see": "bo",
    "want": "All that, for what?",
-   "tension": 6,
+   "tension": 5,
    "set": "table",
    "size": "full",
    "from": "above",
@@ -7138,7 +7345,7 @@
    "feel": "wonder",
    "see": "da",
    "want": "What do you say to that?",
-   "tension": 7,
+   "tension": 8,
    "set": "room",
    "size": "wide",
    "from": 178,
@@ -7180,7 +7387,7 @@
    "want": "Do they celebrate?",
    "tension": 7,
    "set": "table",
-   "size": "medium",
+   "size": "full",
    "from": 15,
    "move": "push",
    "things": [
@@ -7534,8 +7741,8 @@
    "want": "What does she say?",
    "tension": 6,
    "set": "corridor",
-   "size": "wide",
-   "from": 15,
+   "size": "full",
+   "from": -6,
    "move": "push",
    "things": [
     {
@@ -7551,8 +7758,8 @@
     {
      "is": "man",
      "at": [
-      0.6,
-      0.4
+      -0.75,
+      -1.4
      ],
      "turn": 180
     }
@@ -7685,7 +7892,7 @@
    "tension": 5,
    "set": "none",
    "size": "full",
-   "from": 50,
+   "from": -90,
    "move": "push",
    "things": [
     {
@@ -7693,8 +7900,8 @@
      "id": "so",
      "name": "a man lies down beside the sheet",
      "at": [
-      1.1,
-      0
+      0,
+      0.95
      ],
      "pose": "lie",
      "turn": 90
@@ -7714,8 +7921,8 @@
     {
      "is": "soldier",
      "at": [
-      -0.4,
-      -1.6
+      -1.6,
+      -1.2
      ],
      "turn": 10
     }
@@ -7770,12 +7977,12 @@
    "want": "Why at sea?",
    "tension": 4,
    "set": "sea",
-   "size": "vast",
+   "size": "wide",
    "from": 40,
    "move": "still",
    "things": [
     {
-     "is": "carrier",
+     "is": "ship",
      "id": "sh",
      "name": "a grey ship on grey water",
      "at": [
@@ -7825,26 +8032,26 @@
      ],
      "turn": 10,
      "pose": "wave"
-    },
-    {
-     "is": "building",
-     "at": [
-      -14,
-      -20
-     ]
-    },
-    {
-     "is": "building",
-     "at": [
-      14,
-      -20
-     ]
     }
    ],
    "mood": "victory",
    "turn": "New York, lights and people",
    "air": 0.4,
-   "up": 8,
+   "eye": [
+    0,
+    2,
+    9
+   ],
+   "eye2": [
+    0,
+    2,
+    7.6
+   ],
+   "look": [
+    0,
+    1.1,
+    -4
+   ],
    "behind_ok": true,
    "night": true
   },
@@ -8016,6 +8223,7 @@
       0,
       0
      ],
+     "y": 0.055,
      "text": "REPORT",
      "turn": -4,
      "scale": 1.3
@@ -8320,13 +8528,13 @@
     {
      "is": "helicopter",
      "at": [
-      -12,
-      22
+      -20,
+      -14
      ],
      "y": 12,
      "to": [
-      -12,
-      -28
+      -20,
+      -64
      ]
     }
    ],
@@ -8646,10 +8854,106 @@
      "turn": 180
     },
     {
+     "is": "box",
+     "at": [
+      0,
+      -2.2
+     ],
+     "size": [
+      2.4,
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.5500000000000003
+     ],
+     "size": [
+      2.4,
+      0.4,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.9000000000000004
+     ],
+     "size": [
+      2.4,
+      0.6000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.25
+     ],
+     "size": [
+      2.4,
+      0.8,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.6
+     ],
+     "size": [
+      2.4,
+      1.0,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.95
+     ],
+     "size": [
+      2.4,
+      1.2000000000000002,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -4.3
+     ],
+     "size": [
+      2.4,
+      1.4000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -4.65
+     ],
+     "size": [
+      2.4,
+      1.6,
+      0.35
+     ]
+    },
+    {
      "is": "man",
      "at": [
       0,
-      -4.4
+      -4.2
      ],
      "scale": 1.1,
      "y": 1.2,
@@ -8733,7 +9037,8 @@
      ],
      "y": 0.55,
      "scale": 0.7,
-     "text": "■"
+     "text": "♟",
+     "px": 620
     }
    ],
    "mood": "still_night",
@@ -8771,7 +9076,7 @@
      "text": "·"
     }
    ],
-   "secs": 4.5,
+   "secs": 5.8,
    "mood": "still_night",
    "quiet": true
   }
