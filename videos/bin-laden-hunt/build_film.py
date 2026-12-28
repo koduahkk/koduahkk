@@ -3,6 +3,8 @@
 """
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "..", ".claude", "skills", "3d-history-explainer", "scripts"))
+import direct  # noqa: E402
+FPS = 30
 SCENES = {
     "house_p1": [1, 7, 33], "writer_p1": [2, 3, 4, 5], "fly_p1": [6], "sit_p1": [8, 9], "table_p1": [11, 20, 21, 22, 24, 27],
     "snow_p1": [12, 14, 15, 16, 17, 18], "city_p1": [13], "map_p1": [19, 32], "cells_p1": [23, 25, 26], "street_p1": [28, 29, 30, 31],
@@ -13,3 +15,10 @@ SCENES = {
     "table_p4": [106, 114, 124, 125, 126, 130, 132, 134, 135, 139], "inside_p4": [107, 108, 121, 122, 123, 127, 131, 133, 137],
     "raid_p4": [109, 110, 112, 113, 129, 136, 138, 140, 141], "field_p4": [111, 115, 117, 118, 119, 120], "sea_p4": [128],
 }
+d = direct.load(os.path.join(HERE, "plan.json")); direct.times(d); who = {n: f for f, L in SCENES.items() for n in L}; out = []; fr = lambda t: round(t * FPS); assert sorted(who) == [n for n in range(1, len(d["shots"]) + 1) if n != 10]
+for s in d["shots"]:
+    a, b = fr(s["at"]), fr(s["at"] + s["dur"]); q = {"part": s["part"], "src": "assets/opener.mp4" if s["id"] == 10 else f"scenes/{who[s['id']]}.js", "dur": round((b - a) / FPS, 5), "at": round(a / FPS, 5), "say": s["say"]}
+    if s["id"] != 10: q["params"] = {"shot": s["id"]}
+    q["grade"] = "none"; out.append(q)
+json.dump({"title": d["title"], "fps": FPS, "size": [1920, 1080], "look": "flat", "soundtrack": "assets/soundtrack.wav", "shots": out}, open(os.path.join(HERE, "shots.json"), "w"), indent=1, ensure_ascii=False)
+print(len(out), "shots,", out[-1]["at"] + out[-1]["dur"], "s")

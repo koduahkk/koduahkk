@@ -1,0 +1,1560 @@
+{
+ "title": "The Hunt for Bin Laden",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "soundtrack": "assets/soundtrack.wav",
+ "shots": [
+  {
+   "part": 1,
+   "src": "scenes/house_p1.js",
+   "dur": 3.4,
+   "at": 0.0,
+   "say": "",
+   "params": {
+    "shot": 1
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/writer_p1.js",
+   "dur": 6.83333,
+   "at": 3.4,
+   "say": "Abbottabad, Pakistan. It is the middle of the night, and a man is awake at his computer.",
+   "params": {
+    "shot": 2
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/writer_p1.js",
+   "dur": 5.43333,
+   "at": 10.23333,
+   "say": "He hears something strange, so he types it out for the world to read.",
+   "params": {
+    "shot": 3
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/writer_p1.js",
+   "dur": 8.1,
+   "at": 15.66667,
+   "say": "Helicopter hovering above Abbottabad at 1 a.m. Then he adds: is a rare event.",
+   "params": {
+    "shot": 4
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/writer_p1.js",
+   "dur": 2.43333,
+   "at": 23.76667,
+   "say": "He has no idea what he is watching.",
+   "params": {
+    "shot": 5
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/fly_p1.js",
+   "dur": 6.16667,
+   "at": 26.2,
+   "say": "Two American helicopters have just crossed a hundred and sixty miles of Pakistan, without permission.",
+   "params": {
+    "shot": 6
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/house_p1.js",
+   "dur": 2.53333,
+   "at": 32.36667,
+   "say": "They are heading for one house.",
+   "params": {
+    "shot": 7
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/sit_p1.js",
+   "dur": 3.2,
+   "at": 34.9,
+   "say": "The men on board have been told who lives there.",
+   "params": {
+    "shot": 8
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/sit_p1.js",
+   "dur": 6.5,
+   "at": 38.1,
+   "say": "But nobody, not even the President, knows if it is true.",
+   "params": {
+    "shot": 9
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "assets/opener.mp4",
+   "dur": 4.4,
+   "at": 44.6,
+   "say": "",
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 5.5,
+   "at": 49.0,
+   "say": "To understand why they went anyway, we have to go back ten years.",
+   "params": {
+    "shot": 11
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/snow_p1.js",
+   "dur": 4.1,
+   "at": 54.5,
+   "say": "It is December, 2001.",
+   "params": {
+    "shot": 12
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/city_p1.js",
+   "dur": 6.66667,
+   "at": 58.6,
+   "say": "Three months earlier, al-Qaeda killed nearly three thousand people on September the eleventh.",
+   "params": {
+    "shot": 13
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/snow_p1.js",
+   "dur": 5.56667,
+   "at": 65.26667,
+   "say": "Now its leader, Osama bin Laden, is trapped in the mountains of Tora Bora.",
+   "params": {
+    "shot": 14
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/snow_p1.js",
+   "dur": 3.73333,
+   "at": 70.83333,
+   "say": "American bombs fall on the caves for days.",
+   "params": {
+    "shot": 15
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/snow_p1.js",
+   "dur": 6.83333,
+   "at": 74.56667,
+   "say": "A CIA officer asks for hundreds of soldiers, to block the passes into Pakistan.",
+   "params": {
+    "shot": 16
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/snow_p1.js",
+   "dur": 2.63333,
+   "at": 81.4,
+   "say": "The answer is no.",
+   "params": {
+    "shot": 17
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/snow_p1.js",
+   "dur": 4.2,
+   "at": 84.03333,
+   "say": "And bin Laden disappears.",
+   "params": {
+    "shot": 18
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/map_p1.js",
+   "dur": 5.8,
+   "at": 88.23333,
+   "say": "Years go by. There are rumours, and false sightings, but nothing real.",
+   "params": {
+    "shot": 19
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 3.83333,
+   "at": 94.03333,
+   "say": "He uses no telephone. He sends no email.",
+   "params": {
+    "shot": 20
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 6.96667,
+   "at": 97.86667,
+   "say": "So the CIA stops looking for the man, and starts looking for whoever carries his messages.",
+   "params": {
+    "shot": 21
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 4.1,
+   "at": 104.83333,
+   "say": "Prisoners mention a name. Abu Ahmed, from Kuwait.",
+   "params": {
+    "shot": 22
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cells_p1.js",
+   "dur": 2.73333,
+   "at": 108.93333,
+   "say": "Some of them were held in secret prisons,",
+   "params": {
+    "shot": 23
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 6.1,
+   "at": 111.66667,
+   "say": "and what that treatment really produced is still argued over today. But one thing stands out.",
+   "params": {
+    "shot": 24
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cells_p1.js",
+   "dur": 4.6,
+   "at": 117.76667,
+   "say": "When the most senior prisoners are asked about this courier, they play him down.",
+   "params": {
+    "shot": 25
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cells_p1.js",
+   "dur": 3.76667,
+   "at": 122.36667,
+   "say": "It sounds as if they are protecting him.",
+   "params": {
+    "shot": 26
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 4.93333,
+   "at": 126.13333,
+   "say": "It takes years to learn his real name. Then, in 2010,",
+   "params": {
+    "shot": 27
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 2.73333,
+   "at": 131.06667,
+   "say": "a phone call gives him away.",
+   "params": {
+    "shot": 28
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 4.8,
+   "at": 133.8,
+   "say": "Agents find him in the city of Peshawar, in a white jeep.",
+   "params": {
+    "shot": 29
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 4.93333,
+   "at": 138.6,
+   "say": "On the back is a spare tyre, with a picture of a rhinoceros.",
+   "params": {
+    "shot": 30
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 3.3,
+   "at": 143.53333,
+   "say": "It makes him very easy to follow.",
+   "params": {
+    "shot": 31
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/map_p1.js",
+   "dur": 4.7,
+   "at": 146.83333,
+   "say": "And he leads them to Abbottabad. To the end of a dirt road,",
+   "params": {
+    "shot": 32
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/house_p1.js",
+   "dur": 4.56667,
+   "at": 151.53333,
+   "say": "and to a house that makes no sense.",
+   "params": {
+    "shot": 33
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 3.9,
+   "at": 156.1,
+   "say": "It is about eight times bigger than the homes around it.",
+   "params": {
+    "shot": 34
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 6.4,
+   "at": 160.0,
+   "say": "The outer walls rise as high as eighteen feet, with barbed wire on top.",
+   "params": {
+    "shot": 35
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 3.56667,
+   "at": 166.4,
+   "say": "There is no telephone line, and no internet.",
+   "params": {
+    "shot": 36
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 6.96667,
+   "at": 169.96667,
+   "say": "The neighbours put their rubbish out for collection. This family burns theirs.",
+   "params": {
+    "shot": 37
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 5.76667,
+   "at": 176.93333,
+   "say": "On the top floor there is a balcony. But a wall runs all the way along it,",
+   "params": {
+    "shot": 38
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/shadow_p2.js",
+   "dur": 4.4,
+   "at": 182.7,
+   "say": "tall enough to hide a tall man.",
+   "params": {
+    "shot": 39
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 5.96667,
+   "at": 187.1,
+   "say": "And less than a mile away is Pakistan's most important military academy.",
+   "params": {
+    "shot": 40
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_p2.js",
+   "dur": 4.03333,
+   "at": 193.06667,
+   "say": "The CIA rents a house nearby, and watches.",
+   "params": {
+    "shot": 41
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 2.93333,
+   "at": 197.1,
+   "say": "Analysts even count the washing on the line.",
+   "params": {
+    "shot": 42
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 6.1,
+   "at": 200.03333,
+   "say": "There are clothes for the courier's family, and for his brother's family. Then there are more clothes.",
+   "params": {
+    "shot": 43
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.2,
+   "at": 206.13333,
+   "say": "A third family lives here, and it never goes out.",
+   "params": {
+    "shot": 44
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 5.33333,
+   "at": 210.33333,
+   "say": "Then they see him. A man who comes out into the garden, and walks.",
+   "params": {
+    "shot": 45
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 7.73333,
+   "at": 215.66667,
+   "say": "Round and round, like a prisoner in a yard.",
+   "params": {
+    "shot": 46
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 3.03333,
+   "at": 223.4,
+   "say": "He never leaves. He never helps with the work.",
+   "params": {
+    "shot": 47
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 3.06667,
+   "at": 226.43333,
+   "say": "They call him the Pacer.",
+   "params": {
+    "shot": 48
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 3.13333,
+   "at": 229.5,
+   "say": "From above, they try to work out his height.",
+   "params": {
+    "shot": 49
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 3.63333,
+   "at": 232.63333,
+   "say": "They try to get a photograph of his face, and they fail.",
+   "params": {
+    "shot": 50
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.53333,
+   "at": 236.26667,
+   "say": "The CIA even runs a fake vaccination programme in the town, hoping for the family's DNA.",
+   "params": {
+    "shot": 51
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_p2.js",
+   "dur": 5.83333,
+   "at": 242.8,
+   "say": "That fails too, and it damages trust in real vaccines for years.",
+   "params": {
+    "shot": 52
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/shadow_p2.js",
+   "dur": 3.76667,
+   "at": 248.63333,
+   "say": "So who is he?",
+   "params": {
+    "shot": 53
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_p2.js",
+   "dur": 5.0,
+   "at": 252.4,
+   "say": "In March 2011, President Obama looks at his choices.",
+   "params": {
+    "shot": 54
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/house_p2.js",
+   "dur": 3.56667,
+   "at": 257.4,
+   "say": "He could bomb the house. But to be sure of destroying it,",
+   "params": {
+    "shot": 55
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.66667,
+   "at": 260.96667,
+   "say": "the planners want thirty-two bombs, of two thousand pounds each.",
+   "params": {
+    "shot": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.5,
+   "at": 265.63333,
+   "say": "Neighbours would die. And nothing would be left to prove who was inside.",
+   "params": {
+    "shot": 57
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.8,
+   "at": 272.13333,
+   "say": "He could use a small missile, fired from a drone. Same problem. No proof.",
+   "params": {
+    "shot": 58
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/shadow_p2.js",
+   "dur": 3.3,
+   "at": 278.93333,
+   "say": "Or he could send people.",
+   "params": {
+    "shot": 59
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_p2.js",
+   "dur": 5.63333,
+   "at": 282.23333,
+   "say": "The man asked to plan it is Admiral William McRaven. He keeps it simple.",
+   "params": {
+    "shot": 60
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/map_p2.js",
+   "dur": 3.5,
+   "at": 287.86667,
+   "say": "Fly in, take the house, fly out.",
+   "params": {
+    "shot": 61
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_p2.js",
+   "dur": 5.83333,
+   "at": 291.36667,
+   "say": "When the President asks if it will work, McRaven says he doesn't know.",
+   "params": {
+    "shot": 62
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 4.53333,
+   "at": 297.2,
+   "say": "Not until his team has practised it. He is given three weeks.",
+   "params": {
+    "shot": 63
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 4.53333,
+   "at": 301.73333,
+   "say": "He picks a team of Navy SEALs who have just come home on leave,",
+   "params": {
+    "shot": 64
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/table_p2.js",
+   "dur": 5.36667,
+   "at": 306.26667,
+   "say": "because nobody will notice they are gone. They are told it's only an exercise.",
+   "params": {
+    "shot": 65
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/watch_p2.js",
+   "dur": 6.03333,
+   "at": 311.63333,
+   "say": "Then a CIA officer stands up, and starts to talk about bin Laden.",
+   "params": {
+    "shot": 66
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 5.16667,
+   "at": 317.66667,
+   "say": "They train on a full-size copy of the house, again and again.",
+   "params": {
+    "shot": 67
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 5.5,
+   "at": 322.83333,
+   "say": "But at one practice site, the outer walls are made of chain-link fence.",
+   "params": {
+    "shot": 68
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.5,
+   "at": 328.33333,
+   "say": "The real ones are solid. It seems like a small difference.",
+   "params": {
+    "shot": 69
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 5.06667,
+   "at": 334.83333,
+   "say": "There is a deadline. They want a night with almost no moon.",
+   "params": {
+    "shot": 70
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 4.93333,
+   "at": 339.9,
+   "say": "And the weather is getting hotter, which makes it harder for a helicopter to stay in the air.",
+   "params": {
+    "shot": 71
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 7.86667,
+   "at": 344.83333,
+   "say": "If they miss the start of May, they may have to wait four months. Until September.",
+   "params": {
+    "shot": 72
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 6.8,
+   "at": 352.7,
+   "say": "In the last days of April, the President goes round the table. Some analysts are almost certain.",
+   "params": {
+    "shot": 73
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 4.33333,
+   "at": 359.5,
+   "say": "But a separate team has checked the evidence, and it puts the chance",
+   "params": {
+    "shot": 74
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 4.73333,
+   "at": 363.83333,
+   "say": "at somewhere between forty and sixty percent.",
+   "params": {
+    "shot": 75
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 4.76667,
+   "at": 368.56667,
+   "say": "McRaven hears forty, and thinks the mission is over.",
+   "params": {
+    "shot": 76
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 5.3,
+   "at": 373.33333,
+   "say": "On the twenty-ninth, Obama says yes.",
+   "params": {
+    "shot": 77
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 6.63333,
+   "at": 378.63333,
+   "say": "On the night of the first of May, two Black Hawks lift off from Jalalabad, in Afghanistan.",
+   "params": {
+    "shot": 78
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 5.76667,
+   "at": 385.26667,
+   "say": "They have been specially modified, to be quieter, and harder to see on radar.",
+   "params": {
+    "shot": 79
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/cabin_p3.js",
+   "dur": 6.1,
+   "at": 391.03333,
+   "say": "On board are two dozen SEALs, an interpreter, and a dog called Cairo.",
+   "params": {
+    "shot": 80
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 8.43333,
+   "at": 397.13333,
+   "say": "They fly low, between the mountains, with no lights. It takes ninety minutes. Nobody stops them.",
+   "params": {
+    "shot": 81
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 8.8,
+   "at": 405.56667,
+   "say": "In Washington, it is Sunday afternoon. The President sits in the corner of a small room, watching a screen.",
+   "params": {
+    "shot": 82
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 7.0,
+   "at": 414.36667,
+   "say": "The plan is for the first helicopter to hover over the yard, while the men slide down ropes.",
+   "params": {
+    "shot": 83
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 4.23333,
+   "at": 421.36667,
+   "say": "But as it slows down, it starts to sink.",
+   "params": {
+    "shot": 84
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 5.83333,
+   "at": 425.6,
+   "say": "This is what the fence didn't show them. A fence lets the wind from the rotors blow away.",
+   "params": {
+    "shot": 85
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 8.1,
+   "at": 431.43333,
+   "say": "A solid wall traps it. The air is warm, the machine is heavy, and it falls into its own wind.",
+   "params": {
+    "shot": 86
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 5.63333,
+   "at": 439.53333,
+   "say": "The tail hits the wall. The pilot pushes the nose down into the dirt,",
+   "params": {
+    "shot": 87
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/cabin_p3.js",
+   "dur": 3.6,
+   "at": 445.16667,
+   "say": "and stops it from rolling over.",
+   "params": {
+    "shot": 88
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 6.73333,
+   "at": 448.76667,
+   "say": "The raid has barely begun, and the plan is gone. But nobody is badly hurt.",
+   "params": {
+    "shot": 89
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 4.93333,
+   "at": 455.5,
+   "say": "And McRaven has already decided what he'll do if he loses a helicopter.",
+   "params": {
+    "shot": 90
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 5.1,
+   "at": 460.43333,
+   "say": "His voice doesn't change. He calls for the spare.",
+   "params": {
+    "shot": 91
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 4.93333,
+   "at": 465.53333,
+   "say": "The SEALs climb out, and keep going. They blow open the gates.",
+   "params": {
+    "shot": 92
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/raid_p3.js",
+   "dur": 5.16667,
+   "at": 470.46667,
+   "say": "There is shooting at the guest house, and the courier is killed.",
+   "params": {
+    "shot": 93
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 6.8,
+   "at": 475.63333,
+   "say": "In the main house they find his brother, his brother's wife, and one of bin Laden's sons.",
+   "params": {
+    "shot": 94
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 6.73333,
+   "at": 482.43333,
+   "say": "All three are killed. Accounts still differ on who was armed, and who fired.",
+   "params": {
+    "shot": 95
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 4.1,
+   "at": 489.16667,
+   "say": "There are children on every floor.",
+   "params": {
+    "shot": 96
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 3.73333,
+   "at": 493.26667,
+   "say": "They climb in the dark, seeing only green.",
+   "params": {
+    "shot": 97
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 3.63333,
+   "at": 497.0,
+   "say": "At the top of the stairs, a tall man looks out from a doorway,",
+   "params": {
+    "shot": 98
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 3.5,
+   "at": 500.63333,
+   "say": "and a SEAL fires.",
+   "params": {
+    "shot": 99
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 4.4,
+   "at": 504.13333,
+   "say": "He is unarmed. Two guns are found in the room later.",
+   "params": {
+    "shot": 100
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/inside_p3.js",
+   "dur": 5.7,
+   "at": 508.53333,
+   "say": "Who fired the last shots is something the men who were there still disagree about.",
+   "params": {
+    "shot": 101
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 5.36667,
+   "at": 514.23333,
+   "say": "But by the CIA's own timeline, it has taken nine minutes.",
+   "params": {
+    "shot": 102
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 7.53333,
+   "at": 519.6,
+   "say": "Then the radio speaks. For God and country. Geronimo, Geronimo, Geronimo.",
+   "params": {
+    "shot": 103
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/rooms_p3.js",
+   "dur": 4.83333,
+   "at": 527.13333,
+   "say": "It is the code word for bin Laden. But a code word isn't proof.",
+   "params": {
+    "shot": 104
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/map_p3.js",
+   "dur": 5.93333,
+   "at": 531.96667,
+   "say": "And they are still a hundred and sixty miles inside Pakistan.",
+   "params": {
+    "shot": 105
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 8.1,
+   "at": 537.9,
+   "say": "McRaven has given them thirty minutes. After that, he believes, every raid starts to go wrong.",
+   "params": {
+    "shot": 106
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 6.6,
+   "at": 546.0,
+   "say": "Then the commander on the ground calls. They have found computers, hard drives, and piles of papers.",
+   "params": {
+    "shot": 107
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 6.6,
+   "at": 552.6,
+   "say": "They're putting it all into rubbish bags. McRaven looks at his watch, and lets them stay.",
+   "params": {
+    "shot": 108
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 3.56667,
+   "at": 559.2,
+   "say": "Outside, people are coming out of their houses.",
+   "params": {
+    "shot": 109
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 4.83333,
+   "at": 562.76667,
+   "say": "The interpreter tells them to go home, and turn off the lights.",
+   "params": {
+    "shot": 110
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/field_p4.js",
+   "dur": 5.53333,
+   "at": 567.6,
+   "say": "Pakistan's army is starting to wake up. Fighter jets are getting ready.",
+   "params": {
+    "shot": 111
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 6.26667,
+   "at": 573.13333,
+   "say": "The SEALs pack the broken helicopter with explosives, and blow it apart, so nobody can study it.",
+   "params": {
+    "shot": 112
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 5.73333,
+   "at": 579.4,
+   "say": "At forty-eight minutes, by McRaven's count, they are gone.",
+   "params": {
+    "shot": 113
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 2.7,
+   "at": 585.13333,
+   "say": "But they don't have enough fuel to get home.",
+   "params": {
+    "shot": 114
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/field_p4.js",
+   "dur": 6.13333,
+   "at": 587.83333,
+   "say": "So, in the dark, still inside Pakistan, they land.",
+   "params": {
+    "shot": 115
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/rooms_p3.js",
+   "dur": 6.16667,
+   "at": 593.96667,
+   "say": "It takes nineteen minutes. McRaven calls them the longest of his life.",
+   "params": {
+    "shot": 116
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/field_p4.js",
+   "dur": 4.33333,
+   "at": 600.13333,
+   "say": "And then some local people walk up, and ask what is going on.",
+   "params": {
+    "shot": 117
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/field_p4.js",
+   "dur": 5.13333,
+   "at": 604.46667,
+   "say": "Just an exercise, they are told. Can we watch? Sure.",
+   "params": {
+    "shot": 118
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/field_p4.js",
+   "dur": 4.53333,
+   "at": 609.6,
+   "say": "So they stand there, and watch.",
+   "params": {
+    "shot": 119
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/field_p4.js",
+   "dur": 6.83333,
+   "at": 614.13333,
+   "say": "The jets arrive too late. Before sunrise, everybody is back in Afghanistan.",
+   "params": {
+    "shot": 120
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 5.13333,
+   "at": 620.96667,
+   "say": "And there is still the same question. Is it him?",
+   "params": {
+    "shot": 121
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 4.53333,
+   "at": 626.1,
+   "say": "They need to know how tall he is. But nobody has brought a tape measure.",
+   "params": {
+    "shot": 122
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 6.46667,
+   "at": 630.63333,
+   "say": "So a SEAL, about six foot three, lies down on the floor next to the body.",
+   "params": {
+    "shot": 123
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.4,
+   "at": 637.1,
+   "say": "It is close enough. Then the face matches. Then the DNA.",
+   "params": {
+    "shot": 124
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.0,
+   "at": 642.5,
+   "say": "The chance of a mistake is close to zero.",
+   "params": {
+    "shot": 125
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 6.4,
+   "at": 647.5,
+   "say": "Later, the President gives McRaven a present. It is a tape measure.",
+   "params": {
+    "shot": 126
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 3.9,
+   "at": 653.9,
+   "say": "That night, Obama tells the world.",
+   "params": {
+    "shot": 127
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/sea_p4.js",
+   "dur": 8.4,
+   "at": 657.8,
+   "say": "Less than a day after the raid, bin Laden is buried at sea, from an American aircraft carrier.",
+   "params": {
+    "shot": 128
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 6.93333,
+   "at": 666.2,
+   "say": "But some questions stay open. How could he live for years beside a military academy?",
+   "params": {
+    "shot": 129
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 6.76667,
+   "at": 673.13333,
+   "say": "Pakistan's own investigation blamed the failure of its army, its police, and its spies.",
+   "params": {
+    "shot": 130
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 4.0,
+   "at": 679.9,
+   "say": "It couldn't rule out that somebody helped him.",
+   "params": {
+    "shot": 131
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 4.96667,
+   "at": 683.9,
+   "say": "And in those rubbish bags, the CIA found one more thing.",
+   "params": {
+    "shot": 132
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 5.13333,
+   "at": 688.86667,
+   "say": "The brothers who protected bin Laden were exhausted, and wanted him gone.",
+   "params": {
+    "shot": 133
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 5.03333,
+   "at": 694.0,
+   "say": "Three months before the raid, he agreed in writing to move out.",
+   "params": {
+    "shot": 134
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.53333,
+   "at": 699.03333,
+   "say": "The date was September.",
+   "params": {
+    "shot": 135
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 5.33333,
+   "at": 702.56667,
+   "say": "The CIA had no idea. If they had missed that one dark week in May,",
+   "params": {
+    "shot": 136
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/inside_p4.js",
+   "dur": 6.83333,
+   "at": 707.9,
+   "say": "and waited until they were sure, they could have landed at an empty house.",
+   "params": {
+    "shot": 137
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 6.9,
+   "at": 714.73333,
+   "say": "Nine months later, Pakistan knocked the house down. There is nothing there now.",
+   "params": {
+    "shot": 138
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.63333,
+   "at": 721.63333,
+   "say": "It took ten years to find the house.",
+   "params": {
+    "shot": 139
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 3.7,
+   "at": 725.26667,
+   "say": "It took nine minutes to find the man.",
+   "params": {
+    "shot": 140
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/raid_p4.js",
+   "dur": 5.2,
+   "at": 728.96667,
+   "say": "",
+   "params": {
+    "shot": 141
+   },
+   "grade": "none"
+  }
+ ]
+}
