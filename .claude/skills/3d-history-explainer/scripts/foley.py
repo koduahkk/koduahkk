@@ -69,6 +69,7 @@ def make(a):
     def put(bus, x, t, g=1.0):
         i = int(t * SR)
         if i < 0: x, i = x[-i:], 0
+        if i >= n: return     # heard only after the shot is over
         e = min(n, i + len(x)); bus[i:e] += x[: e - i] * g
     def pick(name):
         L = hits(name); k = int(rng.integers(len(L)))
