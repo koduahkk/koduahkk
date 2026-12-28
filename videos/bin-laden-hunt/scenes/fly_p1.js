@@ -1,7 +1,7 @@
 // part 1: 6 two dark helicopters low through a mountain valley. The real machines were specially changed and nobody has published a picture of a whole one: a normal Black Hawk stands for them.
 import { Q, ease } from './_film.js'; import * as Nt from '/fs/home/user/koduahkk/videos/caracas-raid/scenes/_night.js'; void Q;
 const D = 6.15;
-export const meta = { dur: D, style: 'day', fov: 44, look: 'flat', soft: true, place: true, crisp: true, inkFar: 120, blur: 0.4, paper: 0.35, shadowSize: 300, rim: 0.9, override: { sky: null, grade: { tint: [1, 1, 0.99], sat: 0.4, lift: 0, gamma: 1, gain: 1.6, vig: 0.85, grain: 0.02 } } };
+export const meta = { dur: D, style: 'day', fov: 44, look: 'flat', soft: true, place: true, crisp: true, inkFar: 120, blur: 0.4, paper: 0.35, shadowSize: 300, rim: 0.9, override: { sky: null, grade: { tint: [1, 1, 0.99], sat: 0.3, lift: 0, gamma: 1, gain: 1.85, vig: 0.85, grain: 0.02 } } };
 export async function build(kit) {
   const { THREE, world, outdoors, vehicles: VH, graphic, sound } = kit, { scene, camera } = world, ups = [], V = (...a) => new THREE.Vector3(...a); void V; camera.near = 0.5; camera.far = 9000; sound.room?.('open'); sound.bed('helicopter', { gain: -4 });
   const sk = outdoors.sky(world, 'moon', { sun: { az: 150, el: 40 }, cover: 0.3, haze: 0.25 }); if (sk?.isObject3D && !sk.parent) scene.add(sk); ups.push((t) => { sk.position.copy(camera.position); outdoors.U.uT.value = t; });

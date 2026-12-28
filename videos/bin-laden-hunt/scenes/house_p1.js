@@ -1,7 +1,7 @@
 // part 1, the town and the house: 1 one lit window, 7 the house at night, 33 the house that makes no sense (by day). params.shot = number in plan.json. Green hill town, chosen by the user.
 import { Q, crew, ease } from './_film.js'; import { compound, homes, village, shape, SINK, garden } from './_house.js';
 const N = Q.shot || 1, D = { 1: 3.4, 7: 2.54, 33: 4.55 }[N], NIGHT = N !== 33;
-export const meta = { dur: D, style: 'day', fov: 40, look: 'flat', soft: true, place: true, crisp: true, inkFar: 100, blur: 0.4, paper: 0.35, shadowSize: N === 1 ? 60 : 100, rim: 0.6, override: { sky: null, grade: { tint: [1.01, 1.0, 0.98], sat: NIGHT ? 0.42 : 0.56, lift: 0, gamma: 1, gain: NIGHT ? 1.6 : 1.03, vig: 0.85, grain: 0.02 } } };
+export const meta = { dur: D, style: 'day', fov: 40, look: 'flat', soft: true, place: true, crisp: true, inkFar: 100, blur: 0.4, paper: 0.35, shadowSize: N === 1 ? 60 : 100, rim: 0.6, override: { sky: null, grade: { tint: [1.01, 1.0, 0.98], sat: NIGHT ? 0.42 : 0.56, lift: 0, gamma: 1, gain: NIGHT ? 1.6 : 0.92, vig: 0.85, grain: 0.02 } } };
 export async function build(kit) {
   const { THREE, world, outdoors, place, sound, graphic } = kit, { scene, camera } = world, ups = [], mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k); camera.far = 4000; sound.room?.('open'); if (NIGHT) sound.bed('crickets', { gain: -12 }); else sound.bed('breeze', { gain: -12 });
   const O = N === 1 ? [-150, -60] : [0, 0], EYE = { 1: [[-150, -22]], 7: [[34, 62]], 33: [[-66, 33], [-30, 70]] }[N], near = (x, z) => x > -46 && x < 46 && z > -26 && z < 27, lane = [[-190, 60], [-110, 38], [-60, 26], [-20, 24.5], [34, 25]];
