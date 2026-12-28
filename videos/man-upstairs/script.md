@@ -2,7 +2,7 @@
 
 **Title card:** `JANUARY 2011` / `THE MAN UPSTAIRS`
 **YouTube title ideas:** A 9-Year-Old Recognised Bin Laden Before the CIA Could · How America Found Bin Laden · The Man Upstairs: Inside Bin Laden's Last House
-**Status:** waiting for the user's approval.
+**Status:** approved 2026-12-28. After that one line was corrected against its source: how long the girl's mother was held is not certain, so the film no longer gives a time.
 **Format:** 16:9, 1080p, voice Daniel. Four parts, reviewed one at a time. A full remake of "The Hunt for Bin Laden" (film 2) with the new systems; the old film stays as it is.
 
 The viewer's question, held to the end: *who is the man upstairs?*
@@ -208,7 +208,7 @@ They had not been sure. If they had waited until they were, they might have flow
 
 The house was torn down the next year. There is nothing there now.
 
-And the girl? Her father was dead. Her mother was held by Pakistani intelligence for months. What became of her, we do not know. She would be a grown woman now.
+And the girl? Her father was dead. Her mother was held in secret by Pakistani intelligence. What became of her, we do not know. She would be a grown woman now.
 
 For almost ten years, the whole world asked where he was. And one child knew. She knew that he lived upstairs, that he never went to the market, and that he was very poor.
 

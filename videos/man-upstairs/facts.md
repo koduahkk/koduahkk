@@ -46,7 +46,7 @@
 | Buried at sea the same day | CIA | |
 | Inquiry: collective failure, help neither proven nor ruled out | OLD, AJ-R | |
 | House torn down February 2012 | WK | |
-| Mother held for about five months | S (Daily Beast) | **read the source before the voice is recorded** |
+| Mother arrested and held in secret detention by the ISI | Caravan magazine, excerpt of the book by Scott-Clark and Levy (read 2026-12-28) | length not given there, so not in the film. A search summary of a Daily Beast report said five months; its text is behind a paywall |
 
 Left out on purpose: Seymour Hersh's version (disputed), names of soldiers, wives and children, anything graphic, the opium and the video files found in the house.
 
