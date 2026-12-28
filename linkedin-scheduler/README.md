@@ -19,7 +19,7 @@ Open http://localhost:3000. Everything works except the final step: nothing is s
 1. Create an app at https://www.linkedin.com/developers/apps. LinkedIn asks you to link it to a company page; a page you make for this is fine.
 2. On the **Products** tab, add **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**.
 3. On the **Auth** tab, add this redirect URL: `http://localhost:3000/auth/callback`
-4. Run `cp .env.example .env`, then paste the client ID and client secret into `.env`.
+4. Make a copy of `.env.example` named `.env`, then paste the client ID and client secret into `.env`.
 5. Run `npm start`, open http://localhost:3000 and choose **Connect LinkedIn**.
 
 LinkedIn sign-ins last 60 days. The app warns you from 10 days before.

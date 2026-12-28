@@ -6,7 +6,10 @@ import { createScheduler } from './lib/scheduler.js';
 import { createApp } from './lib/app.js';
 
 let cfg;
-try { cfg = loadConfig(); } catch (e) { console.error(e.message); process.exit(1); }
+try {
+  cfg = loadConfig();
+  if (process.argv.includes('--practice')) cfg.practice = true;
+} catch (e) { console.error(e.message); process.exit(1); }
 
 const db = openDb(cfg.dataDir);
 const secrets = openSecrets(cfg.dataDir, cfg.password);

@@ -7,7 +7,7 @@
   "engines": { "node": ">=22.13" },
   "scripts": {
     "start": "node --disable-warning=ExperimentalWarning server.js",
-    "practice": "PRACTICE_MODE=1 node --disable-warning=ExperimentalWarning server.js",
+    "practice": "node --disable-warning=ExperimentalWarning server.js --practice",
     "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   }
 }
