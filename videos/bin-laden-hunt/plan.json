@@ -1,0 +1,7543 @@
+{
+ "title": "The Hunt for Bin Laden",
+ "question": "Is it really him?",
+ "parts": [
+  {
+   "n": 1,
+   "mood": "still_night"
+  },
+  {
+   "n": 2,
+   "mood": "plain_day"
+  },
+  {
+   "n": 3,
+   "mood": "danger"
+  },
+  {
+   "n": 4,
+   "mood": "danger"
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "part": 1,
+   "say": "",
+   "feel": "loneliness",
+   "see": "win",
+   "want": "Who is still awake?",
+   "tension": 4,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "house",
+     "id": "win",
+     "name": "one house with a lit window, a sleeping town",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      -13,
+      -8
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      12,
+      -12
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      24,
+      -4
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      -26,
+      -14
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -170
+     ],
+     "scale": 0.9
+    }
+   ],
+   "secs": 3.4,
+   "up": 12,
+   "night": true
+  },
+  {
+   "id": 2,
+   "part": 1,
+   "say": "Abbottabad, Pakistan. It is the middle of the night, and a man is awake at his computer.",
+   "feel": "loneliness",
+   "see": "m",
+   "want": "What keeps him awake?",
+   "tension": 4,
+   "set": "room",
+   "size": "wide",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "m",
+     "name": "a man at a computer, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.75
+     ]
+    },
+    {
+     "is": "photo",
+     "at": [
+      0,
+      -0.8
+     ],
+     "y": 0.78,
+     "scale": 0.45,
+     "text": "…",
+     "px": 150
+    }
+   ],
+   "text": "ABBOTTABAD, PAKISTAN",
+   "up": 8
+  },
+  {
+   "id": 3,
+   "part": 1,
+   "say": "He hears something strange, so he types it out for the world to read.",
+   "feel": "dread",
+   "see": "pc",
+   "want": "What does he hear?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "photo",
+     "id": "pc",
+     "name": "a screen, a line is being typed",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.78,
+     "scale": 0.45,
+     "text": "▌",
+     "px": 150
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "air": 0.3
+  },
+  {
+   "id": 4,
+   "part": 1,
+   "say": "Helicopter hovering above Abbottabad at 1 a.m. Then he adds: is a rare event.",
+   "feel": "dread",
+   "see": "t",
+   "want": "Whose helicopter?",
+   "tension": 6,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "his words on the screen",
+     "at": [
+      0,
+      0
+     ],
+     "text": "HELICOPTER HOVERING\nABOVE ABBOTTABAD\nAT 1AM\n(IS A RARE EVENT).",
+     "px": 105
+    }
+   ],
+   "hold": 0.4,
+   "must": true
+  },
+  {
+   "id": 5,
+   "part": 1,
+   "say": "He has no idea what he is watching.",
+   "feel": "dread",
+   "see": "m",
+   "want": "What is it?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 165,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "m",
+     "name": "he stands at the dark window",
+     "at": [
+      1.3,
+      -2.3
+     ],
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      -1.2,
+      -2
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -1.2,
+      -2
+     ],
+     "y": 0.77
+    }
+   ],
+   "air": 0.3
+  },
+  {
+   "id": 6,
+   "part": 1,
+   "say": "Two American helicopters have just crossed a hundred and sixty miles of Pakistan, without permission.",
+   "feel": "dread",
+   "see": "h",
+   "want": "Where are they going?",
+   "tension": 7,
+   "set": "field",
+   "size": "wide",
+   "from": 155,
+   "move": "follow",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "two dark helicopters in a valley",
+     "at": [
+      0,
+      0
+     ],
+     "y": 9,
+     "to": [
+      0,
+      -80
+     ]
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -24,
+      -10
+     ],
+     "y": 13,
+     "to": [
+      -24,
+      -90
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      70,
+      -120
+     ],
+     "turn": 90
+    },
+    {
+     "is": "mountains",
+     "at": [
+      -70,
+      -120
+     ],
+     "turn": 90,
+     "seed": 21
+    }
+   ],
+   "hit": true,
+   "up": 8,
+   "answers": [
+    4
+   ],
+   "night": true
+  },
+  {
+   "id": 7,
+   "part": 1,
+   "say": "They are heading for one house.",
+   "feel": "dread",
+   "see": "house",
+   "want": "Who lives there?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": 28,
+   "move": "push",
+   "things": [
+    {
+     "is": "building",
+     "id": "house",
+     "name": "the house behind its walls",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    }
+   ],
+   "up": 16,
+   "night": true
+  },
+  {
+   "id": 8,
+   "part": 1,
+   "say": "The men on board have been told who lives there.",
+   "feel": "tension",
+   "see": "so",
+   "want": "Do they believe it?",
+   "tension": 7,
+   "set": "black",
+   "size": "full",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "soldiers sit in the dark, knee to knee",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.8,
+      -0.05
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0.8,
+      0.05
+     ],
+     "turn": 0,
+     "pose": "sit"
+    }
+   ],
+   "mood": "danger",
+   "turn": "inside the machine: red light",
+   "air": 0.4
+  },
+  {
+   "id": 9,
+   "part": 1,
+   "say": "But nobody, not even the President, knows if it is true.",
+   "feel": "tension",
+   "see": "pr",
+   "want": "Is it really him?",
+   "tension": 8,
+   "set": "room",
+   "size": "medium",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "pr",
+     "name": "a man in a corner chair, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "photo",
+     "at": [
+      0,
+      -2.4
+     ],
+     "y": 0.55,
+     "scale": 1.0,
+     "text": "?",
+     "px": 500
+    }
+   ],
+   "mood": "danger",
+   "hold": 1.0,
+   "must": true
+  },
+  {
+   "id": 10,
+   "part": 1,
+   "say": "",
+   "feel": "shock",
+   "see": "t",
+   "want": "Will they find him?",
+   "tension": 3,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the title card",
+     "at": [
+      0,
+      0
+     ],
+     "text": "MAY 2, 2011\nTHE HUNT FOR\nBIN LADEN",
+     "px": 130
+    }
+   ],
+   "secs": 4.4,
+   "mood": "black",
+   "turn": "cut to black: the title",
+   "hit": true,
+   "quiet": true
+  },
+  {
+   "id": 11,
+   "part": 1,
+   "say": "To understand why they went anyway, we have to go back ten years.",
+   "feel": "calm",
+   "see": "f",
+   "want": "What happened ten years ago?",
+   "tension": 3,
+   "set": "table",
+   "size": "full",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "case",
+     "id": "f",
+     "name": "an old box of files",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.9,
+      0.1
+     ],
+     "turn": 12
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "ten years earlier: plain facts by day",
+   "air": 0.6,
+   "up": 26
+  },
+  {
+   "id": 12,
+   "part": 1,
+   "say": "It is December, 2001.",
+   "feel": "loneliness",
+   "see": "m",
+   "want": "What happened that winter?",
+   "tension": 4,
+   "set": "none",
+   "size": "wide",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "m",
+     "name": "small figures climb a white slope",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      -0.4,
+      -2
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0.9,
+      1.2
+     ],
+     "to": [
+      0.5,
+      -0.8
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -150
+     ],
+     "scale": 1.1
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "snow",
+   "air": 0.6,
+   "text": "DECEMBER 2001",
+   "hold": 0.4
+  },
+  {
+   "id": 13,
+   "part": 1,
+   "say": "Three months earlier, al-Qaeda killed nearly three thousand people on September the eleventh.",
+   "feel": "sadness",
+   "see": "c",
+   "want": "Who did this?",
+   "tension": 6,
+   "set": "field",
+   "size": "vast",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "city",
+     "id": "c",
+     "name": "New York from the water, smoke far away",
+     "at": [
+      0,
+      -40
+     ],
+     "seed": 17
+    },
+    {
+     "is": "box",
+     "at": [
+      -40,
+      160
+     ],
+     "size": [
+      20,
+      1,
+      20
+     ]
+    }
+   ],
+   "mood": "grief",
+   "turn": "the day itself: no colour, no music",
+   "quiet": true,
+   "text": "11 SEPTEMBER 2001",
+   "eye": [
+    0,
+    26,
+    210
+   ],
+   "eye2": [
+    0,
+    26,
+    196
+   ],
+   "look": [
+    0,
+    26,
+    -40
+   ]
+  },
+  {
+   "id": 14,
+   "part": 1,
+   "say": "Now its leader, Osama bin Laden, is trapped in the mountains of Tora Bora.",
+   "feel": "tension",
+   "see": "him",
+   "want": "Can he get out?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "him",
+     "name": "a tall man, only from behind or in shadow",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.1,
+     "turn": 180
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -160
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "winter in the mountains",
+   "air": 0.3,
+   "text": "TORA BORA"
+  },
+  {
+   "id": 15,
+   "part": 1,
+   "say": "American bombs fall on the caves for days.",
+   "feel": "tension",
+   "see": "m",
+   "want": "Did they hit him?",
+   "tension": 7,
+   "set": "field",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "mountains",
+     "id": "m",
+     "name": "white mountains, flashes behind them",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.2
+    },
+    {
+     "is": "plane",
+     "at": [
+      -60,
+      60
+     ],
+     "to": [
+      60,
+      40
+     ],
+     "y": 110
+    }
+   ],
+   "mood": "cold_sea",
+   "hit": true,
+   "eye": [
+    0,
+    16,
+    330
+   ],
+   "eye2": [
+    0,
+    16,
+    300
+   ],
+   "look": [
+    0,
+    46,
+    0
+   ]
+  },
+  {
+   "id": 16,
+   "part": 1,
+   "say": "A CIA officer asks for hundreds of soldiers, to block the passes into Pakistan.",
+   "feel": "tension",
+   "see": "o",
+   "want": "Does he get them?",
+   "tension": 6,
+   "set": "none",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "o",
+     "name": "a man in the snow with a radio phone",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 10,
+     "pose": "phone"
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -170
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "behind_ok": true
+  },
+  {
+   "id": 17,
+   "part": 1,
+   "say": "The answer is no.",
+   "feel": "loneliness",
+   "see": "p",
+   "want": "Who stands there instead?",
+   "tension": 8,
+   "set": "field",
+   "size": "vast",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "mountains",
+     "id": "p",
+     "name": "a mountain pass, and nobody in it",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.2
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.3,
+   "hold": 0.6,
+   "quiet": true,
+   "eye": [
+    40,
+    30,
+    200
+   ],
+   "eye2": [
+    40,
+    30,
+    190
+   ],
+   "look": [
+    0,
+    34,
+    0
+   ]
+  },
+  {
+   "id": 18,
+   "part": 1,
+   "say": "And bin Laden disappears.",
+   "feel": "loneliness",
+   "see": "him",
+   "want": "Where did he go?",
+   "tension": 4,
+   "set": "none",
+   "size": "vast",
+   "from": 170,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "him",
+     "name": "one tiny figure on a snow slope",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.1,
+     "to": [
+      -0.6,
+      -4
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -150
+     ],
+     "scale": 1.2
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.5,
+   "hold": 1.0,
+   "must": true,
+   "up": 9
+  },
+  {
+   "id": 19,
+   "part": 1,
+   "say": "Years go by. There are rumours, and false sightings, but nothing real.",
+   "feel": "curiosity",
+   "see": "b",
+   "want": "Is he still alive?",
+   "tension": 3,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "pin",
+     "id": "b",
+     "name": "pins on a map, one after another crossed out",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      66,
+      30
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      62,
+      34
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      70,
+      26
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      72,
+      36
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      75,
+      31
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      64,
+      26.5
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      68,
+      33
+     ]
+    }
+   ],
+   "box": [
+    60,
+    23,
+    78,
+    38
+   ],
+   "mood": "table",
+   "turn": "years at a desk",
+   "air": 0.6,
+   "text": "2002 … 2009",
+   "eye": [
+    0.1,
+    2.7,
+    1.8
+   ],
+   "eye2": [
+    0.2,
+    2.1,
+    1.5
+   ],
+   "look": [
+    0.1,
+    0,
+    0
+   ],
+   "look2": [
+    0.25,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 20,
+   "part": 1,
+   "say": "He uses no telephone. He sends no email.",
+   "feel": "curiosity",
+   "see": "ph",
+   "want": "How do you find a man like that?",
+   "tension": 5,
+   "set": "table",
+   "size": "full",
+   "from": 15,
+   "move": "still",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "a dead telephone",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.7,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 20
+  },
+  {
+   "id": 21,
+   "part": 1,
+   "say": "So the CIA stops looking for the man, and starts looking for whoever carries his messages.",
+   "feel": "curiosity",
+   "see": "l",
+   "want": "Who is the messenger?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "l",
+     "name": "an envelope without a name",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.7,
+     "turn": 8
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.6,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "hold": 0.4,
+   "up": 42,
+   "must": true
+  },
+  {
+   "id": 22,
+   "part": 1,
+   "say": "Prisoners mention a name. Abu Ahmed, from Kuwait.",
+   "feel": "tension",
+   "see": "p",
+   "want": "Who is he?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "p",
+     "name": "a typed name on a sheet",
+     "at": [
+      0,
+      0
+     ],
+     "text": "ABU AHMED\nAL-KUWAITI",
+     "turn": -4,
+     "scale": 1.2,
+     "px": 130
+    }
+   ],
+   "mood": "enemy",
+   "turn": "rooms without windows",
+   "air": 0.5
+  },
+  {
+   "id": 23,
+   "part": 1,
+   "say": "Some of them were held in secret prisons,",
+   "feel": "dread",
+   "see": "ch",
+   "want": "What was done to them?",
+   "tension": 6,
+   "set": "room",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "chair",
+     "id": "ch",
+     "name": "an empty chair under a lamp",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "door",
+     "at": [
+      0,
+      -3.1
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "up": 8
+  },
+  {
+   "id": 24,
+   "part": 1,
+   "say": "and what that treatment really produced is still argued over today. But one thing stands out.",
+   "feel": "curiosity",
+   "see": "f",
+   "want": "What stands out?",
+   "tension": 4,
+   "set": "table",
+   "size": "full",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "f",
+     "name": "reports, half of the lines blacked out",
+     "at": [
+      0,
+      0
+     ],
+     "text": "■■■■\n■■\n■■■■■",
+     "turn": -3,
+     "px": 190
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.6,
+      0.1
+     ],
+     "text": "■■\n■■■■",
+     "turn": 8,
+     "px": 190
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.6,
+      0
+     ],
+     "text": "■■■\n■",
+     "turn": -10,
+     "px": 190
+    }
+   ],
+   "mood": "enemy",
+   "up": 45
+  },
+  {
+   "id": 25,
+   "part": 1,
+   "say": "When the most senior prisoners are asked about this courier, they play him down.",
+   "feel": "tension",
+   "see": "m",
+   "want": "Why would they do that?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "m",
+     "name": "a prisoner shakes his head, from behind",
+     "at": [
+      0,
+      0.4
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.5
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0,
+      -1.4
+     ],
+     "turn": 0,
+     "pose": "write"
+    }
+   ],
+   "mood": "enemy",
+   "behind_ok": true
+  },
+  {
+   "id": 26,
+   "part": 1,
+   "say": "It sounds as if they are protecting him.",
+   "feel": "tension",
+   "see": "p",
+   "want": "What is he hiding?",
+   "tension": 8,
+   "set": "corridor",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "door",
+     "id": "p",
+     "name": "two cell doors, closed",
+     "at": [
+      -0.62,
+      -2
+     ]
+    },
+    {
+     "is": "door",
+     "at": [
+      0.62,
+      -2
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "hold": 0.7
+  },
+  {
+   "id": 27,
+   "part": 1,
+   "say": "It takes years to learn his real name. Then, in 2010,",
+   "feel": "calm",
+   "see": "t",
+   "want": "What happens in 2010?",
+   "tension": 3,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "years go by",
+     "at": [
+      0,
+      0
+     ],
+     "text": "2007 … 2008\n… 2009 …\n2010",
+     "px": 150
+    }
+   ],
+   "mood": "table",
+   "turn": "the desk lamp again",
+   "air": 0.5
+  },
+  {
+   "id": 28,
+   "part": 1,
+   "say": "a phone call gives him away.",
+   "feel": "tension",
+   "see": "mb",
+   "want": "Who called him?",
+   "tension": 6,
+   "set": "road",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "mb",
+     "name": "a man beside a white jeep, a phone at his ear",
+     "at": [
+      1.6,
+      0
+     ],
+     "turn": 20,
+     "pose": "phone"
+    },
+    {
+     "is": "car",
+     "at": [
+      0,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "behind_ok": true
+  },
+  {
+   "id": 29,
+   "part": 1,
+   "say": "Agents find him in the city of Peshawar, in a white jeep.",
+   "feel": "curiosity",
+   "see": "car",
+   "want": "Can they stay behind him?",
+   "tension": 6,
+   "set": "road",
+   "size": "wide",
+   "from": 150,
+   "move": "follow",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "a white jeep in city traffic",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      16
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      2.2,
+      -8
+     ],
+     "to": [
+      2.2,
+      6
+     ]
+    },
+    {
+     "is": "lorry",
+     "at": [
+      -2.6,
+      14
+     ],
+     "to": [
+      -2.6,
+      20
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      4,
+      6
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "a bright, crowded street",
+   "air": 0.5,
+   "text": "PESHAWAR",
+   "up": 12,
+   "behind_ok": true,
+   "answers": [
+    21
+   ]
+  },
+  {
+   "id": 30,
+   "part": 1,
+   "say": "On the back is a spare tyre, with a picture of a rhinoceros.",
+   "feel": "curiosity",
+   "see": "r",
+   "want": "A rhinoceros?",
+   "tension": 4,
+   "set": "road",
+   "size": "full",
+   "from": 175,
+   "move": "push",
+   "things": [
+    {
+     "is": "car",
+     "id": "r",
+     "name": "the back of the jeep: a spare tyre with a picture",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "behind_ok": true,
+   "up": 6
+  },
+  {
+   "id": 31,
+   "part": 1,
+   "say": "It makes him very easy to follow.",
+   "feel": "trust",
+   "see": "car",
+   "want": "Where does he lead them?",
+   "tension": 5,
+   "set": "road",
+   "size": "wide",
+   "from": 160,
+   "move": "follow",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "the jeep, another car far behind",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      30
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      0,
+      -26
+     ],
+     "to": [
+      0,
+      5
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "hold": 0.4,
+   "up": 9
+  },
+  {
+   "id": 32,
+   "part": 1,
+   "say": "And he leads them to Abbottabad. To the end of a dirt road,",
+   "feel": "curiosity",
+   "see": "ar",
+   "want": "What is at the end of it?",
+   "tension": 6,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "the road from Peshawar",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      71.55,
+      34.0
+     ],
+     "ll2": [
+      73.24,
+      34.17
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      71.55,
+      34.0
+     ],
+     "text": "PESHAWAR"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      73.24,
+      34.17
+     ],
+     "text": "ABBOTTABAD"
+    }
+   ],
+   "box": [
+    69,
+    32.6,
+    74.6,
+    36
+   ],
+   "mood": "table",
+   "turn": "the map: closer",
+   "air": 0.4,
+   "eye": [
+    0.1,
+    2.7,
+    1.8
+   ],
+   "eye2": [
+    0.2,
+    2.1,
+    1.5
+   ],
+   "look": [
+    0.1,
+    0,
+    0
+   ],
+   "look2": [
+    0.25,
+    0,
+    0
+   ],
+   "answers": [
+    18
+   ]
+  },
+  {
+   "id": 33,
+   "part": 1,
+   "say": "and to a house that makes no sense.",
+   "feel": "tension",
+   "see": "house",
+   "want": "What is wrong with this house?",
+   "tension": 8,
+   "set": "field",
+   "size": "medium",
+   "from": 25,
+   "move": "rise",
+   "things": [
+    {
+     "is": "building",
+     "id": "house",
+     "name": "the house behind its walls",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    }
+   ],
+   "mood": "table",
+   "hold": 1.2,
+   "up": 8,
+   "must": true
+  },
+  {
+   "id": 34,
+   "part": 2,
+   "say": "It is about eight times bigger than the homes around it.",
+   "feel": "curiosity",
+   "see": "house",
+   "want": "Who needs so much room?",
+   "tension": 4,
+   "set": "field",
+   "size": "wide",
+   "from": 25,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "building",
+     "id": "house",
+     "name": "the house behind its walls",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      -34,
+      4
+     ],
+     "scale": 0.6
+    },
+    {
+     "is": "house",
+     "at": [
+      -30,
+      -18
+     ],
+     "scale": 0.6
+    },
+    {
+     "is": "house",
+     "at": [
+      32,
+      -14
+     ],
+     "scale": 0.6
+    },
+    {
+     "is": "house",
+     "at": [
+      36,
+      10
+     ],
+     "scale": 0.6
+    },
+    {
+     "is": "house",
+     "at": [
+      4,
+      -34
+     ],
+     "scale": 0.6
+    }
+   ],
+   "air": 0.8,
+   "up": 18
+  },
+  {
+   "id": 35,
+   "part": 2,
+   "say": "The outer walls rise as high as eighteen feet, with barbed wire on top.",
+   "feel": "curiosity",
+   "see": "w",
+   "want": "Why so high?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 30,
+   "move": "rise",
+   "things": [
+    {
+     "is": "box",
+     "id": "w",
+     "name": "a wall, a man beside it",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      18,
+      5.5,
+      0.4
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      2,
+      1.5
+     ],
+     "turn": 180
+    }
+   ],
+   "text": "5.5 METRES",
+   "up": 3
+  },
+  {
+   "id": 36,
+   "part": 2,
+   "say": "There is no telephone line, and no internet.",
+   "feel": "curiosity",
+   "see": "wi",
+   "want": "Then how do they talk to anyone?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "box",
+     "id": "wi",
+     "name": "a pole; its wire goes past the house",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.16,
+      7,
+      0.16
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      7,
+      -6
+     ],
+     "size": [
+      8,
+      5.5,
+      0.4
+     ]
+    }
+   ],
+   "air": 0.3,
+   "behind_ok": true
+  },
+  {
+   "id": 37,
+   "part": 2,
+   "say": "The neighbours put their rubbish out for collection. This family burns theirs.",
+   "feel": "curiosity",
+   "see": "fi",
+   "want": "What was in it?",
+   "tension": 5,
+   "set": "field",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "bag",
+     "id": "fi",
+     "name": "a small fire in a yard",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      1,
+      -0.6
+     ],
+     "turn": -60,
+     "pose": "hold"
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -5
+     ],
+     "size": [
+      14,
+      4,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "part": 2,
+   "say": "On the top floor there is a balcony. But a wall runs all the way along it,",
+   "feel": "tension",
+   "see": "bw",
+   "want": "A wall on a balcony?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "bw",
+     "name": "a balcony closed by a wall",
+     "at": [
+      0,
+      4.6
+     ],
+     "y": 6.2,
+     "size": [
+      8,
+      2.1,
+      0.2
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    }
+   ],
+   "mood": "table",
+   "turn": "something is wrong here",
+   "air": 0.3,
+   "up": -6
+  },
+  {
+   "id": 39,
+   "part": 2,
+   "say": "tall enough to hide a tall man.",
+   "feel": "tension",
+   "see": "him",
+   "want": "Is somebody standing there?",
+   "tension": 8,
+   "set": "none",
+   "size": "medium",
+   "from": 170,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "him",
+     "name": "a tall shadow behind the wall",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.1,
+     "turn": 180
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -1
+     ],
+     "size": [
+      8,
+      2.1,
+      0.2
+     ]
+    }
+   ],
+   "mood": "table",
+   "hold": 0.8,
+   "must": true,
+   "quiet": true
+  },
+  {
+   "id": 40,
+   "part": 2,
+   "say": "And less than a mile away is Pakistan's most important military academy.",
+   "feel": "curiosity",
+   "see": "o",
+   "want": "Does the army know?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "o",
+     "name": "cadets on a parade ground",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -2,
+      0
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -2,
+      -1.3
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1,
+      0
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1,
+      -1.3
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1,
+      0
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1,
+      -1.3
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2,
+      0
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2,
+      -1.3
+     ],
+     "turn": 0,
+     "pose": "salute"
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -26
+     ],
+     "size": [
+      24,
+      9,
+      8
+     ]
+    }
+   ],
+   "turn": "marching music, sun",
+   "mood": "plain_day",
+   "air": 0.4,
+   "must": true
+  },
+  {
+   "id": 41,
+   "part": 2,
+   "say": "The CIA rents a house nearby, and watches.",
+   "feel": "curiosity",
+   "see": "c",
+   "want": "What do they see?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 195,
+   "move": "push",
+   "things": [
+    {
+     "is": "camera",
+     "id": "c",
+     "name": "a lens behind a curtain",
+     "at": [
+      1.2,
+      -2.3
+     ],
+     "y": 1.2,
+     "turn": 180,
+     "scale": 2.2
+    },
+    {
+     "is": "person",
+     "at": [
+      0.6,
+      -1.7
+     ],
+     "turn": 180,
+     "pose": "write"
+    }
+   ],
+   "mood": "table",
+   "turn": "a dark room, a lens",
+   "air": 0.6,
+   "behind_ok": true
+  },
+  {
+   "id": 42,
+   "part": 2,
+   "say": "Analysts even count the washing on the line.",
+   "feel": "curiosity",
+   "see": "la",
+   "want": "Why count washing?",
+   "tension": 3,
+   "set": "field",
+   "size": "full",
+   "from": 15,
+   "move": "pan",
+   "things": [
+    {
+     "is": "box",
+     "id": "la",
+     "name": "shirts on a line",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.2,
+     "size": [
+      0.6,
+      0.8,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -1.6,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.8,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.8,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      1.6,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -5
+     ],
+     "size": [
+      14,
+      5,
+      0.4
+     ]
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 43,
+   "part": 2,
+   "say": "There are clothes for the courier's family, and for his brother's family. Then there are more clothes.",
+   "feel": "curiosity",
+   "see": "la",
+   "want": "Whose are they?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "la",
+     "name": "three groups of clothes on one long line",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.2,
+     "size": [
+      0.6,
+      0.9,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -4,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -3.2,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -2.4,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -1,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      1.6,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      2.4,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      3.2,
+      0
+     ],
+     "y": 1.3,
+     "size": [
+      0.5,
+      0.65,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -5
+     ],
+     "size": [
+      18,
+      5,
+      0.4
+     ]
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 44,
+   "part": 2,
+   "say": "A third family lives here, and it never goes out.",
+   "feel": "tension",
+   "see": "pl",
+   "want": "Who are they hiding from?",
+   "tension": 7,
+   "set": "table",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "plan",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "person",
+     "id": "pl",
+     "name": "small wooden figures in a model: a third family",
+     "at": [
+      0.05,
+      0.1
+     ],
+     "y": 0.03,
+     "scale": 0.3
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.8,
+      0.4
+     ],
+     "y": 0.03,
+     "scale": 0.26
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.6,
+      0.35
+     ],
+     "y": 0.03,
+     "scale": 0.18
+    },
+    {
+     "is": "person",
+     "at": [
+      0.6,
+      0.35
+     ],
+     "y": 0.03,
+     "scale": 0.26
+    },
+    {
+     "is": "person",
+     "at": [
+      0.8,
+      0.3
+     ],
+     "y": 0.03,
+     "scale": 0.18
+    },
+    {
+     "is": "person",
+     "at": [
+      0.2,
+      0.12
+     ],
+     "y": 0.03,
+     "scale": 0.17
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.1,
+      0.16
+     ],
+     "y": 0.03,
+     "scale": 0.2
+    }
+   ],
+   "mood": "table",
+   "eye": [
+    1.0,
+    1.5,
+    2.3
+   ],
+   "eye2": [
+    0.7,
+    1.15,
+    1.7
+   ],
+   "look": [
+    0,
+    0.15,
+    0.1
+   ],
+   "behind_ok": true,
+   "hold": 0.4,
+   "answers": [
+    33
+   ]
+  },
+  {
+   "id": 45,
+   "part": 2,
+   "say": "Then they see him. A man who comes out into the garden, and walks.",
+   "feel": "tension",
+   "see": "him",
+   "want": "Is that him?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "him",
+     "name": "a figure between two walls, from far above",
+     "at": [
+      -1.5,
+      0
+     ],
+     "scale": 1.1,
+     "to": [
+      1.5,
+      0.6
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -4,
+      0
+     ],
+     "size": [
+      0.4,
+      4,
+      14
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      4,
+      0
+     ],
+     "size": [
+      0.4,
+      4,
+      14
+     ]
+    }
+   ],
+   "mood": "table",
+   "air": 0.6,
+   "up": 78,
+   "hit": true,
+   "answers": [
+    39
+   ]
+  },
+  {
+   "id": 46,
+   "part": 2,
+   "say": "Round and round, like a prisoner in a yard.",
+   "feel": "tension",
+   "see": "him",
+   "want": "Why does he never leave?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 60,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "man",
+     "id": "him",
+     "name": "the same path, again and again",
+     "at": [
+      -0.8,
+      0
+     ],
+     "scale": 1.1,
+     "to": [
+      0.8,
+      -0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -6
+     ],
+     "size": [
+      20,
+      5,
+      0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 50,
+   "behind_ok": true
+  },
+  {
+   "id": 47,
+   "part": 2,
+   "say": "He never leaves. He never helps with the work.",
+   "feel": "curiosity",
+   "see": "him",
+   "want": "Who is he, that nobody asks him to?",
+   "tension": 5,
+   "set": "field",
+   "size": "medium",
+   "from": 165,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "him",
+     "name": "he stands apart, others carry wood",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.1,
+     "turn": 175
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.4,
+      -1.6
+     ],
+     "turn": 80,
+     "pose": "hold"
+    },
+    {
+     "is": "man",
+     "at": [
+      2.2,
+      -2
+     ],
+     "turn": -70,
+     "pose": "bend"
+    }
+   ],
+   "mood": "table",
+   "behind_ok": true
+  },
+  {
+   "id": 48,
+   "part": 2,
+   "say": "They call him the Pacer.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Who is the Pacer?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "still",
+   "things": [
+    {
+     "is": "paper",
+     "id": "t",
+     "name": "a label is typed",
+     "at": [
+      0,
+      0
+     ],
+     "text": "THE\nPACER",
+     "turn": -3,
+     "scale": 1.2,
+     "px": 230
+    }
+   ],
+   "mood": "table",
+   "hold": 0.8,
+   "text": "THE PACER",
+   "must": true
+  },
+  {
+   "id": 49,
+   "part": 2,
+   "say": "From above, they try to work out his height.",
+   "feel": "curiosity",
+   "see": "ph",
+   "want": "Can you see that from the sky?",
+   "tension": 4,
+   "set": "table",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "photo",
+     "id": "ph",
+     "name": "a grainy picture, a ruler beside it",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.5,
+     "text": "·  |",
+     "px": 300
+    },
+    {
+     "is": "box",
+     "at": [
+      0.6,
+      0.2
+     ],
+     "size": [
+      0.06,
+      0.02,
+      0.8
+     ]
+    }
+   ],
+   "mood": "table",
+   "air": 0.5,
+   "up": 24
+  },
+  {
+   "id": 50,
+   "part": 2,
+   "say": "They try to get a photograph of his face, and they fail.",
+   "feel": "tension",
+   "see": "fr",
+   "want": "What else can they try?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 10,
+   "move": "still",
+   "things": [
+    {
+     "is": "photo",
+     "id": "fr",
+     "name": "an empty frame on a board",
+     "at": [
+      0,
+      -2.8
+     ],
+     "y": 0.9,
+     "scale": 1.2,
+     "text": "?",
+     "px": 400
+    }
+   ],
+   "mood": "table",
+   "behind_ok": true
+  },
+  {
+   "id": 51,
+   "part": 2,
+   "say": "The CIA even runs a fake vaccination programme in the town, hoping for the family's DNA.",
+   "feel": "curiosity",
+   "see": "d",
+   "want": "Does it work?",
+   "tension": 6,
+   "set": "street",
+   "size": "full",
+   "from": 150,
+   "move": "follow",
+   "things": [
+    {
+     "is": "person",
+     "id": "d",
+     "name": "a doctor with a cool box, from door to door",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -2.4
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "person",
+     "at": [
+      1.8,
+      -3
+     ],
+     "scale": 0.66,
+     "turn": -40
+    }
+   ],
+   "turn": "daylight, a kind face, a lie",
+   "behind_ok": true
+  },
+  {
+   "id": 52,
+   "part": 2,
+   "say": "That fails too, and it damages trust in real vaccines for years.",
+   "feel": "sadness",
+   "see": "b",
+   "want": "Who paid for that?",
+   "tension": 4,
+   "set": "room",
+   "size": "wide",
+   "from": 20,
+   "move": "pull",
+   "things": [
+    {
+     "is": "case",
+     "id": "b",
+     "name": "a vaccine box, nobody waits for it",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      -1.6,
+      -1
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      1.6,
+      -1
+     ]
+    }
+   ],
+   "mood": "grief",
+   "turn": "what the trick cost later",
+   "hold": 0.5
+  },
+  {
+   "id": 53,
+   "part": 2,
+   "say": "So who is he?",
+   "feel": "tension",
+   "see": "him",
+   "want": "Would you bet on it?",
+   "tension": 8,
+   "set": "none",
+   "size": "full",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "him",
+     "name": "one tall shadow, no face",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.1,
+     "turn": 180
+    }
+   ],
+   "mood": "table",
+   "turn": "back to the shadow",
+   "air": 0.5,
+   "hold": 1.2,
+   "must": true,
+   "quiet": true
+  },
+  {
+   "id": 54,
+   "part": 2,
+   "say": "In March 2011, President Obama looks at his choices.",
+   "feel": "curiosity",
+   "see": "pr",
+   "want": "What can he do?",
+   "tension": 4,
+   "set": "room",
+   "size": "wide",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "pr",
+     "name": "a man before a table with a model, from behind",
+     "at": [
+      0,
+      0.9
+     ],
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77,
+     "size": [
+      0.5,
+      0.45,
+      0.4
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.2,
+      -0.6
+     ],
+     "turn": 40
+    },
+    {
+     "is": "person",
+     "at": [
+      1.2,
+      -0.6
+     ],
+     "turn": -40
+    }
+   ],
+   "mood": "table",
+   "air": 0.7,
+   "text": "MARCH 2011",
+   "up": 12
+  },
+  {
+   "id": 55,
+   "part": 2,
+   "say": "He could bomb the house. But to be sure of destroying it,",
+   "feel": "tension",
+   "see": "house",
+   "want": "What does that take?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "building",
+     "id": "house",
+     "name": "the house behind its walls",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    },
+    {
+     "is": "plane",
+     "at": [
+      -50,
+      -60
+     ],
+     "to": [
+      0,
+      -60
+     ],
+     "y": 60
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "a grey thought: what a bomb would do",
+   "up": 16
+  },
+  {
+   "id": 56,
+   "part": 2,
+   "say": "the planners want thirty-two bombs, of two thousand pounds each.",
+   "feel": "tension",
+   "see": "t",
+   "want": "And the people next door?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "thirty-two marks, in rows",
+     "at": [
+      0,
+      0
+     ],
+     "text": "▮▮▮▮▮▮▮▮\n▮▮▮▮▮▮▮▮\n▮▮▮▮▮▮▮▮\n▮▮▮▮▮▮▮▮",
+     "px": 170
+    }
+   ],
+   "mood": "cold_sea",
+   "text": "32 × 900 KG"
+  },
+  {
+   "id": 57,
+   "part": 2,
+   "say": "Neighbours would die. And nothing would be left to prove who was inside.",
+   "feel": "loneliness",
+   "see": "r",
+   "want": "Is there no other way?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "rock",
+     "id": "r",
+     "name": "a field of grey dust",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "rock",
+     "at": [
+      3,
+      -2
+     ],
+     "scale": 2
+    },
+    {
+     "is": "rock",
+     "at": [
+      -3,
+      -1
+     ],
+     "scale": 1.7
+    }
+   ],
+   "mood": "cold_sea",
+   "hold": 0.6,
+   "quiet": true,
+   "up": 14
+  },
+  {
+   "id": 58,
+   "part": 2,
+   "say": "He could use a small missile, fired from a drone. Same problem. No proof.",
+   "feel": "tension",
+   "see": "dr",
+   "want": "What is left?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "plane",
+     "id": "dr",
+     "name": "a small aircraft, high and silent",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -8
+     ],
+     "y": 60,
+     "scale": 0.5
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.3,
+   "up": -10
+  },
+  {
+   "id": 59,
+   "part": 2,
+   "say": "Or he could send people.",
+   "feel": "tension",
+   "see": "so",
+   "want": "Who would go?",
+   "tension": 8,
+   "set": "none",
+   "size": "full",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "three soldiers step out of the dark",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      0.4
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.1,
+      -0.8
+     ],
+     "to": [
+      -1.1,
+      -0.4
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.1,
+      -0.8
+     ],
+     "to": [
+      1.1,
+      -0.4
+     ],
+     "pose": "hold"
+    }
+   ],
+   "mood": "table",
+   "turn": "the third choice, on the table",
+   "air": 0.4,
+   "hold": 0.8,
+   "hit": true
+  },
+  {
+   "id": 60,
+   "part": 2,
+   "say": "The man asked to plan it is Admiral William McRaven. He keeps it simple.",
+   "feel": "curiosity",
+   "see": "mc",
+   "want": "What is his plan?",
+   "tension": 4,
+   "set": "room",
+   "size": "full",
+   "from": 165,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "mc",
+     "name": "a tall officer at a board, from behind",
+     "at": [
+      0,
+      -1.4
+     ],
+     "turn": 180,
+     "pose": "point"
+    },
+    {
+     "is": "photo",
+     "at": [
+      0,
+      -3
+     ],
+     "y": 0.9,
+     "scale": 1.4,
+     "text": "1  2  3",
+     "px": 260
+    }
+   ],
+   "mood": "table",
+   "air": 0.5,
+   "behind_ok": true
+  },
+  {
+   "id": 61,
+   "part": 2,
+   "say": "Fly in, take the house, fly out.",
+   "feel": "curiosity",
+   "see": "ar",
+   "want": "Can it be that simple?",
+   "tension": 5,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "a line in, a line out",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      70.45,
+      34.43
+     ],
+     "ll2": [
+      73.24,
+      34.17
+     ]
+    },
+    {
+     "is": "arrow",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      73.24,
+      33.9
+     ],
+     "ll2": [
+      70.45,
+      34.1
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      70.45,
+      34.43
+     ],
+     "text": "JALALABAD"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      73.24,
+      34.17
+     ],
+     "text": "ABBOTTABAD"
+    }
+   ],
+   "box": [
+    69,
+    32.6,
+    74.6,
+    36
+   ],
+   "mood": "table",
+   "eye": [
+    0.1,
+    2.7,
+    1.8
+   ],
+   "eye2": [
+    0.2,
+    2.1,
+    1.5
+   ],
+   "look": [
+    0.1,
+    0,
+    0
+   ],
+   "look2": [
+    0.25,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 62,
+   "part": 2,
+   "say": "When the President asks if it will work, McRaven says he doesn't know.",
+   "feel": "tension",
+   "see": "mc",
+   "want": "He doesn't know?",
+   "tension": 7,
+   "set": "room",
+   "size": "medium",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "mc",
+     "name": "an officer, half his face in shadow",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      1.7
+     ],
+     "turn": 180,
+     "pose": "sit"
+    }
+   ],
+   "mood": "table",
+   "hold": 0.3,
+   "behind_ok": true
+  },
+  {
+   "id": 63,
+   "part": 2,
+   "say": "Not until his team has practised it. He is given three weeks.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Is that enough?",
+   "tension": 6,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the time",
+     "at": [
+      0,
+      0
+     ],
+     "text": "3 WEEKS",
+     "px": 260
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 64,
+   "part": 2,
+   "say": "He picks a team of Navy SEALs who have just come home on leave,",
+   "feel": "calm",
+   "see": "so",
+   "want": "Why them?",
+   "tension": 3,
+   "set": "road",
+   "size": "full",
+   "from": 155,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "so",
+     "name": "a man with a kit bag walks to his front door",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -2.6
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "house",
+     "at": [
+      0,
+      -15
+     ]
+    }
+   ],
+   "turn": "home, an ordinary evening",
+   "air": 0.5,
+   "behind_ok": true
+  },
+  {
+   "id": 65,
+   "part": 2,
+   "say": "because nobody will notice they are gone. They are told it's only an exercise.",
+   "feel": "trust",
+   "see": "ph",
+   "want": "Do they believe that?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "mobile",
+     "id": "ph",
+     "name": "a phone on a kitchen table",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77,
+     "scale": 0.4,
+     "text": "EXERCISE",
+     "px": 170
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "up": 10
+  },
+  {
+   "id": 66,
+   "part": 2,
+   "say": "Then a CIA officer stands up, and starts to talk about bin Laden.",
+   "feel": "tension",
+   "see": "o",
+   "want": "How do they take it?",
+   "tension": 7,
+   "set": "room",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "o",
+     "name": "an officer stands up before rows of men",
+     "at": [
+      0,
+      -1.8
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.4,
+      0.4
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.4,
+      1.3
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.5,
+      0.4
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.5,
+      1.3
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.5,
+      0.4
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.5,
+      1.3
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      1.4,
+      0.4
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      1.4,
+      1.3
+     ],
+     "turn": 180,
+     "pose": "sit"
+    }
+   ],
+   "mood": "table",
+   "turn": "the door closes",
+   "hold": 0.8,
+   "up": 14,
+   "quiet": true,
+   "behind_ok": true
+  },
+  {
+   "id": 67,
+   "part": 2,
+   "say": "They train on a full-size copy of the house, again and again.",
+   "feel": "tension",
+   "see": "so",
+   "want": "Are they ready?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 150,
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "soldiers run through a building of boards",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -4
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.2,
+      1
+     ],
+     "to": [
+      -1.2,
+      -3
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.2,
+      1.6
+     ],
+     "to": [
+      1.2,
+      -2.4
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -14
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    }
+   ],
+   "mood": "table",
+   "air": 0.5,
+   "behind_ok": true
+  },
+  {
+   "id": 68,
+   "part": 2,
+   "say": "But at one practice site, the outer walls are made of chain-link fence.",
+   "feel": "curiosity",
+   "see": "g",
+   "want": "Does that matter?",
+   "tension": 6,
+   "set": "field",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "gate",
+     "id": "g",
+     "name": "a wire fence, wind goes through it",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -1.6,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      1.6,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      3.2,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -3.2,
+      0
+     ]
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 69,
+   "part": 2,
+   "say": "The real ones are solid. It seems like a small difference.",
+   "feel": "tension",
+   "see": "g",
+   "want": "Is it?",
+   "tension": 7,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "g",
+     "name": "wire on the left, a solid wall on the right",
+     "at": [
+      3.2,
+      0
+     ],
+     "size": [
+      6,
+      2.3,
+      0.3
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -0.6,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -2.2,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -3.8,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -5.4,
+      0
+     ]
+    }
+   ],
+   "mood": "table",
+   "air": 0.3,
+   "hold": 1.6,
+   "must": true,
+   "quiet": true,
+   "up": 6
+  },
+  {
+   "id": 70,
+   "part": 3,
+   "say": "There is a deadline. They want a night with almost no moon.",
+   "feel": "dread",
+   "see": "mo",
+   "want": "Which night?",
+   "tension": 5,
+   "set": "field",
+   "size": "vast",
+   "from": 10,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "mo",
+     "name": "a thin moon over black mountains",
+     "at": [
+      18,
+      -200
+     ],
+     "y": 62,
+     "size": [
+      4,
+      4,
+      0.5
+     ],
+     "turn": 20
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -230
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "a night sky",
+   "air": 0.9,
+   "eye": [
+    0,
+    3,
+    40
+   ],
+   "eye2": [
+    0,
+    3,
+    36
+   ],
+   "look": [
+    6,
+    34,
+    -200
+   ],
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 71,
+   "part": 3,
+   "say": "And the weather is getting hotter, which makes it harder for a helicopter to stay in the air.",
+   "feel": "tension",
+   "see": "h",
+   "want": "How hot is too hot?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "a helicopter over hot, shaking air",
+     "at": [
+      0,
+      0
+     ],
+     "y": 5,
+     "to": [
+      0,
+      2
+     ]
+    }
+   ],
+   "turn": "heat and noise",
+   "up": 2,
+   "night": true
+  },
+  {
+   "id": 72,
+   "part": 3,
+   "say": "If they miss the start of May, they may have to wait four months. Until September.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Will he still be there?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "a calendar: May, then September",
+     "at": [
+      0,
+      0
+     ],
+     "text": "MAY\n↓\nSEPTEMBER",
+     "px": 150
+    }
+   ],
+   "hold": 0.8,
+   "must": true
+  },
+  {
+   "id": 73,
+   "part": 3,
+   "say": "In the last days of April, the President goes round the table. Some analysts are almost certain.",
+   "feel": "curiosity",
+   "see": "q",
+   "want": "And the others?",
+   "tension": 4,
+   "set": "room",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "table",
+     "at": [
+      -1.5,
+      0
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      1.5,
+      0
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -2,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "at": [
+      -1,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "at": [
+      0,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "at": [
+      1,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "at": [
+      2,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "id": "q",
+     "name": "a long table, every face in shadow",
+     "at": [
+      0,
+      0.9
+     ],
+     "turn": 180,
+     "pose": "sit"
+    }
+   ],
+   "mood": "table",
+   "turn": "the table, one lamp",
+   "air": 0.6,
+   "up": 12,
+   "behind_ok": true
+  },
+  {
+   "id": 74,
+   "part": 3,
+   "say": "But a separate team has checked the evidence, and it puts the chance",
+   "feel": "curiosity",
+   "see": "e",
+   "want": "How high is it?",
+   "tension": 5,
+   "set": "table",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "e",
+     "name": "one sheet is pushed across the table",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 6,
+     "text": "?",
+     "px": 400
+    },
+    {
+     "is": "case",
+     "at": [
+      -0.8,
+      -0.2
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.8,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 35
+  },
+  {
+   "id": 75,
+   "part": 3,
+   "say": "at somewhere between forty and sixty percent.",
+   "feel": "tension",
+   "see": "n",
+   "want": "Would you go?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "text",
+     "id": "n",
+     "name": "the number",
+     "at": [
+      0,
+      0
+     ],
+     "text": "40 – 60 %",
+     "px": 280
+    }
+   ],
+   "mood": "table",
+   "hold": 0.8,
+   "must": true
+  },
+  {
+   "id": 76,
+   "part": 3,
+   "say": "McRaven hears forty, and thinks the mission is over.",
+   "feel": "tension",
+   "see": "mc",
+   "want": "Is it over?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "mc",
+     "name": "a face in shadow, eyes down",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "table",
+   "air": 0.3,
+   "behind_ok": true
+  },
+  {
+   "id": 77,
+   "part": 3,
+   "say": "On the twenty-ninth, Obama says yes.",
+   "feel": "tension",
+   "see": "pr",
+   "want": "Is he sure?",
+   "tension": 8,
+   "set": "room",
+   "size": "full",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "pr",
+     "name": "a man at a window, from behind",
+     "at": [
+      0.6,
+      -1.4
+     ],
+     "turn": 170
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -1.4,
+      -1
+     ],
+     "scale": 3
+    }
+   ],
+   "mood": "table",
+   "air": 0.5,
+   "text": "29 APRIL 2011",
+   "hold": 1.4,
+   "hit": true
+  },
+  {
+   "id": 78,
+   "part": 3,
+   "say": "On the night of the first of May, two Black Hawks lift off from Jalalabad, in Afghanistan.",
+   "feel": "dread",
+   "see": "h",
+   "want": "Will they be seen?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "rise",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "two helicopters rise from a dark field",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.6,
+     "to": [
+      0,
+      -3
+     ],
+     "toY": 9
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -18,
+      -10
+     ],
+     "y": 1.6,
+     "to": [
+      -18,
+      -12
+     ],
+     "toY": 6
+    },
+    {
+     "is": "lamp",
+     "at": [
+      12,
+      4
+     ],
+     "scale": 6
+    }
+   ],
+   "mood": "still_night",
+   "turn": "take-off, no lamps",
+   "air": 0.7,
+   "text": "1 MAY 2011",
+   "up": 4,
+   "night": true
+  },
+  {
+   "id": 79,
+   "part": 3,
+   "say": "They have been specially modified, to be quieter, and harder to see on radar.",
+   "feel": "wonder",
+   "see": "h",
+   "want": "Does it work?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 60,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "a strange, smooth tail",
+     "at": [
+      0,
+      0
+     ],
+     "y": 9,
+     "to": [
+      0,
+      -4
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "up": -4,
+   "night": true
+  },
+  {
+   "id": 80,
+   "part": 3,
+   "say": "On board are two dozen SEALs, an interpreter, and a dog called Cairo.",
+   "feel": "wonder",
+   "see": "d",
+   "want": "A dog?",
+   "tension": 4,
+   "set": "black",
+   "size": "medium",
+   "from": 25,
+   "move": "pan",
+   "things": [
+    {
+     "is": "dog",
+     "id": "d",
+     "name": "a dog between the boots of soldiers",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 20
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.6,
+      -0.5
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0.6,
+      -0.5
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.4,
+      -0.5
+     ],
+     "turn": 0,
+     "pose": "sit"
+    }
+   ],
+   "mood": "still_night",
+   "behind_ok": true
+  },
+  {
+   "id": 81,
+   "part": 3,
+   "say": "They fly low, between the mountains, with no lights. It takes ninety minutes. Nobody stops them.",
+   "feel": "dread",
+   "see": "h",
+   "want": "Has nobody heard them?",
+   "tension": 7,
+   "set": "field",
+   "size": "wide",
+   "from": 155,
+   "move": "follow",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "two dark helicopters in a valley",
+     "at": [
+      0,
+      0
+     ],
+     "y": 9,
+     "to": [
+      0,
+      -80
+     ]
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -24,
+      -10
+     ],
+     "y": 13,
+     "to": [
+      -24,
+      -90
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      70,
+      -120
+     ],
+     "turn": 90
+    },
+    {
+     "is": "mountains",
+     "at": [
+      -70,
+      -120
+     ],
+     "turn": 90,
+     "seed": 21
+    }
+   ],
+   "mood": "still_night",
+   "air": 0.4,
+   "hold": 0.5,
+   "up": 8,
+   "night": true
+  },
+  {
+   "id": 82,
+   "part": 3,
+   "say": "In Washington, it is Sunday afternoon. The President sits in the corner of a small room, watching a screen.",
+   "feel": "tension",
+   "see": "pr",
+   "want": "What does he see?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "pr",
+     "name": "a man on a low chair in a corner, from behind",
+     "at": [
+      0.8,
+      0
+     ],
+     "turn": 170,
+     "pose": "sit"
+    },
+    {
+     "is": "photo",
+     "at": [
+      0,
+      -2.6
+     ],
+     "y": 0.55,
+     "scale": 1.1,
+     "text": " "
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.8,
+      -0.6
+     ],
+     "turn": 170,
+     "pose": "sit"
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.7,
+      -0.4
+     ],
+     "turn": 160
+    }
+   ],
+   "turn": "the small room",
+   "air": 0.6,
+   "text": "WASHINGTON",
+   "behind_ok": true
+  },
+  {
+   "id": 83,
+   "part": 3,
+   "say": "The plan is for the first helicopter to hover over the yard, while the men slide down ropes.",
+   "feel": "tension",
+   "see": "h",
+   "want": "Does it hold still?",
+   "tension": 7,
+   "set": "field",
+   "size": "wide",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "one helicopter over the yard",
+     "at": [
+      0,
+      10
+     ],
+     "y": 16,
+     "to": [
+      0,
+      9
+     ],
+     "turn": 70
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    }
+   ],
+   "air": 0.6,
+   "night": true,
+   "eye": [
+    30,
+    4,
+    52
+   ],
+   "eye2": [
+    27,
+    4,
+    47
+   ],
+   "look": [
+    0,
+    11,
+    6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 84,
+   "part": 3,
+   "say": "But as it slows down, it starts to sink.",
+   "feel": "shock",
+   "see": "h",
+   "want": "Why is it sinking?",
+   "tension": 9,
+   "set": "field",
+   "size": "medium",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "it sinks behind the wall",
+     "at": [
+      0,
+      10
+     ],
+     "to": [
+      0.6,
+      11
+     ],
+     "y": 15,
+     "toY": 6,
+     "turn": 70
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    }
+   ],
+   "hold": 0.5,
+   "hit": true,
+   "must": true,
+   "eye": [
+    22,
+    4,
+    46
+   ],
+   "eye2": [
+    22,
+    4,
+    44
+   ],
+   "look": [
+    0,
+    11,
+    8
+   ],
+   "look2": [
+    0,
+    6,
+    9
+   ],
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 85,
+   "part": 3,
+   "say": "This is what the fence didn't show them. A fence lets the wind from the rotors blow away.",
+   "feel": "curiosity",
+   "see": "g",
+   "want": "And a wall?",
+   "tension": 5,
+   "set": "table",
+   "size": "full",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "gate",
+     "id": "g",
+     "name": "the model: the wind goes through a fence",
+     "at": [
+      -0.5,
+      0
+     ],
+     "scale": 0.35
+    },
+    {
+     "is": "gate",
+     "at": [
+      0.05,
+      0
+     ],
+     "scale": 0.35
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -0.2,
+      -0.4
+     ],
+     "y": 0.75,
+     "scale": 0.06
+    },
+    {
+     "is": "arrow",
+     "at": [
+      -0.2,
+      -0.3
+     ],
+     "y": 0.1,
+     "tip2": [
+      0,
+      1.1
+     ]
+    }
+   ],
+   "mood": "table",
+   "turn": "time stops: how it went wrong",
+   "air": 0.4,
+   "up": 14,
+   "answers": [
+    84
+   ]
+  },
+  {
+   "id": 86,
+   "part": 3,
+   "say": "A solid wall traps it. The air is warm, the machine is heavy, and it falls into its own wind.",
+   "feel": "tension",
+   "see": "b",
+   "want": "Will it crash?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "b",
+     "name": "the model: the wind turns round at a wall",
+     "at": [
+      0,
+      0.35
+     ],
+     "size": [
+      1.3,
+      0.5,
+      0.05
+     ]
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      0,
+      -0.2
+     ],
+     "y": 0.75,
+     "scale": 0.06
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.65,
+      0
+     ],
+     "size": [
+      0.05,
+      0.5,
+      0.7
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.65,
+      0
+     ],
+     "size": [
+      0.05,
+      0.5,
+      0.7
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 26,
+   "behind_ok": true,
+   "answers": [
+    69
+   ]
+  },
+  {
+   "id": 87,
+   "part": 3,
+   "say": "The tail hits the wall. The pilot pushes the nose down into the dirt,",
+   "feel": "shock",
+   "see": "h",
+   "want": "Does it roll over?",
+   "tension": 10,
+   "set": "field",
+   "size": "full",
+   "from": 35,
+   "move": "still",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "the machine leans on the wall, nose in the earth",
+     "at": [
+      0,
+      13
+     ],
+     "y": 2.5,
+     "turn": 0,
+     "tip": 18
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    }
+   ],
+   "turn": "back in the noise",
+   "air": 0.4,
+   "hit": true,
+   "eye": [
+    25,
+    5,
+    30
+   ],
+   "eye2": [
+    23,
+    5,
+    28
+   ],
+   "look": [
+    0,
+    3.5,
+    12
+   ],
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 88,
+   "part": 3,
+   "say": "and stops it from rolling over.",
+   "feel": "tension",
+   "see": "pi",
+   "want": "Is anyone hurt?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "pi",
+     "name": "a pilot, both hands on the stick",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.7,
+      0.3
+     ],
+     "size": [
+      0.06,
+      1.7,
+      0.08
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.7,
+      0.3
+     ],
+     "size": [
+      0.06,
+      1.7,
+      0.08
+     ]
+    }
+   ],
+   "hold": 0.4
+  },
+  {
+   "id": 89,
+   "part": 3,
+   "say": "The raid has barely begun, and the plan is gone. But nobody is badly hurt.",
+   "feel": "dread",
+   "see": "w",
+   "want": "Do they turn back?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "w",
+     "name": "a broken tail on top of the wall, dust",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      12,
+      4.5,
+      0.4
+     ]
+    },
+    {
+     "is": "rock",
+     "at": [
+      3,
+      2
+     ],
+     "scale": 1.5
+    }
+   ],
+   "air": 0.4,
+   "quiet": true,
+   "night": true
+  },
+  {
+   "id": 90,
+   "part": 3,
+   "say": "And McRaven has already decided what he'll do if he loses a helicopter.",
+   "feel": "tension",
+   "see": "mc",
+   "want": "What will he do?",
+   "tension": 7,
+   "set": "room",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "mc",
+     "name": "an officer before screens, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "photo",
+     "at": [
+      -1,
+      -2.6
+     ],
+     "y": 1.2,
+     "text": " "
+    },
+    {
+     "is": "photo",
+     "at": [
+      1,
+      -2.6
+     ],
+     "y": 1.2,
+     "text": " "
+    }
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 91,
+   "part": 3,
+   "say": "His voice doesn't change. He calls for the spare.",
+   "feel": "tension",
+   "see": "r",
+   "want": "Is there time?",
+   "tension": 6,
+   "set": "table",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "phone",
+     "id": "r",
+     "name": "a hand puts down a radio phone",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.6,
+      -0.4
+     ]
+    }
+   ],
+   "hold": 0.5,
+   "up": 18
+  },
+  {
+   "id": 92,
+   "part": 3,
+   "say": "The SEALs climb out, and keep going. They blow open the gates.",
+   "feel": "tension",
+   "see": "so",
+   "want": "Who hears them?",
+   "tension": 8,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "soldiers come out of the dust",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.2,
+      -1.5
+     ],
+     "to": [
+      -1.2,
+      1.5
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.2,
+      -2
+     ],
+     "to": [
+      1.2,
+      1
+     ],
+     "pose": "hold"
+    }
+   ],
+   "air": 0.4,
+   "hit": true,
+   "night": true
+  },
+  {
+   "id": 93,
+   "part": 3,
+   "say": "There is shooting at the guest house, and the courier is killed.",
+   "feel": "dread",
+   "see": "d",
+   "want": "Who fired first?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": 12,
+   "move": "still",
+   "things": [
+    {
+     "is": "door",
+     "id": "d",
+     "name": "a small house, flashes behind the glass",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -3,
+      -0.2
+     ],
+     "size": [
+      5,
+      3,
+      0.3
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      3,
+      -0.2
+     ],
+     "size": [
+      5,
+      3,
+      0.3
+     ]
+    }
+   ],
+   "quiet": true,
+   "night": true
+  },
+  {
+   "id": 94,
+   "part": 3,
+   "say": "In the main house they find his brother, his brother's wife, and one of bin Laden's sons.",
+   "feel": "dread",
+   "see": "st",
+   "want": "What happens to them?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "full",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "st",
+     "name": "green lines of light in a dark corridor",
+     "at": [
+      0,
+      1
+     ],
+     "to": [
+      0,
+      -2.2
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.55,
+      0
+     ],
+     "to": [
+      -0.55,
+      -3.2
+     ],
+     "pose": "hold"
+    }
+   ],
+   "air": 0.8,
+   "up": 4
+  },
+  {
+   "id": 95,
+   "part": 3,
+   "say": "All three are killed. Accounts still differ on who was armed, and who fired.",
+   "feel": "dread",
+   "see": "la",
+   "want": "What do the accounts say?",
+   "tension": 6,
+   "set": "corridor",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "lamp",
+     "id": "la",
+     "name": "a lamp on the floor, an open door",
+     "at": [
+      0.4,
+      -1.8
+     ]
+    },
+    {
+     "is": "door",
+     "at": [
+      0,
+      -3
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      -0.7,
+      -1.7
+     ],
+     "turn": 70
+    }
+   ],
+   "hold": 0.5,
+   "quiet": true,
+   "up": 8
+  },
+  {
+   "id": 96,
+   "part": 3,
+   "say": "There are children on every floor.",
+   "feel": "dread",
+   "see": "k",
+   "want": "What do they see?",
+   "tension": 8,
+   "set": "corridor",
+   "size": "medium",
+   "from": 165,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "k",
+     "name": "children in a doorway, from behind",
+     "at": [
+      -0.3,
+      0
+     ],
+     "scale": 0.72,
+     "turn": 180
+    },
+    {
+     "is": "person",
+     "at": [
+      0.35,
+      -0.2
+     ],
+     "scale": 0.55,
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0,
+      -3.4
+     ],
+     "turn": 180,
+     "pose": "hold"
+    }
+   ],
+   "mood": "still_night",
+   "turn": "their view: small, quiet",
+   "air": 0.4,
+   "hold": 0.9,
+   "behind_ok": true
+  },
+  {
+   "id": 97,
+   "part": 3,
+   "say": "They climb in the dark, seeing only green.",
+   "feel": "tension",
+   "see": "so",
+   "want": "What is at the top?",
+   "tension": 9,
+   "set": "corridor",
+   "size": "full",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "at": [
+      0,
+      -1.6
+     ],
+     "size": [
+      2.4,
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -1.9500000000000002
+     ],
+     "size": [
+      2.4,
+      0.4,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.3
+     ],
+     "size": [
+      2.4,
+      0.6000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.65
+     ],
+     "size": [
+      2.4,
+      0.8,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.0
+     ],
+     "size": [
+      2.4,
+      1.0,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.35
+     ],
+     "size": [
+      2.4,
+      1.2000000000000002,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.6999999999999997
+     ],
+     "size": [
+      2.4,
+      1.4000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -4.05
+     ],
+     "size": [
+      2.4,
+      1.6,
+      0.35
+     ]
+    },
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "soldiers on the stairs, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "hold"
+    }
+   ],
+   "turn": "up the stairs",
+   "air": 0.4,
+   "up": 4
+  },
+  {
+   "id": 98,
+   "part": 3,
+   "say": "At the top of the stairs, a tall man looks out from a doorway,",
+   "feel": "dread",
+   "see": "him",
+   "want": "Is it him?",
+   "tension": 10,
+   "set": "corridor",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.2
+     ],
+     "size": [
+      2.4,
+      0.2,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.5500000000000003
+     ],
+     "size": [
+      2.4,
+      0.4,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -2.9000000000000004
+     ],
+     "size": [
+      2.4,
+      0.6000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.25
+     ],
+     "size": [
+      2.4,
+      0.8,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.6
+     ],
+     "size": [
+      2.4,
+      1.0,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3.95
+     ],
+     "size": [
+      2.4,
+      1.2000000000000002,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -4.3
+     ],
+     "size": [
+      2.4,
+      1.4000000000000001,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -4.65
+     ],
+     "size": [
+      2.4,
+      1.6,
+      0.35
+     ]
+    },
+    {
+     "is": "man",
+     "id": "him",
+     "name": "a tall shadow in a doorway above",
+     "at": [
+      0,
+      -4.4
+     ],
+     "y": 1.4,
+     "turn": 0,
+     "scale": 1.1
+    },
+    {
+     "is": "door",
+     "at": [
+      0,
+      -4.9
+     ],
+     "y": 1.4
+    }
+   ],
+   "up": -2,
+   "behind_ok": true
+  },
+  {
+   "id": 99,
+   "part": 3,
+   "say": "and a SEAL fires.",
+   "feel": "shock",
+   "see": "sh",
+   "want": "Did he hit him?",
+   "tension": 10,
+   "set": "corridor",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "door",
+     "id": "sh",
+     "name": "only a flash round a door",
+     "at": [
+      0,
+      -2
+     ]
+    }
+   ],
+   "hold": 1.4,
+   "hit": true
+  },
+  {
+   "id": 100,
+   "part": 3,
+   "say": "He is unarmed. Two guns are found in the room later.",
+   "feel": "dread",
+   "see": "gu",
+   "want": "Then why did they shoot?",
+   "tension": 7,
+   "set": "room",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "gu",
+     "name": "a shelf above a door, a dark shape on it",
+     "at": [
+      0,
+      -3.05
+     ],
+     "y": 2.2,
+     "size": [
+      1.3,
+      0.1,
+      0.3
+     ]
+    },
+    {
+     "is": "door",
+     "at": [
+      0,
+      -3.1
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "one torch, no sound",
+   "air": 0.5,
+   "up": 2,
+   "quiet": true
+  },
+  {
+   "id": 101,
+   "part": 3,
+   "say": "Who fired the last shots is something the men who were there still disagree about.",
+   "feel": "loneliness",
+   "see": "so",
+   "want": "Who is telling the truth?",
+   "tension": 6,
+   "set": "none",
+   "size": "wide",
+   "from": 170,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "two soldiers, backs to each other",
+     "at": [
+      -0.6,
+      0
+     ],
+     "turn": 140
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0.7,
+      0
+     ],
+     "turn": -140
+    }
+   ],
+   "mood": "still_night",
+   "behind_ok": true
+  },
+  {
+   "id": 102,
+   "part": 3,
+   "say": "But by the CIA's own timeline, it has taken nine minutes.",
+   "feel": "wonder",
+   "see": "t",
+   "want": "Is it over?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the time",
+     "at": [
+      0,
+      0
+     ],
+     "text": "9 MINUTES",
+     "px": 240
+    }
+   ],
+   "mood": "still_night",
+   "air": 0.4,
+   "hold": 0.7
+  },
+  {
+   "id": 103,
+   "part": 3,
+   "say": "Then the radio speaks. For God and country. Geronimo, Geronimo, Geronimo.",
+   "feel": "shock",
+   "see": "ra",
+   "want": "What does it mean?",
+   "tension": 9,
+   "set": "table",
+   "size": "full",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ra",
+     "name": "a radio on a table, a green light",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.7,
+      0.35,
+      0.25
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.8,
+      -0.3
+     ]
+    }
+   ],
+   "turn": "Washington hears it too",
+   "air": 0.5,
+   "hold": 0.6,
+   "up": 10,
+   "answers": [
+    9
+   ]
+  },
+  {
+   "id": 104,
+   "part": 3,
+   "say": "It is the code word for bin Laden. But a code word isn't proof.",
+   "feel": "tension",
+   "see": "pr",
+   "want": "How can they prove it?",
+   "tension": 7,
+   "set": "room",
+   "size": "medium",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "pr",
+     "name": "the man in the corner chair, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "photo",
+     "at": [
+      0,
+      -2.4
+     ],
+     "y": 0.55,
+     "scale": 1.0,
+     "text": " "
+    }
+   ],
+   "must": true
+  },
+  {
+   "id": 105,
+   "part": 3,
+   "say": "And they are still a hundred and sixty miles inside Pakistan.",
+   "feel": "tension",
+   "see": "ar",
+   "want": "Do they get out?",
+   "tension": 8,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "the long way back",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      73.24,
+      34.17
+     ],
+     "ll2": [
+      70.45,
+      34.43
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      73.24,
+      34.17
+     ],
+     "text": "ABBOTTABAD"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      70.45,
+      34.43
+     ],
+     "text": "JALALABAD"
+    }
+   ],
+   "box": [
+    69,
+    32.6,
+    74.6,
+    36
+   ],
+   "hold": 1.2,
+   "must": true,
+   "eye": [
+    0.1,
+    2.7,
+    1.8
+   ],
+   "eye2": [
+    0.2,
+    2.1,
+    1.5
+   ],
+   "look": [
+    0.1,
+    0,
+    0
+   ],
+   "look2": [
+    0.25,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 106,
+   "part": 4,
+   "say": "McRaven has given them thirty minutes. After that, he believes, every raid starts to go wrong.",
+   "feel": "tension",
+   "see": "t",
+   "want": "How much is left?",
+   "tension": 6,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "a clock runs",
+     "at": [
+      0,
+      0
+     ],
+     "text": "30:00",
+     "px": 330
+    }
+   ],
+   "air": 0.9
+  },
+  {
+   "id": 107,
+   "part": 4,
+   "say": "Then the commander on the ground calls. They have found computers, hard drives, and piles of papers.",
+   "feel": "tension",
+   "see": "pp",
+   "want": "What is in them?",
+   "tension": 5,
+   "set": "room",
+   "size": "wide",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "table",
+     "id": "pp",
+     "name": "a room full of papers and drives",
+     "at": [
+      0,
+      -0.6
+     ]
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      -1
+     ],
+     "n": 60
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.2,
+      -0.4
+     ],
+     "turn": 60,
+     "pose": "phone"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.3,
+      -1
+     ],
+     "turn": -60,
+     "pose": "bend"
+    }
+   ],
+   "air": 0.3,
+   "up": 14,
+   "behind_ok": true
+  },
+  {
+   "id": 108,
+   "part": 4,
+   "say": "They're putting it all into rubbish bags. McRaven looks at his watch, and lets them stay.",
+   "feel": "tension",
+   "see": "ba",
+   "want": "Is that a mistake?",
+   "tension": 7,
+   "set": "room",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bag",
+     "id": "ba",
+     "name": "black bags, filled in a hurry",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.9,
+      -0.3
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.8,
+      -0.6
+     ],
+     "turn": 50,
+     "pose": "bend"
+    }
+   ],
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 109,
+   "part": 4,
+   "say": "Outside, people are coming out of their houses.",
+   "feel": "dread",
+   "see": "p",
+   "want": "What if they come closer?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "neighbours in a dark lane",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0.3,
+      1.6
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      1.2,
+      -0.6
+     ],
+     "to": [
+      1.2,
+      0.8
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.4,
+      -1
+     ],
+     "to": [
+      -1.2,
+      0.5
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      -9,
+      -12
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      9,
+      -14
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "outside: a sleepy street wakes up",
+   "air": 0.5,
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 110,
+   "part": 4,
+   "say": "The interpreter tells them to go home, and turn off the lights.",
+   "feel": "dread",
+   "see": "i",
+   "want": "Do they obey?",
+   "tension": 5,
+   "set": "field",
+   "size": "medium",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "i",
+     "name": "a man with a raised hand at a gate",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "wave"
+    },
+    {
+     "is": "dog",
+     "at": [
+      0.8,
+      0.2
+     ],
+     "turn": 10
+    }
+   ],
+   "mood": "still_night",
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 111,
+   "part": 4,
+   "say": "Pakistan's army is starting to wake up. Fighter jets are getting ready.",
+   "feel": "tension",
+   "see": "j",
+   "want": "Who is faster?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "plane",
+     "id": "j",
+     "name": "a jet rolls out of a hangar",
+     "at": [
+      0,
+      0
+     ],
+     "y": 2,
+     "to": [
+      0,
+      8
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -30
+     ],
+     "size": [
+      40,
+      9,
+      10
+     ]
+    }
+   ],
+   "turn": "an air base",
+   "air": 0.4,
+   "up": 8,
+   "night": true
+  },
+  {
+   "id": 112,
+   "part": 4,
+   "say": "The SEALs pack the broken helicopter with explosives, and blow it apart, so nobody can study it.",
+   "feel": "shock",
+   "see": "h",
+   "want": "Has everyone seen that?",
+   "tension": 8,
+   "set": "field",
+   "size": "full",
+   "from": 35,
+   "move": "still",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "a flash behind the wall",
+     "at": [
+      0,
+      13
+     ],
+     "y": 2.5,
+     "turn": 0,
+     "tip": 18
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    }
+   ],
+   "air": 0.4,
+   "hit": true,
+   "eye": [
+    34,
+    8,
+    46
+   ],
+   "eye2": [
+    36,
+    8,
+    48
+   ],
+   "look": [
+    0,
+    5,
+    10
+   ],
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 113,
+   "part": 4,
+   "say": "At forty-eight minutes, by McRaven's count, they are gone.",
+   "feel": "loneliness",
+   "see": "h",
+   "want": "Are they safe now?",
+   "tension": 5,
+   "set": "field",
+   "size": "wide",
+   "from": 160,
+   "move": "still",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "the sound moves away over the town",
+     "at": [
+      0,
+      0
+     ],
+     "y": 22,
+     "to": [
+      0,
+      -60
+     ]
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -16,
+      14
+     ],
+     "y": 26,
+     "to": [
+      -16,
+      -46
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "suddenly quiet",
+   "hold": 1.0,
+   "text": "48:00",
+   "up": 3,
+   "night": true
+  },
+  {
+   "id": 114,
+   "part": 4,
+   "say": "But they don't have enough fuel to get home.",
+   "feel": "tension",
+   "see": "g",
+   "want": "What now?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "g",
+     "name": "a needle near empty",
+     "at": [
+      0,
+      0
+     ],
+     "text": "FUEL\n▮▯▯▯▯▯",
+     "px": 210
+    }
+   ],
+   "turn": "a warning light",
+   "air": 0.4
+  },
+  {
+   "id": 115,
+   "part": 4,
+   "say": "So, in the dark, still inside Pakistan, they land.",
+   "feel": "tension",
+   "see": "h",
+   "want": "Out in the open?",
+   "tension": 8,
+   "set": "field",
+   "size": "vast",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "a helicopter on an empty field",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.8
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -30,
+      -20
+     ],
+     "y": 2.2
+    }
+   ],
+   "hold": 0.8,
+   "up": 8,
+   "quiet": true,
+   "night": true
+  },
+  {
+   "id": 116,
+   "part": 4,
+   "say": "It takes nineteen minutes. McRaven calls them the longest of his life.",
+   "feel": "tension",
+   "see": "mc",
+   "want": "Will anyone find them?",
+   "tension": 9,
+   "set": "room",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "mc",
+     "name": "an officer from behind, a wall clock before him",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "photo",
+     "at": [
+      -0.7,
+      -2.8
+     ],
+     "y": 1.4,
+     "scale": 0.6,
+     "text": "19:00",
+     "px": 300
+    }
+   ],
+   "air": 0.4,
+   "behind_ok": true
+  },
+  {
+   "id": 117,
+   "part": 4,
+   "say": "And then some local people walk up, and ask what is going on.",
+   "feel": "tension",
+   "see": "p",
+   "want": "Do they call the police?",
+   "tension": 8,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "three people from a village, a small lamp",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      1.4
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0.9,
+      -0.3
+     ],
+     "to": [
+      0.9,
+      1
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.9,
+      -0.4
+     ],
+     "to": [
+      -0.9,
+      0.9
+     ]
+    }
+   ],
+   "air": 0.3,
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 118,
+   "part": 4,
+   "say": "Just an exercise, they are told. Can we watch? Sure.",
+   "feel": "wonder",
+   "see": "so",
+   "want": "And they believe it?",
+   "tension": 5,
+   "set": "field",
+   "size": "medium",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "a soldier lifts a hand, all calm",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "wave"
+    },
+    {
+     "is": "person",
+     "at": [
+      0.9,
+      1.0
+     ],
+     "turn": 200
+    }
+   ],
+   "mood": "still_night",
+   "turn": "the danger turns into a joke",
+   "hold": 0.3,
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 119,
+   "part": 4,
+   "say": "So they stand there, and watch.",
+   "feel": "wonder",
+   "see": "p",
+   "want": "Did they ever learn the truth?",
+   "tension": 3,
+   "set": "field",
+   "size": "wide",
+   "from": 172,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "three small backs, a helicopter beyond",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "person",
+     "at": [
+      0.8,
+      0.1
+     ],
+     "turn": 175
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.8,
+      0.1
+     ],
+     "turn": 185
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      0,
+      -26
+     ],
+     "y": 1.8,
+     "turn": 60
+    }
+   ],
+   "mood": "still_night",
+   "hold": 1.6,
+   "quiet": true,
+   "behind_ok": true,
+   "night": true
+  },
+  {
+   "id": 120,
+   "part": 4,
+   "say": "The jets arrive too late. Before sunrise, everybody is back in Afghanistan.",
+   "feel": "relief",
+   "see": "h",
+   "want": "Everybody?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 30,
+   "move": "follow",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "helicopters before a bright sky",
+     "at": [
+      0,
+      0
+     ],
+     "y": 16,
+     "to": [
+      0,
+      -30
+     ]
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -14,
+      12
+     ],
+     "y": 19,
+     "to": [
+      -14,
+      -18
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -200
+     ]
+    }
+   ],
+   "mood": "victory",
+   "turn": "first sun",
+   "air": 0.5,
+   "up": -3,
+   "answers": [
+    105
+   ],
+   "night": true
+  },
+  {
+   "id": 121,
+   "part": 4,
+   "say": "And there is still the same question. Is it him?",
+   "feel": "wonder",
+   "see": "ha",
+   "want": "Is it him?!",
+   "tension": 7,
+   "set": "none",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ha",
+     "name": "a hangar, dawn light, a long shape under a sheet",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      2.1,
+      0.35,
+      0.7
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.8,
+      -1
+     ],
+     "turn": 60
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.8,
+      -1.2
+     ],
+     "turn": -60
+    }
+   ],
+   "mood": "first_light",
+   "turn": "dawn in a hangar",
+   "air": 0.6,
+   "hold": 0.8,
+   "must": true,
+   "quiet": true,
+   "up": 8
+  },
+  {
+   "id": 122,
+   "part": 4,
+   "say": "They need to know how tall he is. But nobody has brought a tape measure.",
+   "feel": "wonder",
+   "see": "so",
+   "want": "What do they do?",
+   "tension": 4,
+   "set": "none",
+   "size": "medium",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "a soldier looks at empty hands",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 10,
+     "pose": "hold"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0.9,
+      -0.5
+     ],
+     "turn": -30
+    }
+   ],
+   "mood": "first_light",
+   "behind_ok": true
+  },
+  {
+   "id": 123,
+   "part": 4,
+   "say": "So a SEAL, about six foot three, lies down on the floor next to the body.",
+   "feel": "wonder",
+   "see": "so",
+   "want": "Is that proof?",
+   "tension": 6,
+   "set": "none",
+   "size": "wide",
+   "from": -90,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "a man lies down beside the sheet",
+     "at": [
+      0,
+      0.95
+     ],
+     "pose": "lie",
+     "turn": 90
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      2.1,
+      0.35,
+      0.7
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.6,
+      -1.2
+     ],
+     "turn": 10
+    }
+   ],
+   "mood": "first_light",
+   "up": 30,
+   "behind_ok": true
+  },
+  {
+   "id": 124,
+   "part": 4,
+   "say": "It is close enough. Then the face matches. Then the DNA.",
+   "feel": "shock",
+   "see": "p",
+   "want": "So it is him?",
+   "tension": 9,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "p",
+     "name": "three lines, three ticks",
+     "at": [
+      0,
+      0
+     ],
+     "text": "HEIGHT  ✓\nFACE  ✓\nDNA  ✓",
+     "turn": -3,
+     "scale": 1.2,
+     "px": 140
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.4,
+   "hit": true,
+   "answers": [
+    104,
+    121
+   ]
+  },
+  {
+   "id": 125,
+   "part": 4,
+   "say": "The chance of a mistake is close to zero.",
+   "feel": "shock",
+   "see": "t",
+   "want": "What did they do with him?",
+   "tension": 8,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the answer",
+     "at": [
+      0,
+      0
+     ],
+     "text": "IT IS HIM.",
+     "px": 220
+    }
+   ],
+   "mood": "first_light",
+   "hold": 1.2,
+   "answers": [
+    48,
+    53,
+    75,
+    "film"
+   ]
+  },
+  {
+   "id": 126,
+   "part": 4,
+   "say": "Later, the President gives McRaven a present. It is a tape measure.",
+   "feel": "amusement",
+   "see": "ta",
+   "want": "Did he laugh?",
+   "tension": 3,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "tape",
+     "id": "ta",
+     "name": "a tape measure on a wooden plate",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.5
+    }
+   ],
+   "mood": "warm_office",
+   "turn": "a joke, warm lamps",
+   "air": 0.4,
+   "hold": 1.0,
+   "up": 24
+  },
+  {
+   "id": 127,
+   "part": 4,
+   "say": "That night, Obama tells the world.",
+   "feel": "hope",
+   "see": "pr",
+   "want": "How does the world take it?",
+   "tension": 5,
+   "set": "corridor",
+   "size": "wide",
+   "from": "behind",
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "pr",
+     "name": "a man walks down a long corridor, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -2
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0,
+      -6
+     ],
+     "scale": 3
+    }
+   ],
+   "mood": "first_light",
+   "turn": "a long corridor, light at the end",
+   "air": 0.5,
+   "hold": 0.6
+  },
+  {
+   "id": 128,
+   "part": 4,
+   "say": "Less than a day after the raid, bin Laden is buried at sea, from an American aircraft carrier.",
+   "feel": "loneliness",
+   "see": "sh",
+   "want": "Why at sea?",
+   "tension": 4,
+   "set": "sea",
+   "size": "full",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "carrier",
+     "id": "sh",
+     "name": "a carrier on grey water, far away",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      10
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "grey sea",
+   "quiet": true,
+   "hold": 0.6,
+   "up": 14
+  },
+  {
+   "id": 129,
+   "part": 4,
+   "say": "But some questions stay open. How could he live for years beside a military academy?",
+   "feel": "curiosity",
+   "see": "house",
+   "want": "Who helped him?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 30,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "building",
+     "id": "house",
+     "name": "the house in daylight, soldiers at the gate",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      10,
+      9,
+      8
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      15,
+      0
+     ],
+     "size": [
+      0.4,
+      3.6,
+      32
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      16
+     ],
+     "size": [
+      30,
+      3.6,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -10,
+      11
+     ],
+     "size": [
+      6,
+      3,
+      5
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -3,
+      18
+     ],
+     "turn": 0
+    },
+    {
+     "is": "soldier",
+     "at": [
+      3,
+      18
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "the morning after",
+   "air": 0.6,
+   "up": 18
+  },
+  {
+   "id": 130,
+   "part": 4,
+   "say": "Pakistan's own investigation blamed the failure of its army, its police, and its spies.",
+   "feel": "curiosity",
+   "see": "f",
+   "want": "Failure, or something else?",
+   "tension": 4,
+   "set": "table",
+   "size": "medium",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "f",
+     "name": "a thick report",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.055,
+     "text": "REPORT",
+     "turn": -4,
+     "scale": 1.3,
+     "px": 190
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.5,
+      0.05,
+      0.7
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 44,
+   "answers": [
+    40
+   ]
+  },
+  {
+   "id": 131,
+   "part": 4,
+   "say": "It couldn't rule out that somebody helped him.",
+   "feel": "curiosity",
+   "see": "ch",
+   "want": "Will we ever know?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 15,
+   "move": "pull",
+   "things": [
+    {
+     "is": "chair",
+     "id": "ch",
+     "name": "an empty chair at the table",
+     "at": [
+      0,
+      -1
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.2,
+      -0.8
+     ],
+     "turn": 30,
+     "pose": "sit"
+    }
+   ],
+   "mood": "plain_day",
+   "hold": 0.7,
+   "behind_ok": true,
+   "up": 10
+  },
+  {
+   "id": 132,
+   "part": 4,
+   "say": "And in those rubbish bags, the CIA found one more thing.",
+   "feel": "curiosity",
+   "see": "l",
+   "want": "What was it?",
+   "tension": 5,
+   "set": "table",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "l",
+     "name": "a mountain of paper, one sheet is pulled out",
+     "at": [
+      0,
+      0.1
+     ],
+     "y": 0.1,
+     "turn": 8,
+     "text": "~~~~\n~~~~",
+     "px": 190
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.8,
+      -0.4
+     ],
+     "turn": 11
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.8,
+      -0.10000000000000003
+     ],
+     "turn": -10
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.4,
+      -0.4
+     ],
+     "turn": -2
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.4,
+      -0.10000000000000003
+     ],
+     "turn": 7
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.0,
+      -0.4
+     ],
+     "turn": -15
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.0,
+      -0.10000000000000003
+     ],
+     "turn": -6
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.4,
+      -0.4
+     ],
+     "turn": 2
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.4,
+      -0.10000000000000003
+     ],
+     "turn": 11
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.8,
+      -0.4
+     ],
+     "turn": -11
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.8,
+      -0.10000000000000003
+     ],
+     "turn": -2
+    },
+    {
+     "is": "lamp",
+     "at": [
+      1.0,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "turn": "weeks later, a desk",
+   "air": 0.6,
+   "up": 30,
+   "answers": [
+    108
+   ]
+  },
+  {
+   "id": 133,
+   "part": 4,
+   "say": "The brothers who protected bin Laden were exhausted, and wanted him gone.",
+   "feel": "tension",
+   "see": "br",
+   "want": "What did he answer?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": -48,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "br",
+     "name": "two men and a tall shadow",
+     "at": [
+      -0.6,
+      0
+     ],
+     "turn": 60,
+     "pose": "point"
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.3,
+      -0.4
+     ],
+     "turn": 60
+    },
+    {
+     "is": "man",
+     "at": [
+      0.9,
+      0
+     ],
+     "scale": 1.1,
+     "turn": -100
+    }
+   ],
+   "mood": "table",
+   "behind_ok": true
+  },
+  {
+   "id": 134,
+   "part": 4,
+   "say": "Three months before the raid, he agreed in writing to move out.",
+   "feel": "tension",
+   "see": "p",
+   "want": "When?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "still",
+   "things": [
+    {
+     "is": "paper",
+     "id": "p",
+     "name": "two lines at the bottom of the page",
+     "at": [
+      0,
+      0
+     ],
+     "text": "~~~~\n~~~~\nI AGREE",
+     "px": 170,
+     "turn": 2,
+     "scale": 1.2
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -1.2
+     ],
+     "turn": 0,
+     "pose": "write"
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 135,
+   "part": 4,
+   "say": "The date was September.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Did the CIA know?",
+   "tension": 9,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the date",
+     "at": [
+      0,
+      0
+     ],
+     "text": "SEPTEMBER",
+     "px": 250
+    }
+   ],
+   "mood": "table",
+   "air": 0.4,
+   "hold": 1.2,
+   "hit": true,
+   "quiet": true,
+   "answers": [
+    72
+   ]
+  },
+  {
+   "id": 136,
+   "part": 4,
+   "say": "The CIA had no idea. If they had missed that one dark week in May,",
+   "feel": "loneliness",
+   "see": "h",
+   "want": "What would have happened?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 150,
+   "move": "follow",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "h",
+     "name": "the helicopters again, another night",
+     "at": [
+      0,
+      0
+     ],
+     "y": 10,
+     "to": [
+      0,
+      -50
+     ]
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -20,
+      -14
+     ],
+     "y": 12,
+     "to": [
+      -20,
+      -64
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "a night that never was",
+   "air": 0.4,
+   "up": 6,
+   "night": true
+  },
+  {
+   "id": 137,
+   "part": 4,
+   "say": "and waited until they were sure, they could have landed at an empty house.",
+   "feel": "dread",
+   "see": "ro",
+   "want": "What if?",
+   "tension": 8,
+   "set": "room",
+   "size": "full",
+   "from": "front",
+   "move": "pull",
+   "things": [
+    {
+     "is": "bed",
+     "id": "ro",
+     "name": "the bedroom, empty, the door open",
+     "at": [
+      0,
+      -1.6
+     ],
+     "scale": 1.3
+    },
+    {
+     "is": "door",
+     "at": [
+      -2.2,
+      -3.1
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "hold": 1.6,
+   "quiet": true,
+   "up": 10
+  },
+  {
+   "id": 138,
+   "part": 4,
+   "say": "Nine months later, Pakistan knocked the house down. There is nothing there now.",
+   "feel": "wonder",
+   "see": "f",
+   "want": "What is left of it?",
+   "tension": 3,
+   "set": "field",
+   "size": "vast",
+   "from": 20,
+   "move": "pull",
+   "things": [
+    {
+     "is": "rock",
+     "id": "f",
+     "name": "an empty plot, a few stones, mountains",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 2.2
+    },
+    {
+     "is": "rock",
+     "at": [
+      4,
+      -3
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -190
+     ],
+     "scale": 0.8
+    }
+   ],
+   "mood": "first_light",
+   "turn": "daylight, wind",
+   "air": 0.8,
+   "hold": 0.6,
+   "up": 6
+  },
+  {
+   "id": 139,
+   "part": 4,
+   "say": "It took ten years to find the house.",
+   "feel": "wonder",
+   "see": "t",
+   "want": "And the man?",
+   "tension": 5,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "two numbers",
+     "at": [
+      0,
+      0
+     ],
+     "text": "10 YEARS",
+     "px": 250
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.6,
+   "hold": 0.3
+  },
+  {
+   "id": 140,
+   "part": 4,
+   "say": "It took nine minutes to find the man.",
+   "feel": "wonder",
+   "see": "f",
+   "want": "Was it worth it?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "f",
+     "name": "the last stone of a wall, wind",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      2.4,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -190
+     ],
+     "scale": 0.8
+    }
+   ],
+   "mood": "first_light",
+   "hold": 1.0,
+   "up": 6
+  },
+  {
+   "id": 141,
+   "part": 4,
+   "say": "",
+   "feel": "wonder",
+   "see": "f",
+   "want": "What would you have decided?",
+   "tension": 2,
+   "set": "field",
+   "size": "vast",
+   "from": 15,
+   "move": "pull",
+   "things": [
+    {
+     "is": "rock",
+     "id": "f",
+     "name": "only the empty ground, birds, wind",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 2.2
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -190
+     ],
+     "scale": 0.8
+    }
+   ],
+   "secs": 5.2,
+   "mood": "first_light",
+   "quiet": true,
+   "up": 8
+  }
+ ]
+}

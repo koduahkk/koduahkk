@@ -2,7 +2,7 @@
 
 **Title card:** `JANUARY 2011` / `THE MAN UPSTAIRS`
 **YouTube title ideas:** A 9-Year-Old Recognised Bin Laden Before the CIA Could · How America Found Bin Laden · The Man Upstairs: Inside Bin Laden's Last House
-**Status:** approved 2026-12-28. After that one line was corrected against its source: how long the girl's mother was held is not certain, so the film no longer gives a time.
+**Status:** ON HOLD. On 2026-12-28 the user chose the script of the first film instead (`../bin-laden-hunt/`). Approved 2026-12-28. After that one line was corrected against its source: how long the girl's mother was held is not certain, so the film no longer gives a time.
 **Format:** 16:9, 1080p, voice Daniel. Four parts, reviewed one at a time. A full remake of "The Hunt for Bin Laden" (film 2) with the new systems; the old film stays as it is.
 
 The viewer's question, held to the end: *who is the man upstairs?*
