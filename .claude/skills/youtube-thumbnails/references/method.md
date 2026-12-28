@@ -82,3 +82,4 @@ Studies disagree about faces and text ([vidIQ, 500 breakout thumbnails](https://
 
 - The Impossible Vault: not yet uploaded.
 - The Night They Took the President: not yet uploaded. A figure in one light colour between dark ones read best at phone size; a cut-open house beside it looked like a toy and was dropped.
+- The Hunt for Bin Laden (new version): not yet uploaded. A black figure in one bright doorway and a round sign as big as the car read best at phone size. Signs, plates and brand names on scanned models are painted out with `wipe()` (in that film's `scenes.py`), not covered with boxes. Do not crop away the thing that raises the question (the walls of the yard).

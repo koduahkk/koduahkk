@@ -3,6 +3,6 @@ import { thumbs } from '../../../.claude/skills/youtube-thumbnails/scripts/finis
 const here = path.dirname(new URL(import.meta.url).pathname), O = process.env.THUMB_OUT || here + '/out', to = process.env.THUMB_TO || here, p = n => ({ pic: `${O}/${n}.png`, mask: `${O}/${n}_mask.png` });
 await thumbs(to, {
   'thumbnail-1-tape': { ...p('tape'), look: { bright: 1.0, contrast: 1.28, sat: 1.3, bloom: .1, vignette: .75, dark: [[120, 60, 170, 1]] } },
-  'thumbnail-2-yard': { ...p('yard'), look: { crop: [640, 350, 1.16], bright: 1.15, contrast: 1.3, sat: .95, bloom: .12, vignette: .8, dark: [[60, 700, 420, .7], [1240, 720, 420, .7]] } },
-  'thumbnail-3-rhino': { ...p('rhino'), look: { bright: 1.15, contrast: 1.2, sat: 1.15, bloom: .22, vignette: .7 } },
+  'thumbnail-2-yard': { ...p('yard'), look: { bright: 1.12, contrast: 1.22, sat: .95, bloom: .12, vignette: .8, dark: [[60, 700, 420, .7], [1240, 720, 420, .7]] } },
+  'thumbnail-3-rhino': { ...p('rhino'), look: { bright: 1.15, contrast: 1.2, sat: 1.15, bloom: .18, vignette: .75, dark: [[340, 400, 330, .62]] } },
 });

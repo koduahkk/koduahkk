@@ -30,7 +30,7 @@ def shot_yard():
     """a walled yard from above: one man, a path he has worn in a circle, and a shadow twice as long as he is"""
     studio(110); T = 5.5; W = mat("wall", "#a9a49a", .85, bump=.35, scale=5, vary=.25); top = mat("top", "#c9c3b6", .8, bump=.2, scale=9)
     mesh("ground", [(-60, -60, -.02), (60, -60, -.02), (60, 60, -.02), (-60, 60, -.02)], [(0, 1, 2, 3)], mat("out", "#1a1d18", .95, bump=.4, scale=1.5, vary=.5))
-    g = mat("grass", "#56632f", .95, bump=1., scale=26, vary=.75); mesh("yard", [(-7, -4.6, 0), (7, -4.6, 0), (7, 4.6, 0), (-7, 4.6, 0)], [(0, 1, 2, 3)], g)
+    g = mat("grass", "#4d6236", .95, bump=1., scale=26, vary=.75); mesh("yard", [(-7, -4.6, 0), (7, -4.6, 0), (7, 4.6, 0), (-7, 4.6, 0)], [(0, 1, 2, 3)], g)
     for (x, y, a, b) in ((0, 4.8, 14.8, .4), (0, -4.8, 14.8, .4), (-7.2, 0, .4, 10), (7.2, 0, .4, 10)):
         box((a, b, T), (x, y, T / 2), W, .03); box((a + .14, b + .14, .16), (x, y, T + .08), top, .02)
         for k in range(-8, 9):
@@ -39,9 +39,9 @@ def shot_yard():
     for i in range(n):
         t = 2 * math.pi * i / n; w = .27 + .035 * math.sin(3 * t + 1) + .015 * math.sin(7 * t) + q.uniform(-.012, .012); r = 2.35 + .1 * math.sin(3 * t); V += [((r - w) * 1.35 * math.cos(t), (r - w) * math.sin(t), .012), ((r + w) * 1.35 * math.cos(t), (r + w) * math.sin(t), .012)]
     mesh("path", V, [(2 * i, 2 * i + 1, (2 * i + 3) % (2 * n), (2 * i + 2) % (2 * n)) for i in range(n)], mat("path", "#b89a66", .95, bump=.8, scale=22, vary=.45))
-    S = 1.45; P = (2.75, -1.35, 0); w = mat("cloth", "#f1ece0", .85, bump=.2, scale=30); p = person("Male_Adult_18", height=1.93 * S, at=P, yaw=2.5, act=WALK, frame=10, m=w, aims=ARMS2); rb = robe(P, 1.56 * S, .5 * S, w, .27 * S, .19 * S, 1.25, 2.5); hat = tube(.24 * S, .03, (P[0], P[1], 1.79 * S), mat("hat", "#15130f", .9), "z", .01); hat2 = tube(.115 * S, .2, (P[0], P[1], 1.86 * S), mat("hat", "#15130f", .9), "z", .05)
-    sun = lamp((26, -9, 17.5), (0, 0, 0), 62000, .15, "#ffd49a", spot=34, soft=.15); c = bpy.data.collections.new("cast"); [c.objects.link(x) for o in (p, rb, hat, hat2) for x in [o, *o.children_recursive]]; sun.light_linking.blocker_collection = c; lamp((-4, 6, 26), (0, 0, 0), 1500, 8, "#7fa3dc")
-    camera((.0, -7, 18.5), (.0, .1, 0), 46); shoot("yard", [p, rb, hat, hat2])
+    S = 1.45; P = (2.75, -1.35, 0); w = mat("cloth", "#f1ece0", .85, bump=.2, scale=30); p = person("Male_Adult_18", height=1.93 * S, at=P, yaw=2.5, act=WALK, frame=10, m=w, aims=ARMS2); skin(p); smooth(p, 1); rb = robe(P, 1.56 * S, .5 * S, w, .27 * S, .19 * S, 1.25, 2.5); hat = tube(.24 * S, .03, (P[0], P[1], 1.79 * S), mat("hat", "#15130f", .9), "z", .01); hat2 = tube(.115 * S, .2, (P[0], P[1], 1.86 * S), mat("hat", "#15130f", .9), "z", .05)
+    sun = lamp((26, -9, 17.5), (0, 0, 0), 62000, .15, "#ffe9cc", spot=34, soft=.15); c = bpy.data.collections.new("cast"); [c.objects.link(x) for o in (p, rb, hat, hat2) for x in [o, *o.children_recursive]]; sun.light_linking.blocker_collection = c; lamp((-4, 6, 26), (0, 0, 0), 1500, 8, "#7fa3dc")
+    camera((.0, -7, 18.5), (.0, .25, 0), 49); shoot("yard", [p, rb, hat, hat2])
 
 
 def slab(root, z):
@@ -50,6 +50,16 @@ def slab(root, z):
     for o in root.children_recursive:
         if o.type != "MESH": continue
         b = bmesh.new(); b.from_mesh(o.data); b.transform(o.matrix_world); b.normal_update(); bmesh.ops.delete(b, geom=[f for f in b.faces if max(v.co.z for v in f.verts) < z or (max(v.co.z for v in f.verts) < z + .18 and abs(f.normal.z) > .55)], context="FACES"); b.transform(o.matrix_world.inverted()); b.to_mesh(o.data); b.free()
+
+
+def skin(p, color="#8a5c3c"):
+    """head and hands get skin, the rest keeps its cloth"""
+    m = mat("skin", color, .6, sub=.05)
+    for o in p.children_recursive:
+        if o.type != "MESH": continue
+        n = {g.index: g.name for g in o.vertex_groups}; best = [n[max(v.groups, key=lambda g: g.weight).group] if v.groups else "" for v in o.data.vertices]; o.data.materials.append(m); k = len(o.data.materials) - 1
+        for f in o.data.polygons:
+            if sum(any(w in best[v] for w in ("Head", "Hand", "Finger")) for v in f.vertices) * 2 > len(f.vertices): f.material_index = k
 
 
 def wipe(root, jobs):
