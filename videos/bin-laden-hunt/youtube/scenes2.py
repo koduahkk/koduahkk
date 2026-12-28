@@ -8,7 +8,8 @@ E = lambda k, d: float(os.environ.get(k, d))
 
 
 def only(l, objs):
-    c = bpy.data.collections.new("lit"); [c.objects.link(x) for o in objs for x in [o, *o.children_recursive]]; l.light_linking.receiver_collection = c; return l
+    """this lamp lights only these objects"""
+    c = bpy.data.collections.new("lit"); [c.objects.link(x) for x in {x for o in objs for x in [o, *o.children_recursive]}]; l.light_linking.receiver_collection = c; return l
 
 
 def robe(at, top, low, m, w=.25, d=.15, flare=1.2, yaw=0):
@@ -61,10 +62,10 @@ def shot_window():
     for x in (-4.6, 4.6): box((1.7, .1, 1.9), (x, y - .27, 8.7), D, .02); box((1.95, .08, 2.15), (x, y - .24, 8.7), F, .02)
     box((8, .1, 10), (wx, y + 3, wz + 1.5), mat("lit", "#ffc873", .9, glow="#ffb24d", power=2.2), 0); [box((.12, .6, wh + .2), (wx + s * (ww / 2 + .03), y - .05, wz), F, .02) for s in (-1, 1)]; [box((ww + .3, .6, .12), (wx, y - .05, wz + s * (wh / 2 + .03)), F, .02) for s in (-1, 1)]
     K = mat("dark", "#050505", .95); P = (wx, y + .7, wz - wh / 2 - .55); p = person("Male_Adult_05", height=3.05, at=P, yaw=0, act=STAT, frame=12, m=K, aims={"L UpperArm": (.17, .02, -1), "R UpperArm": (-.17, .02, -1), "L Forearm": (.05, -.12, -1), "R Forearm": (-.05, -.12, -1)}); rb = robe(P, 2.36, .5, K, .37, .26, 1.1)
-    lamp((wx, y - .6, wz), (wx * .3, 0, 0), 900, 1.4, "#ffb45a"); S = []; k = mat("kit", "#2b2f24", .8, bump=.3, scale=40)
+    L = lamp((wx, y - .6, wz), (wx * .3, 0, 0), 90, 1.4, "#ffb45a"); S = []; k = mat("kit", "#2b2f24", .8, bump=.3, scale=40)
     for at, yw, fr in (((-1.55, .35, 0), math.pi - .1, 10), ((0, -.35, 0), math.pi, 24), ((1.55, .35, 0), math.pi + .1, 40)): S += soldier(at, yw, fr, k)
     lamp((-9, 6, 9), (0, 0, 1.2), 1500, 1.5, "#6f9dff"); lamp((9, 6, 9), (0, 0, 1.2), 1500, 1.5, "#6f9dff"); lamp((-12, 2, 16), (0, y, 7), 1500, 5, "#4d77c9"); lamp((0, -5, 4), (0, 0, 1.2), 26, 2, "#8fb0ff")
-    fog(.007, (34, 18.2, 17), (0, 3.6, 8.52), "#9db9ee"); camera((0, -5.6, 1.25), (0, 0, E("LZ", 2.42)), E("LENS", 36.5)); shoot("window", S)
+    fog(.007, (34, 18.2, 17), (0, 3.6, 8.52), "#9db9ee"); man = {p, rb, *p.children_recursive}; only(L, [o for o in bpy.data.objects if o.type == "MESH" and o not in man]); camera((0, -5.6, 1.25), (0, 0, E("LZ", 2.42)), E("LENS", 36.5)); shoot("window", S)
 
 
 def shot_crash():

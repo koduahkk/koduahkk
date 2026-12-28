@@ -6,7 +6,7 @@ await thumbs(to, {
   'thumbnail-2-yard': { ...p('yard'), look: { bright: 1.12, contrast: 1.22, sat: .95, bloom: .12, vignette: .8, dark: [[60, 700, 420, .7], [1240, 720, 420, .7]] } },
   'thumbnail-3-rhino': { ...p('rhino'), look: { bright: 1.15, contrast: 1.2, sat: 1.15, bloom: .18, vignette: .75, dark: [[340, 400, 330, .62]] } },
   // second set: scenes2.py
-  'thumbnail-4-eyes': { ...p('eyes'), look: { bright: 1.15, contrast: 1.2, sat: 1.15, bloom: .28, vignette: .5 } },
+  'thumbnail-4-eyes': { ...p('eyes'), look: { bright: 1.15, contrast: 1.2, sat: 1.15, bloom: .28, vignette: .6, dark: [[640, 40, 560, .75], [170, 420, 200, .6], [1110, 420, 200, .6]] } },
   'thumbnail-5-crash': { ...p('crash'), look: { bright: 1.12, contrast: 1.22, sat: 1.05, bloom: .15, vignette: .7 } },
   'thumbnail-6-window': { ...p('window'), look: { bright: 1.2, contrast: 1.28, sat: 1.1, bloom: .3, vignette: .7 } },
 });
