@@ -2569,6 +2569,7 @@
     }
    ],
    "mood": "table",
+   "hold": 3.4,
    "up": 50,
    "behind_ok": true
   },
