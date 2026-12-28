@@ -21,7 +21,8 @@
     "type": "sun",
     "color": "#4b3a28",
     "drop": 2.6
-   }
+   },
+   "seam": true
   },
   "build": {
    "thin": 0.7
@@ -42,20 +43,22 @@
   "wardrobe": {
    "tora": {
     "over": {
-     "jacket": "#d9d0b8",
-     "trousers": "#d9d0b8",
+     "jacket": "#66634e",
+     "trousers": "#cfc6ae",
      "hat": {
       "type": "turban",
       "color": "#e9e4d6",
       "drop": 2
-     }
+     },
+     "seam": true
     }
    },
    "home": {
     "over": {
      "jacket": "#e4ddca",
      "trousers": "#e4ddca",
-     "hat": null
+     "hat": null,
+     "seam": true
     }
    }
   }
@@ -258,7 +261,8 @@
    "shirt": "#7a5748",
    "jacket": "#7a5748",
    "trousers": "#3c3f46",
-   "hat": null
+   "hat": null,
+   "seam": true
   },
   "moves": {
    "walk": "m_walk",
@@ -287,7 +291,8 @@
     "color": "#6f5a44",
     "drop": 1
    },
-   "gloves": "#8a5f45"
+   "gloves": "#8a5f45",
+   "seam": true
   },
   "moves": {
    "walk": "m_walk",

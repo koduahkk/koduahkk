@@ -1,0 +1,7 @@
+// the cabin of a transport helicopter, a type: seats of net along the wall, ribs, two small windows, cables. x -3.5 … 3.5, the wall at z -0.62; people sit at z -0.12, looking to +z
+export function cabin({ THREE, place }, { from = -1.32, n = 5, step = 0.68 } = {}) {
+  const { box } = place, G = new THREE.Group(), std = (c, r = 0.75) => new THREE.MeshStandardMaterial({ color: c, roughness: r }), wall = std(0x59615a, 0.8), rib = std(0x3e4540, 0.7);
+  G.add(box(7, 2.2, 0.08, wall, 0, 1.1, -0.62), box(7, 0.06, 3.6, std(0x33383a), 0, -0.03, 0.9), box(7, 0.08, 2.6, wall, 0, 2.1, 0.4), box(0.08, 2.2, 2.6, wall, 2.6, 1.1, 0.4), box(0.08, 2.2, 2.6, wall, -3.0, 1.1, 0.4)); for (let i = -4; i <= 4; i++) G.add(box(0.07, 2.1, 0.1, rib, i * 0.85 + 0.42, 1.05, -0.54)); for (const y of [0.55, 1.45, 1.95]) G.add(box(7, 0.045, 0.06, rib, 0, y, -0.54));
+  for (let i = 0; i < n; i++) { const x = from + i * step; G.add(box(0.6, 0.05, 0.5, 0x7c2f26, x, 0.44, -0.22), box(0.6, 0.7, 0.04, 0x7c2f26, x, 0.95, -0.49)); for (let k = 0; k < 6; k++) G.add(box(0.03, 0.72, 0.02, 0x4a1c18, x - 0.25 + k * 0.1, 0.95, -0.46)); }
+  for (const x of [-1.0, 1.06]) G.add(box(0.56, 0.5, 0.05, rib, x, 1.68, -0.56), box(0.44, 0.38, 0.06, 0x16233a, x, 1.68, -0.55)); for (const [y, c] of [[1.9, 0x1a1c1e], [2.0, 0x2a2d2f]]) G.add(place.cable([[-3, y, -0.45], [-1, y - 0.1, -0.45], [1, y - 0.02, -0.45], [3, y - 0.1, -0.45]], { r: 0.014, color: c })); return G;
+}

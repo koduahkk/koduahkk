@@ -1,0 +1,5 @@
+{ "title": "Northern Pakistan", "center": [72.4, 34.0], "width_km": 620, "aspect": 1.6, "pixels": 6144, "year": 2011, "borders": "now", "style": "land", "palette": "north",
+  "places": [
+    { "name": "Peshawar", "lon": 71.57, "lat": 34.0, "kind": "city", "source": "Natural Earth" },
+    { "name": "Islamabad", "lon": 73.06, "lat": 33.69, "kind": "city", "source": "Natural Earth" },
+    { "name": "Abbottabad", "lon": 73.22, "lat": 34.15, "kind": "town", "source": "Natural Earth" } ] }

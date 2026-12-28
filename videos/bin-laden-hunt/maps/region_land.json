@@ -1,0 +1,8 @@
+{ "title": "Pakistan and its neighbours", "center": [71, 31.5], "width_km": 3400, "aspect": 1.6, "pixels": 6144, "year": 2011, "borders": "now", "style": "paper", "palette": "dry",
+  "places": [
+    { "name": "Tora Bora", "lon": 70.2, "lat": 34.12, "kind": "point", "approx": true, "source": "https://en.wikipedia.org/wiki/Tora_Bora" },
+    { "name": "Kabul", "lon": 69.17, "lat": 34.53, "kind": "city", "source": "Natural Earth" },
+    { "name": "Karachi", "lon": 67.01, "lat": 24.86, "kind": "city", "source": "Natural Earth" },
+    { "name": "Quetta", "lon": 66.99, "lat": 30.2, "kind": "city", "source": "Natural Earth" },
+    { "name": "Peshawar", "lon": 71.57, "lat": 34.0, "kind": "city", "source": "Natural Earth" },
+    { "name": "Abbottabad", "lon": 73.22, "lat": 34.15, "kind": "town", "source": "Natural Earth" } ] }

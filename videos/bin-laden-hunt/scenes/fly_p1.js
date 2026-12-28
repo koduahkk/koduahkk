@@ -1,0 +1,13 @@
+// part 1: 6 two dark helicopters low through a mountain valley. The real machines were specially changed and nobody has published a picture of a whole one: a normal Black Hawk stands for them.
+import { Q, ease } from './_film.js'; import * as Nt from '/fs/home/user/koduahkk/videos/caracas-raid/scenes/_night.js'; void Q;
+const D = 6.15;
+export const meta = { dur: D, style: 'day', fov: 44, look: 'flat', soft: true, place: true, crisp: true, inkFar: 120, blur: 0.4, paper: 0.35, shadowSize: 300, rim: 0.9, override: { sky: null, grade: { tint: [1, 1, 0.99], sat: 0.4, lift: 0, gamma: 1, gain: 1.6, vig: 0.85, grain: 0.02 } } };
+export async function build(kit) {
+  const { THREE, world, outdoors, vehicles: VH, graphic, sound } = kit, { scene, camera } = world, ups = [], V = (...a) => new THREE.Vector3(...a); void V; camera.near = 0.5; camera.far = 9000; sound.room?.('open'); sound.bed('helicopter', { gain: -4 });
+  const sk = outdoors.sky(world, 'moon', { sun: { az: 150, el: 40 }, cover: 0.3, haze: 0.25 }); if (sk?.isObject3D && !sk.parent) scene.add(sk); ups.push((t) => { sk.position.copy(camera.position); outdoors.U.uT.value = t; });
+  const cx = (z) => 60 * Math.sin(z / 520 + 2), M = Nt.mountains(kit, { w: 2800, d: 3200, cz: -800, n: 320, rough: 120, scale: 300, seed: 44, low: '#3a4448', high: '#6d777a', shape: (x, z) => { const a = Math.abs(x - cx(z)) - 40; return a < 0 ? 0 : Math.min(520, 0.8 * a); } }); scene.add(M);
+  const y0 = (z) => M.userData.at(cx(z), z), v = 34, path = (d, x = 0, y = 30) => [cx(-d) + x, y, -d], heli = async (d0, x, y) => { const h = await VH.get('blackhawk', { tint: '#b4bec4' }); h.traverse((q) => { if (q.isMesh) for (const m of [q.material].flat()) { if (m.transparent) { m.color.multiplyScalar(0.35); continue; } m.metalness = 0; m.metalnessMap = null; m.color.multiplyScalar(1.7); m.emissive?.set(0x2a3544); } }); scene.add(h); const K = []; for (let t = -4; t < D + 4; t++) { const d = d0 + v * t, p = path(d, x, y), z = -d; K.push([t, p, 180 + Math.atan2(cx(z - 5) - cx(z + 5), 10) * -57.3]); } VH.hover(h, K); ups.push(h.userData.update); };
+  await heli(74, -4, 38); await heli(30, -10, 43); const g = graphic.layer(world); g.place('NO PERMISSION', 'Two helicopters, 160 miles into Pakistan', { at: 1.2 });
+  const cam = (t) => path(64 - 38 + v * t * 1 - 9 * ease(t / D) - 34, 15, 45), look = (t) => path(56 + v * t, -1, 37);
+  return (t) => { for (const f of ups) f(t); camera.fov = 46; camera.position.set(...cam(t)); camera.lookAt(...look(t)); camera.updateProjectionMatrix(); world.aimKey?.(...path(60 + v * t)); g.update(t); return 66; };
+}
