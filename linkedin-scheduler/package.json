@@ -1,0 +1,13 @@
+{
+  "name": "linkedin-scheduler",
+  "version": "1.0.0",
+  "description": "Write, schedule and publish LinkedIn posts with text, images and documents.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "practice": "PRACTICE_MODE=1 node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  }
+}

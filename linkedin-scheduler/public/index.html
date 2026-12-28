@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post scheduler</title>
+<link rel="icon" href="/icon.svg">
+<link rel="preload" href="/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar" id="bar" hidden>
+  <h1>Post scheduler</h1>
+  <nav aria-label="Views">
+    <button id="tab-write" aria-current="page">Write</button>
+    <button id="tab-plan">Planner</button>
+  </nav>
+  <div id="account" class="account"></div>
+</header>
+<p id="banner" class="banner" hidden></p>
+
+<main>
+  <form id="login" class="login" hidden>
+    <h1>Post scheduler</h1>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="primary">Sign in</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+
+  <section id="write" class="write" hidden>
+    <form id="composer" class="composer" novalidate>
+      <div class="head"><h2 id="composer-title">New post</h2><button type="button" id="reset" class="quiet">Clear</button></div>
+      <label for="text" class="sr">Post text</label>
+      <textarea id="text" rows="13" placeholder="Start with your best number."></textarea>
+      <div class="meter"><span id="words"></span><span id="chars"></span></div>
+
+      <div id="drop" class="drop">
+        <div class="pick">
+          <button type="button" id="add-images">Add images</button>
+          <button type="button" id="add-doc">Add document</button>
+          <span id="drop-hint">or drop files here</span>
+        </div>
+        <input id="file-images" type="file" accept=".jpg,.jpeg,.png,.gif" multiple hidden>
+        <input id="file-doc" type="file" accept=".pdf,.ppt,.pptx,.doc,.docx" hidden>
+        <ol id="files"></ol>
+        <div id="doc-field" hidden>
+          <label for="doc-title">Document title, shown above the pages</label>
+          <input id="doc-title" maxlength="200">
+        </div>
+      </div>
+
+      <div class="when">
+        <div><label for="at">Date and time <span id="zone"></span></label><input id="at" type="datetime-local"></div>
+        <div><label for="visibility">Who can see it</label>
+          <select id="visibility"><option value="PUBLIC">Anyone</option><option value="CONNECTIONS">Connections only</option></select></div>
+      </div>
+      <button type="button" id="slot" class="slot"></button>
+      <p id="form-error" class="error" role="alert"></p>
+      <div class="actions">
+        <button class="primary" id="schedule">Schedule post</button>
+        <button type="button" id="now">Post now</button>
+        <button type="button" id="draft">Save draft</button>
+      </div>
+    </form>
+
+    <aside class="side">
+      <h2>Preview</h2>
+      <article id="preview" class="li" aria-label="How the post will look on LinkedIn"></article>
+      <h2>Before you post</h2>
+      <ul id="checks" class="checks"></ul>
+    </aside>
+  </section>
+
+  <section id="plan" class="plan" hidden>
+    <div class="head">
+      <h2 id="month"></h2>
+      <div><button id="prev" aria-label="Previous month">←</button> <button id="today">Today</button> <button id="next" aria-label="Next month">→</button></div>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div id="filters" class="filters" role="group" aria-label="Filter posts"></div>
+    <ul id="list" class="list"></ul>
+  </section>
+</main>
+
+<dialog id="confirm"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-body"></p>
+  <div class="actions"><button value="yes" id="confirm-yes" class="primary"></button><button value="no" autofocus>Cancel</button></div></form></dialog>
+<p id="toast" role="status"></p>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
