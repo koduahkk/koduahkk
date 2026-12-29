@@ -2,7 +2,7 @@
 
 **Title card:** `24 NOVEMBER 1971` / `THE MAN IN THE LAST ROW`
 **YouTube title ideas:** She Sat Next to D.B. Cooper and His Bomb for Hours. Then He Jumped · He Jumped Out of a Plane With $200,000. Then the Money Came Back · The Only Hijacker America Never Caught
-**Format:** 16:9, 1080p, voice Daniel. Four parts, reviewed one at a time. About 12 minutes.
+**Format:** 16:9, 1080p, voice Daniel. Four parts, reviewed one at a time. About 14 minutes.
 
 The viewer's question, held to the end: *who was he, and did he live?*
 Four smaller questions keep it moving, one at the end of every part: will she get off that plane · where did he go · how did the money get into the sand · and why can nobody name him.
@@ -60,7 +60,7 @@ She looks at the backs of the passengers' heads. Thirty-five people, going home 
 
 And then, she said later, she let go. "I just focused on what had to be done."
 
-What had to be done was simple. Keep him calm. Because if he moves his hand, everyone dies.
+What had to be done was simple. Keep him calm. Because if that bomb goes off, everyone dies.
 
 ## Part 2: Thirty-five people who don't know
 
@@ -108,7 +108,7 @@ But not Tina. Tina stays.
 
 Then he gives the pilots their orders. Fly to Mexico. Fly low. Fly slowly. Wheels down. And he tells them exactly how far to lower the flaps on the wings.
 
-The pilots look at each other. This man knows their plane.
+And the pilots understand something. This man knows their plane.
 
 And he knows one thing that they don't. On this kind of plane, a Boeing 727, there is a staircase in the tail. It can be opened in the air. And nobody in the cockpit can stop it.
 
@@ -152,7 +152,7 @@ The two fighter pilots were right behind him. They saw nothing at all.
 
 So where do you look?
 
-The FBI takes the same plane up again. Over the ocean, they push a heavy sled down the stairs. And the tail jumps, exactly as it did that night. So now they know the minute. Eight thirteen.
+The FBI takes the same plane up again. In the air, they push a heavy sled down the stairs. And the tail jumps, exactly as it did that night. So now they know the minute. Eight thirteen.
 
 They draw a line on the map. And the hunt begins.
 
@@ -170,7 +170,7 @@ Then other men start to try.
 
 *[One after another, small figures fall from the tails of planes.]*
 
-In one year, fifteen men copy his plan. A plane, a ransom, a parachute. Most of them never get to jump. Five do. One jumps in cowboy boots, in January, into the snow. Another has to be shown how to put his parachute on. His plane is flying nearly twice as fast as Cooper's. The wind tears the money out of his hands.
+In one year, fifteen hijackers copy his plan. A plane, a ransom, a parachute. Most of them never get to jump. Five do. One jumps in cowboy boots, in January, into the snow. Another has to be shown how to put his parachute on. His plane is flying nearly twice as fast as Cooper's. The wind tears the money out of his hands.
 
 All five of them live.
 
@@ -188,13 +188,13 @@ What kind of man risks his life for two hundred thousand dollars, and never spen
 
 For eight years, there is no answer.
 
-And then, a little boy finds one in the sand.
+And then, a little boy finds something in the sand.
 
 ## Part 4: What the river gave back
 
-February 1980. The bank of the Columbia River. An eight-year-old boy, Brian Ingram, is with his family. They want to make a fire. So he pushes the sand flat.
+February 1980. The bank of the Columbia River. An eight-year-old boy, Brian Ingram, is with his family. They want to make a fire. So he smooths out the sand.
 
-There's something in it.
+And there it is.
 
 *[A small hand clears away the sand. Black, rotten paper. A rubber band. A number.]*
 
