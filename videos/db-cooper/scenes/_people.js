@@ -6,6 +6,6 @@ const LIST = [['m_doctor', suit(0x4a4f58, 0x6d2f2a)], ['f_grey', { wear: 'cardig
 export const SEATS = ['C', 'D', 'B', 'F', 'A', 'E'];
 export async function pax(kit, K, { from = 1, to = 14, n = 16, seed = 3, skip = () => false } = {}) {
   const R = kit.place.rnd(seed), out = []; let k = 0; for (let r = from; r <= to && k < n; r++) for (const L of SEATS) { if (k >= n) break; if (R() < 0.42 || skip(r, L)) continue; const [who, wear] = LIST[(k * 5 + r) % LIST.length], f = who[0] === 'f', clip = f ? ['f_sit', 'f_sit_think'][k % 2] : ['m_sit', 'm_sit_think', 'm_sit'][k % 3];
-    out.push(await K.extra({ who, ...wear, seed: 20 + k, height: (f ? 1.62 : 1.75) + 0.08 * R() }, [{ clip, at: -3 - 7 * R() }], { pos: [X[L], 0, r * PITCH], turn: 0.1 * (R() - 0.5) }, { look: [[-1, K.V(X[L] + (R() - 0.5) * 1.6, 1.1 + 0.2 * R(), r * PITCH + 3)]] })); k++; }
+    const from0 = -3 - 7 * R(); out.push(await K.extra({ who, ...wear, seed: 20 + k, height: (f ? 1.62 : 1.75) + 0.08 * R() }, [{ clip, at: from0 }, { clip, at: from0 + 9.2 }], { pos: [X[L], 0, r * PITCH], turn: 0.1 * (R() - 0.5) }, { look: [[-1, K.V(X[L] + (R() - 0.5) * 1.6, 1.1 + 0.2 * R(), r * PITCH + 3)]] })); k++; }
   return out;
 }
