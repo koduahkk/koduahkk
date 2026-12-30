@@ -9,7 +9,7 @@ def calm(a, amt):
     l = (a*[.3,.55,.15]).sum(2,keepdims=True); mx=a.max(2,keepdims=True); mn=a.min(2,keepdims=True); s=(mx-mn)/(mx+1e-4); r,g,b=[a[...,i:i+1] for i in range(3)]
     k = ((r>=g)&(g>=b)).astype(float)*np.clip((s-.12)/.12,0,1)*np.clip((mx-.25)/.2,0,1)*amt; c = (l+(a-l)*.74)*[1.0,.985,1.05]
     return np.clip(a*(1-k)+c*k,0,1), k
-for jf in sorted(glob.glob(out+'/[mf]_*.json')):
+for jf in sorted(glob.glob(out+'/[mfb]_*.json')):
     if jf.endswith('_rig.json'): continue
     J = json.load(open(jf)); id_ = J['id']
     if only and id_ not in only: continue

@@ -1,0 +1,9 @@
+// part 3, the map of the search: 99 where do you look?, 102 the line and the cross. params.shot = number in plan.json. Card: maps/search.json. The flight path is simplified; the cross is about where the plane was at 8:13.
+import { tableLook } from '/engine/lib/atlas.js'; import { Q } from './_film.js'; const N = Q.shot || 99, D = { 99: 3.26, 102: 5.38 }[N];
+export const meta = tableLook({ dur: D });
+export async function build({ world, atlas, graphic, sound, place }) {
+  const g = graphic.layer(world); world.aimKey(0, 0.8, 0); await atlas.desk(world, { w: 2.05, d: 1.45 }); const map = await atlas.make(world, '/fs/home/user/koduahkk/videos/db-cooper/maps/search', { width: 1.45, y: 0.8, at: [0, 0] }), P = (n) => map.at(...map.place(n)), RED = '#a33a2c', X = [-122.57, 45.95]; sound.room('room', { floor: 'wood' }); void place; let fly;
+  if (N === 99) fly = map.fly([[0, map.view(-122.5, 46.5, { span: 330, tilt: 16, turn: -8 })], [D, map.view(-122.35, 46.35, { span: 460, tilt: 24, turn: 4 })]]);
+  else { map.pin('Seattle', { at: 0.15, color: RED }); g.tag('Seattle', { on: P('Seattle'), at: 0.3, side: 'l' }); map.pin('Portland', { at: 0.4, color: RED }); g.tag('Portland', { on: P('Portland'), at: 0.55, side: 'l' }); map.route([[-122.31, 47.45], [-122.52, 47.0], [-122.72, 46.5], [-122.66, 46.2], X, [-122.5, 45.6]], { at: 0.9, dur: 1.7, color: RED }); map.pin?.(X, { at: 3.0, color: '#c9281c' }); g.tag('8:13 PM', { on: map.at(...X), at: 3.1, side: 'r', key: true, ring: true }); fly = map.fly([[0, map.view(-122.4, 46.6, { span: 430, tilt: 20, turn: -5 })], [2.4, map.view(-122.4, 46.5, { span: 390, tilt: 24, turn: -1 })], [D, map.view(-122.5, 46.05, { span: 250, tilt: 34, turn: 4 })]]); g.note?.('Route simplified'); }
+  return (t) => { map.update(t); const f = fly(t); g.update(t); return f; };
+}
