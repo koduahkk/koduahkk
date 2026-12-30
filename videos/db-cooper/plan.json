@@ -1,0 +1,7875 @@
+{
+ "title": "The Man in the Last Row",
+ "question": "Who was the man in the last row, and did he live?",
+ "parts": [
+  {
+   "n": 1,
+   "mood": "still_night"
+  },
+  {
+   "n": 2,
+   "mood": "danger"
+  },
+  {
+   "n": 3,
+   "mood": "table"
+  },
+  {
+   "n": 4,
+   "mood": "first_light"
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "part": 1,
+   "say": "She is twenty-two years old.",
+   "feel": "loneliness",
+   "see": "tina",
+   "want": "Why is she alone?",
+   "tension": 5,
+   "set": "cabin",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "a young woman, far down an empty cabin",
+     "at": [
+      0,
+      0.7
+     ],
+     "pose": "stand",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.05,
+    1.5,
+    9
+   ],
+   "look": [
+    0,
+    1.1,
+    0
+   ],
+   "fov": 34,
+   "eye2": [
+    0.05,
+    1.45,
+    6.5
+   ],
+   "behind_ok": true,
+   "air": 1.6,
+   "text": "24 NOVEMBER 1971"
+  },
+  {
+   "id": 2,
+   "part": 1,
+   "say": "And she is alone on this plane, with a man and a bomb.",
+   "feel": "dread",
+   "see": "dan",
+   "want": "Who is he?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "full",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "a man in a dark suit, a briefcase",
+     "at": [
+      0.05,
+      -1.5
+     ],
+     "pose": "stand",
+     "turn": 180
+    },
+    {
+     "is": "woman",
+     "at": [
+      -0.2,
+      1.9
+     ],
+     "pose": "stand",
+     "turn": 180
+    },
+    {
+     "is": "case",
+     "at": [
+      -0.42,
+      -1.4
+     ]
+    }
+   ],
+   "eye": [
+    0.45,
+    1.7,
+    3.3
+   ],
+   "look": [
+    0,
+    1.1,
+    -1.4
+   ],
+   "fov": 38,
+   "eye2": [
+    0.4,
+    1.65,
+    3.1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 3,
+   "part": 1,
+   "say": "Every passenger is gone. The other stewardesses are gone.",
+   "feel": "loneliness",
+   "see": "st",
+   "want": "Where did they go?",
+   "tension": 5,
+   "set": "cabin",
+   "size": "wide",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "seats",
+     "id": "st",
+     "name": "rows and rows of empty seats",
+     "at": [
+      0.96,
+      1.76
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      0,
+      6
+     ],
+     "pose": "stand",
+     "turn": 180
+    }
+   ],
+   "eye": [
+    0,
+    1.75,
+    -1.6
+   ],
+   "look": [
+    0,
+    0.9,
+    5
+   ],
+   "fov": 46,
+   "eye2": [
+    0,
+    1.75,
+    -0.6
+   ],
+   "look2": [
+    0,
+    0.9,
+    7
+   ],
+   "behind_ok": true,
+   "air": 0.4
+  },
+  {
+   "id": 4,
+   "part": 1,
+   "say": "It is night, and they are climbing into the dark.",
+   "feel": "dread",
+   "see": "jet",
+   "want": "Where are they going?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 215,
+   "move": "follow",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "one small plane in a huge night",
+     "at": [
+      0,
+      0
+     ],
+     "y": 40,
+     "to": [
+      0,
+      30
+     ],
+     "up": true
+    }
+   ],
+   "up": 4,
+   "night": true
+  },
+  {
+   "id": 5,
+   "part": 1,
+   "say": "In a few minutes, the back of this plane will open, in the air.",
+   "feel": "dread",
+   "see": "do",
+   "want": "Who opens a plane in the air?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "door",
+     "id": "do",
+     "name": "the small door in the tail",
+     "at": [
+      0,
+      -2.2
+     ],
+     "scale": 0.86
+    }
+   ],
+   "eye": [
+    0,
+    1.35,
+    1.6
+   ],
+   "look": [
+    0,
+    1.05,
+    -2.4
+   ],
+   "fov": 38,
+   "eye2": [
+    0,
+    1.3,
+    0.2
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 6,
+   "part": 1,
+   "say": "She is afraid the wind will pull her out. So she asks him for one thing.",
+   "feel": "dread",
+   "see": "tina",
+   "want": "What does she ask?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "close",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "her face; behind her the tail door",
+     "at": [
+      0,
+      0.2
+     ],
+     "pose": "stand",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.1,
+      -1.5
+     ],
+     "pose": "stand",
+     "turn": 180
+    }
+   ],
+   "eye": [
+    -0.35,
+    1.5,
+    1.9
+   ],
+   "look": [
+    0,
+    1.42,
+    0.2
+   ],
+   "fov": 30,
+   "eye2": [
+    -0.25,
+    1.5,
+    1.6
+   ],
+   "behind_ok": true,
+   "air": 0.3
+  },
+  {
+   "id": 7,
+   "part": 1,
+   "say": "\"Please. Please, take the bomb with you.\"",
+   "feel": "dread",
+   "see": "bag",
+   "want": "Does he answer?",
+   "tension": 9,
+   "set": "cabin",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "case",
+     "id": "bag",
+     "name": "the briefcase in his hand",
+     "at": [
+      -0.32,
+      -1.1
+     ],
+     "y": 0.35
+    },
+    {
+     "is": "man",
+     "at": [
+      0.05,
+      -1.2
+     ],
+     "pose": "stand",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.3,
+    1.5,
+    1.1
+   ],
+   "look": [
+    0,
+    0.75,
+    -1.2
+   ],
+   "fov": 36,
+   "eye2": [
+    0.2,
+    1.3,
+    0.5
+   ],
+   "look2": [
+    -0.2,
+    0.6,
+    -1.1
+   ],
+   "behind_ok": true,
+   "air": 0.6,
+   "hold": 1.4,
+   "quiet": true,
+   "must": true
+  },
+  {
+   "id": 8,
+   "part": 1,
+   "say": "She closes the curtain.",
+   "feel": "loneliness",
+   "see": "dan",
+   "want": "What is he tying on?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "far away, he ties something round his waist",
+     "at": [
+      0,
+      -1.1
+     ],
+     "pose": "stand",
+     "turn": 0
+    },
+    {
+     "is": "cover",
+     "at": [
+      -0.9,
+      7
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.75,
+      7.4
+     ],
+     "to": [
+      -0.35,
+      7.4
+     ],
+     "size": [
+      0.9,
+      2.1,
+      0.06
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.95,
+      7.4
+     ],
+     "to": [
+      0.42,
+      7.4
+     ],
+     "size": [
+      0.9,
+      2.1,
+      0.06
+     ]
+    }
+   ],
+   "eye": [
+    0,
+    1.5,
+    8.5
+   ],
+   "look": [
+    0,
+    1.05,
+    -1
+   ],
+   "fov": 34,
+   "behind_ok": true,
+   "air": 0.3,
+   "hold": 0.5
+  },
+  {
+   "id": 9,
+   "part": 1,
+   "say": "And nobody ever sees that man again.",
+   "feel": "dread",
+   "see": "cu",
+   "want": "Where did he go?",
+   "tension": 9,
+   "set": "cabin",
+   "size": "full",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "cu",
+     "name": "the closed curtain, moving a little",
+     "at": [
+      0,
+      7.4
+     ],
+     "size": [
+      1.9,
+      2.1,
+      0.06
+     ]
+    }
+   ],
+   "eye": [
+    0,
+    1.45,
+    10.4
+   ],
+   "look": [
+    0,
+    1.1,
+    7.4
+   ],
+   "fov": 34,
+   "hold": 1.3,
+   "must": true,
+   "hit": true
+  },
+  {
+   "id": 10,
+   "part": 1,
+   "say": "",
+   "feel": "shock",
+   "see": "t",
+   "want": "How did it begin?",
+   "tension": 4,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the title card",
+     "at": [
+      0,
+      0
+     ],
+     "text": "24 NOVEMBER 1971\nTHE MAN IN\nTHE LAST ROW",
+     "px": 170
+    }
+   ],
+   "secs": 4.6,
+   "mood": "black",
+   "turn": "cut to black: the title",
+   "hit": true,
+   "quiet": true
+  },
+  {
+   "id": 11,
+   "part": 1,
+   "say": "Five hours earlier.",
+   "feel": "calm",
+   "see": "jet",
+   "want": "Where are we?",
+   "tension": 1,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "pan",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the same plane on the ground, grey rain light",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "building",
+     "at": [
+      -30,
+      -40
+     ],
+     "size": [
+      60,
+      9,
+      12
+     ]
+    },
+    {
+     "is": "lorry",
+     "at": [
+      9,
+      4
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "back to an ordinary afternoon",
+   "air": 0.7,
+   "up": 5,
+   "text": "FIVE HOURS EARLIER",
+   "eye": [
+    24,
+    4,
+    30
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ]
+  },
+  {
+   "id": 12,
+   "part": 1,
+   "say": "Portland, Oregon. The day before Thanksgiving.",
+   "feel": "calm",
+   "see": "cr",
+   "want": "Who will be on board?",
+   "tension": 1,
+   "set": "room",
+   "size": "wide",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "crowd",
+     "id": "cr",
+     "name": "a busy hall, bags, coats",
+     "at": [
+      0,
+      -1
+     ],
+     "n": 16
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.05,
+      0.6
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.2,
+      -0.7
+     ],
+     "turn": 0,
+     "pose": "write"
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.3,
+   "up": 9,
+   "text": "PORTLAND, OREGON",
+   "eye": [
+    2.4,
+    1.9,
+    3.6
+   ],
+   "look": [
+    -0.4,
+    1,
+    -0.7
+   ]
+  },
+  {
+   "id": 13,
+   "part": 1,
+   "say": "A man in a dark suit walks up to the counter,",
+   "feel": "curiosity",
+   "see": "dan",
+   "want": "What is in the briefcase?",
+   "tension": 3,
+   "set": "room",
+   "size": "full",
+   "from": 200,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "a dark suit, a briefcase, from behind",
+     "at": [
+      0.2,
+      3
+     ],
+     "to": [
+      0.2,
+      1
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      2.6,
+      1.05,
+      0.6
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.2,
+      -0.7
+     ],
+     "turn": 0,
+     "pose": "write"
+    }
+   ],
+   "mood": "plain_day",
+   "behind_ok": true
+  },
+  {
+   "id": 14,
+   "part": 1,
+   "say": "and pays cash for a one-way ticket to Seattle. It's a thirty-minute flight.",
+   "feel": "curiosity",
+   "see": "tk",
+   "want": "Why only one way?",
+   "tension": 3,
+   "set": "table",
+   "size": "close",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "tk",
+     "name": "the ticket: a name written on it",
+     "at": [
+      0,
+      0
+     ],
+     "text": "ONE WAY\nPDX → SEA\nDan Cooper",
+     "turn": -6,
+     "px": 90
+    },
+    {
+     "is": "bills",
+     "at": [
+      0.45,
+      0.1
+     ],
+     "n": 1
+    }
+   ],
+   "mood": "plain_day",
+   "up": 46
+  },
+  {
+   "id": 15,
+   "part": 1,
+   "say": "Nobody checks his bag. In 1971, almost nobody's bag is checked.",
+   "feel": "curiosity",
+   "see": "bag",
+   "want": "Would anyone have found it?",
+   "tension": 5,
+   "set": "field",
+   "size": "medium",
+   "from": 70,
+   "move": "follow",
+   "things": [
+    {
+     "is": "case",
+     "id": "bag",
+     "name": "the briefcase, carried to the plane",
+     "at": [
+      0.32,
+      0
+     ],
+     "to": [
+      0.32,
+      2
+     ],
+     "y": 0.35
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      2
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.9,
+      1.4
+     ],
+     "to": [
+      -0.9,
+      3.2
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0.7,
+      -1.4
+     ],
+     "to": [
+      0.7,
+      0.4
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.4,
+   "behind_ok": true
+  },
+  {
+   "id": 16,
+   "part": 1,
+   "say": "He takes a seat in the very last row.",
+   "feel": "curiosity",
+   "see": "dan",
+   "want": "Why the last one?",
+   "tension": 3,
+   "set": "cabin",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "a dark shape at the very back",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "pax",
+     "at": [
+      0,
+      0
+     ],
+     "rows": 7
+    }
+   ],
+   "eye": [
+    0,
+    1.7,
+    7.5
+   ],
+   "look": [
+    0.4,
+    1.0,
+    0
+   ],
+   "fov": 32,
+   "eye2": [
+    0,
+    1.65,
+    5
+   ],
+   "behind_ok": true,
+   "mood": "plain_day",
+   "air": 0.4
+  },
+  {
+   "id": 17,
+   "part": 1,
+   "say": "He orders a bourbon. He lights a cigarette.",
+   "feel": "calm",
+   "see": "gl",
+   "want": "Is he nervous?",
+   "tension": 2,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "glass",
+     "id": "gl",
+     "name": "a glass, ice, smoke",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "ashtray",
+     "at": [
+      0.22,
+      0.05
+     ],
+     "n": 1
+    }
+   ],
+   "mood": "plain_day",
+   "up": 16
+  },
+  {
+   "id": 18,
+   "part": 1,
+   "say": "And as the plane leaves the ground, he hands a folded note to the stewardess behind him.",
+   "feel": "curiosity",
+   "see": "no",
+   "want": "What does it say?",
+   "tension": 5,
+   "set": "cabin",
+   "size": "medium",
+   "from": "side",
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "no",
+     "name": "a folded note, held out backwards",
+     "at": [
+      0.42,
+      -0.42
+     ],
+     "y": 1.16,
+     "size": [
+      0.02,
+      0.12,
+      0.18
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": -20
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.5,
+      -1.0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.75,
+    1.35,
+    0.2
+   ],
+   "look": [
+    0.75,
+    1.1,
+    -0.55
+   ],
+   "fov": 40,
+   "eye2": [
+    -0.55,
+    1.3,
+    0.1
+   ],
+   "behind_ok": true,
+   "mood": "plain_day",
+   "air": 0.3
+  },
+  {
+   "id": 19,
+   "part": 1,
+   "say": "Her name is Florence. She thinks he is giving her his phone number. Men do that all the time.",
+   "feel": "curiosity",
+   "see": "flo",
+   "want": "Will she read it?",
+   "tension": 4,
+   "set": "cabin",
+   "size": "close",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "flo",
+     "name": "Florence, tired, polite",
+     "at": [
+      0.5,
+      -1.0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.15,
+    1.4,
+    0.5
+   ],
+   "look": [
+    0.5,
+    1.2,
+    -1.0
+   ],
+   "fov": 32,
+   "eye2": [
+    0.2,
+    1.4,
+    0.3
+   ],
+   "behind_ok": true,
+   "mood": "plain_day"
+  },
+  {
+   "id": 20,
+   "part": 1,
+   "say": "So she drops it into her purse, without reading it.",
+   "feel": "tension",
+   "see": "no",
+   "want": "What did she just throw away?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": "above",
+   "move": "still",
+   "things": [
+    {
+     "is": "paper",
+     "id": "no",
+     "name": "the note falls into a purse",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.35,
+     "toY": 0.1,
+     "to": [
+      0,
+      0.01
+     ],
+     "scale": 0.35,
+     "turn": 12
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.42,
+      0.08,
+      0.26
+     ]
+    }
+   ],
+   "mood": "danger",
+   "turn": "the lie of an ordinary flight ends here"
+  },
+  {
+   "id": 21,
+   "part": 1,
+   "say": "He leans closer.",
+   "feel": "tension",
+   "see": "dan",
+   "want": "What will he say?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "close",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "his shoulder, his dark glasses, her ear",
+     "at": [
+      0.78,
+      -0.15
+     ],
+     "pose": "sit",
+     "turn": -140
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.5,
+      -1.0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.35,
+    1.35,
+    0.6
+   ],
+   "look": [
+    0.7,
+    1.2,
+    -0.2
+   ],
+   "fov": 30,
+   "eye2": [
+    -0.2,
+    1.33,
+    0.4
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "air": 0.4,
+   "hold": 0.4
+  },
+  {
+   "id": 22,
+   "part": 1,
+   "say": "\"Miss. You'd better look at that note. I have a bomb.\"",
+   "feel": "shock",
+   "see": "gl",
+   "want": "Is it true?",
+   "tension": 9,
+   "set": "table",
+   "size": "extreme",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "glass",
+     "id": "gl",
+     "name": "the ice in the glass stands still",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "hold": 1.7,
+   "quiet": true,
+   "hit": true,
+   "up": 10,
+   "must": true
+  },
+  {
+   "id": 23,
+   "part": 1,
+   "say": "He opens his briefcase, just a little. Red sticks. Wires. A battery.",
+   "feel": "shock",
+   "see": "dy",
+   "want": "What does he want?",
+   "tension": 9,
+   "set": "table",
+   "size": "medium",
+   "from": 18,
+   "move": "push",
+   "things": [
+    {
+     "is": "dynamite",
+     "id": "dy",
+     "name": "red, in the dark of the case",
+     "at": [
+      0,
+      0
+     ],
+     "open": [
+      0,
+      0.55
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 30,
+   "hold": 0.5,
+   "answers": [
+    22
+   ]
+  },
+  {
+   "id": 24,
+   "part": 1,
+   "say": "And then he tells her what he wants. Two hundred thousand dollars, in cash.",
+   "feel": "tension",
+   "see": "flo",
+   "want": "Is that all?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "medium",
+   "from": "half",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "flo",
+     "name": "she writes, her hand shakes",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.95,
+    1.35,
+    0.9
+   ],
+   "look": [
+    0.5,
+    1.05,
+    0
+   ],
+   "fov": 36,
+   "eye2": [
+    -0.75,
+    1.33,
+    0.75
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "air": 0.3
+  },
+  {
+   "id": 25,
+   "part": 1,
+   "say": "And four parachutes.",
+   "feel": "tension",
+   "see": "pk",
+   "want": "Why would he need four?",
+   "tension": 8,
+   "set": "table",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "pack",
+     "id": "pk",
+     "name": "four parachutes in a row",
+     "at": [
+      -0.3,
+      0
+     ]
+    },
+    {
+     "is": "pack",
+     "at": [
+      -0.95,
+      0
+     ]
+    },
+    {
+     "is": "pack",
+     "at": [
+      0.35,
+      0
+     ]
+    },
+    {
+     "is": "pack",
+     "at": [
+      1.0,
+      0
+     ]
+    }
+   ],
+   "eye": [
+    0,
+    1.1,
+    3.6
+   ],
+   "eye2": [
+    0,
+    0.95,
+    3.1
+   ],
+   "look": [
+    0,
+    0.3,
+    0
+   ],
+   "mood": "danger",
+   "hold": 0.4
+  },
+  {
+   "id": 26,
+   "part": 1,
+   "say": "Four. Remember that number. It's the smartest thing he does all day.",
+   "feel": "tension",
+   "see": "t",
+   "want": "What is so smart about it?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the number",
+     "at": [
+      0,
+      0
+     ],
+     "text": "4",
+     "px": 560
+    }
+   ],
+   "mood": "danger",
+   "air": 0.3,
+   "must": true
+  },
+  {
+   "id": 27,
+   "part": 1,
+   "say": "Florence takes the message to the pilots. Somebody has to stay with him.",
+   "feel": "tension",
+   "see": "flo",
+   "want": "Who will stay?",
+   "tension": 6,
+   "set": "cabin",
+   "size": "full",
+   "from": "behind",
+   "move": "still",
+   "things": [
+    {
+     "is": "woman",
+     "id": "flo",
+     "name": "she walks forward, past the heads",
+     "at": [
+      0,
+      0.6
+     ],
+     "to": [
+      0,
+      4
+     ]
+    },
+    {
+     "is": "pax",
+     "at": [
+      0,
+      0
+     ],
+     "rows": 12
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0,
+    1.5,
+    -1.8
+   ],
+   "look": [
+    0,
+    1.1,
+    4
+   ],
+   "fov": 42,
+   "behind_ok": true,
+   "mood": "danger",
+   "air": 0.3
+  },
+  {
+   "id": 28,
+   "part": 1,
+   "say": "So the newest of the crew sits down in the empty seat. Tina Mucklow. Twenty-two.",
+   "feel": "tension",
+   "see": "tina",
+   "want": "Can she do this?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "medium",
+   "from": "side",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "Tina sits down beside him",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.95,
+    1.32,
+    0.45
+   ],
+   "look": [
+    0.75,
+    1.02,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    -0.7,
+    1.3,
+    0.4
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "text": "TINA MUCKLOW, 22"
+  },
+  {
+   "id": 29,
+   "part": 1,
+   "say": "He shows her the briefcase too. She thinks she is going to be sick.",
+   "feel": "shock",
+   "see": "tina",
+   "want": "Will she scream?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "close",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "her face, red light from below",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.35,
+    1.5,
+    1.35
+   ],
+   "look": [
+    0.5,
+    1.2,
+    0
+   ],
+   "fov": 30,
+   "eye2": [
+    0.38,
+    1.45,
+    1.15
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "air": 0.3
+  },
+  {
+   "id": 30,
+   "part": 1,
+   "say": "She looks at the backs of the passengers' heads. Thirty-five people, going home for Thanksgiving. They have no idea.",
+   "feel": "dread",
+   "see": "pax",
+   "want": "Do they live?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "wide",
+   "from": 175,
+   "move": "push",
+   "things": [
+    {
+     "is": "pax",
+     "id": "pax",
+     "name": "the backs of thirty-five heads",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "eye": [
+    0.5,
+    1.35,
+    0.1
+   ],
+   "look": [
+    0.1,
+    1.15,
+    6
+   ],
+   "fov": 46,
+   "eye2": [
+    0.35,
+    1.4,
+    0.5
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "air": 0.3,
+   "hold": 0.4,
+   "must": true
+  },
+  {
+   "id": 31,
+   "part": 1,
+   "say": "She starts to pray. For them. For her family. Even for him.",
+   "feel": "loneliness",
+   "see": "tina",
+   "want": "For him?",
+   "tension": 6,
+   "set": "cabin",
+   "size": "extreme",
+   "from": "half",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she looks down, very still",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.12,
+    1.42,
+    1.15
+   ],
+   "look": [
+    0.5,
+    1.24,
+    0
+   ],
+   "fov": 26,
+   "eye2": [
+    0.16,
+    1.4,
+    1.0
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "turn": "inside her head it gets quiet",
+   "air": 0.4,
+   "quiet": true,
+   "hold": 0.4
+  },
+  {
+   "id": 32,
+   "part": 1,
+   "say": "And then, she said later, she let go. \"I just focused on what had to be done.\"",
+   "feel": "wonder",
+   "see": "tina",
+   "want": "What has to be done?",
+   "tension": 5,
+   "set": "cabin",
+   "size": "medium",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she lifts her head",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.8,
+    1.4,
+    1.1
+   ],
+   "look": [
+    0.55,
+    1.1,
+    0
+   ],
+   "fov": 34,
+   "eye2": [
+    -0.6,
+    1.38,
+    0.95
+   ],
+   "behind_ok": true,
+   "mood": "still_night"
+  },
+  {
+   "id": 33,
+   "part": 1,
+   "say": "What had to be done was simple. Keep him calm.",
+   "feel": "dread",
+   "see": "dan",
+   "want": "And if she fails?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "close",
+   "from": "half",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "he smokes and looks at nothing",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.2,
+    1.4,
+    1.2
+   ],
+   "look": [
+    0.96,
+    1.15,
+    0
+   ],
+   "fov": 30,
+   "eye2": [
+    -0.1,
+    1.38,
+    1.05
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "turn": "back beside him",
+   "air": 0.3
+  },
+  {
+   "id": 34,
+   "part": 1,
+   "say": "Because if that bomb goes off, everyone dies.",
+   "feel": "dread",
+   "see": "jet",
+   "want": "How long can she hold him?",
+   "tension": 9,
+   "set": "none",
+   "size": "wide",
+   "from": 60,
+   "move": "still",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "a speck of light above black water",
+     "at": [
+      0,
+      0
+     ],
+     "y": 40,
+     "to": [
+      0,
+      20
+     ],
+     "up": true
+    }
+   ],
+   "mood": "danger",
+   "hold": 1.2,
+   "quiet": true,
+   "night": true,
+   "must": true,
+   "up": 12
+  },
+  {
+   "id": 35,
+   "part": 2,
+   "say": "A thirty-minute flight. They will not land for almost three hours.",
+   "feel": "tension",
+   "see": "w",
+   "want": "Why not?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "photo",
+     "id": "w",
+     "name": "a clock: ten past three, then nearly six",
+     "at": [
+      0,
+      0
+     ],
+     "text": "3:10 → 5:46",
+     "px": 200
+    }
+   ],
+   "air": 0.8,
+   "up": 4,
+   "hit": true
+  },
+  {
+   "id": 36,
+   "part": 2,
+   "say": "The captain tells the passengers there is a small mechanical problem. It's a lie.",
+   "feel": "tension",
+   "see": "pax",
+   "want": "When will they find out?",
+   "tension": 6,
+   "set": "cabin",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "pax",
+     "id": "pax",
+     "name": "bored faces, somebody sighs",
+     "at": [
+      0,
+      0
+     ],
+     "rows": 12
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.02,
+    1.6,
+    11.5
+   ],
+   "look": [
+    0,
+    1.1,
+    5
+   ],
+   "fov": 40,
+   "eye2": [
+    0.02,
+    1.55,
+    10
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 37,
+   "part": 2,
+   "say": "The plane is flying in circles, over the water.",
+   "feel": "dread",
+   "see": "jet",
+   "want": "Why over the water?",
+   "tension": 6,
+   "set": "sea",
+   "size": "wide",
+   "from": 75,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the plane turns in the dusk",
+     "at": [
+      0,
+      0
+     ],
+     "y": 34,
+     "to": [
+      6,
+      34
+     ],
+     "up": true
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -330
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "outside: grey dusk over Puget Sound",
+   "up": -2,
+   "text": "PUGET SOUND"
+  },
+  {
+   "id": 38,
+   "part": 2,
+   "say": "Tina learned the reason afterwards. If the bomb goes off, the pieces will not fall on the city.",
+   "feel": "dread",
+   "see": "ci",
+   "want": "Do they expect it to go off?",
+   "tension": 8,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "city",
+     "id": "ci",
+     "name": "the lights of a city by the water",
+     "at": [
+      0,
+      0
+     ],
+     "n": 16
+    },
+    {
+     "is": "jet",
+     "at": [
+      30,
+      30
+     ],
+     "y": 90,
+     "to": [
+      60,
+      40
+     ],
+     "up": true
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 20,
+   "night": true,
+   "hold": 0.5,
+   "behind_ok": true
+  },
+  {
+   "id": 39,
+   "part": 2,
+   "say": "On the ground, everything is a race. A bank packs ten thousand twenty-dollar bills.",
+   "feel": "tension",
+   "see": "b",
+   "want": "Can they make it in time?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "bundles, bundles, bundles",
+     "at": [
+      0,
+      0
+     ],
+     "n": 40
+    }
+   ],
+   "mood": "danger",
+   "turn": "down on the ground, hard lamps",
+   "air": 0.4,
+   "up": 32,
+   "behind_ok": true
+  },
+  {
+   "id": 40,
+   "part": 2,
+   "say": "The FBI photographs them, so it has the number of every single one.",
+   "feel": "tension",
+   "see": "p",
+   "want": "What for?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 8,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "p",
+     "name": "rows of numbers on film",
+     "at": [
+      0,
+      0
+     ],
+     "text": "L 0141…\nL 0142…\nL 0143…\nL 0144…",
+     "px": 90
+    },
+    {
+     "is": "camera",
+     "at": [
+      0.55,
+      -0.2
+     ],
+     "y": 0.4,
+     "turn": -60
+    }
+   ],
+   "up": 44
+  },
+  {
+   "id": 41,
+   "part": 2,
+   "say": "If he ever spends that money, they'll have him.",
+   "feel": "tension",
+   "see": "b",
+   "want": "Will he spend it?",
+   "tension": 7,
+   "set": "table",
+   "size": "extreme",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "card",
+     "id": "b",
+     "name": "one bill, one number",
+     "at": [
+      0,
+      0
+     ],
+     "text": "$20  L 0141…"
+    }
+   ],
+   "up": 48,
+   "must": true,
+   "hold": 0.3
+  },
+  {
+   "id": 42,
+   "part": 2,
+   "say": "And they need parachutes. This is where the number four does its work.",
+   "feel": "tension",
+   "see": "pk",
+   "want": "What does four do?",
+   "tension": 6,
+   "set": "table",
+   "size": "wide",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "pack",
+     "id": "pk",
+     "name": "four parachutes, two big, two small",
+     "at": [
+      -0.3,
+      0
+     ]
+    },
+    {
+     "is": "pack",
+     "at": [
+      -0.95,
+      0
+     ]
+    },
+    {
+     "is": "pack",
+     "at": [
+      0.35,
+      0
+     ],
+     "scale": 0.8
+    },
+    {
+     "is": "pack",
+     "at": [
+      0.95,
+      0
+     ],
+     "scale": 0.8
+    }
+   ],
+   "eye": [
+    0.3,
+    1.2,
+    3.8
+   ],
+   "eye2": [
+    0.1,
+    1.0,
+    3.2
+   ],
+   "look": [
+    0,
+    0.3,
+    0
+   ],
+   "air": 0.4
+  },
+  {
+   "id": 43,
+   "part": 2,
+   "say": "Why would one man need more than one?",
+   "feel": "tension",
+   "see": "dan",
+   "want": "Well, why?",
+   "tension": 7,
+   "set": "black",
+   "size": "full",
+   "from": 185,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "his outline, a parachute on his back",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "pack",
+     "at": [
+      0,
+      0.26
+     ],
+     "y": 0.95
+    }
+   ],
+   "mood": "danger",
+   "behind_ok": true
+  },
+  {
+   "id": 44,
+   "part": 2,
+   "say": "Unless he isn't going to jump alone.",
+   "feel": "shock",
+   "see": "h",
+   "want": "Who has to jump with him?",
+   "tension": 9,
+   "set": "black",
+   "size": "full",
+   "from": 185,
+   "move": "still",
+   "things": [
+    {
+     "is": "woman",
+     "id": "h",
+     "name": "beside him appears a second, smaller outline",
+     "at": [
+      0.75,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.2,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "pack",
+     "at": [
+      -0.2,
+      0.26
+     ],
+     "y": 0.95
+    },
+    {
+     "is": "pack",
+     "at": [
+      0.75,
+      0.26
+     ],
+     "y": 0.9
+    }
+   ],
+   "mood": "danger",
+   "hold": 1.1,
+   "hit": true,
+   "quiet": true,
+   "behind_ok": true,
+   "answers": [
+    26
+   ]
+  },
+  {
+   "id": 45,
+   "part": 2,
+   "say": "He might strap one on a hostage. So nobody dares to give him a bad one.",
+   "feel": "tension",
+   "see": "pk",
+   "want": "So it was only a trick?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "pack",
+     "id": "pk",
+     "name": "a hand lets go of a cut line",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "up": 16,
+   "behind_ok": true
+  },
+  {
+   "id": 46,
+   "part": 2,
+   "say": "With one number, he has protected himself.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Who thinks like that?",
+   "tension": 6,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the number again",
+     "at": [
+      0,
+      0
+     ],
+     "text": "4",
+     "px": 560
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.4
+  },
+  {
+   "id": 47,
+   "part": 2,
+   "say": "Row eighteen. Tina lights his cigarettes, so he can keep his hand near the bomb. And they talk.",
+   "feel": "tension",
+   "see": "as",
+   "want": "About what?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "ashtray",
+     "id": "as",
+     "name": "a red glow, smoke; behind it the briefcase",
+     "at": [
+      0,
+      0
+     ],
+     "n": 3
+    },
+    {
+     "is": "case",
+     "at": [
+      0.1,
+      -0.6
+     ]
+    }
+   ],
+   "up": 20,
+   "air": 0.6,
+   "text": "ROW 18",
+   "behind_ok": true
+  },
+  {
+   "id": 48,
+   "part": 2,
+   "say": "He looks out of the window. \"Looks like Tacoma down there.\"",
+   "feel": "tension",
+   "see": "ci",
+   "want": "Is he right?",
+   "tension": 5,
+   "set": "field",
+   "size": "wide",
+   "from": "above",
+   "move": "pan",
+   "things": [
+    {
+     "is": "city",
+     "id": "ci",
+     "name": "lights through a rainy oval window",
+     "at": [
+      0,
+      0
+     ],
+     "n": 16
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "through the window",
+   "night": true,
+   "behind_ok": true,
+   "up": 40
+  },
+  {
+   "id": 49,
+   "part": 2,
+   "say": "He is right. He knows this place.",
+   "feel": "tension",
+   "see": "dan",
+   "want": "Is he from here?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "close",
+   "from": "side",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "his profile against the window",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 60
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 20
+    }
+   ],
+   "eye": [
+    -0.1,
+    1.38,
+    0.7
+   ],
+   "look": [
+    0.96,
+    1.17,
+    0
+   ],
+   "fov": 28,
+   "eye2": [
+    0.0,
+    1.36,
+    0.6
+   ],
+   "behind_ok": true,
+   "hold": 0.3,
+   "mood": "danger",
+   "turn": "back in row eighteen"
+  },
+  {
+   "id": 50,
+   "part": 2,
+   "say": "She asks him: why our airline? Do you have a grudge against us?",
+   "feel": "tension",
+   "see": "tina",
+   "want": "Is it a mistake to ask?",
+   "tension": 6,
+   "set": "cabin",
+   "size": "medium",
+   "from": "half",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she turns to him, almost friendly",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 45
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.8,
+    1.38,
+    0.95
+   ],
+   "look": [
+    0.6,
+    1.1,
+    0
+   ],
+   "fov": 34,
+   "eye2": [
+    -0.65,
+    1.36,
+    0.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 51,
+   "part": 2,
+   "say": "He laughs.",
+   "feel": "dread",
+   "see": "dan",
+   "want": "What is funny?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "full",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "his shoulders move",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 30
+    }
+   ],
+   "eye": [
+    -0.1,
+    1.6,
+    1.7
+   ],
+   "look": [
+    0.72,
+    1.05,
+    0
+   ],
+   "fov": 34,
+   "behind_ok": true,
+   "air": 0.25,
+   "hold": 0.5
+  },
+  {
+   "id": 52,
+   "part": 2,
+   "say": "\"It's not because I have a grudge against your airline. It's just because I have a grudge.\"",
+   "feel": "dread",
+   "see": "dan",
+   "want": "Against whom?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "extreme",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "dark glasses, a small red glow in each",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.92,
+    1.45,
+    1.5
+   ],
+   "look": [
+    0.96,
+    1.2,
+    0
+   ],
+   "fov": 24,
+   "eye2": [
+    0.94,
+    1.42,
+    1.15
+   ],
+   "behind_ok": true,
+   "hold": 1.0,
+   "quiet": true,
+   "must": true
+  },
+  {
+   "id": 53,
+   "part": 2,
+   "say": "She asks where he comes from. And now he gets angry. He won't answer.",
+   "feel": "tension",
+   "see": "tina",
+   "want": "Has she gone too far?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "medium",
+   "from": "side",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she pulls back",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": -50
+    }
+   ],
+   "eye": [
+    -0.95,
+    1.32,
+    0.45
+   ],
+   "look": [
+    0.75,
+    1.02,
+    0
+   ],
+   "fov": 36,
+   "eye2": [
+    -0.75,
+    1.32,
+    0.35
+   ],
+   "behind_ok": true,
+   "air": 0.2,
+   "hold": 0.5
+  },
+  {
+   "id": 54,
+   "part": 2,
+   "say": "Five forty-six. In the dark, in the rain, they land. Far away from the lights.",
+   "feel": "dread",
+   "see": "jet",
+   "want": "Who is waiting out there?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 150,
+   "move": "follow",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the plane rolls out of the rain",
+     "at": [
+      0,
+      -20
+     ],
+     "y": 0,
+     "to": [
+      0,
+      6
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      -50,
+      -120
+     ],
+     "size": [
+      110,
+      9,
+      10
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "wet black runway",
+   "up": 5,
+   "air": 0.7,
+   "night": true,
+   "text": "SEATTLE  5:46 PM",
+   "eye": [
+    19,
+    3,
+    22
+   ],
+   "look": [
+    0,
+    3,
+    -2
+   ]
+  },
+  {
+   "id": 55,
+   "part": 2,
+   "say": "He won't let anyone come near. So it's Tina who has to go.",
+   "feel": "dread",
+   "see": "tina",
+   "want": "Alone?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "full",
+   "from": "behind",
+   "move": "still",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she stands up and walks to the front",
+     "at": [
+      0,
+      1
+     ],
+     "to": [
+      0,
+      5
+     ]
+    },
+    {
+     "is": "pax",
+     "at": [
+      0,
+      0
+     ],
+     "rows": 12
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.1,
+    1.5,
+    -1.7
+   ],
+   "look": [
+    0,
+    1.1,
+    5
+   ],
+   "fov": 40,
+   "behind_ok": true,
+   "mood": "still_night"
+  },
+  {
+   "id": 56,
+   "part": 2,
+   "say": "She walks down the steps, out onto the runway, alone.",
+   "feel": "loneliness",
+   "see": "tina",
+   "want": "What is she thinking?",
+   "tension": 7,
+   "set": "field",
+   "size": "full",
+   "from": 35,
+   "move": "follow",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "small, in a thin uniform, in the rain",
+     "at": [
+      3.2,
+      15.5
+     ],
+     "to": [
+      6.2,
+      17
+     ]
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "ramp",
+     "at": [
+      2.5,
+      12.4
+     ],
+     "turn": 90
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 57,
+   "part": 2,
+   "say": "She could run.",
+   "feel": "wonder",
+   "see": "tina",
+   "want": "Does she?",
+   "tension": 9,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "one small figure in the floodlight, the open door behind her",
+     "at": [
+      10,
+      19
+     ],
+     "turn": 60
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "ramp",
+     "at": [
+      2.5,
+      12.4
+     ],
+     "turn": 90
+    },
+    {
+     "is": "car",
+     "at": [
+      26,
+      30
+     ],
+     "turn": -120
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.5,
+   "hold": 2.2,
+   "quiet": true,
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 58,
+   "part": 2,
+   "say": "There are thirty-five people on that plane.",
+   "feel": "loneliness",
+   "see": "jet",
+   "want": "What does she do?",
+   "tension": 8,
+   "set": "field",
+   "size": "medium",
+   "from": 88,
+   "move": "pan",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "a row of lit windows, a head in each",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "behind_ok": true,
+   "eye": [
+    9,
+    3,
+    9
+   ],
+   "look": [
+    1.5,
+    3.8,
+    3
+   ],
+   "look2": [
+    1.5,
+    3.8,
+    -1
+   ]
+  },
+  {
+   "id": 59,
+   "part": 2,
+   "say": "She picks up the bag of money, and walks back in.",
+   "feel": "wonder",
+   "see": "tina",
+   "want": "Is it enough for him?",
+   "tension": 7,
+   "set": "field",
+   "size": "full",
+   "from": 165,
+   "move": "follow",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she carries the bag back to the light",
+     "at": [
+      8,
+      18.5
+     ],
+     "to": [
+      4.2,
+      15
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      8.3,
+      18.4
+     ],
+     "to": [
+      4.5,
+      14.9
+     ],
+     "y": 0.3
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "ramp",
+     "at": [
+      2.5,
+      12.4
+     ],
+     "turn": 90
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.5,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 60,
+   "part": 2,
+   "say": "He looks inside. And he lets the passengers go.",
+   "feel": "relief",
+   "see": "b",
+   "want": "Just like that?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "an open bag, full of money",
+     "at": [
+      0,
+      0
+     ],
+     "n": 30
+    },
+    {
+     "is": "bag",
+     "at": [
+      -0.75,
+      -0.35
+     ],
+     "scale": 0.8
+    }
+   ],
+   "mood": "victory",
+   "turn": "for them it is over: warm light",
+   "air": 0.3,
+   "up": 28
+  },
+  {
+   "id": 61,
+   "part": 2,
+   "say": "They walk down the steps, into the rain, and go home for Thanksgiving. They still don't know.",
+   "feel": "relief",
+   "see": "pp",
+   "want": "Do they ever look back?",
+   "tension": 3,
+   "set": "field",
+   "size": "wide",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "pp",
+     "name": "umbrellas, coats, children",
+     "at": [
+      4.5,
+      14.5
+     ],
+     "to": [
+      9,
+      18
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      3.6,
+      13.6
+     ],
+     "to": [
+      7.5,
+      17.5
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      3.5,
+      13.4
+     ],
+     "to": [
+      6.5,
+      16.9
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      3.4,
+      13.2
+     ],
+     "to": [
+      5.5,
+      16.3
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      3.3,
+      13.0
+     ],
+     "to": [
+      4.5,
+      15.7
+     ]
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "ramp",
+     "at": [
+      2.5,
+      12.4
+     ],
+     "turn": 90
+    },
+    {
+     "is": "van",
+     "at": [
+      14,
+      22
+     ],
+     "turn": 60
+    }
+   ],
+   "mood": "victory",
+   "night": true,
+   "hold": 0.5,
+   "up": 9,
+   "behind_ok": true,
+   "answers": [
+    30
+   ]
+  },
+  {
+   "id": 62,
+   "part": 2,
+   "say": "Tina carries in the parachutes. She hands him the instructions. He says he doesn't need them.",
+   "feel": "dread",
+   "see": "pk",
+   "want": "Has he done this before?",
+   "tension": 6,
+   "set": "cabin",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "pack",
+     "id": "pk",
+     "name": "parachutes on the floor of the aisle",
+     "at": [
+      0,
+      1.5
+     ]
+    },
+    {
+     "is": "pack",
+     "at": [
+      0,
+      0.95
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      -0.05,
+      0.3
+     ],
+     "pose": "hold",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.05,
+    1.6,
+    3.9
+   ],
+   "look": [
+    0,
+    0.75,
+    0.6
+   ],
+   "fov": 40,
+   "eye2": [
+    0.05,
+    1.55,
+    3.5
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "turn": "and for her it begins again",
+   "air": 0.4
+  },
+  {
+   "id": 63,
+   "part": 2,
+   "say": "The other two stewardesses ask if they can leave. \"Whatever you girls would like,\" he says.",
+   "feel": "tension",
+   "see": "flo",
+   "want": "All three of them?",
+   "tension": 5,
+   "set": "cabin",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "flo",
+     "name": "two women in coats, already half turned",
+     "at": [
+      0.14,
+      1.9
+     ],
+     "turn": 30
+    },
+    {
+     "is": "woman",
+     "at": [
+      -0.2,
+      1.1
+     ],
+     "turn": 30
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.05,
+    1.55,
+    4.3
+   ],
+   "look": [
+    0,
+    1.2,
+    1.2
+   ],
+   "fov": 38,
+   "eye2": [
+    0.05,
+    1.55,
+    4.0
+   ],
+   "behind_ok": true,
+   "mood": "danger"
+  },
+  {
+   "id": 64,
+   "part": 2,
+   "say": "But not Tina. Tina stays.",
+   "feel": "dread",
+   "see": "tina",
+   "want": "What does he want from her?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "two people in a hundred empty seats",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0,
+    1.55,
+    9.5
+   ],
+   "look": [
+    0.2,
+    1.0,
+    0
+   ],
+   "fov": 30,
+   "eye2": [
+    0,
+    1.6,
+    11
+   ],
+   "behind_ok": true,
+   "mood": "danger",
+   "air": 0.4,
+   "hold": 1.0,
+   "quiet": true,
+   "must": true,
+   "answers": [
+    34
+   ]
+  },
+  {
+   "id": 65,
+   "part": 2,
+   "say": "Then he gives the pilots their orders. Fly to Mexico.",
+   "feel": "tension",
+   "see": "ar",
+   "want": "All that way?",
+   "tension": 5,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "a line to the south",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.31,
+      47.45
+     ],
+     "ll2": [
+      -99.1,
+      19.4
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.31,
+      47.45
+     ],
+     "text": "SEATTLE"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -99.1,
+      19.4
+     ],
+     "text": "MEXICO CITY"
+    }
+   ],
+   "box": [
+    -130,
+    14,
+    -86,
+    52
+   ],
+   "mood": "table",
+   "turn": "a map, a plan",
+   "air": 0.3,
+   "eye": [
+    0,
+    3.4,
+    2.2
+   ],
+   "eye2": [
+    0,
+    3.1,
+    1.9
+   ],
+   "look": [
+    0,
+    0,
+    0.1
+   ]
+  },
+  {
+   "id": 66,
+   "part": 2,
+   "say": "Fly low. Fly slowly. Wheels down.",
+   "feel": "tension",
+   "see": "jet",
+   "want": "Why so slowly?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 70,
+   "move": "push",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the plane as a drawing, wheels out",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 4,
+   "behind_ok": true
+  },
+  {
+   "id": 67,
+   "part": 2,
+   "say": "And he tells them exactly how far to lower the flaps on the wings.",
+   "feel": "curiosity",
+   "see": "t",
+   "want": "How does he know that?",
+   "tension": 6,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the number",
+     "at": [
+      0,
+      0
+     ],
+     "text": "FLAPS  15°",
+     "px": 220
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 68,
+   "part": 2,
+   "say": "And the pilots understand something. This man knows their plane.",
+   "feel": "tension",
+   "see": "pi",
+   "want": "Who is he?",
+   "tension": 8,
+   "set": "room",
+   "size": "medium",
+   "from": 185,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "pi",
+     "name": "two pilots from behind, the lit panel before them",
+     "at": [
+      -0.45,
+      0
+     ],
+     "turn": 160,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.45,
+      0
+     ],
+     "turn": 200,
+     "pose": "sit"
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -1.1
+     ],
+     "size": [
+      2.0,
+      1.15,
+      0.3
+     ]
+    }
+   ],
+   "mood": "danger",
+   "turn": "the cockpit",
+   "hold": 0.6,
+   "behind_ok": true,
+   "must": true
+  },
+  {
+   "id": 69,
+   "part": 2,
+   "say": "And he knows one thing that they don't.",
+   "feel": "tension",
+   "see": "jet",
+   "want": "What don't they know?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 215,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the plane turns in the dark, tail first",
+     "at": [
+      0,
+      0
+     ],
+     "up": true,
+     "y": 2
+    }
+   ],
+   "mood": "table",
+   "turn": "the blueprint",
+   "up": 6,
+   "air": 0.4
+  },
+  {
+   "id": 70,
+   "part": 2,
+   "say": "On this kind of plane, a Boeing 727,",
+   "feel": "curiosity",
+   "see": "jet",
+   "want": "What is special about it?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 88,
+   "move": "pan",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "its side: three engines, all at the back",
+     "at": [
+      0,
+      0
+     ],
+     "up": true,
+     "y": 2
+    }
+   ],
+   "mood": "table",
+   "up": 2,
+   "text": "BOEING 727",
+   "behind_ok": true
+  },
+  {
+   "id": 71,
+   "part": 2,
+   "say": "there is a staircase in the tail. It can be opened in the air.",
+   "feel": "tension",
+   "see": "st",
+   "want": "In the air?",
+   "tension": 8,
+   "set": "none",
+   "size": "wide",
+   "from": 210,
+   "move": "push",
+   "things": [
+    {
+     "is": "jet",
+     "id": "st",
+     "name": "the stairs swing down out of the tail",
+     "at": [
+      0,
+      0
+     ],
+     "up": true,
+     "y": 2,
+     "stairs": [
+      0,
+      1
+     ]
+    }
+   ],
+   "eye": [
+    7,
+    4.5,
+    -25
+   ],
+   "eye2": [
+    4.5,
+    4,
+    -21.5
+   ],
+   "look": [
+    0,
+    4.6,
+    -14
+   ],
+   "mood": "table",
+   "behind_ok": true
+  },
+  {
+   "id": 72,
+   "part": 2,
+   "say": "And nobody in the cockpit can stop it.",
+   "feel": "dread",
+   "see": "sw",
+   "want": "So that is his way out?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "sw",
+     "name": "one small switch beside the tail door",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.14,
+      0.2,
+      0.05
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -0.05
+     ],
+     "size": [
+      0.5,
+      0.6,
+      0.05
+     ]
+    }
+   ],
+   "mood": "danger",
+   "turn": "now the pilots are passengers too",
+   "hold": 0.5
+  },
+  {
+   "id": 73,
+   "part": 2,
+   "say": "At about seven forty, they take off again. Four crew. One hijacker.",
+   "feel": "dread",
+   "see": "jet",
+   "want": "Where will he do it?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the plane lifts off into black cloud",
+     "at": [
+      0,
+      -40
+     ],
+     "y": 0,
+     "to": [
+      0,
+      30
+     ],
+     "toY": 14,
+     "up": true,
+     "tip": -7
+    }
+   ],
+   "mood": "still_night",
+   "turn": "night again: we know this place",
+   "air": 0.6,
+   "night": true,
+   "up": 4,
+   "text": "7:40 PM",
+   "eye": [
+    24,
+    3,
+    34
+   ],
+   "look": [
+    0,
+    3,
+    -14
+   ],
+   "look2": [
+    0,
+    12,
+    14
+   ]
+  },
+  {
+   "id": 74,
+   "part": 2,
+   "say": "Two fighter jets behind them, hidden in the night.",
+   "feel": "dread",
+   "see": "f",
+   "want": "Can they see him?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 215,
+   "move": "follow",
+   "things": [
+    {
+     "is": "fighter",
+     "id": "f",
+     "name": "two jets without lights",
+     "at": [
+      -9,
+      -44
+     ],
+     "to": [
+      -9,
+      -14
+     ],
+     "y": 42
+    },
+    {
+     "is": "fighter",
+     "at": [
+      10,
+      -52
+     ],
+     "to": [
+      10,
+      -22
+     ],
+     "y": 43
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "y": 40,
+     "to": [
+      0,
+      30
+     ],
+     "up": true
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 75,
+   "part": 2,
+   "say": "A few minutes later, he tells Tina to go to the cockpit, close the curtain, and not come back.",
+   "feel": "dread",
+   "see": "tina",
+   "want": "Does he let her live?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she listens, he points forward",
+     "at": [
+      0,
+      1.0
+     ],
+     "pose": "stand",
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.15,
+      -0.4
+     ],
+     "pose": "point",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.2,
+    1.5,
+    3.4
+   ],
+   "look": [
+    0,
+    1.32,
+    0.6
+   ],
+   "fov": 32,
+   "eye2": [
+    -0.12,
+    1.5,
+    3.1
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "air": 0.2,
+   "answers": [
+    64
+   ]
+  },
+  {
+   "id": 76,
+   "part": 2,
+   "say": "This is where we came in. She turns around, one last time.",
+   "feel": "wonder",
+   "see": "tina",
+   "want": "What does she see?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "close",
+   "from": "half",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "her hand on the curtain, looking back",
+     "at": [
+      0,
+      7
+     ],
+     "pose": "wave",
+     "turn": 180
+    }
+   ],
+   "eye": [
+    0.35,
+    1.55,
+    5.7
+   ],
+   "look": [
+    0,
+    1.45,
+    7
+   ],
+   "fov": 34,
+   "eye2": [
+    0.3,
+    1.55,
+    5.9
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "air": 0.4
+  },
+  {
+   "id": 77,
+   "part": 2,
+   "say": "He is standing in the aisle, tying the money to his body.",
+   "feel": "dread",
+   "see": "dan",
+   "want": "Will he really jump?",
+   "tension": 9,
+   "set": "cabin",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "the man at the end of the light",
+     "at": [
+      0,
+      -1.1
+     ],
+     "pose": "hold",
+     "turn": 0
+    },
+    {
+     "is": "bag",
+     "at": [
+      0.3,
+      -1.05
+     ],
+     "y": 0.6,
+     "scale": 0.6
+    }
+   ],
+   "eye": [
+    0,
+    1.5,
+    6.6
+   ],
+   "look": [
+    0,
+    1.05,
+    -1
+   ],
+   "fov": 26,
+   "eye2": [
+    0,
+    1.5,
+    4.6
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "hold": 0.7
+  },
+  {
+   "id": 78,
+   "part": 2,
+   "say": "At eight o'clock, a warning light goes on in the cockpit.",
+   "feel": "tension",
+   "see": "li",
+   "want": "What does it mean?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "li",
+     "name": "one red lamp on a black panel",
+     "at": [
+      0,
+      0
+     ],
+     "text": "AFT AIRSTAIR",
+     "px": 170
+    }
+   ],
+   "mood": "danger",
+   "turn": "the cockpit: only lamps",
+   "air": 0.6,
+   "text": "8:00 PM"
+  },
+  {
+   "id": 79,
+   "part": 2,
+   "say": "The stairs are open.",
+   "feel": "dread",
+   "see": "hole",
+   "want": "Is he on them?",
+   "tension": 9,
+   "set": "cabin",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "hole",
+     "name": "wind, darkness, steps going down",
+     "at": [
+      0,
+      -2.55
+     ],
+     "size": [
+      0.7,
+      0.04,
+      0.2
+     ],
+     "y": 0
+    }
+   ],
+   "eye": [
+    0,
+    1.4,
+    1.8
+   ],
+   "look": [
+    0,
+    0.5,
+    -3
+   ],
+   "fov": 40,
+   "eye2": [
+    0,
+    1.35,
+    0.8
+   ],
+   "behind_ok": true,
+   "open": 1,
+   "mood": "danger",
+   "hold": 0.7,
+   "hit": true
+  },
+  {
+   "id": 80,
+   "part": 2,
+   "say": "The pilot calls him on the intercom. Does he need any help? No, he says.",
+   "feel": "dread",
+   "see": "ph",
+   "want": "What is he waiting for?",
+   "tension": 7,
+   "set": "table",
+   "size": "close",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "a handset; a voice in the wind",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 18,
+   "hold": 0.4
+  },
+  {
+   "id": 81,
+   "part": 2,
+   "say": "Thirteen minutes later, the tail of the plane jumps. Everyone in the cockpit feels it.",
+   "feel": "shock",
+   "see": "jet",
+   "want": "Was that him?",
+   "tension": 10,
+   "set": "none",
+   "size": "full",
+   "from": 200,
+   "move": "still",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the stairs spring up, the tail lifts",
+     "at": [
+      0,
+      0
+     ],
+     "y": 40,
+     "to": [
+      0,
+      24
+     ],
+     "up": true,
+     "stairs": [
+      1,
+      0.55
+     ],
+     "tip": 3,
+     "ease": true
+    }
+   ],
+   "mood": "danger",
+   "air": 0.5,
+   "night": true,
+   "text": "8:13 PM",
+   "up": 2,
+   "hit": true,
+   "answers": [
+    9
+   ]
+  },
+  {
+   "id": 82,
+   "part": 2,
+   "say": "And then, nothing.",
+   "feel": "shock",
+   "see": "vo",
+   "want": "Where is he?",
+   "tension": 9,
+   "set": "none",
+   "size": "vast",
+   "from": 200,
+   "move": "still",
+   "things": [
+    {
+     "is": "rock",
+     "id": "vo",
+     "name": "cloud, rain, black: no one",
+     "at": [
+      0,
+      0
+     ],
+     "y": -60
+    }
+   ],
+   "eye": [
+    0,
+    60,
+    40
+   ],
+   "look": [
+    0,
+    30,
+    0
+   ],
+   "mood": "danger",
+   "night": true,
+   "hold": 1.8,
+   "quiet": true,
+   "behind_ok": true
+  },
+  {
+   "id": 83,
+   "part": 2,
+   "say": "They fly on for almost three hours, with the back door open, and nobody goes to look.",
+   "feel": "dread",
+   "see": "pi",
+   "want": "Who would dare?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 180,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "pi",
+     "name": "four backs in a small cockpit, the door shut",
+     "at": [
+      -0.45,
+      0
+     ],
+     "turn": 175,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.45,
+      0
+     ],
+     "turn": 185,
+     "pose": "sit"
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.1,
+      0.9
+     ],
+     "turn": 170,
+     "pose": "sit"
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -1.1
+     ],
+     "size": [
+      2.0,
+      1.15,
+      0.3
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "turn": "waiting",
+   "behind_ok": true
+  },
+  {
+   "id": 84,
+   "part": 2,
+   "say": "Tina calls him, again and again. No answer.",
+   "feel": "loneliness",
+   "see": "tina",
+   "want": "Is he still there?",
+   "tension": 7,
+   "set": "room",
+   "size": "close",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "Tina with the handset",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "phone"
+    }
+   ],
+   "mood": "still_night",
+   "hold": 0.6,
+   "behind_ok": true
+  },
+  {
+   "id": 85,
+   "part": 2,
+   "say": "At two minutes past eleven, they land in Reno, with the stairs still hanging from the tail.",
+   "feel": "wonder",
+   "see": "st",
+   "want": "What is inside?",
+   "tension": 7,
+   "set": "field",
+   "size": "full",
+   "from": 205,
+   "move": "follow",
+   "things": [
+    {
+     "is": "jet",
+     "id": "st",
+     "name": "sparks where the stairs touch the runway",
+     "at": [
+      0,
+      -26
+     ],
+     "to": [
+      0,
+      2
+     ],
+     "stairs": 1
+    },
+    {
+     "is": "car",
+     "at": [
+      -24,
+      8
+     ],
+     "turn": 80
+    },
+    {
+     "is": "car",
+     "at": [
+      26,
+      16
+     ],
+     "turn": -90
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.4,
+   "up": 5,
+   "text": "RENO  11:02 PM",
+   "behind_ok": true
+  },
+  {
+   "id": 86,
+   "part": 2,
+   "say": "The captain opens the cockpit door, and walks through the plane.",
+   "feel": "dread",
+   "see": "cap",
+   "want": "Is he hiding?",
+   "tension": 9,
+   "set": "cabin",
+   "size": "full",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "cap",
+     "name": "the captain, a torch, one step at a time",
+     "at": [
+      0,
+      13
+     ],
+     "to": [
+      0,
+      9.5
+     ]
+    }
+   ],
+   "eye": [
+    0.1,
+    1.45,
+    5.8
+   ],
+   "look": [
+    0,
+    1.1,
+    12
+   ],
+   "fov": 36,
+   "behind_ok": true,
+   "mood": "still_night",
+   "hold": 0.5,
+   "open": 1
+  },
+  {
+   "id": 87,
+   "part": 2,
+   "say": "The money is gone. The bomb is gone. The man is gone.",
+   "feel": "wonder",
+   "see": "st",
+   "want": "Did he do it?",
+   "tension": 8,
+   "set": "cabin",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "seats",
+     "id": "st",
+     "name": "only seats and an open tail",
+     "at": [
+      0.96,
+      0
+     ]
+    }
+   ],
+   "eye": [
+    0,
+    1.55,
+    6
+   ],
+   "look": [
+    0,
+    0.95,
+    -1.5
+   ],
+   "fov": 38,
+   "eye2": [
+    0,
+    1.45,
+    2.8
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "open": 1,
+   "air": 0.3,
+   "hold": 0.8,
+   "quiet": true,
+   "answers": [
+    7
+   ]
+  },
+  {
+   "id": 88,
+   "part": 2,
+   "say": "In the back seat of an FBI car, Tina finally breaks down.",
+   "feel": "loneliness",
+   "see": "tina",
+   "want": "Is it over?",
+   "tension": 5,
+   "set": "corridor",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "her back, a blanket, wet glass",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "sit"
+    }
+   ],
+   "mood": "still_night",
+   "air": 0.5,
+   "behind_ok": true
+  },
+  {
+   "id": 89,
+   "part": 2,
+   "say": "\"I sobbed,\" she said, \"like I'd never sobbed before.\"",
+   "feel": "loneliness",
+   "see": "car",
+   "want": "And the man?",
+   "tension": 4,
+   "set": "field",
+   "size": "full",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "a dark car, one small light inside",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "jet",
+     "at": [
+      -18,
+      -46
+     ],
+     "turn": 60,
+     "stairs": 1
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 1.0,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 90,
+   "part": 2,
+   "say": "But he has forgotten something.",
+   "feel": "wonder",
+   "see": "tie",
+   "want": "What did he leave?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "tie",
+     "id": "tie",
+     "name": "on seat eighteen: a black tie",
+     "at": [
+      0.94,
+      0.02
+     ],
+     "y": 0.47,
+     "turn": 25,
+     "scale": 0.8
+    },
+    {
+     "is": "ashtray",
+     "at": [
+      0.72,
+      0.18
+     ],
+     "y": 0.63,
+     "n": 8,
+     "smoke": false
+    }
+   ],
+   "eye": [
+    0.1,
+    1.45,
+    0.42
+   ],
+   "look": [
+    0.92,
+    0.5,
+    0.05
+   ],
+   "fov": 32,
+   "eye2": [
+    0.3,
+    1.25,
+    0.36
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "air": 0.4,
+   "hold": 1.4,
+   "must": true,
+   "hit": true
+  },
+  {
+   "id": 91,
+   "part": 3,
+   "say": "It's a cheap black tie. The kind with a clip.",
+   "feel": "curiosity",
+   "see": "tie",
+   "want": "Whose is it?",
+   "tension": 3,
+   "set": "table",
+   "size": "medium",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "tie",
+     "id": "tie",
+     "name": "the tie under a lab lamp",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -0.6,
+      -0.3
+     ]
+    }
+   ],
+   "up": 44,
+   "air": 0.6,
+   "answers": [
+    90
+   ]
+  },
+  {
+   "id": 92,
+   "part": 3,
+   "say": "He took it off before he jumped, and he left it on the seat.",
+   "feel": "curiosity",
+   "see": "dan",
+   "want": "Why take it off?",
+   "tension": 4,
+   "set": "cabin",
+   "size": "medium",
+   "from": "behind",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "his back, one hand at his collar",
+     "at": [
+      0.5,
+      0.2
+     ],
+     "pose": "phone",
+     "turn": 200
+    }
+   ],
+   "eye": [
+    0.05,
+    1.45,
+    2.2
+   ],
+   "look": [
+    0.45,
+    1.3,
+    0.2
+   ],
+   "fov": 34,
+   "eye2": [
+    0.1,
+    1.42,
+    2.0
+   ],
+   "behind_ok": true,
+   "mood": "table"
+  },
+  {
+   "id": 93,
+   "part": 3,
+   "say": "He'd been so careful. He asked for his notes back.",
+   "feel": "curiosity",
+   "see": "no",
+   "want": "So he made one mistake?",
+   "tension": 4,
+   "set": "table",
+   "size": "full",
+   "from": "above",
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "no",
+     "name": "the notes go back into his pocket",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 5,
+     "text": "Miss — I have\na bomb…",
+     "px": 80
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.55,
+      0.05
+     ],
+     "turn": -12
+    }
+   ],
+   "air": 0.6
+  },
+  {
+   "id": 94,
+   "part": 3,
+   "say": "He even asked for an empty book of matches. And then, he left his tie.",
+   "feel": "tension",
+   "see": "ma",
+   "want": "Can a tie talk?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ma",
+     "name": "an empty matchbook",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.09,
+      0.012,
+      0.11
+     ],
+     "turn": 14
+    },
+    {
+     "is": "tie",
+     "at": [
+      0.42,
+      -0.1
+     ],
+     "turn": -30
+    }
+   ],
+   "up": 34,
+   "must": true
+  },
+  {
+   "id": 95,
+   "part": 3,
+   "say": "Now look at what he jumped into. It's November. The wind hits him at almost three hundred kilometres an hour.",
+   "feel": "tension",
+   "see": "fa",
+   "want": "Can a man live through that?",
+   "tension": 8,
+   "set": "none",
+   "size": "full",
+   "from": 35,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "faller",
+     "id": "fa",
+     "name": "he falls, coat and bag tearing at him",
+     "at": [
+      0,
+      0
+     ],
+     "y": 60,
+     "toY": 58.6,
+     "to": [
+      0,
+      0.1
+     ]
+    }
+   ],
+   "mood": "danger",
+   "turn": "out into the wind",
+   "night": true,
+   "air": 0.6,
+   "hit": true,
+   "must": true
+  },
+  {
+   "id": 96,
+   "part": 3,
+   "say": "It's below freezing. It's black, it's wet, and somewhere under the clouds are forests, rivers and mountains.",
+   "feel": "dread",
+   "see": "mo",
+   "want": "Where will he come down?",
+   "tension": 8,
+   "set": "field",
+   "size": "vast",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "mountains",
+     "id": "mo",
+     "name": "black mountains, a river like lead",
+     "at": [
+      0,
+      -140
+     ]
+    },
+    {
+     "is": "pine",
+     "at": [
+      -21,
+      -20
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "pine",
+     "at": [
+      -14,
+      -33
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "pine",
+     "at": [
+      -7,
+      -29
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "pine",
+     "at": [
+      0,
+      -25
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "pine",
+     "at": [
+      7,
+      -21
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "pine",
+     "at": [
+      14,
+      -34
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "pine",
+     "at": [
+      21,
+      -30
+     ],
+     "scale": 1.4
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "far below",
+   "eye": [
+    0,
+    9,
+    40
+   ],
+   "look": [
+    0,
+    11,
+    -60
+   ],
+   "eye2": [
+    0,
+    7,
+    30
+   ]
+  },
+  {
+   "id": 97,
+   "part": 3,
+   "say": "He is wearing a business suit, and ordinary shoes.",
+   "feel": "tension",
+   "see": "sh",
+   "want": "Who plans that?",
+   "tension": 6,
+   "set": "none",
+   "size": "medium",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "sh",
+     "name": "a suit, thin shoes, above nothing",
+     "at": [
+      0,
+      0
+     ],
+     "y": 40,
+     "turn": 0
+    }
+   ],
+   "mood": "danger",
+   "turn": "up in the dark",
+   "night": true,
+   "eye": [
+    0.8,
+    40.5,
+    2.4
+   ],
+   "look": [
+    0,
+    40.35,
+    0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 98,
+   "part": 3,
+   "say": "The two fighter pilots were right behind him. They saw nothing at all.",
+   "feel": "dread",
+   "see": "f",
+   "want": "How could they miss him?",
+   "tension": 7,
+   "set": "none",
+   "size": "wide",
+   "from": 210,
+   "move": "follow",
+   "things": [
+    {
+     "is": "fighter",
+     "id": "f",
+     "name": "two jets, an empty sky",
+     "at": [
+      -6,
+      0
+     ],
+     "to": [
+      -6,
+      26
+     ],
+     "y": 40
+    },
+    {
+     "is": "fighter",
+     "at": [
+      8,
+      -8
+     ],
+     "to": [
+      8,
+      18
+     ],
+     "y": 41
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "hold": 0.6,
+   "up": 5
+  },
+  {
+   "id": 99,
+   "part": 3,
+   "say": "So where do you look?",
+   "feel": "curiosity",
+   "see": "m",
+   "want": "Where do you look?",
+   "tension": 4,
+   "set": "map",
+   "size": "wide",
+   "from": "above",
+   "move": "still",
+   "things": [
+    {
+     "is": "pin",
+     "id": "m",
+     "name": "a big dark map with no mark on it",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -121.7,
+      46.9
+     ],
+     "text": "?"
+    }
+   ],
+   "box": [
+    -125.2,
+    44.9,
+    -118.8,
+    48.9
+   ],
+   "mood": "table",
+   "turn": "the desk, the map",
+   "air": 0.4,
+   "hold": 0.7,
+   "quiet": true,
+   "eye": [
+    0,
+    3.2,
+    2.0
+   ],
+   "look": [
+    0,
+    0,
+    0.05
+   ]
+  },
+  {
+   "id": 100,
+   "part": 3,
+   "say": "The FBI takes the same plane up again. In the air, they push a heavy sled down the stairs.",
+   "feel": "curiosity",
+   "see": "sl",
+   "want": "What will it show?",
+   "tension": 5,
+   "set": "none",
+   "size": "full",
+   "from": 205,
+   "move": "follow",
+   "things": [
+    {
+     "is": "box",
+     "id": "sl",
+     "name": "a sled falls from the stairs",
+     "at": [
+      0,
+      -17.5
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "y": 43,
+     "toY": 36,
+     "size": [
+      1.0,
+      0.5,
+      1.6
+     ]
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      24
+     ],
+     "y": 40,
+     "up": true,
+     "stairs": 1
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "daylight: a test",
+   "air": 0.3,
+   "up": 3,
+   "behind_ok": true
+  },
+  {
+   "id": 101,
+   "part": 3,
+   "say": "And the tail jumps, exactly as it did that night. So now they know the minute. Eight thirteen.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Where was the plane at 8:13?",
+   "tension": 7,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the minute",
+     "at": [
+      0,
+      0
+     ],
+     "text": "8:13",
+     "px": 330
+    }
+   ],
+   "mood": "table",
+   "turn": "the proof",
+   "hit": true
+  },
+  {
+   "id": 102,
+   "part": 3,
+   "say": "They draw a line on the map. And the hunt begins.",
+   "feel": "tension",
+   "see": "ar",
+   "want": "Where is he?",
+   "tension": 7,
+   "set": "map",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "the flight path, one cross on it",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.31,
+      47.45
+     ],
+     "ll2": [
+      -122.5,
+      45.3
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.57,
+      45.95
+     ],
+     "text": "8:13"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.31,
+      47.45
+     ],
+     "text": "SEATTLE"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.6,
+      45.59
+     ],
+     "text": "PORTLAND"
+    }
+   ],
+   "box": [
+    -125.2,
+    44.9,
+    -118.8,
+    48.9
+   ],
+   "mood": "table",
+   "eye": [
+    -0.1,
+    2.6,
+    1.9
+   ],
+   "eye2": [
+    -0.15,
+    1.7,
+    1.3
+   ],
+   "look": [
+    -0.1,
+    0,
+    0.1
+   ],
+   "look2": [
+    -0.15,
+    0,
+    0.25
+   ],
+   "hold": 0.3
+  },
+  {
+   "id": 103,
+   "part": 3,
+   "say": "Two hundred soldiers search the forest, for eighteen days. And then, for another eighteen.",
+   "feel": "tension",
+   "see": "so",
+   "want": "What do they find?",
+   "tension": 6,
+   "set": "forest",
+   "size": "wide",
+   "from": 15,
+   "move": "pull",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "a long line of soldiers between black trees",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      2.2
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -7.2,
+      -0.3
+     ],
+     "to": [
+      -7.2,
+      1.9
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -5.4,
+      0.3
+     ],
+     "to": [
+      -5.4,
+      2.5
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -3.6,
+      -0.3
+     ],
+     "to": [
+      -3.6,
+      1.9
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.8,
+      0.3
+     ],
+     "to": [
+      -1.8,
+      2.5
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.8,
+      0.3
+     ],
+     "to": [
+      1.8,
+      2.5
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      3.6,
+      -0.3
+     ],
+     "to": [
+      3.6,
+      1.9
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      5.4,
+      0.3
+     ],
+     "to": [
+      5.4,
+      2.5
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      7.2,
+      -0.3
+     ],
+     "to": [
+      7.2,
+      1.9
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "a wet grey forest",
+   "air": 0.4,
+   "up": 8
+  },
+  {
+   "id": 104,
+   "part": 3,
+   "say": "A submarine goes down into a lake.",
+   "feel": "tension",
+   "see": "su",
+   "want": "A submarine, in a lake?",
+   "tension": 5,
+   "set": "sea",
+   "size": "wide",
+   "from": 50,
+   "move": "push",
+   "things": [
+    {
+     "is": "submarine",
+     "id": "su",
+     "name": "a small submarine sinks into black water",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      1.5
+     ],
+     "y": 0.2,
+     "toY": -1.8,
+     "scale": 0.12
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -200
+     ]
+    },
+    {
+     "is": "boat",
+     "at": [
+      -7,
+      -4
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 8
+  },
+  {
+   "id": 105,
+   "part": 3,
+   "say": "Even the fastest spy plane in the world flies over the route. Five times.",
+   "feel": "curiosity",
+   "see": "sp",
+   "want": "Does it see him?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 30,
+   "move": "follow",
+   "things": [
+    {
+     "is": "fighter",
+     "id": "sp",
+     "name": "a long black jet, very high",
+     "at": [
+      0,
+      -30
+     ],
+     "to": [
+      0,
+      20
+     ],
+     "y": 90,
+     "scale": 1.8
+    }
+   ],
+   "mood": "plain_day",
+   "turn": "above the clouds",
+   "up": -6,
+   "behind_ok": true
+  },
+  {
+   "id": 106,
+   "part": 3,
+   "say": "No parachute. No briefcase. No body. Not one banknote.",
+   "feel": "loneliness",
+   "see": "f",
+   "want": "How can a man just disappear?",
+   "tension": 7,
+   "set": "forest",
+   "size": "vast",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "rock",
+     "id": "f",
+     "name": "only trees and rain",
+     "at": [
+      0.9,
+      1
+     ],
+     "scale": 0.4
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "rain on trees",
+   "air": 0.5,
+   "hold": 1.1,
+   "quiet": true,
+   "up": 10,
+   "must": true
+  },
+  {
+   "id": 107,
+   "part": 3,
+   "say": "And while they search, he becomes famous. Under the wrong name.",
+   "feel": "curiosity",
+   "see": "tv",
+   "want": "What is his name?",
+   "tension": 3,
+   "set": "room",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "photo",
+     "id": "tv",
+     "name": "a television in a bar: a black shape",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.8,
+     "scale": 0.8,
+     "text": "D. B. COOPER ?",
+     "px": 130
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.0,
+      1.2
+     ],
+     "turn": 170,
+     "pose": "sit"
+    }
+   ],
+   "mood": "warm_office",
+   "turn": "a bar, warm lamps",
+   "air": 0.5,
+   "behind_ok": true
+  },
+  {
+   "id": 108,
+   "part": 3,
+   "say": "On the ticket he had written Dan Cooper. A reporter, in a hurry, got it wrong.",
+   "feel": "amusement",
+   "see": "tk",
+   "want": "And nobody mended it?",
+   "tension": 3,
+   "set": "table",
+   "size": "close",
+   "from": 8,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "tk",
+     "name": "Dan Cooper; a typewriter makes D. B.",
+     "at": [
+      0,
+      0
+     ],
+     "text": "Dan Cooper\n↓\nD. B. Cooper",
+     "px": 95
+    }
+   ],
+   "mood": "warm_office",
+   "up": 48
+  },
+  {
+   "id": 109,
+   "part": 3,
+   "say": "He never called himself D. B. Cooper. We did.",
+   "feel": "curiosity",
+   "see": "t",
+   "want": "And who was he really?",
+   "tension": 4,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the name, crossed out",
+     "at": [
+      0,
+      0
+     ],
+     "text": "D̶.̶ B̶.̶ COOPER",
+     "px": 190
+    }
+   ],
+   "mood": "warm_office",
+   "hold": 0.6
+  },
+  {
+   "id": 110,
+   "part": 3,
+   "say": "Most people say the same thing. He must be dead. Nobody could live through that jump.",
+   "feel": "tension",
+   "see": "r",
+   "want": "Is that true?",
+   "tension": 6,
+   "set": "forest",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "pack",
+     "id": "r",
+     "name": "how they imagine it: a torn pack in a tree",
+     "at": [
+      0,
+      0
+     ],
+     "y": 2.4
+    },
+    {
+     "is": "pine",
+     "at": [
+      0,
+      -3
+     ]
+    }
+   ],
+   "mood": "danger",
+   "turn": "what everyone imagines",
+   "air": 0.4,
+   "up": -4,
+   "behind_ok": true,
+   "eye": [
+    2.4,
+    1.5,
+    5.5
+   ],
+   "look": [
+    0,
+    2.4,
+    0
+   ],
+   "eye2": [
+    2.0,
+    1.5,
+    4.6
+   ]
+  },
+  {
+   "id": 111,
+   "part": 3,
+   "say": "Then other men start to try.",
+   "feel": "shock",
+   "see": "fa",
+   "want": "Try what?",
+   "tension": 7,
+   "set": "none",
+   "size": "wide",
+   "from": 205,
+   "move": "still",
+   "things": [
+    {
+     "is": "faller",
+     "id": "fa",
+     "name": "a small figure falls from another plane",
+     "at": [
+      0,
+      -19
+     ],
+     "y": 42,
+     "toY": 30,
+     "to": [
+      0,
+      -26
+     ]
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      12
+     ],
+     "y": 40,
+     "up": true,
+     "stairs": 1
+    }
+   ],
+   "mood": "danger",
+   "air": 0.5,
+   "hold": 0.6,
+   "hit": true,
+   "up": 0,
+   "behind_ok": true,
+   "eye": [
+    17,
+    36,
+    -40
+   ],
+   "look": [
+    0,
+    38.5,
+    -16
+   ]
+  },
+  {
+   "id": 112,
+   "part": 3,
+   "say": "In one year, fifteen hijackers copy his plan. A plane, a ransom, a parachute.",
+   "feel": "tension",
+   "see": "t",
+   "want": "How many get away?",
+   "tension": 6,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "fifteen small planes light up",
+     "at": [
+      0,
+      0
+     ],
+     "text": "✈ ✈ ✈ ✈ ✈\n✈ ✈ ✈ ✈ ✈\n✈ ✈ ✈ ✈ ✈",
+     "px": 230
+    }
+   ],
+   "mood": "danger",
+   "text": "1972"
+  },
+  {
+   "id": 113,
+   "part": 3,
+   "say": "Most of them never get to jump. Five do.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Do they die?",
+   "tension": 7,
+   "set": "black",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "ten go out, five stay",
+     "at": [
+      0,
+      0
+     ],
+     "text": "✈ ✈ ✈ ✈ ✈",
+     "px": 230
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.2,
+   "must": true
+  },
+  {
+   "id": 114,
+   "part": 3,
+   "say": "One jumps in cowboy boots, in January, into the snow.",
+   "feel": "shock",
+   "see": "bo",
+   "want": "In boots?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "chute",
+     "id": "bo",
+     "name": "a parachute over white fields",
+     "at": [
+      0,
+      0
+     ],
+     "y": 7,
+     "toY": 1,
+     "to": [
+      1.5,
+      0
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "turn": "snow, morning light",
+   "up": 4,
+   "behind_ok": true
+  },
+  {
+   "id": 115,
+   "part": 3,
+   "say": "Another has to be shown how to put his parachute on.",
+   "feel": "tension",
+   "see": "m",
+   "want": "And he jumps anyway?",
+   "tension": 5,
+   "set": "cabin",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "m",
+     "name": "a man holds the straps the wrong way round",
+     "at": [
+      0,
+      1
+     ],
+     "turn": 0,
+     "pose": "hold"
+    },
+    {
+     "is": "woman",
+     "at": [
+      -0.35,
+      1.7
+     ],
+     "turn": 160,
+     "pose": "point"
+    },
+    {
+     "is": "pack",
+     "at": [
+      0.05,
+      1.28
+     ],
+     "y": 0.9
+    }
+   ],
+   "eye": [
+    0.35,
+    1.5,
+    3.6
+   ],
+   "look": [
+    0,
+    1.1,
+    1
+   ],
+   "fov": 34,
+   "mood": "danger",
+   "turn": "another cabin, another night",
+   "behind_ok": true
+  },
+  {
+   "id": 116,
+   "part": 3,
+   "say": "His plane is flying nearly twice as fast as Cooper's. The wind tears the money out of his hands.",
+   "feel": "shock",
+   "see": "b",
+   "want": "And the man?",
+   "tension": 8,
+   "set": "none",
+   "size": "medium",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "bundles spin away in the dark",
+     "at": [
+      0,
+      0
+     ],
+     "y": 40,
+     "n": 12,
+     "old": true,
+     "to": [
+      0.6,
+      1.4
+     ],
+     "toY": 41
+    },
+    {
+     "is": "faller",
+     "at": [
+      -0.8,
+      0
+     ],
+     "y": 39.4
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "up": 10,
+   "behind_ok": true
+  },
+  {
+   "id": 117,
+   "part": 3,
+   "say": "All five of them live.",
+   "feel": "relief",
+   "see": "p",
+   "want": "All five?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "five small men stand up in five fields",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "person",
+     "at": [
+      -4.4,
+      -1.8
+     ],
+     "turn": 0
+    },
+    {
+     "is": "person",
+     "at": [
+      -2.2,
+      -0.9
+     ],
+     "turn": 0
+    },
+    {
+     "is": "person",
+     "at": [
+      2.2,
+      -0.9
+     ],
+     "turn": 0
+    },
+    {
+     "is": "person",
+     "at": [
+      4.4,
+      -1.8
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "victory",
+   "turn": "they stand up",
+   "air": 0.4,
+   "hold": 0.9,
+   "quiet": true,
+   "behind_ok": true,
+   "answers": [
+    95,
+    113
+   ]
+  },
+  {
+   "id": 118,
+   "part": 3,
+   "say": "And all five of them are caught.",
+   "feel": "curiosity",
+   "see": "c",
+   "want": "Then why not him?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "gate",
+     "id": "c",
+     "name": "a cell door shuts",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -1
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "enemy",
+   "turn": "a police corridor",
+   "behind_ok": true,
+   "hit": true
+  },
+  {
+   "id": 119,
+   "part": 3,
+   "say": "One of them, Richard McCoy, did it so well that many people believe he was Cooper.",
+   "feel": "curiosity",
+   "see": "fi",
+   "want": "Was he?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "fi",
+     "name": "a file, no face",
+     "at": [
+      0,
+      0
+     ],
+     "text": "McCOY\n1972",
+     "px": 130,
+     "turn": -4,
+     "scale": 1.2
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.7,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "up": 44,
+   "text": "RICHARD McCOY"
+  },
+  {
+   "id": 120,
+   "part": 3,
+   "say": "The FBI ruled him out. He didn't fit the man the stewardesses had described.",
+   "feel": "curiosity",
+   "see": "w",
+   "want": "Then who is it?",
+   "tension": 4,
+   "set": "room",
+   "size": "full",
+   "from": -30,
+   "move": "still",
+   "things": [
+    {
+     "is": "woman",
+     "id": "w",
+     "name": "two women shake their heads at a drawing",
+     "at": [
+      -0.4,
+      0
+     ],
+     "turn": 20,
+     "pose": "hold"
+    },
+    {
+     "is": "woman",
+     "at": [
+      0.5,
+      -0.1
+     ],
+     "turn": -20
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.8
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "behind_ok": true,
+   "up": 9
+  },
+  {
+   "id": 121,
+   "part": 3,
+   "say": "So it was possible. A man could jump, and live, and walk out of that forest.",
+   "feel": "hope",
+   "see": "dan",
+   "want": "Did he?",
+   "tension": 6,
+   "set": "road",
+   "size": "wide",
+   "from": 190,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "a man in a suit walks along an empty road",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -3.4
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "turn": "what if: a road at dawn",
+   "air": 0.4,
+   "hold": 0.4,
+   "up": 7
+  },
+  {
+   "id": 122,
+   "part": 3,
+   "say": "There is only one problem. The money.",
+   "feel": "tension",
+   "see": "b",
+   "want": "What about it?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "the pile of bundles",
+     "at": [
+      0,
+      0
+     ],
+     "n": 40
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -0.9,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "turn": "back at the desk",
+   "air": 0.4,
+   "up": 30
+  },
+  {
+   "id": 123,
+   "part": 3,
+   "say": "The FBI has the number of every bill. The lists go to banks, to casinos, and then into the newspapers.",
+   "feel": "curiosity",
+   "see": "p",
+   "want": "Has anybody seen one?",
+   "tension": 4,
+   "set": "table",
+   "size": "wide",
+   "from": "above",
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "p",
+     "name": "pages and pages of numbers",
+     "at": [
+      0,
+      0
+     ],
+     "text": "~~~~\n~~~~\n~~~~\n~~~~",
+     "px": 130
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.92,
+      -0.3
+     ],
+     "turn": 3
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.92,
+      0.32
+     ],
+     "turn": -3
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.46,
+      -0.3
+     ],
+     "turn": -1
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.46,
+      0.32
+     ],
+     "turn": 4
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.46,
+      -0.3
+     ],
+     "turn": 2
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.46,
+      0.32
+     ],
+     "turn": -4
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.92,
+      -0.3
+     ],
+     "turn": -2
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.92,
+      0.32
+     ],
+     "turn": 3
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 124,
+   "part": 3,
+   "say": "There's a reward for just one of them.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Who will get it?",
+   "tension": 5,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "a notice in a newspaper",
+     "at": [
+      0,
+      0
+     ],
+     "text": "REWARD\n$ 5,000",
+     "px": 260
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 125,
+   "part": 3,
+   "say": "People all over America turn over their twenty-dollar bills, and check.",
+   "feel": "curiosity",
+   "see": "ca",
+   "want": "Do they find one?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "card",
+     "id": "ca",
+     "name": "a hand turns a bill over under a lamp",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.8,
+     "text": "$20"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      0,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "hold"
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      -0.2
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "warm_office",
+   "turn": "kitchen tables all over America",
+   "up": 26,
+   "behind_ok": true
+  },
+  {
+   "id": 126,
+   "part": 3,
+   "say": "A year goes by. Then two. Then five. Not one.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Where is all that money?",
+   "tension": 6,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "years flick past, the number stays",
+     "at": [
+      0,
+      0
+     ],
+     "text": "1972  1973  1976\n0",
+     "px": 200
+    }
+   ],
+   "mood": "table",
+   "turn": "time passes",
+   "air": 0.3,
+   "hold": 0.5,
+   "must": true,
+   "answers": [
+    41
+   ]
+  },
+  {
+   "id": 127,
+   "part": 3,
+   "say": "What kind of man risks his life for two hundred thousand dollars, and never spends any of it?",
+   "feel": "tension",
+   "see": "dan",
+   "want": "A dead one?",
+   "tension": 7,
+   "set": "black",
+   "size": "full",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "his outline again",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "table",
+   "behind_ok": true
+  },
+  {
+   "id": 128,
+   "part": 3,
+   "say": "For eight years, there is no answer.",
+   "feel": "loneliness",
+   "see": "r",
+   "want": "Eight years?",
+   "tension": 4,
+   "set": "field",
+   "size": "vast",
+   "from": 15,
+   "move": "still",
+   "things": [
+    {
+     "is": "tree",
+     "id": "r",
+     "name": "a river bank, summers and winters pass",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.8
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -260
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "grey river, time",
+   "hold": 0.6,
+   "quiet": true,
+   "up": 8
+  },
+  {
+   "id": 129,
+   "part": 3,
+   "say": "And then, a little boy finds something in the sand.",
+   "feel": "wonder",
+   "see": "boy",
+   "want": "What did he find?",
+   "tension": 8,
+   "set": "beach",
+   "size": "wide",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "boy",
+     "name": "a small boy kneels on a grey beach",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "kneel",
+     "scale": 0.72
+    },
+    {
+     "is": "person",
+     "at": [
+      3,
+      -2.4
+     ],
+     "turn": -120
+    },
+    {
+     "is": "person",
+     "at": [
+      3.7,
+      -2.8
+     ],
+     "turn": -120
+    }
+   ],
+   "mood": "first_light",
+   "turn": "first light: something is found",
+   "hold": 1.0,
+   "must": true,
+   "up": 10
+  },
+  {
+   "id": 130,
+   "part": 4,
+   "say": "February 1980. The bank of the Columbia River.",
+   "feel": "wonder",
+   "see": "w",
+   "want": "Why here?",
+   "tension": 3,
+   "set": "sea",
+   "size": "wide",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "boat",
+     "id": "w",
+     "name": "a wide grey river, one boat",
+     "at": [
+      -4,
+      -16
+     ],
+     "to": [
+      -1,
+      -17
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -260
+     ]
+    }
+   ],
+   "air": 0.7,
+   "up": 12,
+   "text": "FEBRUARY 1980"
+  },
+  {
+   "id": 131,
+   "part": 4,
+   "say": "An eight-year-old boy, Brian Ingram, is with his family.",
+   "feel": "hope",
+   "see": "f",
+   "want": "What are they doing there?",
+   "tension": 4,
+   "set": "beach",
+   "size": "wide",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "f",
+     "name": "a family with firewood, a small boy",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "scale": 0.72
+    },
+    {
+     "is": "person",
+     "at": [
+      1.0,
+      -0.4
+     ],
+     "turn": -20
+    },
+    {
+     "is": "woman",
+     "at": [
+      -1.0,
+      -0.4
+     ],
+     "turn": 20
+    }
+   ],
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 132,
+   "part": 4,
+   "say": "They want to make a fire. So he smooths out the sand.",
+   "feel": "hope",
+   "see": "boy",
+   "want": "What is under it?",
+   "tension": 5,
+   "set": "beach",
+   "size": "full",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "boy",
+     "name": "the boy pushes the sand flat with his arm",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 10,
+     "pose": "kneel",
+     "scale": 0.72
+    },
+    {
+     "is": "person",
+     "at": [
+      1.9,
+      -0.7
+     ],
+     "turn": -70,
+     "pose": "hold"
+    },
+    {
+     "is": "rock",
+     "at": [
+      0.9,
+      0.3
+     ],
+     "scale": 0.16
+    }
+   ],
+   "up": 14
+  },
+  {
+   "id": 133,
+   "part": 4,
+   "say": "And there it is.",
+   "feel": "shock",
+   "see": "b",
+   "want": "What is it?",
+   "tension": 8,
+   "set": "table",
+   "size": "extreme",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "a black corner in the sand",
+     "at": [
+      0,
+      0
+     ],
+     "n": 1,
+     "old": true
+    }
+   ],
+   "up": 34,
+   "hold": 1.0,
+   "quiet": true
+  },
+  {
+   "id": 134,
+   "part": 4,
+   "say": "Three bundles of twenty-dollar bills. Rotten. Stuck together.",
+   "feel": "shock",
+   "see": "b",
+   "want": "Is it his?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "three black, rotten bundles with rubber bands",
+     "at": [
+      0,
+      0
+     ],
+     "n": 3,
+     "old": true
+    }
+   ],
+   "up": 38,
+   "hit": true,
+   "answers": [
+    126,
+    129
+   ]
+  },
+  {
+   "id": 135,
+   "part": 4,
+   "say": "The FBI checks the numbers.",
+   "feel": "tension",
+   "see": "p",
+   "want": "Do they match?",
+   "tension": 8,
+   "set": "table",
+   "size": "close",
+   "from": 8,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "p",
+     "name": "a finger goes down the list and stops",
+     "at": [
+      0,
+      0
+     ],
+     "text": "L 0141…\nL 0142…  ◄\nL 0143…",
+     "px": 95
+    },
+    {
+     "is": "bills",
+     "at": [
+      0.45,
+      0
+     ],
+     "n": 1,
+     "old": true
+    }
+   ],
+   "mood": "table",
+   "turn": "the lab",
+   "up": 46
+  },
+  {
+   "id": 136,
+   "part": 4,
+   "say": "It's his.",
+   "feel": "tension",
+   "see": "t",
+   "want": "So where is he?",
+   "tension": 9,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "two numbers slide over each other: the same",
+     "at": [
+      0,
+      0
+     ],
+     "text": "MATCH",
+     "px": 300
+    }
+   ],
+   "mood": "table",
+   "air": 0.5,
+   "hold": 1.1,
+   "hit": true,
+   "quiet": true
+  },
+  {
+   "id": 137,
+   "part": 4,
+   "say": "Five thousand, eight hundred dollars. Still in the same order as on the day the bank packed them.",
+   "feel": "curiosity",
+   "see": "b",
+   "want": "Where is the rest?",
+   "tension": 6,
+   "set": "table",
+   "size": "wide",
+   "from": 20,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "three small bundles; round them a huge empty square",
+     "at": [
+      0,
+      0
+     ],
+     "n": 3,
+     "old": true
+    },
+    {
+     "is": "card",
+     "at": [
+      0,
+      -0.45
+     ],
+     "text": "5,800 / 200,000"
+    }
+   ],
+   "mood": "table",
+   "up": 24
+  },
+  {
+   "id": 138,
+   "part": 4,
+   "say": "So that's the end. He fell in the river, and he drowned.",
+   "feel": "loneliness",
+   "see": "ch",
+   "want": "Is it that simple?",
+   "tension": 5,
+   "set": "sea",
+   "size": "wide",
+   "from": 35,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "ch",
+     "name": "a dark sheet floats on night water",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      3.4,
+      0.08,
+      2.6
+     ],
+     "y": -0.25,
+     "turn": 20
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "black water",
+   "air": 0.3,
+   "hold": 0.8,
+   "up": 24,
+   "behind_ok": true
+  },
+  {
+   "id": 139,
+   "part": 4,
+   "say": "Except that nothing fits.",
+   "feel": "dread",
+   "see": "t",
+   "want": "What doesn't fit?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the picture breaks",
+     "at": [
+      0,
+      0
+     ],
+     "text": "?",
+     "px": 520
+    }
+   ],
+   "mood": "cold_sea",
+   "hold": 0.6,
+   "hit": true
+  },
+  {
+   "id": 140,
+   "part": 4,
+   "say": "This beach is some thirty kilometres from where they had been searching.",
+   "feel": "curiosity",
+   "see": "ar",
+   "want": "How did it get there?",
+   "tension": 5,
+   "set": "map",
+   "size": "medium",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "from the forest to the beach",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.57,
+      45.95
+     ],
+     "ll2": [
+      -122.76,
+      45.72
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.57,
+      45.95
+     ],
+     "text": "SEARCH"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -122.76,
+      45.72
+     ],
+     "text": "MONEY"
+    }
+   ],
+   "box": [
+    -124.4,
+    45.1,
+    -121.2,
+    47.1
+   ],
+   "mood": "table",
+   "turn": "the map again",
+   "eye": [
+    0,
+    2.4,
+    2.0
+   ],
+   "eye2": [
+    0.1,
+    1.25,
+    1.15
+   ],
+   "look": [
+    0.12,
+    0,
+    0.18
+   ]
+  },
+  {
+   "id": 141,
+   "part": 4,
+   "say": "The rubber bands are still on.",
+   "feel": "wonder",
+   "see": "rb",
+   "want": "Is that strange?",
+   "tension": 4,
+   "set": "table",
+   "size": "extreme",
+   "from": 5,
+   "move": "still",
+   "things": [
+    {
+     "is": "bills",
+     "id": "rb",
+     "name": "a rubber band, close",
+     "at": [
+      0,
+      0
+     ],
+     "n": 1,
+     "old": true
+    }
+   ],
+   "mood": "first_light",
+   "turn": "the find again",
+   "up": 36
+  },
+  {
+   "id": 142,
+   "part": 4,
+   "say": "The FBI's own man on the case believed they'd have fallen apart within a few years.",
+   "feel": "curiosity",
+   "see": "b",
+   "want": "So how old are they?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "a thin rubber band, still round the paper",
+     "at": [
+      0,
+      0
+     ],
+     "n": 1,
+     "old": true
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -0.5,
+      -0.3
+     ]
+    }
+   ],
+   "mood": "table",
+   "turn": "the lab",
+   "up": 30
+  },
+  {
+   "id": 143,
+   "part": 4,
+   "say": "And how do three loose bundles travel down a river, and stay together?",
+   "feel": "tension",
+   "see": "b",
+   "want": "Did somebody put them there?",
+   "tension": 7,
+   "set": "sea",
+   "size": "medium",
+   "from": 25,
+   "move": "follow",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "three bundles drift side by side",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0.8,
+      1.2
+     ],
+     "y": -0.1,
+     "n": 3,
+     "scale": 3
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "under the river",
+   "up": 30,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 144,
+   "part": 4,
+   "say": "Then, forty years later, scientists look at the bills under a microscope. They find tiny algae.",
+   "feel": "curiosity",
+   "see": "a",
+   "want": "What can algae tell?",
+   "tension": 4,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "a",
+     "name": "glass-like little shapes in a circle of light",
+     "at": [
+      0,
+      0
+     ],
+     "n": 40,
+     "w": 1.4,
+     "r": 0.05
+    }
+   ],
+   "mood": "table",
+   "turn": "a microscope",
+   "air": 0.3,
+   "up": 60,
+   "text": "2020",
+   "eye": [
+    0,
+    1.9,
+    1.0
+   ],
+   "eye2": [
+    0,
+    1.4,
+    0.7
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 145,
+   "part": 4,
+   "say": "The kind that grows in spring.",
+   "feel": "hope",
+   "see": "f",
+   "want": "In spring?",
+   "tension": 5,
+   "set": "field",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "tree",
+     "id": "f",
+     "name": "green, sun on water",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "turn": "spring",
+   "up": 6
+  },
+  {
+   "id": 146,
+   "part": 4,
+   "say": "But he jumped in November.",
+   "feel": "shock",
+   "see": "t",
+   "want": "Then where was the money all winter?",
+   "tension": 9,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "two dates that cannot both be true",
+     "at": [
+      0,
+      0
+     ],
+     "text": "NOVEMBER  ≠  SPRING",
+     "px": 150
+    }
+   ],
+   "mood": "black",
+   "turn": "cut",
+   "hold": 1.3,
+   "hit": true,
+   "quiet": true
+  },
+  {
+   "id": 147,
+   "part": 4,
+   "say": "So that money didn't go into the water on the night he jumped. It was somewhere else, for months.",
+   "feel": "tension",
+   "see": "b",
+   "want": "Where?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": 15,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "bills",
+     "id": "b",
+     "name": "the bundle turns in the dark, dry and new",
+     "at": [
+      0,
+      0
+     ],
+     "n": 3
+    }
+   ],
+   "mood": "danger",
+   "turn": "now it is a crime again",
+   "up": 20
+  },
+  {
+   "id": 148,
+   "part": 4,
+   "say": "Where? In the forest? In a bag? In somebody's hands?",
+   "feel": "dread",
+   "see": "ha",
+   "want": "Whose hands?",
+   "tension": 9,
+   "set": "room",
+   "size": "full",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ha",
+     "name": "someone from behind, at a table, counting",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "hold"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.7
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      -0.8
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "air": 0.3,
+   "hold": 0.4,
+   "behind_ok": true
+  },
+  {
+   "id": 149,
+   "part": 4,
+   "say": "Nobody knows.",
+   "feel": "loneliness",
+   "see": "r",
+   "want": "Is there nothing left of him?",
+   "tension": 5,
+   "set": "beach",
+   "size": "vast",
+   "from": 25,
+   "move": "pull",
+   "things": [
+    {
+     "is": "rock",
+     "id": "r",
+     "name": "the empty beach, a small hole in the sand",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.25
+    }
+   ],
+   "mood": "cold_sea",
+   "turn": "wind over sand",
+   "air": 0.4,
+   "hold": 1.3,
+   "quiet": true,
+   "up": 12,
+   "must": true,
+   "answers": [
+    143,
+    106
+   ]
+  },
+  {
+   "id": 150,
+   "part": 4,
+   "say": "That leaves the things he touched. A hair, from his seat. Eight cigarette ends, from the ashtray.",
+   "feel": "curiosity",
+   "see": "as",
+   "want": "Can they name him?",
+   "tension": 5,
+   "set": "table",
+   "size": "wide",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "ashtray",
+     "id": "as",
+     "name": "the evidence, in little bags",
+     "at": [
+      0,
+      0
+     ],
+     "n": 8,
+     "smoke": false
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.35,
+      0
+     ],
+     "size": [
+      0.2,
+      0.01,
+      0.14
+     ]
+    },
+    {
+     "is": "tie",
+     "at": [
+      0.42,
+      0
+     ],
+     "turn": 10
+    }
+   ],
+   "mood": "table",
+   "turn": "the evidence table",
+   "air": 0.3,
+   "up": 36
+  },
+  {
+   "id": 151,
+   "part": 4,
+   "say": "Today, that might be enough to find a name.",
+   "feel": "tension",
+   "see": "t",
+   "want": "Whose name?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "an empty line, waiting for a name",
+     "at": [
+      0,
+      0
+     ],
+     "text": "NAME: ________",
+     "px": 180
+    }
+   ],
+   "mood": "table"
+  },
+  {
+   "id": 152,
+   "part": 4,
+   "say": "The FBI goes to look for them.",
+   "feel": "tension",
+   "see": "p",
+   "want": "Are they still there?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "full",
+   "from": 185,
+   "move": "follow",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "somebody walks into a long archive",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -3
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "turn": "the archive",
+   "hold": 0.3,
+   "behind_ok": true
+  },
+  {
+   "id": 153,
+   "part": 4,
+   "say": "The hair is lost. The cigarettes have been destroyed.",
+   "feel": "dread",
+   "see": "sh",
+   "want": "What?!",
+   "tension": 8,
+   "set": "room",
+   "size": "medium",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "sh",
+     "name": "an evidence shelf, two empty places",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.0,
+     "size": [
+      2.2,
+      0.05,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -0.2
+     ],
+     "y": 1.0,
+     "size": [
+      2.2,
+      0.7,
+      0.03
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.75,
+      0
+     ],
+     "y": 1.05,
+     "size": [
+      0.4,
+      0.25,
+      0.25
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.3,
+   "hold": 1.2,
+   "hit": true,
+   "quiet": true,
+   "up": 6
+  },
+  {
+   "id": 154,
+   "part": 4,
+   "say": "But there is still the tie.",
+   "feel": "curiosity",
+   "see": "tie",
+   "want": "What does it know?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 5,
+   "move": "push",
+   "things": [
+    {
+     "is": "tie",
+     "id": "tie",
+     "name": "the last thing on the shelf",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "table",
+   "turn": "one lamp on one thing",
+   "up": 46,
+   "air": 0.3,
+   "hold": 0.4
+  },
+  {
+   "id": 155,
+   "part": 4,
+   "say": "There are thousands of tiny grains on it. Some of them are pure titanium.",
+   "feel": "curiosity",
+   "see": "g",
+   "want": "What was he?",
+   "tension": 5,
+   "set": "black",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "gems",
+     "id": "g",
+     "name": "metal grains between black threads, huge",
+     "at": [
+      0,
+      0
+     ],
+     "n": 60,
+     "w": 1.8,
+     "r": 0.03
+    }
+   ],
+   "mood": "table",
+   "eye": [
+    0,
+    1.6,
+    1.3
+   ],
+   "eye2": [
+    0,
+    0.9,
+    0.8
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "answers": [
+    94
+   ]
+  },
+  {
+   "id": 156,
+   "part": 4,
+   "say": "In 1971, that was rare. You'd find it in a few special places. Like factories that build aircraft.",
+   "feel": "curiosity",
+   "see": "jet",
+   "want": "Did he help to build it?",
+   "tension": 7,
+   "set": "room",
+   "size": "full",
+   "from": 40,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "a half-built airliner in a dark hall, sparks",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.12,
+     "y": 0.7
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.4
+    },
+    {
+     "is": "person",
+     "at": [
+      1.6,
+      -0.6
+     ],
+     "turn": -60,
+     "pose": "point"
+    }
+   ],
+   "mood": "enemy",
+   "turn": "a factory at night",
+   "behind_ok": true,
+   "hold": 0.4,
+   "answers": [
+    68
+   ]
+  },
+  {
+   "id": 157,
+   "part": 4,
+   "say": "And there are traces of DNA. But they're mixed.",
+   "feel": "tension",
+   "see": "p",
+   "want": "Can they be pulled apart?",
+   "tension": 6,
+   "set": "table",
+   "size": "full",
+   "from": "above",
+   "move": "push",
+   "things": [
+    {
+     "is": "tie",
+     "id": "p",
+     "name": "the tie, and one word beside it",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "card",
+     "at": [
+      0.42,
+      0.02
+     ],
+     "scale": 0.6,
+     "text": "DNA: MIXED"
+    }
+   ],
+   "mood": "table",
+   "turn": "the lab again"
+  },
+  {
+   "id": 158,
+   "part": 4,
+   "say": "Too many hands have touched that tie. Nobody can say which of them was his.",
+   "feel": "tension",
+   "see": "p",
+   "want": "So it is no use?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "p",
+     "name": "hand after hand has lain on it",
+     "at": [
+      -0.5,
+      -0.9
+     ],
+     "turn": 0,
+     "pose": "hold"
+    },
+    {
+     "is": "person",
+     "at": [
+      0.5,
+      -0.9
+     ],
+     "turn": 0,
+     "pose": "hold"
+    },
+    {
+     "is": "tie",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 22,
+   "behind_ok": true
+  },
+  {
+   "id": 159,
+   "part": 4,
+   "say": "In 2016, after forty-five years, the FBI stopped looking.",
+   "feel": "sadness",
+   "see": "bx",
+   "want": "Is that the end?",
+   "tension": 3,
+   "set": "corridor",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "bx",
+     "name": "a box with sixty-six files, a lamp goes out",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      0.7,
+      0.45,
+      0.5
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -0.8
+     ],
+     "size": [
+      1.0,
+      1.4,
+      0.4
+     ]
+    }
+   ],
+   "mood": "grief",
+   "turn": "the lamp goes out",
+   "air": 0.4,
+   "text": "2016",
+   "hold": 0.5,
+   "up": 14
+  },
+  {
+   "id": 160,
+   "part": 4,
+   "say": "In 2026, it put out hundreds more pages from the file. New names. New theories. No answer.",
+   "feel": "curiosity",
+   "see": "p",
+   "want": "Will we ever know?",
+   "tension": 4,
+   "set": "table",
+   "size": "wide",
+   "from": 15,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "p",
+     "name": "pages with black bars",
+     "at": [
+      0,
+      0
+     ],
+     "text": "████\n~~~~\n██████\n~~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.92,
+      -0.3
+     ],
+     "turn": 2
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.92,
+      0.3
+     ],
+     "turn": -6
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.46,
+      -0.3
+     ],
+     "turn": -2
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.46,
+      0.3
+     ],
+     "turn": 3
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.46,
+      -0.3
+     ],
+     "turn": 3
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.46,
+      0.3
+     ],
+     "turn": -5
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.92,
+      -0.3
+     ],
+     "turn": -1
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.92,
+      0.3
+     ],
+     "turn": 4
+    }
+   ],
+   "mood": "table",
+   "turn": "a new pile on the desk",
+   "up": 40,
+   "text": "2026"
+  },
+  {
+   "id": 161,
+   "part": 4,
+   "say": "It's still the only hijacking in America that was never solved.",
+   "feel": "dread",
+   "see": "fi",
+   "want": "Who was he?",
+   "tension": 6,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "fi",
+     "name": "the last word on the file",
+     "at": [
+      0,
+      0
+     ],
+     "text": "UNSOLVED",
+     "px": 240
+    }
+   ],
+   "mood": "black",
+   "turn": "cut to black",
+   "hold": 1.0,
+   "answers": [
+    52,
+    118,
+    149,
+    "film"
+   ]
+  },
+  {
+   "id": 162,
+   "part": 4,
+   "say": "People have made a hero out of him. There are songs about him, and films, and T-shirts.",
+   "feel": "amusement",
+   "see": "dan",
+   "want": "Was he one?",
+   "tension": 3,
+   "set": "cabin",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "dan",
+     "name": "the last row in a warm, golden light, like a film set",
+     "at": [
+      0.96,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0,
+    1.6,
+    6
+   ],
+   "look": [
+    0.5,
+    1.0,
+    0
+   ],
+   "fov": 32,
+   "eye2": [
+    0,
+    1.55,
+    4.6
+   ],
+   "behind_ok": true,
+   "mood": "warm_office",
+   "turn": "too warm, too pretty: the legend",
+   "air": 0.7
+  },
+  {
+   "id": 163,
+   "part": 4,
+   "say": "A gentleman, they say. He was polite. Nobody got hurt.",
+   "feel": "amusement",
+   "see": "gl",
+   "want": "Is that how it was?",
+   "tension": 3,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "still",
+   "things": [
+    {
+     "is": "glass",
+     "id": "gl",
+     "name": "a glass of bourbon, golden",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "warm_office",
+   "up": 14,
+   "hold": 0.3
+  },
+  {
+   "id": 164,
+   "part": 4,
+   "say": "So ask the one person who sat next to him.",
+   "feel": "loneliness",
+   "see": "tina",
+   "want": "What does she say?",
+   "tension": 6,
+   "set": "cabin",
+   "size": "medium",
+   "from": "side",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "the seat beside him: Tina",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    -0.95,
+    1.32,
+    0.45
+   ],
+   "look": [
+    0.75,
+    1.02,
+    0
+   ],
+   "fov": 36,
+   "eye2": [
+    -0.7,
+    1.3,
+    0.4
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "turn": "the golden light is switched off",
+   "hold": 0.6,
+   "quiet": true
+  },
+  {
+   "id": 165,
+   "part": 4,
+   "say": "He was calm, she said. He was never cruel. And she prayed for him.",
+   "feel": "wonder",
+   "see": "tina",
+   "want": "Then she forgives him?",
+   "tension": 5,
+   "set": "cabin",
+   "size": "close",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "Tina, older light, steady eyes",
+     "at": [
+      0.5,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    }
+   ],
+   "eye": [
+    0.25,
+    1.45,
+    1.4
+   ],
+   "look": [
+    0.5,
+    1.2,
+    0
+   ],
+   "fov": 28,
+   "eye2": [
+    0.3,
+    1.42,
+    1.2
+   ],
+   "behind_ok": true,
+   "mood": "still_night"
+  },
+  {
+   "id": 166,
+   "part": 4,
+   "say": "But this is what she also said. \"He was a criminal.\"",
+   "feel": "shock",
+   "see": "t",
+   "want": "Why does nobody quote that?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "her words",
+     "at": [
+      0,
+      0
+     ],
+     "text": "“HE WAS\nA CRIMINAL.”",
+     "px": 220
+    }
+   ],
+   "mood": "black",
+   "turn": "her words, white on black",
+   "hold": 0.8,
+   "hit": true
+  },
+  {
+   "id": 167,
+   "part": 4,
+   "say": "He was threatening her life. And the lives of all those innocent people.",
+   "feel": "dread",
+   "see": "pax",
+   "want": "And who saved them?",
+   "tension": 7,
+   "set": "cabin",
+   "size": "wide",
+   "from": 175,
+   "move": "push",
+   "things": [
+    {
+     "is": "pax",
+     "id": "pax",
+     "name": "the backs of thirty-five heads again",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "eye": [
+    0.5,
+    1.35,
+    0.1
+   ],
+   "look": [
+    0.1,
+    1.15,
+    6
+   ],
+   "fov": 46,
+   "eye2": [
+    0.35,
+    1.4,
+    0.5
+   ],
+   "behind_ok": true,
+   "mood": "still_night",
+   "turn": "the same night, seen again"
+  },
+  {
+   "id": 168,
+   "part": 4,
+   "say": "Everybody remembers the man who jumped out of that plane.",
+   "feel": "wonder",
+   "see": "fa",
+   "want": "And who do we forget?",
+   "tension": 5,
+   "set": "none",
+   "size": "vast",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "faller",
+     "id": "fa",
+     "name": "a dot falls through the dark",
+     "at": [
+      0,
+      0
+     ],
+     "y": 60,
+     "toY": 52,
+     "to": [
+      0,
+      0.1
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.9,
+   "hold": 0.4
+  },
+  {
+   "id": 169,
+   "part": 4,
+   "say": "Almost nobody remembers the woman who could have run.",
+   "feel": "wonder",
+   "see": "tina",
+   "want": "What did she do?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "the small figure in the floodlight",
+     "at": [
+      10,
+      19
+     ],
+     "turn": 60
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "ramp",
+     "at": [
+      2.5,
+      12.4
+     ],
+     "turn": 90
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.9,
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 170,
+   "part": 4,
+   "say": "And went back in.",
+   "feel": "wonder",
+   "see": "tina",
+   "want": "Would you have gone?",
+   "tension": 10,
+   "set": "field",
+   "size": "full",
+   "from": 165,
+   "move": "follow",
+   "things": [
+    {
+     "is": "woman",
+     "id": "tina",
+     "name": "she turns round, takes the bag and walks to the steps",
+     "at": [
+      7.5,
+      18.2
+     ],
+     "to": [
+      4.4,
+      15.2
+     ]
+    },
+    {
+     "is": "bag",
+     "at": [
+      7.8,
+      18.1
+     ],
+     "to": [
+      4.7,
+      15.1
+     ],
+     "y": 0.3
+    },
+    {
+     "is": "jet",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "ramp",
+     "at": [
+      2.5,
+      12.4
+     ],
+     "turn": 90
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 2.0,
+   "quiet": true,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 171,
+   "part": 4,
+   "say": "",
+   "feel": "wonder",
+   "see": "jet",
+   "want": "What would you have done?",
+   "tension": 3,
+   "set": "field",
+   "size": "wide",
+   "from": 45,
+   "move": "pull",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "the door closes; then only wind",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "ramp",
+     "at": [
+      2.5,
+      12.4
+     ],
+     "turn": 90
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "secs": 5.5,
+   "quiet": true,
+   "up": 7,
+   "eye": [
+    24,
+    3.5,
+    32
+   ],
+   "look": [
+    0,
+    3,
+    0
+   ],
+   "eye2": [
+    34,
+    6,
+    46
+   ]
+  }
+ ]
+}
