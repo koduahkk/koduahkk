@@ -24,4 +24,4 @@ else:
                 if d.textlength(line + " " + w, font=f) > W - 80: d.text((x + 62, yy), line, font=f, fill="#1d1f22"); yy += 32; line = w
                 else: line = (line + " " + w).strip()
             d.text((x + 62, yy), line, font=f, fill="#1d1f22")
-        p = os.path.join(H, "out", "boards", f"part{part}_{'abcd'[k // per]}.jpg"); im.save(p, quality=88); print(p, im.size)
+        p = os.path.join(H, "out", "boards", f"part{part}_{'abcdef'[k // per]}.jpg"); im.save(p, quality=88); print(p, im.size)

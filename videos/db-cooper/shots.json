@@ -378,6 +378,622 @@
     "shot": 34
    },
    "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 5.4,
+   "at": 171.2,
+   "say": "A thirty-minute flight. They will not land for almost three hours.",
+   "params": {
+    "shot": 35
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 5.3,
+   "at": 176.6,
+   "say": "The captain tells the passengers there is a small mechanical problem. It's a lie.",
+   "params": {
+    "shot": 36
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/sky_p2.js",
+   "dur": 3.46667,
+   "at": 181.9,
+   "say": "The plane is flying in circles, over the water.",
+   "params": {
+    "shot": 37
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/sky_p2.js",
+   "dur": 7.53333,
+   "at": 185.36667,
+   "say": "Tina learned the reason afterwards. If the bomb goes off, the pieces will not fall on the city.",
+   "params": {
+    "shot": 38
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 6.3,
+   "at": 192.9,
+   "say": "On the ground, everything is a race. A bank packs ten thousand twenty-dollar bills.",
+   "params": {
+    "shot": 39
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.96667,
+   "at": 199.2,
+   "say": "The FBI photographs them, so it has the number of every single one.",
+   "params": {
+    "shot": 40
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 3.73333,
+   "at": 204.16667,
+   "say": "If he ever spends that money, they'll have him.",
+   "params": {
+    "shot": 41
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.43333,
+   "at": 207.9,
+   "say": "And they need parachutes. This is where the number four does its work.",
+   "params": {
+    "shot": 42
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 2.36667,
+   "at": 212.33333,
+   "say": "Why would one man need more than one?",
+   "params": {
+    "shot": 43
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 3.76667,
+   "at": 214.7,
+   "say": "Unless he isn't going to jump alone.",
+   "params": {
+    "shot": 44
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.43333,
+   "at": 218.46667,
+   "say": "He might strap one on a hostage. So nobody dares to give him a bad one.",
+   "params": {
+    "shot": 45
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.16667,
+   "at": 222.9,
+   "say": "With one number, he has protected himself.",
+   "params": {
+    "shot": 46
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 7.73333,
+   "at": 227.06667,
+   "say": "Row eighteen. Tina lights his cigarettes, so he can keep his hand near the bomb. And they talk.",
+   "params": {
+    "shot": 47
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 4.13333,
+   "at": 234.8,
+   "say": "He looks out of the window. \"Looks like Tacoma down there.\"",
+   "params": {
+    "shot": 48
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 3.8,
+   "at": 238.93333,
+   "say": "He is right. He knows this place.",
+   "params": {
+    "shot": 49
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 5.8,
+   "at": 242.73333,
+   "say": "She asks him: why our airline? Do you have a grudge against us?",
+   "params": {
+    "shot": 50
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 2.16667,
+   "at": 248.53333,
+   "say": "He laughs.",
+   "params": {
+    "shot": 51
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 6.73333,
+   "at": 250.7,
+   "say": "\"It's not because I have a grudge against your airline. It's just because I have a grudge.\"",
+   "params": {
+    "shot": 52
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 6.3,
+   "at": 257.43333,
+   "say": "She asks where he comes from. And now he gets angry. He won't answer.",
+   "params": {
+    "shot": 53
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 7.63333,
+   "at": 263.73333,
+   "say": "Five forty-six. In the dark, in the rain, they land. Far away from the lights.",
+   "params": {
+    "shot": 54
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 4.76667,
+   "at": 271.36667,
+   "say": "He won't let anyone come near. So it's Tina who has to go.",
+   "params": {
+    "shot": 55
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 4.96667,
+   "at": 276.13333,
+   "say": "She walks down the steps, out onto the runway, alone.",
+   "params": {
+    "shot": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 4.46667,
+   "at": 281.1,
+   "say": "She could run.",
+   "params": {
+    "shot": 57
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 2.8,
+   "at": 285.56667,
+   "say": "There are thirty-five people on that plane.",
+   "params": {
+    "shot": 58
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 4.66667,
+   "at": 288.36667,
+   "say": "She picks up the bag of money, and walks back in.",
+   "params": {
+    "shot": 59
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 3.73333,
+   "at": 293.03333,
+   "say": "He looks inside. And he lets the passengers go.",
+   "params": {
+    "shot": 60
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 8.23333,
+   "at": 296.76667,
+   "say": "They walk down the steps, into the rain, and go home for Thanksgiving. They still don't know.",
+   "params": {
+    "shot": 61
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 6.6,
+   "at": 305.0,
+   "say": "Tina carries in the parachutes. She hands him the instructions. He says he doesn't need them.",
+   "params": {
+    "shot": 62
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 6.73333,
+   "at": 311.6,
+   "say": "The other two stewardesses ask if they can leave. \"Whatever you girls would like,\" he says.",
+   "params": {
+    "shot": 63
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin_p2.js",
+   "dur": 5.1,
+   "at": 318.33333,
+   "say": "But not Tina. Tina stays.",
+   "params": {
+    "shot": 64
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/map_p2.js",
+   "dur": 3.86667,
+   "at": 323.43333,
+   "say": "Then he gives the pilots their orders. Fly to Mexico.",
+   "params": {
+    "shot": 65
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/plan_p2.js",
+   "dur": 3.8,
+   "at": 327.3,
+   "say": "Fly low. Fly slowly. Wheels down.",
+   "params": {
+    "shot": 66
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.8,
+   "at": 331.1,
+   "say": "And he tells them exactly how far to lower the flaps on the wings.",
+   "params": {
+    "shot": 67
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cockpit_p2.js",
+   "dur": 6.63333,
+   "at": 335.9,
+   "say": "And the pilots understand something. This man knows their plane.",
+   "params": {
+    "shot": 68
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/sky_p2.js",
+   "dur": 2.8,
+   "at": 342.53333,
+   "say": "And he knows one thing that they don't.",
+   "params": {
+    "shot": 69
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/plan_p2.js",
+   "dur": 3.73333,
+   "at": 345.33333,
+   "say": "On this kind of plane, a Boeing 727,",
+   "params": {
+    "shot": 70
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/plan_p2.js",
+   "dur": 4.4,
+   "at": 349.06667,
+   "say": "there is a staircase in the tail. It can be opened in the air.",
+   "params": {
+    "shot": 71
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 3.63333,
+   "at": 353.46667,
+   "say": "And nobody in the cockpit can stop it.",
+   "params": {
+    "shot": 72
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.03333,
+   "at": 357.1,
+   "say": "At about seven forty, they take off again. Four crew. One hijacker.",
+   "params": {
+    "shot": 73
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/sky_p2.js",
+   "dur": 4.3,
+   "at": 363.13333,
+   "say": "Two fighter jets behind them, hidden in the night.",
+   "params": {
+    "shot": 74
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin2_p2.js",
+   "dur": 6.83333,
+   "at": 367.43333,
+   "say": "A few minutes later, he tells Tina to go to the cockpit, close the curtain, and not come back.",
+   "params": {
+    "shot": 75
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin2_p2.js",
+   "dur": 5.5,
+   "at": 374.26667,
+   "say": "This is where we came in. She turns around, one last time.",
+   "params": {
+    "shot": 76
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin2_p2.js",
+   "dur": 5.5,
+   "at": 379.76667,
+   "say": "He is standing in the aisle, tying the money to his body.",
+   "params": {
+    "shot": 77
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.53333,
+   "at": 385.26667,
+   "say": "At eight o'clock, a warning light goes on in the cockpit.",
+   "params": {
+    "shot": 78
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin2_p2.js",
+   "dur": 2.8,
+   "at": 389.8,
+   "say": "The stairs are open.",
+   "params": {
+    "shot": 79
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cockpit_p2.js",
+   "dur": 6.66667,
+   "at": 392.6,
+   "say": "The pilot calls him on the intercom. Does he need any help? No, he says.",
+   "params": {
+    "shot": 80
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/sky_p2.js",
+   "dur": 5.43333,
+   "at": 399.26667,
+   "say": "Thirteen minutes later, the tail of the plane jumps. Everyone in the cockpit feels it.",
+   "params": {
+    "shot": 81
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/sky_p2.js",
+   "dur": 4.56667,
+   "at": 404.7,
+   "say": "And then, nothing.",
+   "params": {
+    "shot": 82
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cockpit_p2.js",
+   "dur": 6.46667,
+   "at": 409.26667,
+   "say": "They fly on for almost three hours, with the back door open, and nobody goes to look.",
+   "params": {
+    "shot": 83
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cockpit_p2.js",
+   "dur": 5.96667,
+   "at": 415.73333,
+   "say": "Tina calls him, again and again. No answer.",
+   "params": {
+    "shot": 84
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 6.1,
+   "at": 421.7,
+   "say": "At two minutes past eleven, they land in Reno, with the stairs still hanging from the tail.",
+   "params": {
+    "shot": 85
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin2_p2.js",
+   "dur": 4.93333,
+   "at": 427.8,
+   "say": "The captain opens the cockpit door, and walks through the plane.",
+   "params": {
+    "shot": 86
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin2_p2.js",
+   "dur": 6.8,
+   "at": 432.73333,
+   "say": "The money is gone. The bomb is gone. The man is gone.",
+   "params": {
+    "shot": 87
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 5.03333,
+   "at": 439.53333,
+   "say": "In the back seat of an FBI car, Tina finally breaks down.",
+   "params": {
+    "shot": 88
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/out_p2.js",
+   "dur": 5.4,
+   "at": 444.56667,
+   "say": "\"I sobbed,\" she said, \"like I'd never sobbed before.\"",
+   "params": {
+    "shot": 89
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/cabin2_p2.js",
+   "dur": 3.93333,
+   "at": 449.96667,
+   "say": "But he has forgotten something.",
+   "params": {
+    "shot": 90
+   },
+   "grade": "none"
   }
  ]
 }

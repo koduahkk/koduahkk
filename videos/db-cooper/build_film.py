@@ -8,6 +8,8 @@ FPS = 30
 SCENES = {
     "night_p1": [1, 2, 3, 5, 6, 7, 8, 9], "out_p1": [4, 11, 15, 34], "hall_p1": [12, 13], "table_p1": [14, 25, 26],
     "cabin_p1": [16, 17, 18, 19, 20, 21, 22, 23, 24, 27, 28, 29, 30, 31, 32, 33],
+    "cabin_p2": [36, 47, 48, 49, 50, 51, 52, 53, 55, 60, 62, 63, 64], "cabin2_p2": [75, 76, 77, 79, 86, 87, 90], "out_p2": [54, 56, 57, 58, 59, 61, 73, 85, 88, 89], "sky_p2": [37, 38, 69, 74, 81, 82],
+    "things_p2": [35, 39, 40, 41, 42, 43, 44, 45, 46, 67, 72, 78], "cockpit_p2": [68, 80, 83, 84], "plan_p2": [66, 70, 71], "map_p2": [65],
 }
 d = direct.load(os.path.join(HERE, "plan.json")); direct.times(d); who = {n: f for f, L in SCENES.items() for n in L}; out = []; fr = lambda t: round(t * FPS); miss = [s["id"] for s in d["shots"] if s["id"] not in who and s["id"] != 10]
 if miss: print("no scene yet:", miss[0], "…", miss[-1], len(miss))
