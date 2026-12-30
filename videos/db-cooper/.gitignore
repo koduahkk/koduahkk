@@ -4,7 +4,6 @@ out/eyes.json
 out/*.wav
 out/scored.mp4
 maps/*/
-# rebuilt with: make_graphic.py opener -o assets/opener.mp4 --kicker "MAY 2, 2011" --name "THE HUNT FOR BIN LADEN" --fps 24 --dur 4.2
 assets/opener.mp4
 assets/sfx/*.mp3
 assets/soundtrack.wav
