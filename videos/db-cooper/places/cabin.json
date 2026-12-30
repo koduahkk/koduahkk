@@ -1,0 +1,155 @@
+{
+ "id": "cabin",
+ "name": "The cabin, from row 18 forward",
+ "real": true,
+ "inside": true,
+ "lat": 45.59,
+ "lon": -122.6,
+ "when": "1971-11-24T15:00",
+ "zone": "America/Los_Angeles",
+ "weather": "grey rain light, later black night",
+ "size_m": [
+  3.55,
+  2.17,
+  17.7
+ ],
+ "facts": [
+  {
+   "fact": "Boeing 727-100, about a third full: 36 passengers with him, six crew",
+   "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "sure": true
+  },
+  {
+   "fact": "He sat in 18E, the last row, a middle seat; the tie was found there",
+   "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "sure": true
+  },
+  {
+   "fact": "The aft door leads to stairs in the tail (the ventral airstair)",
+   "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "sure": true
+  },
+  {
+   "fact": "First class was behind a curtain: she closed it when she went forward",
+   "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "sure": true
+  },
+  {
+   "fact": "Seats three and three, aisle between C and D",
+   "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "sure": false
+  }
+ ],
+ "unknown": [
+  "Colours of seats and walls in 1971: ours",
+  "Exact fittings behind row 18: washrooms left and right, the tail door between them, as in many 727s",
+  "How many of the front rows were first class"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "windows",
+   "light strip along the ceiling",
+   "reading lamp over row 18",
+   "red light of the EXIT sign",
+   "blue night through the open tail door"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:carpet"
+  },
+  {
+   "what": "walls",
+   "texture": "code:cabin panels"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:cabin panels"
+  }
+ ],
+ "things": [
+  {
+   "what": "seats, three and three",
+   "n": 90,
+   "model": "videos/db-cooper/assets/models/seat",
+   "why": "she sits in D, he in E"
+  },
+  {
+   "what": "open hat racks",
+   "n": 2,
+   "model": "code:box",
+   "why": "no closed bins yet in many 727s of the time"
+  },
+  {
+   "what": "bags, hats, coats",
+   "n": 20,
+   "model": "code:box",
+   "why": "the day before a holiday"
+  },
+  {
+   "what": "windows",
+   "n": 60,
+   "model": "code:shape",
+   "why": "day outside, then black"
+  },
+  {
+   "what": "reading lamps and air nozzles",
+   "n": 90,
+   "model": "code:cylinder",
+   "why": "the lamp over row 18 lights her, not him"
+  },
+  {
+   "what": "washrooms",
+   "n": 2,
+   "model": "code:box",
+   "why": "they hide the tail door"
+  },
+  {
+   "what": "tail door with stairs",
+   "n": 1,
+   "model": "code:box",
+   "why": "the way out"
+  },
+  {
+   "what": "curtain",
+   "n": 1,
+   "model": "code:plane",
+   "why": "she closes it: the last anyone sees of him"
+  },
+  {
+   "what": "EXIT sign",
+   "n": 1,
+   "model": "code:canvas",
+   "why": "the only red light at night"
+  },
+  {
+   "what": "briefcase",
+   "n": 1,
+   "model": "videos/db-cooper/assets/models/case",
+   "why": "the bomb"
+  }
+ ],
+ "wear": [
+  "smoke-yellowed panels towards the ceiling",
+  "worn carpet",
+  "blinds left half down"
+ ],
+ "life": [
+  "the curtain moves with the plane",
+  "dust in the lamp light",
+  "the night rushes past the open door"
+ ],
+ "contact": [
+  "they sit in the seats, arms on the rests",
+  "shadow under every seat"
+ ],
+ "avoid": [
+  "airline name and logo",
+  "screens in the seats",
+  "closed luggage bins",
+  "how the bomb was made"
+ ],
+ "approved": false
+}

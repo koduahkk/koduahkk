@@ -1,0 +1,137 @@
+{
+ "id": "runway",
+ "name": "The plane at Seattle, after dark",
+ "real": true,
+ "inside": false,
+ "lat": 47.45,
+ "lon": -122.31,
+ "when": "1971-11-24T18:00",
+ "zone": "America/Los_Angeles",
+ "weather": "rain, low cloud",
+ "size_m": [
+  1200,
+  30,
+  1200
+ ],
+ "facts": [
+  {
+   "fact": "Landed 5:46 pm; parked on a partly lit runway away from the terminal, cabin lights and blinds as he asked",
+   "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "sure": true
+  },
+  {
+   "fact": "A boarding stair was attached; Tina went out by the front door for the money and carried it back past the passengers",
+   "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
+   "sure": true
+  },
+  {
+   "fact": "727-100: 40.6 m long; our model is a shortened 727-200",
+   "source": "https://northwestairlineshistory.org/aircraft-boeing-727-100/",
+   "sure": false
+  },
+  {
+   "fact": "Red tail and much bare metal in the airline's livery of the early 1970s",
+   "source": "https://northwestairlineshistory.org/aircraft-boeing-727-100/",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The exact paint of this one plane that day: plain white top, thin dark line, bare metal, red tail, no name",
+  "The look of the boarding stair",
+  "Where the lamps stood"
+ ],
+ "light": {
+  "preset": "street",
+  "sources": [
+   "two lamp masts",
+   "the open front door",
+   "cabin windows",
+   "blue taxiway lights",
+   "lit halls far away"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:concrete slabs"
+  },
+  {
+   "what": "walls",
+   "texture": "code:livery"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:sky, rain clouds"
+  }
+ ],
+ "things": [
+  {
+   "what": "the airliner",
+   "n": 1,
+   "model": "videos/db-cooper/assets/models/jet727",
+   "why": "everybody is inside"
+  },
+  {
+   "what": "boarding stair",
+   "n": 1,
+   "model": "code:box",
+   "why": "she walks down alone"
+  },
+  {
+   "what": "lamp masts",
+   "n": 2,
+   "model": "code:box",
+   "why": "half light, as he wanted"
+  },
+  {
+   "what": "blue taxi lights",
+   "n": 26,
+   "model": "code:sprite",
+   "why": "an airfield at night"
+  },
+  {
+   "what": "halls far away",
+   "n": 5,
+   "model": "code:box",
+   "why": "help is far"
+  },
+  {
+   "what": "puddles",
+   "n": 46,
+   "model": "code:shape",
+   "why": "it rained"
+  },
+  {
+   "what": "rain",
+   "n": 1500,
+   "model": "code:lines",
+   "why": "weather of that night"
+  },
+  {
+   "what": "yellow line",
+   "n": 3,
+   "model": "code:plane",
+   "why": "a real apron"
+  }
+ ],
+ "wear": [
+  "puddles and dark stains on the concrete",
+  "joints between the slabs",
+  "tyre marks and oil by the wheels"
+ ],
+ "life": [
+  "rain",
+  "red beacon on the plane blinks",
+  "lights shake in the wet concrete"
+ ],
+ "contact": [
+  "wheels stand in their own shadow",
+  "the stair touches the door sill"
+ ],
+ "avoid": [
+  "airline name and logo",
+  "modern vehicles",
+  "jet bridges"
+ ],
+ "approved": false
+}

@@ -1,0 +1,44 @@
+{
+ "jet727": {
+  "source": "sketchfab:69e3872e2cfd4efb96c668fd3e12caaa",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Boeing 727 200\" by blender aboba (https://sketchfab.com/faffdf), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/boeing-727-200-69e3872e2cfd4efb96c668fd3e12caaa"
+ },
+ "seat": {
+  "source": "sketchfab:f724c230a35c4e2fb1d98045a5ccbfea",
+  "licence": "CC-BY-4.0",
+  "credit": "\"AIRPLANE SEAT\" by wiwid_thoxzz (https://sketchfab.com/wiwid_thoxzz), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/airplane-seat-f724c230a35c4e2fb1d98045a5ccbfea"
+ },
+ "seat_new": {
+  "source": "sketchfab:8336f7cd7d1d438182d349e8e7bdb085",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Seat\" by maximmus (https://sketchfab.com/shah_max), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/seat-8336f7cd7d1d438182d349e8e7bdb085"
+ },
+ "case": {
+  "source": "sketchfab:2b576e4feafc42cb9064d0e8724dc54e",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Briefcase\" by Bryan (https://sketchfab.com/BryanSanchinolo), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/briefcase-2b576e4feafc42cb9064d0e8724dc54e"
+ },
+ "chute": {
+  "source": "sketchfab:af52e08feebc4d94a244692212ac25bb",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Army Parachute\" by amaraklov (https://sketchfab.com/amaraklov), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/army-parachute-af52e08feebc4d94a244692212ac25bb"
+ },
+ "sr71": {
+  "source": "sketchfab:9076a8fb5a4340a9b6e543a2e4728a9c",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Lockheed SR-71 Blackbird\" by Spark_Customs (https://sketchfab.com/Spark_Customs), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/lockheed-sr-71-blackbird-9076a8fb5a4340a9b6e543a2e4728a9c"
+ },
+ "f106": {
+  "source": "sketchfab:2f35511e47e94f52a10b2df25e8f8e2c",
+  "licence": "CC0-1.0",
+  "credit": "\"Convair F-106A Delta Dart \u2014 59-0137\" by mgg8 (https://sketchfab.com/mgg8), CC0-1.0",
+  "url": "https://sketchfab.com/3d-models/convair-f-106a-delta-dart-59-0137-2f35511e47e94f52a10b2df25e8f8e2c"
+ }
+}

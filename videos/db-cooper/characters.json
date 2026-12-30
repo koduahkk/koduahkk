@@ -1,0 +1,249 @@
+{
+ "_": "Cast of The Man in the Last Row. Types, not portraits: no photo of a real person and no police sketch was used for a face or a figure. The hijacker is a man nobody ever identified: from behind, in shadow, hands and glasses only.",
+ "dan": {
+  "name": "Dan Cooper",
+  "role": "the man in 18E: an unknown man, only a type",
+  "real": true,
+  "seen": "back",
+  "known": [
+   "mid-forties, dark short hair, about 1.78 to 1.83 m, dark business suit, white shirt, thin black clip-on tie, dark glasses later on, black case (FBI, facts.md)"
+  ],
+  "guess": [
+   "face: never clearly shown",
+   "cut of the suit"
+  ],
+  "head": "m_shirt",
+  "height": 1.81,
+  "wear": "suit",
+  "over": {
+   "jacket": "#25262b",
+   "trousers": "#25262b",
+   "shirt": "#eceae3",
+   "tie": "#0d0e10",
+   "shoes": "#33211a"
+  },
+  "glasses": {
+   "type": "square",
+   "color": "#111214",
+   "dark": true
+  },
+  "hair": {
+   "color": "#17120f"
+  },
+  "bearing": {
+   "chin": 0.12
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "wardrobe": {
+   "counter": {
+    "over": {
+     "coat": {
+      "color": "#1c1d20",
+      "length": 0.5,
+      "belt": false
+     }
+    },
+    "keep": true
+   },
+   "no_tie": {
+    "over": {
+     "tie": "#eceae3"
+    },
+    "keep": true
+   }
+  }
+ },
+ "tina": {
+  "name": "Tina",
+  "role": "Tina Mucklow, 22, the youngest of the crew: she sits beside him for hours",
+  "real": true,
+  "known": [
+   "22 years old; sat next to the hijacker; brought the money and the parachutes (facts.md)"
+  ],
+  "guess": [
+   "face and hair: invented",
+   "colour and cut of the airline's uniform: our own plain one, no badge"
+  ],
+  "head": "f_cardigan",
+  "height": 1.66,
+  "wear": "doctor",
+  "over": {
+   "jacket": "#7a2230",
+   "shirt": "#f1ede4",
+   "shoes": "#17171a",
+   "skirt": {
+    "color": "#7a2230",
+    "length": 0.4
+   },
+   "hat": null
+  },
+  "hair": {
+   "color": "#6b4a2c"
+  },
+  "moves": {
+   "walk": "f_walk",
+   "idle": "f_idle",
+   "sit": "f_sit"
+  },
+  "wardrobe": {
+   "blouse": {
+    "over": {
+     "jacket": "#f1ede4"
+    },
+    "keep": true
+   }
+  }
+ },
+ "florence": {
+  "name": "Florence",
+  "role": "Florence Schaffner: she gets the note",
+  "real": true,
+  "known": [
+   "she was given the note and saw into the case (facts.md)"
+  ],
+  "guess": [
+   "face and hair: invented",
+   "colour and cut of the airline's uniform: our own plain one, no badge"
+  ],
+  "head": "f_suit",
+  "height": 1.72,
+  "wear": "doctor",
+  "over": {
+   "jacket": "#7a2230",
+   "shirt": "#f1ede4",
+   "shoes": "#17171a",
+   "skirt": {
+    "color": "#7a2230",
+    "length": 0.4
+   },
+   "hat": {
+    "type": "pillbox",
+    "color": "#7a2230"
+   }
+  },
+  "hair": {
+   "color": "#1d1512"
+  },
+  "bearing": {
+   "chin": -0.05
+  },
+  "moves": {
+   "walk": "f_walk",
+   "idle": "f_idle",
+   "sit": "f_sit"
+  }
+ },
+ "alice": {
+  "name": "The third stewardess",
+  "role": "Alice Hancock, the third stewardess",
+  "real": true,
+  "known": [
+   "third stewardess on board (Wikipedia, D. B. Cooper)"
+  ],
+  "guess": [
+   "face and hair: invented",
+   "colour and cut of the airline's uniform: our own plain one, no badge"
+  ],
+  "head": "f_dress",
+  "height": 1.69,
+  "wear": "doctor",
+  "over": {
+   "jacket": "#f1ede4",
+   "shirt": "#f1ede4",
+   "shoes": "#17171a",
+   "skirt": {
+    "color": "#7a2230",
+    "length": 0.4
+   },
+   "hat": null
+  },
+  "moves": {
+   "walk": "f_walk",
+   "idle": "f_idle",
+   "sit": "f_sit"
+  }
+ },
+ "captain": {
+  "name": "The captain",
+  "role": "William Scott: seen at the controls, from behind",
+  "real": true,
+  "seen": "back",
+  "known": [
+   "captain of the flight: William Scott (Wikipedia, D. B. Cooper)"
+  ],
+  "guess": [
+   "everything about his look",
+   "uniform: our own plain one"
+  ],
+  "head": "m_doctor",
+  "height": 1.83,
+  "wear": "suit",
+  "over": {
+   "jacket": "#1d2433",
+   "trousers": "#1d2433",
+   "shirt": "#ecebe6",
+   "tie": "#12141a",
+   "buttons": "#d9b04a",
+   "cuffs": [
+    4,
+    "#d9ae48"
+   ],
+   "hat": null
+  },
+  "build": {
+   "belly": 0.4
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "wardrobe": {
+   "shirt": {
+    "over": {
+     "jacket": "#ecebe6"
+    },
+    "keep": true
+   }
+  }
+ },
+ "copilot": {
+  "name": "The co-pilot",
+  "role": "William Rataczak: he flies and talks to the ground",
+  "real": true,
+  "seen": "back",
+  "known": [
+   "first officer of the flight: William Rataczak (Wikipedia, D. B. Cooper)"
+  ],
+  "guess": [
+   "everything about his look"
+  ],
+  "head": "m_red",
+  "height": 1.77,
+  "wear": "suit",
+  "over": {
+   "jacket": "#1d2433",
+   "trousers": "#1d2433",
+   "shirt": "#ecebe6",
+   "tie": "#12141a",
+   "buttons": "#d9b04a",
+   "cuffs": [
+    3,
+    "#d9ae48"
+   ],
+   "hat": null
+  },
+  "build": {
+   "thin": 0.6
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  }
+ }
+}

@@ -8,6 +8,7 @@
 //   cuffs: [n, colour] rings on the sleeve · belt: colour · coat: { color, length: metres below the hip, belt } · skirt: { color, length }
 //   gloves: colour (thin gloves painted on the hands)
 //   hat: { type: 'fedora' | 'flat' | 'peaked' | 'side' | 'helmet' | 'cloche' | 'pillbox' | 'homburg' | 'turban' | 'pakol' | 'sun' (wide soft brim), color, band }
+// wear 'doctor' for a woman with a skirt: a plain closed blouse under a plain open jacket (airline, office, shop; the stethoscope stays off)
 // The uniforms are plain on purpose: no national signs, no badges of real units. Look up the real cut and colour for the film
 // (year, country, service), set the colours, and write down what is a guess.
 import * as THREE from 'three';
@@ -39,7 +40,7 @@ const MAP = {
     pack: [[0.285, 0.28, 0.388, 0.6], [0.612, 0.28, 0.7, 0.6], [0.2, 0.41, 0.297, 0.515], [0.7, 0.41, 0.8, 0.515], [0.27, 0.6, 0.306, 0.67], [0.694, 0.6, 0.73, 0.67], [0.308, 0.69, 0.342, 0.85], [0.658, 0.69, 0.692, 0.85], [0, 0.42, 0.08, 0.53], [0.92, 0.462, 1, 0.53], [0.946, 0.385, 1, 0.47], [0.645, 0.55, 0.7, 0.61]] },
   m: { legs: [[0, 0, 0.305, 0.455], [0.695, 0, 1, 0.455]], shoes: [[0.24, 0.69, 0.303, 1], [0.697, 0.69, 0.76, 1], [0.215, 0.842, 0.397, 1], [0.603, 0.842, 0.785, 1]], hands: [[0, 0.825, 0.25, 1], [0.75, 0.825, 1, 1]], tie: [[0.355, 0.835, 0.61, 1]] }, f: { legs: [[0, 0.57, 0.325, 1], [0.675, 0.57, 1, 1]], shoes: [[0.18, 0, 0.3, 0.285], [0.7, 0, 0.82, 0.285]], hands: [[0, 0, 0.205, 0.285], [0.795, 0, 1, 0.285]], tie: [] } };
 // which cloth of each body counts as the jacket and how the shirt under it is told apart
-const SHIRT = { m_soldier: (r, g, b, l, x, y) => x > 0.458 && x < 0.542 && y > 0.463 && y < 0.527 && b < r * 0.78, m_suit: (r, g, b, l) => l > 0.27, m_worker: (r, g, b) => b > g * 1.35 && r > g * 1.1, m_casual: (r, g, b) => r > b * 1.45 && r > 0.12, m_shirt: () => true, m_blue: (r, g, b, l) => true, f_suit: (r, g, b, l, x, y) => l > 0.3 && !(x > 0.44 && x < 0.56 && y < 0.548) && ((y > 0.475 && y < 0.57 && (x < 0.31 || x > 0.69)) || (x > 0.47 && x < 0.53)), f_cardigan: () => false, f_casual: () => false };
+const SHIRT = { m_soldier: (r, g, b, l, x, y) => x > 0.458 && x < 0.542 && y > 0.463 && y < 0.527 && b < r * 0.78, m_suit: (r, g, b, l) => l > 0.27, m_worker: (r, g, b) => b > g * 1.35 && r > g * 1.1, m_casual: (r, g, b) => r > b * 1.45 && r > 0.12, m_shirt: () => true, m_blue: (r, g, b, l) => true, f_suit: (r, g, b, l, x, y) => l > 0.3 && !(x > 0.44 && x < 0.56 && y < 0.548) && ((y > 0.475 && y < 0.57 && (x < 0.31 || x > 0.69)) || (x > 0.47 && x < 0.53)), f_cardigan: () => false, f_casual: () => false, f_doctor: (r, g, b) => b > r * 1.12 };
 const srgb = (c) => { const k = new THREE.Color(c); return [k.r, k.g, k.b].map((v) => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055)); };
 
 /** which cloth every point of a clothes' picture shows (lib/crowd.js): 0 none or skin, 1 jacket, 2 trousers, 3 shirt, 4 tie, 5 shoes; and how bright each is on average (sRGB) */
@@ -136,7 +137,7 @@ export function hatOn(man, spec) {
 
 export async function person({ who = 'dan', outfit, height, seed, extra, pre, ...over } = {}) {   // pre(man, reshape): lib/character.js changes face and build before the clothes are cut
   const O = { ...(OUTFITS[outfit] || (outfit && (() => { throw new Error(`dress: no outfit "${outfit}" (${Object.keys(OUTFITS).join(' ')})`); })()) || {}), ...over }, sex = (cast.LEADS[who] || who)[0]; if (O.sex && O.sex !== sex) throw new Error(`dress: ${outfit} is for ${O.sex === 'm' ? 'men' : 'women'}`);
-  const body = `${sex}_${O.wear || 'suit'}`, man = await cast.person({ who, wear: O.wear || 'suit', without: ['hat', 'helmet', 'pistol'], ...(height && { height }), ...(seed && { seed }), ...(extra && { extra }) }); if (pre) await pre(man, reshape); return on(man, body, O);
+  const body = `${sex}_${O.wear || 'suit'}`, man = await cast.person({ who, wear: O.wear || 'suit', without: ['hat', 'helmet', 'pistol', 'stetoskop'], ...(height && { height }), ...(seed && { seed }), ...(extra && { extra }) }); if (pre) await pre(man, reshape); return on(man, body, O);
 }
 export function on(man, body, O) {
   const b = bodyOf(man), J = joints(man), sex = body[0], M = MAP[body] || MAP[sex], skin = 0xb98a72, uvBox = (u, v, L) => inBox(((u % 1) + 1) % 1, 1 - (((v % 1) + 1) % 1), L), flip = b.material.map?.flipY !== false, IN = (u, v, L) => (flip ? uvBox(u, v, L) : uvBox(u, 1 - v, L));
