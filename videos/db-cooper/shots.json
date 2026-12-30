@@ -1,0 +1,383 @@
+{
+ "title": "The Man in the Last Row",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "soundtrack": "assets/soundtrack.wav",
+ "shots": [
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 3.53333,
+   "at": 0.0,
+   "say": "She is twenty-two years old.",
+   "params": {
+    "shot": 1
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 5.03333,
+   "at": 3.53333,
+   "say": "And she is alone on this plane, with a man and a bomb.",
+   "params": {
+    "shot": 2
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 4.9,
+   "at": 8.56667,
+   "say": "Every passenger is gone. The other stewardesses are gone.",
+   "params": {
+    "shot": 3
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 3.6,
+   "at": 13.46667,
+   "say": "It is night, and they are climbing into the dark.",
+   "params": {
+    "shot": 4
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 5.63333,
+   "at": 17.06667,
+   "say": "In a few minutes, the back of this plane will open, in the air.",
+   "params": {
+    "shot": 5
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 5.46667,
+   "at": 22.7,
+   "say": "She is afraid the wind will pull her out. So she asks him for one thing.",
+   "params": {
+    "shot": 6
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 5.53333,
+   "at": 28.16667,
+   "say": "\"Please. Please, take the bomb with you.\"",
+   "params": {
+    "shot": 7
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 2.86667,
+   "at": 33.7,
+   "say": "She closes the curtain.",
+   "params": {
+    "shot": 8
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/night_p1.js",
+   "dur": 4.4,
+   "at": 36.56667,
+   "say": "And nobody ever sees that man again.",
+   "params": {
+    "shot": 9
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "assets/opener.mp4",
+   "dur": 4.6,
+   "at": 40.96667,
+   "say": "",
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 2.76667,
+   "at": 45.56667,
+   "say": "Five hours earlier.",
+   "params": {
+    "shot": 11
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hall_p1.js",
+   "dur": 3.6,
+   "at": 48.33333,
+   "say": "Portland, Oregon. The day before Thanksgiving.",
+   "params": {
+    "shot": 12
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hall_p1.js",
+   "dur": 3.2,
+   "at": 51.93333,
+   "say": "A man in a dark suit walks up to the counter,",
+   "params": {
+    "shot": 13
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 5.66667,
+   "at": 55.13333,
+   "say": "and pays cash for a one-way ticket to Seattle. It's a thirty-minute flight.",
+   "params": {
+    "shot": 14
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 6.8,
+   "at": 60.8,
+   "say": "Nobody checks his bag. In 1971, almost nobody's bag is checked.",
+   "params": {
+    "shot": 15
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 3.0,
+   "at": 67.6,
+   "say": "He takes a seat in the very last row.",
+   "params": {
+    "shot": 16
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 3.7,
+   "at": 70.6,
+   "say": "He orders a bourbon. He lights a cigarette.",
+   "params": {
+    "shot": 17
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 5.9,
+   "at": 74.3,
+   "say": "And as the plane leaves the ground, he hands a folded note to the stewardess behind him.",
+   "params": {
+    "shot": 18
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 6.86667,
+   "at": 80.2,
+   "say": "Her name is Florence. She thinks he is giving her his phone number. Men do that all the time.",
+   "params": {
+    "shot": 19
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 4.23333,
+   "at": 87.06667,
+   "say": "So she drops it into her purse, without reading it.",
+   "params": {
+    "shot": 20
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 2.9,
+   "at": 91.3,
+   "say": "He leans closer.",
+   "params": {
+    "shot": 21
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 6.3,
+   "at": 94.2,
+   "say": "\"Miss. You'd better look at that note. I have a bomb.\"",
+   "params": {
+    "shot": 22
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 7.16667,
+   "at": 100.5,
+   "say": "He opens his briefcase, just a little. Red sticks. Wires. A battery.",
+   "params": {
+    "shot": 23
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 5.66667,
+   "at": 107.66667,
+   "say": "And then he tells her what he wants. Two hundred thousand dollars, in cash.",
+   "params": {
+    "shot": 24
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 2.43333,
+   "at": 113.33333,
+   "say": "And four parachutes.",
+   "params": {
+    "shot": 25
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/table_p1.js",
+   "dur": 5.9,
+   "at": 115.76667,
+   "say": "Four. Remember that number. It's the smartest thing he does all day.",
+   "params": {
+    "shot": 26
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 4.43333,
+   "at": 121.66667,
+   "say": "Florence takes the message to the pilots. Somebody has to stay with him.",
+   "params": {
+    "shot": 27
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 7.36667,
+   "at": 126.1,
+   "say": "So the newest of the crew sits down in the empty seat. Tina Mucklow. Twenty-two.",
+   "params": {
+    "shot": 28
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 5.43333,
+   "at": 133.46667,
+   "say": "He shows her the briefcase too. She thinks she is going to be sick.",
+   "params": {
+    "shot": 29
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 8.76667,
+   "at": 138.9,
+   "say": "She looks at the backs of the passengers' heads. Thirty-five people, going home for Thanksgiving. They have no idea.",
+   "params": {
+    "shot": 30
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 6.56667,
+   "at": 147.66667,
+   "say": "She starts to pray. For them. For her family. Even for him.",
+   "params": {
+    "shot": 31
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 7.6,
+   "at": 154.23333,
+   "say": "And then, she said later, she let go. \"I just focused on what had to be done.\"",
+   "params": {
+    "shot": 32
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/cabin_p1.js",
+   "dur": 4.06667,
+   "at": 161.83333,
+   "say": "What had to be done was simple. Keep him calm.",
+   "params": {
+    "shot": 33
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 5.3,
+   "at": 165.9,
+   "say": "Because if that bomb goes off, everyone dies.",
+   "params": {
+    "shot": 34
+   },
+   "grade": "none"
+  }
+ ]
+}
