@@ -20,3 +20,4 @@ youtube/models/*/
 __pycache__/
 youtube/thumbnail-*.json
 out/themes.mp3
+assets/sfx/*.mp3
