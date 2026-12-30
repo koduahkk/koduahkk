@@ -32,6 +32,7 @@
 | 200 soldiers, 18 + 18 days; submarine; SR-71 five times | WP | |
 | Wrong name from a reporter | FBI, WP | |
 | 1972: 15 with parachute demands, 5 jumped, all lived, all caught | WP | one gave himself up after a month |
+| McCoy: $500,000 and four parachutes, jumped over Utah, 7 April 1972 | FBI, https://www.fbi.gov/history/famous-cases/richard-floyd-mccoy-jr | on the file in shot 119 |
 | McCoy ruled out | FBI | he was convicted of his own hijacking; died in 1974. His children say he was Cooper; not used |
 | No bill ever found in use | WP | |
 | 10 February 1980, boy of eight, three bundles, $5,800, same order | FBI, WP | |

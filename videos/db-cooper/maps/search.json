@@ -1,4 +1,31 @@
-{ "title": "Southern Washington", "center": [-122.4, 46.5], "width_km": 520, "aspect": 1.42, "pixels": 4600, "year": 1971, "borders": "now", "style": "paper", "palette": "paper",
+{
+  "title": "Southern Washington",
+  "center": [
+    -122.4,
+    46.5
+  ],
+  "width_km": 520,
+  "aspect": 1.42,
+  "pixels": 4600,
+  "year": 1971,
+  "borders": "now",
+  "style": "paper",
+  "palette": "paper",
   "places": [
-    { "name": "Seattle", "lon": -122.33, "lat": 47.61, "kind": "city", "source": "Natural Earth" },
-    { "name": "Portland", "lon": -122.68, "lat": 45.52, "kind": "city", "source": "Natural Earth" } ] }
+    {
+      "name": "Seattle",
+      "lon": -122.33,
+      "lat": 47.61,
+      "kind": "city",
+      "source": "Natural Earth"
+    },
+    {
+      "name": "Portland",
+      "lon": -122.68,
+      "lat": 45.52,
+      "kind": "city",
+      "source": "Natural Earth"
+    }
+  ],
+  "print": false
+}

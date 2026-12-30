@@ -994,6 +994,435 @@
     "shot": 90
    },
    "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 3.76667,
+   "at": 453.9,
+   "say": "It's a cheap black tie. The kind with a clip.",
+   "params": {
+    "shot": 91
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/cabin_p3.js",
+   "dur": 4.3,
+   "at": 457.66667,
+   "say": "He took it off before he jumped, and he left it on the seat.",
+   "params": {
+    "shot": 92
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 4.4,
+   "at": 461.96667,
+   "say": "He'd been so careful. He asked for his notes back.",
+   "params": {
+    "shot": 93
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 5.8,
+   "at": 466.36667,
+   "say": "He even asked for an empty book of matches. And then, he left his tie.",
+   "params": {
+    "shot": 94
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 7.7,
+   "at": 472.16667,
+   "say": "Now look at what he jumped into. It's November. The wind hits him at almost three hundred kilometres an hour.",
+   "params": {
+    "shot": 95
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/land_p3.js",
+   "dur": 8.5,
+   "at": 479.86667,
+   "say": "It's below freezing. It's black, it's wet, and somewhere under the clouds are forests, rivers and mountains.",
+   "params": {
+    "shot": 96
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 3.36667,
+   "at": 488.36667,
+   "say": "He is wearing a business suit, and ordinary shoes.",
+   "params": {
+    "shot": 97
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 6.0,
+   "at": 491.73333,
+   "say": "The two fighter pilots were right behind him. They saw nothing at all.",
+   "params": {
+    "shot": 98
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/map_p3.js",
+   "dur": 3.23333,
+   "at": 497.73333,
+   "say": "So where do you look?",
+   "params": {
+    "shot": 99
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 7.03333,
+   "at": 500.96667,
+   "say": "The FBI takes the same plane up again. In the air, they push a heavy sled down the stairs.",
+   "params": {
+    "shot": 100
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 7.76667,
+   "at": 508.0,
+   "say": "And the tail jumps, exactly as it did that night. So now they know the minute. Eight thirteen.",
+   "params": {
+    "shot": 101
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/map_p3.js",
+   "dur": 5.36667,
+   "at": 515.76667,
+   "say": "They draw a line on the map. And the hunt begins.",
+   "params": {
+    "shot": 102
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/land_p3.js",
+   "dur": 7.26667,
+   "at": 521.13333,
+   "say": "Two hundred soldiers search the forest, for eighteen days. And then, for another eighteen.",
+   "params": {
+    "shot": 103
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/water_p3.js",
+   "dur": 2.96667,
+   "at": 528.4,
+   "say": "A submarine goes down into a lake.",
+   "params": {
+    "shot": 104
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 6.13333,
+   "at": 531.36667,
+   "say": "Even the fastest spy plane in the world flies over the route. Five times.",
+   "params": {
+    "shot": 105
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/land_p3.js",
+   "dur": 7.36667,
+   "at": 537.5,
+   "say": "No parachute. No briefcase. No body. Not one banknote.",
+   "params": {
+    "shot": 106
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 4.7,
+   "at": 544.86667,
+   "say": "And while they search, he becomes famous. Under the wrong name.",
+   "params": {
+    "shot": 107
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 6.43333,
+   "at": 549.56667,
+   "say": "On the ticket he had written Dan Cooper. A reporter, in a hurry, got it wrong.",
+   "params": {
+    "shot": 108
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 5.16667,
+   "at": 556.0,
+   "say": "He never called himself D. B. Cooper. We did.",
+   "params": {
+    "shot": 109
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/land_p3.js",
+   "dur": 6.66667,
+   "at": 561.16667,
+   "say": "Most people say the same thing. He must be dead. Nobody could live through that jump.",
+   "params": {
+    "shot": 110
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 3.53333,
+   "at": 567.83333,
+   "say": "Then other men start to try.",
+   "params": {
+    "shot": 111
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 6.83333,
+   "at": 571.36667,
+   "say": "In one year, fifteen hijackers copy his plan. A plane, a ransom, a parachute.",
+   "params": {
+    "shot": 112
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 4.1,
+   "at": 578.2,
+   "say": "Most of them never get to jump. Five do.",
+   "params": {
+    "shot": 113
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/land_p3.js",
+   "dur": 4.4,
+   "at": 582.3,
+   "say": "One jumps in cowboy boots, in January, into the snow.",
+   "params": {
+    "shot": 114
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/cabin_p3.js",
+   "dur": 3.96667,
+   "at": 586.7,
+   "say": "Another has to be shown how to put his parachute on.",
+   "params": {
+    "shot": 115
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/sky_p3.js",
+   "dur": 7.1,
+   "at": 590.66667,
+   "say": "His plane is flying nearly twice as fast as Cooper's. The wind tears the money out of his hands.",
+   "params": {
+    "shot": 116
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/land_p3.js",
+   "dur": 3.43333,
+   "at": 597.76667,
+   "say": "All five of them live.",
+   "params": {
+    "shot": 117
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 2.56667,
+   "at": 601.2,
+   "say": "And all five of them are caught.",
+   "params": {
+    "shot": 118
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 6.23333,
+   "at": 603.76667,
+   "say": "One of them, Richard McCoy, did it so well that many people believe he was Cooper.",
+   "params": {
+    "shot": 119
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 5.9,
+   "at": 610.0,
+   "say": "The FBI ruled him out. He didn't fit the man the stewardesses had described.",
+   "params": {
+    "shot": 120
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/land_p3.js",
+   "dur": 7.06667,
+   "at": 615.9,
+   "say": "So it was possible. A man could jump, and live, and walk out of that forest.",
+   "params": {
+    "shot": 121
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 3.13333,
+   "at": 622.96667,
+   "say": "There is only one problem. The money.",
+   "params": {
+    "shot": 122
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 7.5,
+   "at": 626.1,
+   "say": "The FBI has the number of every bill. The lists go to banks, to casinos, and then into the newspapers.",
+   "params": {
+    "shot": 123
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 2.53333,
+   "at": 633.6,
+   "say": "There's a reward for just one of them.",
+   "params": {
+    "shot": 124
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 5.26667,
+   "at": 636.13333,
+   "say": "People all over America turn over their twenty-dollar bills, and check.",
+   "params": {
+    "shot": 125
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 6.26667,
+   "at": 641.4,
+   "say": "A year goes by. Then two. Then five. Not one.",
+   "params": {
+    "shot": 126
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p3.js",
+   "dur": 6.16667,
+   "at": 647.66667,
+   "say": "What kind of man risks his life for two hundred thousand dollars, and never spends any of it?",
+   "params": {
+    "shot": 127
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/water_p3.js",
+   "dur": 4.3,
+   "at": 653.83333,
+   "say": "For eight years, there is no answer.",
+   "params": {
+    "shot": 128
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/water_p3.js",
+   "dur": 5.63333,
+   "at": 658.13333,
+   "say": "And then, a little boy finds something in the sand.",
+   "params": {
+    "shot": 129
+   },
+   "grade": "none"
   }
  ]
 }
