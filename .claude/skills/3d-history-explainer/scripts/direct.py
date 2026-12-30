@@ -225,7 +225,7 @@ def rough(d, only=None):
     if only:
         P = [s for s in S if str(s["id"]) in only]; t = 0
         for s in P: s["_at"], s["_dur"] = t, s["dur"]; t += s["dur"]
-        remember(d, P, render(d, P, ["--stills", ",".join(f"{s['_at'] + s['_dur'] * 0.6:.3f}" for s in P), "-o", out(d, "rough.jpg")]))
+        remember(d, P, render(d, P, ["--stills", ",".join(f"{s['_at'] + s['_dur'] * float(os.environ.get("AT", 0.6)):.3f}" for s in P), "-o", out(d, "rough.jpg")]))
         for i, s in enumerate(P): os.replace(out(d, f"rough_{i}.jpg"), out(d, f"rough_s{s['id']}.jpg"))
         print("wrote", ", ".join(f"out/rough_s{s['id']}.jpg" for s in P)); return
     # three page loads side by side, each with about the same number of seconds; every shot starts on a frame
@@ -279,7 +279,7 @@ def sheet(d):
         last = s["mood"]
     for i, s in enumerate(S):
         x, y = G + (i % C) * (TW + G), 312 + (i // C) * (TH + TX); f = out(d, "_t.jpg")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['at'] + s['dur'] * 0.6:.3f}", "-i", out(d, "rough.mp4"), "-frames:v", "1", "-vf", f"crop={RW}:{RH}:0:0,scale={TW}:{TH}", f], check=True); im.paste(Image.open(f), (x, y)); os.remove(f)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{s['at'] + s['dur'] * float(os.environ.get("AT", 0.6)):.3f}", "-i", out(d, "rough.mp4"), "-frames:v", "1", "-vf", f"crop={RW}:{RH}:0:0,scale={TW}:{TH}", f], check=True); im.paste(Image.open(f), (x, y)); os.remove(f)
         for k, c in enumerate(MOODS[s["mood"]]["colours"]): g.rectangle([x + k * TW / 4, y + TH, x + (k + 1) * TW / 4, y + TH + 8], fill=c)
         g.text((x, y + TH + 12), f"{s['id']}   {s['dur']:.1f} s   {s.get('size', 'full')}, {s.get('move', 'still')}", font=font(500, 16), fill=dim); g.text((x + TW, y + TH + 12), f"tension {s.get('tension', '-')}", font=font(500, 16), fill=dim, anchor="ra")
         yy = wrap(x, y + TH + 36, s["say"] or "(no words)", font(500, 19), ink, TW); see = next((q.get("name", q.get("id")) for q in s.get("things", []) if q.get("id") == s.get("see")), "-")
