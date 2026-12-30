@@ -38,6 +38,11 @@
    "fact": "Seats three and three, aisle between C and D",
    "source": "https://en.wikipedia.org/wiki/D._B._Cooper",
    "sure": false
+  },
+  {
+   "fact": "Winter uniform of the airline 1970-76: red short-sleeved dress with a high close collar",
+   "source": "https://collection.sfomuseum.org/objects/1880507731/",
+   "sure": true
   }
  ],
  "unknown": [
@@ -46,7 +51,7 @@
   "How many of the front rows were first class"
  ],
  "light": {
-  "preset": "room_night",
+  "preset": "room_day",
   "sources": [
    "windows",
    "light strip along the ceiling",

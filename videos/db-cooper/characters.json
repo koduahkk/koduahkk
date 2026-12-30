@@ -62,21 +62,22 @@
   "role": "Tina Mucklow, 22, the youngest of the crew: she sits beside him for hours",
   "real": true,
   "known": [
-   "22 years old; sat next to the hijacker; brought the money and the parachutes (facts.md)"
+   "22 years old; sat next to the hijacker; brought the money and the parachutes (facts.md)",
+   "winter uniform of the airline 1970-76: red short-sleeved dress, high close collar, zip at the back (SFO Museum, 2015.078.007)"
   ],
   "guess": [
    "face and hair: invented",
-   "colour and cut of the airline's uniform: our own plain one, no badge"
+   "exact shade, length and shoes"
   ],
   "head": "f_cardigan",
   "height": 1.66,
-  "wear": "doctor",
+  "wear": "pilot",
   "over": {
-   "jacket": "#7a2230",
-   "shirt": "#f1ede4",
+   "jacket": "#8a1a24",
+   "collar": "high",
    "shoes": "#17171a",
    "skirt": {
-    "color": "#7a2230",
+    "color": "#8a1a24",
     "length": 0.4
    },
    "hat": null
@@ -88,14 +89,6 @@
    "walk": "f_walk",
    "idle": "f_idle",
    "sit": "f_sit"
-  },
-  "wardrobe": {
-   "blouse": {
-    "over": {
-     "jacket": "#f1ede4"
-    },
-    "keep": true
-   }
   }
  },
  "florence": {
@@ -103,26 +96,28 @@
   "role": "Florence Schaffner: she gets the note",
   "real": true,
   "known": [
-   "she was given the note and saw into the case (facts.md)"
+   "she was given the note and saw into the case (facts.md)",
+   "winter uniform of the airline 1970-76: red short-sleeved dress, high close collar, zip at the back (SFO Museum, 2015.078.007)"
   ],
   "guess": [
    "face and hair: invented",
-   "colour and cut of the airline's uniform: our own plain one, no badge"
+   "exact shade, length and shoes",
+   "whether a hat was worn on board"
   ],
   "head": "f_suit",
   "height": 1.72,
-  "wear": "doctor",
+  "wear": "pilot",
   "over": {
-   "jacket": "#7a2230",
-   "shirt": "#f1ede4",
+   "jacket": "#8a1a24",
+   "collar": "high",
    "shoes": "#17171a",
    "skirt": {
-    "color": "#7a2230",
+    "color": "#8a1a24",
     "length": 0.4
    },
    "hat": {
     "type": "pillbox",
-    "color": "#7a2230"
+    "color": "#8a1a24"
    }
   },
   "hair": {
@@ -142,21 +137,22 @@
   "role": "Alice Hancock, the third stewardess",
   "real": true,
   "known": [
-   "third stewardess on board (Wikipedia, D. B. Cooper)"
+   "third stewardess on board (Wikipedia, D. B. Cooper)",
+   "winter uniform of the airline 1970-76: red short-sleeved dress, high close collar, zip at the back (SFO Museum, 2015.078.007)"
   ],
   "guess": [
    "face and hair: invented",
-   "colour and cut of the airline's uniform: our own plain one, no badge"
+   "exact shade, length and shoes"
   ],
   "head": "f_dress",
   "height": 1.69,
-  "wear": "doctor",
+  "wear": "pilot",
   "over": {
-   "jacket": "#f1ede4",
-   "shirt": "#f1ede4",
+   "jacket": "#8a1a24",
+   "collar": "high",
    "shoes": "#17171a",
    "skirt": {
-    "color": "#7a2230",
+    "color": "#8a1a24",
     "length": 0.4
    },
    "hat": null
