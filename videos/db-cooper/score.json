@@ -1,0 +1,521 @@
+{
+ "plan": "plan.json",
+ "key": "F",
+ "seed": 7,
+ "level": 0,
+ "themes": {
+  "tina": {
+   "stands_for": "Tina Mucklow: a step up, a look back, and on; it comes to rest only when she has gone back in",
+   "notes": "5,:1 1:1 2:1.5 3:0.5 | 5:1.5 3:0.5 2:1 1:1"
+  },
+  "man": {
+   "stands_for": "the man nobody knows: polite, falling, and without an ending",
+   "notes": "5:1.5 6:0.5 5:1 2:1 | 4:1.5 3:0.5 7,:2"
+  }
+ },
+ "cues": [
+  {
+   "from": 1,
+   "to": 4,
+   "style": "lonely",
+   "why": "one young woman in an empty plane: the first notes of her tune, before we know her name",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 1,
+     "notes": 3,
+     "lead": "glock",
+     "loud": 1.6
+    }
+   ],
+   "end": "into"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "style": "dread",
+   "why": "a door that will open in the air; it stops before she asks him",
+   "end": "cut"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "style": "dread",
+   "why": "the curtain; cut dead before the title",
+   "end": "cut"
+  },
+  {
+   "from": 10,
+   "to": 10,
+   "style": "lonely",
+   "why": "the title: his tune, alone, four notes, without an answer",
+   "theme": [
+    {
+     "name": "man",
+     "at": 10,
+     "notes": 4,
+     "lead": "celli",
+     "loud": 1.4
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "style": "wry",
+   "why": "an ordinary afternoon, a thirty-minute flight",
+   "end": "hang"
+  },
+  {
+   "from": 16,
+   "to": 19,
+   "style": "puzzle",
+   "why": "a polite man, a bourbon, a folded note",
+   "theme": [
+    {
+     "name": "man",
+     "at": 17,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 20,
+   "to": 21,
+   "style": "dread",
+   "why": "she has thrown away the most important thing of the day; nothing under the word bomb",
+   "end": "cut"
+  },
+  {
+   "from": 24,
+   "to": 26,
+   "style": "pulse",
+   "why": "what he wants; it stops on the number",
+   "end": "cut"
+  },
+  {
+   "from": 28,
+   "to": 30,
+   "style": "dread",
+   "why": "she sits down beside him; thirty-five heads",
+   "end": "hang"
+  },
+  {
+   "from": 32,
+   "to": 33,
+   "style": "lonely",
+   "why": "she lets go: her tune takes one step further",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 32,
+     "notes": 4,
+     "lead": "oboe"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 36,
+   "to": 38,
+   "style": "dread",
+   "why": "circles over the water, and why",
+   "end": "cut"
+  },
+  {
+   "from": 39,
+   "to": 43,
+   "style": "pulse",
+   "why": "a race on the ground; it stops dead before the second figure appears",
+   "end": "cut",
+   "meet": [
+    41
+   ]
+  },
+  {
+   "from": 45,
+   "to": 46,
+   "style": "march",
+   "why": "the cleverest number of the day",
+   "end": "hang"
+  },
+  {
+   "from": 47,
+   "to": 50,
+   "style": "puzzle",
+   "why": "smoke and small talk; his tune sits between them, and stops when he laughs",
+   "theme": [
+    {
+     "name": "man",
+     "at": 47,
+     "lead": "bassoon"
+    }
+   ],
+   "end": "cut",
+   "loud": 0.8
+  },
+  {
+   "from": 53,
+   "to": 53,
+   "style": "dread",
+   "why": "she has asked too much",
+   "end": "cut"
+  },
+  {
+   "from": 54,
+   "to": 56,
+   "style": "lonely",
+   "why": "rain, floodlight, one thin uniform; silence when she could run",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 55,
+     "notes": 4,
+     "lead": "oboe"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 59,
+   "to": 61,
+   "style": "hope",
+   "why": "she goes back, and they go home: her tune gets a second half, but not its last note",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 59,
+     "notes": 7,
+     "lead": "horn"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 62,
+   "to": 63,
+   "style": "dread",
+   "why": "and for her it begins again; silence when she stays",
+   "end": "cut"
+  },
+  {
+   "from": 65,
+   "to": 67,
+   "style": "puzzle",
+   "why": "orders, exact to a degree",
+   "end": "cut"
+  },
+  {
+   "from": 69,
+   "to": 72,
+   "style": "pulse",
+   "why": "one thing the pilots do not know",
+   "theme": [
+    {
+     "name": "man",
+     "at": 69,
+     "notes": 4,
+     "lead": "horn"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 73,
+   "to": 75,
+   "style": "dread",
+   "why": "up again, with two shadows behind",
+   "end": "into"
+  },
+  {
+   "from": 76,
+   "to": 77,
+   "style": "lonely",
+   "why": "we have been here before: the same three notes as in the first second",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 76,
+     "notes": 3,
+     "lead": "glock",
+     "loud": 1.6
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 79,
+   "to": 81,
+   "style": "chase",
+   "why": "the stairs are open; it runs into the jump and is gone",
+   "end": "cut"
+  },
+  {
+   "from": 84,
+   "to": 86,
+   "style": "dread",
+   "why": "no answer; a torch, a door",
+   "end": "cut"
+  },
+  {
+   "from": 88,
+   "to": 89,
+   "style": "sorrow",
+   "why": "it comes out of her at last",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 88,
+     "notes": 4,
+     "lead": "violin"
+    }
+   ],
+   "end": "home"
+  },
+  {
+   "from": 91,
+   "to": 94,
+   "style": "puzzle",
+   "why": "a cheap tie, a careful man",
+   "theme": [
+    {
+     "name": "man",
+     "at": 91,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 95,
+   "to": 98,
+   "style": "chase",
+   "why": "what he jumped into",
+   "end": "cut"
+  },
+  {
+   "from": 100,
+   "to": 102,
+   "style": "pulse",
+   "why": "a sled, a minute, a line on the map",
+   "end": "cut"
+  },
+  {
+   "from": 103,
+   "to": 105,
+   "style": "march",
+   "why": "two hundred soldiers, a submarine, a spy plane; and then nothing",
+   "end": "cut"
+  },
+  {
+   "from": 107,
+   "to": 109,
+   "style": "wry",
+   "why": "famous under a name that is not his",
+   "theme": [
+    {
+     "name": "man",
+     "at": 108,
+     "notes": 4,
+     "lead": "bassoon"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 112,
+   "to": 113,
+   "style": "pulse",
+   "why": "fifteen copies",
+   "end": "cut"
+  },
+  {
+   "from": 114,
+   "to": 116,
+   "style": "chase",
+   "why": "boots, snow, wind",
+   "end": "cut"
+  },
+  {
+   "from": 118,
+   "to": 120,
+   "style": "puzzle",
+   "why": "caught, and still not him",
+   "end": "hang"
+  },
+  {
+   "from": 121,
+   "to": 121,
+   "style": "wonder",
+   "why": "he may have walked out of there: his tune, almost whole, almost beautiful",
+   "theme": [
+    {
+     "name": "man",
+     "at": 121,
+     "lead": "horn"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 122,
+   "to": 125,
+   "style": "puzzle",
+   "why": "a whole country turns its money over",
+   "end": "cut"
+  },
+  {
+   "from": 127,
+   "to": 127,
+   "style": "dread",
+   "why": "never one bill",
+   "end": "cut"
+  },
+  {
+   "from": 129,
+   "to": 129,
+   "style": "wonder",
+   "why": "a child on a beach",
+   "end": "hang"
+  },
+  {
+   "from": 130,
+   "to": 132,
+   "style": "warm",
+   "why": "a family, a fire, a morning; silence when it lies there",
+   "end": "cut"
+  },
+  {
+   "from": 134,
+   "to": 135,
+   "style": "pulse",
+   "why": "do the numbers match",
+   "end": "cut"
+  },
+  {
+   "from": 137,
+   "to": 138,
+   "style": "sorrow",
+   "why": "so that is how it ended; it is not",
+   "theme": [
+    {
+     "name": "man",
+     "at": 137,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 140,
+   "to": 143,
+   "style": "puzzle",
+   "why": "nothing fits",
+   "end": "hang"
+  },
+  {
+   "from": 144,
+   "to": 145,
+   "style": "wonder",
+   "why": "glass flowers from the river; cut dead by one date",
+   "end": "cut"
+  },
+  {
+   "from": 147,
+   "to": 148,
+   "style": "dread",
+   "why": "somebody had it in his hands",
+   "end": "cut"
+  },
+  {
+   "from": 150,
+   "to": 152,
+   "style": "pulse",
+   "why": "a name is waiting in an ashtray",
+   "end": "cut"
+  },
+  {
+   "from": 154,
+   "to": 156,
+   "style": "puzzle",
+   "why": "metal dust: his tune, nearly an answer",
+   "theme": [
+    {
+     "name": "man",
+     "at": 155,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 158,
+   "to": 160,
+   "style": "sorrow",
+   "why": "the lamp goes out over sixty-six files",
+   "end": "hang"
+  },
+  {
+   "from": 161,
+   "to": 161,
+   "style": "dread",
+   "why": "his tune for the last time; it never finds its last note",
+   "theme": [
+    {
+     "name": "man",
+     "at": 161,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 162,
+   "to": 163,
+   "style": "warm",
+   "why": "the pretty legend; switched off like a lamp",
+   "end": "cut"
+  },
+  {
+   "from": 165,
+   "to": 165,
+   "style": "lonely",
+   "why": "the one who sat beside him",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 165,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 168,
+   "to": 171,
+   "style": "wonder",
+   "why": "her tune, whole at last, under the last picture: it comes home when she goes back in",
+   "theme": [
+    {
+     "name": "tina",
+     "at": 168,
+     "notes": 4,
+     "lead": "oboe"
+    },
+    {
+     "name": "tina",
+     "at": 170,
+     "lead": "horn"
+    }
+   ],
+   "end": "home"
+  }
+ ]
+}
