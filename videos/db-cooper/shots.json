@@ -1423,6 +1423,468 @@
     "shot": 129
    },
    "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 4.23333,
+   "at": 663.76667,
+   "say": "February 1980. The bank of the Columbia River.",
+   "params": {
+    "shot": 130
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 3.7,
+   "at": 668.0,
+   "say": "An eight-year-old boy, Brian Ingram, is with his family.",
+   "params": {
+    "shot": 131
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 3.86667,
+   "at": 671.7,
+   "say": "They want to make a fire. So he smooths out the sand.",
+   "params": {
+    "shot": 132
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 2.8,
+   "at": 675.56667,
+   "say": "And there it is.",
+   "params": {
+    "shot": 133
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 4.46667,
+   "at": 678.36667,
+   "say": "Three bundles of twenty-dollar bills. Rotten. Stuck together.",
+   "params": {
+    "shot": 134
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 2.66667,
+   "at": 682.83333,
+   "say": "The FBI checks the numbers.",
+   "params": {
+    "shot": 135
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 3.16667,
+   "at": 685.5,
+   "say": "It's his.",
+   "params": {
+    "shot": 136
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 7.06667,
+   "at": 688.66667,
+   "say": "Five thousand, eight hundred dollars. Still in the same order as on the day the bank packed them.",
+   "params": {
+    "shot": 137
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 5.96667,
+   "at": 695.73333,
+   "say": "So that's the end. He fell in the river, and he drowned.",
+   "params": {
+    "shot": 138
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 3.2,
+   "at": 701.7,
+   "say": "Except that nothing fits.",
+   "params": {
+    "shot": 139
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/map_p4.js",
+   "dur": 4.33333,
+   "at": 704.9,
+   "say": "This beach is some thirty kilometres from where they had been searching.",
+   "params": {
+    "shot": 140
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 2.66667,
+   "at": 709.23333,
+   "say": "The rubber bands are still on.",
+   "params": {
+    "shot": 141
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 5.9,
+   "at": 711.9,
+   "say": "The FBI's own man on the case believed they'd have fallen apart within a few years.",
+   "params": {
+    "shot": 142
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 5.4,
+   "at": 717.8,
+   "say": "And how do three loose bundles travel down a river, and stay together?",
+   "params": {
+    "shot": 143
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 7.76667,
+   "at": 723.2,
+   "say": "Then, forty years later, scientists look at the bills under a microscope. They find tiny algae.",
+   "params": {
+    "shot": 144
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 2.1,
+   "at": 730.96667,
+   "say": "The kind that grows in spring.",
+   "params": {
+    "shot": 145
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 4.1,
+   "at": 733.06667,
+   "say": "But he jumped in November.",
+   "params": {
+    "shot": 146
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 7.43333,
+   "at": 737.16667,
+   "say": "So that money didn't go into the water on the night he jumped. It was somewhere else, for months.",
+   "params": {
+    "shot": 147
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 5.7,
+   "at": 744.6,
+   "say": "Where? In the forest? In a bag? In somebody's hands?",
+   "params": {
+    "shot": 148
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/water_p4.js",
+   "dur": 3.4,
+   "at": 750.3,
+   "say": "Nobody knows.",
+   "params": {
+    "shot": 149
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 7.46667,
+   "at": 753.7,
+   "say": "That leaves the things he touched. A hair, from his seat. Eight cigarette ends, from the ashtray.",
+   "params": {
+    "shot": 150
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 3.43333,
+   "at": 761.16667,
+   "say": "Today, that might be enough to find a name.",
+   "params": {
+    "shot": 151
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 3.23333,
+   "at": 764.6,
+   "say": "The FBI goes to look for them.",
+   "params": {
+    "shot": 152
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.36667,
+   "at": 767.83333,
+   "say": "The hair is lost. The cigarettes have been destroyed.",
+   "params": {
+    "shot": 153
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 2.9,
+   "at": 773.2,
+   "say": "But there is still the tie.",
+   "params": {
+    "shot": 154
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 5.86667,
+   "at": 776.1,
+   "say": "There are thousands of tiny grains on it. Some of them are pure titanium.",
+   "params": {
+    "shot": 155
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 9.4,
+   "at": 781.96667,
+   "say": "In 1971, that was rare. You'd find it in a few special places. Like factories that build aircraft.",
+   "params": {
+    "shot": 156
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 3.4,
+   "at": 791.36667,
+   "say": "And there are traces of DNA. But they're mixed.",
+   "params": {
+    "shot": 157
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 6.63333,
+   "at": 794.76667,
+   "say": "Too many hands have touched that tie. Nobody can say which of them was his.",
+   "params": {
+    "shot": 158
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 6.9,
+   "at": 801.4,
+   "say": "In 2016, after forty-five years, the FBI stopped looking.",
+   "params": {
+    "shot": 159
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 8.63333,
+   "at": 808.3,
+   "say": "In 2026, it put out hundreds more pages from the file. New names. New theories. No answer.",
+   "params": {
+    "shot": 160
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 5.7,
+   "at": 816.93333,
+   "say": "It's still the only hijacking in America that was never solved.",
+   "params": {
+    "shot": 161
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p4.js",
+   "dur": 6.66667,
+   "at": 822.63333,
+   "say": "People have made a hero out of him. There are songs about him, and films, and T-shirts.",
+   "params": {
+    "shot": 162
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p4.js",
+   "dur": 4.93333,
+   "at": 829.3,
+   "say": "A gentleman, they say. He was polite. Nobody got hurt.",
+   "params": {
+    "shot": 163
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p4.js",
+   "dur": 4.1,
+   "at": 834.23333,
+   "say": "So ask the one person who sat next to him.",
+   "params": {
+    "shot": 164
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p4.js",
+   "dur": 5.36667,
+   "at": 838.33333,
+   "say": "He was calm, she said. He was never cruel. And she prayed for him.",
+   "params": {
+    "shot": 165
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/things_p4.js",
+   "dur": 6.16667,
+   "at": 843.7,
+   "say": "But this is what she also said. \"He was a criminal.\"",
+   "params": {
+    "shot": 166
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/cabin_p4.js",
+   "dur": 5.23333,
+   "at": 849.86667,
+   "say": "He was threatening her life. And the lives of all those innocent people.",
+   "params": {
+    "shot": 167
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 5.2,
+   "at": 855.1,
+   "say": "Everybody remembers the man who jumped out of that plane.",
+   "params": {
+    "shot": 168
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 5.03333,
+   "at": 860.3,
+   "say": "Almost nobody remembers the woman who could have run.",
+   "params": {
+    "shot": 169
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 3.93333,
+   "at": 865.33333,
+   "say": "And went back in.",
+   "params": {
+    "shot": 170
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 5.5,
+   "at": 869.26667,
+   "say": "",
+   "params": {
+    "shot": 171
+   },
+   "grade": "none"
   }
  ]
 }
