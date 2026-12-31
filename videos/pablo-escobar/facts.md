@@ -22,7 +22,7 @@
 | Cano recognises him, searches the archive for weeks; front page 25 August 1983 | EE, WP, I83 | |
 | Lara killed 30 April 1984, aged 37, by motorbike; due to leave for Prague on 12 May | WP | |
 | Judges and Colonel Ramírez killed | EE, WP | |
-| Cano killed 17 December 1986, about 7 pm, red car, motorbike; newspaper bombed 1989 | WP, EE | presents in the car: a columnist |
+| Cano killed 17 December 1986, about 7 pm, red car, motorbike; newspaper bombed 1989 | WP, EE | presents in the car: column in El Espectador https://www.elespectador.com/opinion/columnistas/gloria-arias-nieto/guillermo-cano/ |
 | Newspaper appears the next day, headline "¡Seguimos adelante!" | El Tiempo https://www.eltiempo.com/bogota/fotos-del-atentado-a-el-espectador-407984 and encolombia.com (search summary) | |
 | Galán 18 August 1989 | WP | courts also convicted a politician and a secret service chief |
 | Plane bomb 27 November 1989: 107 + 3; Gaviria not on board | WP | |
@@ -31,11 +31,11 @@
 | Extradition banned and surrender on the same day, 19 June 1991 | search summary, WP | |
 | La Catedral: guards, pitch, bar, waterfall, doll's house, telescope, fog at six | WP | |
 | Truck with false floor; murders around 4 July 1992; families go to prosecutor De Greiff | IF, IC | |
-| $20 million, rotting | search summary | other sources name other sums and owners |
-| Bodies burned (his men) or buried (others); dig November 1993; animal bones | IM, ET93, search summary | the link of the dig to the two men comes from ET93 |
+| $20 million, some of it rotten | Semana https://www.semana.com/el-titi-murio-en-su-ley/34146-3/ (summary, 31 Dec) | belonged to Galeano and the Moncada brothers; sums from 20 to 24 million |
+| Bodies burned (his men) or buried (others); dig November 1993; animal bones | IM, ET93, Semana 26 Dec 1993, El Tiempo "Hallan un cadáver" https://www.eltiempo.com/archivo/documento/MAM-267060 | the link of the dig to the two men comes from ET93 |
 | Deputy minister held; plaster wall; about 1 am, 22 July 1992; Escobar and nine men | IF | |
 | Los Pepes | WP, IF | contacts with the police reported and denied |
-| Colonel Martínez, 30 men in 15 days, 6 million | search summary | |
+| Colonel Martínez, 30 men in 15 days, 6 million refused | The Daily Beast https://www.thedailybeast.com/the-man-who-brought-down-pablo-escobar ; Yahoo after Bowden (summaries, 31 Dec) | offer April 1990 |
 | His son, the lieutenant, located the phone | ET, WP | official report of 1993. Whether he saw him in the window himself is told differently |
 | Two million dollars burnt | search summary | his son's claim; the film says so |
 | Germany sends the family back; hotel in Bogotá, tapped | WP | |

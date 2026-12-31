@@ -176,7 +176,7 @@ He plays football with stars of the national team. He gives parties. And everyth
 
 While he's inside, two old friends run the business for him. Fernando Galeano, and Kiko Moncada. They've made him rich. And they pay him his share.
 
-Then his men find money, in a hiding place. Around twenty million dollars. Galeano's money. It's been lying there for so long that it has started to rot.
+Then his men find money, in a hiding place. Around twenty million dollars. Their money. Some of it has already started to rot.
 
 And nobody told him about it.
 

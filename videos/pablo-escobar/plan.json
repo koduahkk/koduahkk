@@ -1,0 +1,9017 @@
+{
+ "title": "The Man Who Bought a Country",
+ "question": "What brings down a man who can buy everyone?",
+ "parts": [
+  {
+   "n": 1,
+   "mood": "danger"
+  },
+  {
+   "n": 2,
+   "mood": "table"
+  },
+  {
+   "n": 3,
+   "mood": "first_light"
+  },
+  {
+   "n": 4,
+   "mood": "danger"
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "part": 1,
+   "say": "Two minutes.",
+   "feel": "tension",
+   "see": "ck",
+   "want": "Two minutes until what?",
+   "tension": 6,
+   "set": "room",
+   "size": "close",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "a clock on a wall, the second hand",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.4,
+     "sec": [
+      0,
+      4
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.74,
+   "hold": 0.31,
+   "up": 0
+  },
+  {
+   "id": 2,
+   "part": 1,
+   "say": "That's the rule. If he hangs up before two minutes, they can't find him.",
+   "feel": "tension",
+   "see": "esc",
+   "want": "Who can't find him?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "a heavy man on the phone, from behind, no shoes",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "phone",
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.75
+     ]
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.45,
+      -0.75
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 3,
+   "part": 1,
+   "say": "He has lived by that rule for more than a year.",
+   "feel": "dread",
+   "see": "esc",
+   "want": "Who is he?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 200,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "his neck, the receiver, a drawn curtain",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "phone",
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.75
+     ]
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.45,
+      -0.75
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "behind_ok": true
+  },
+  {
+   "id": 4,
+   "part": 1,
+   "say": "But today he is talking to his son. And yesterday was his birthday.",
+   "feel": "tension",
+   "see": "ph",
+   "want": "Will he hang up in time?",
+   "tension": 7,
+   "set": "table",
+   "size": "close",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "the telephone, its cord moves",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "photo",
+     "at": [
+      -0.5,
+      -0.4
+     ],
+     "scale": 0.3,
+     "text": "?",
+     "turn": 20
+    }
+   ],
+   "mood": "danger",
+   "up": 22,
+   "air": 0.26
+  },
+  {
+   "id": 5,
+   "part": 1,
+   "say": "One minute fifty. One minute fifty-five.",
+   "feel": "tension",
+   "see": "van",
+   "want": "Do they hear him?",
+   "tension": 8,
+   "set": "street",
+   "size": "full",
+   "from": 35,
+   "move": "follow",
+   "things": [
+    {
+     "is": "van",
+     "id": "van",
+     "name": "a plain van rolls slowly past the houses",
+     "at": [
+      0,
+      -10
+     ],
+     "to": [
+      0,
+      -3
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.37,
+   "hold": 0.19,
+   "up": 9,
+   "eye": [
+    3.6,
+    1.7,
+    5.5
+   ],
+   "look": [
+    0,
+    1.1,
+    -5
+   ],
+   "fov": 40
+  },
+  {
+   "id": 6,
+   "part": 1,
+   "say": "He used to have an army. He used to have planes, and judges, and a zoo.",
+   "feel": "dread",
+   "see": "esc",
+   "want": "What happened to all of it?",
+   "tension": 6,
+   "set": "room",
+   "size": "wide",
+   "from": 160,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "a small man in a bare room",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "phone",
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.75
+     ]
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.45,
+      -0.75
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "up": 12,
+   "behind_ok": true
+  },
+  {
+   "id": 7,
+   "part": 1,
+   "say": "Now he has one bodyguard, and a pair of jeans.",
+   "feel": "dread",
+   "see": "feet",
+   "want": "Is that all he has left?",
+   "tension": 6,
+   "set": "room",
+   "size": "extreme",
+   "from": 150,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "feet",
+     "name": "bare feet on cold tiles",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "phone"
+    }
+   ],
+   "mood": "danger",
+   "eye": [
+    0.7,
+    0.5,
+    1.5
+   ],
+   "look": [
+    0,
+    0.15,
+    0
+   ],
+   "fov": 26,
+   "behind_ok": true
+  },
+  {
+   "id": 8,
+   "part": 1,
+   "say": "Two minutes.",
+   "feel": "tension",
+   "see": "ck",
+   "want": "Why doesn't he hang up?",
+   "tension": 9,
+   "set": "room",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "the second hand reaches the top",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.4,
+     "sec": [
+      56,
+      60
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "hold": 0.31,
+   "quiet": true,
+   "up": 0
+  },
+  {
+   "id": 9,
+   "part": 1,
+   "say": "He keeps on talking.",
+   "feel": "dread",
+   "see": "li",
+   "want": "Will they find him?",
+   "tension": 10,
+   "set": "street",
+   "size": "medium",
+   "from": "half",
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "li",
+     "name": "a young man in headphones raises his head to a window",
+     "at": [
+      2.4,
+      0
+     ],
+     "turn": -60,
+     "pose": "phone"
+    },
+    {
+     "is": "van",
+     "at": [
+      0.4,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "hold": 0.87,
+   "quiet": true,
+   "must": true,
+   "hit": true
+  },
+  {
+   "id": 10,
+   "part": 1,
+   "say": "",
+   "feel": "shock",
+   "see": "t",
+   "want": "How did he get here?",
+   "tension": 4,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the title card",
+     "at": [
+      0,
+      0
+     ],
+     "text": "MEDELLÍN, 1976 TO 1993\nTHE MAN WHO\nBOUGHT A COUNTRY",
+     "px": 170
+    }
+   ],
+   "mood": "black",
+   "secs": 4.08,
+   "hit": true,
+   "quiet": true,
+   "turn": "cut to black: the title"
+  },
+  {
+   "id": 11,
+   "part": 1,
+   "say": "Seventeen years earlier.",
+   "feel": "calm",
+   "see": "car",
+   "want": "Where are we?",
+   "tension": 1,
+   "set": "road",
+   "size": "wide",
+   "from": 40,
+   "move": "pan",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "an ordinary car on a mountain road",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -260
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.43,
+   "up": 8,
+   "text": "JUNE 1976",
+   "turn": "back to an ordinary day, when he was nobody"
+  },
+  {
+   "id": 12,
+   "part": 1,
+   "say": "June nineteen seventy-six. A policeman unscrews the spare wheel of a car.",
+   "feel": "curiosity",
+   "see": "po",
+   "want": "What is in the wheel?",
+   "tension": 3,
+   "set": "road",
+   "size": "full",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "po",
+     "name": "a policeman bends over the boot",
+     "at": [
+      0,
+      -2.7
+     ],
+     "pose": "bend",
+     "turn": 0
+    },
+    {
+     "is": "car",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 9
+  },
+  {
+   "id": 13,
+   "part": 1,
+   "say": "And inside the tyre, he finds cocaine.",
+   "feel": "curiosity",
+   "see": "ty",
+   "want": "Whose is it?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "tyre",
+     "id": "ty",
+     "name": "packets in a tyre",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 48,
+   "air": 0.26,
+   "hold": 0.25
+  },
+  {
+   "id": 14,
+   "part": 1,
+   "say": "They arrest six men. One of them is twenty-six years old.",
+   "feel": "curiosity",
+   "see": "six",
+   "want": "Which one?",
+   "tension": 4,
+   "set": "room",
+   "size": "wide",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "at": [
+      -2,
+      -2.6
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.2,
+      -2.6
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.4,
+      -2.6
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      1.2,
+      -2.6
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      2,
+      -2.6
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "id": "six",
+     "name": "one of six backs against a wall",
+     "at": [
+      0.4,
+      -2.6
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.26,
+   "up": 4,
+   "behind_ok": true
+  },
+  {
+   "id": 15,
+   "part": 1,
+   "say": "He has stolen cars, and sold smuggled cigarettes. Nobody knows his name.",
+   "feel": "curiosity",
+   "see": "bx",
+   "want": "Who is he?",
+   "tension": 3,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "pan",
+   "things": [
+    {
+     "is": "key",
+     "id": "bx",
+     "name": "a stolen car key, boxes of cigarettes",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.55,
+      -0.1
+     ],
+     "size": [
+      0.3,
+      0.1,
+      0.12
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.62,
+      0.1
+     ],
+     "size": [
+      0.3,
+      0.1,
+      0.12
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.58,
+      0
+     ],
+     "y": 0.1,
+     "size": [
+      0.3,
+      0.1,
+      0.12
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 30
+  },
+  {
+   "id": 16,
+   "part": 1,
+   "say": "They stand him against a wall. And they take his picture.",
+   "feel": "curiosity",
+   "see": "cam",
+   "want": "Why is one picture so important?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 150,
+   "move": "push",
+   "things": [
+    {
+     "is": "camera",
+     "id": "cam",
+     "name": "a police camera; far behind it, only a shadow",
+     "at": [
+      0,
+      0.6
+     ],
+     "y": 1.2,
+     "scale": 1.4,
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      0.7,
+      -2.4
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.26,
+   "hold": 0.62,
+   "hit": true,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 17,
+   "part": 1,
+   "say": "Pablo Escobar.",
+   "feel": "curiosity",
+   "see": "t",
+   "want": "What will become of him?",
+   "tension": 6,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the name",
+     "at": [
+      0,
+      0
+     ],
+     "text": "PABLO ESCOBAR",
+     "px": 230
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.31,
+   "hold": 0.37,
+   "quiet": true
+  },
+  {
+   "id": 18,
+   "part": 1,
+   "say": "A newspaper prints a few lines about it. The next day, everybody has forgotten.",
+   "feel": "calm",
+   "see": "np",
+   "want": "Is it really forgotten?",
+   "tension": 2,
+   "set": "table",
+   "size": "full",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "np",
+     "name": "a newspaper; one small photo, turned to grey",
+     "at": [
+      0,
+      0
+     ],
+     "text": "~~~~~~\n~~~~\n[ ? ]\n~~~~~~",
+     "px": 90
+    }
+   ],
+   "mood": "plain_day",
+   "up": 52,
+   "air": 0.26
+  },
+  {
+   "id": 19,
+   "part": 1,
+   "say": "He tries to bribe the police. Then a judge. A few months later, he's free.",
+   "feel": "tension",
+   "see": "dr",
+   "want": "What did it cost him?",
+   "tension": 4,
+   "set": "corridor",
+   "size": "full",
+   "from": 175,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "dr",
+     "name": "a man walks out of a long corridor, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -4
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "up": 6,
+   "behind_ok": true,
+   "turn": "behind closed doors"
+  },
+  {
+   "id": 20,
+   "part": 1,
+   "say": "The two agents who arrested him are murdered. And when somebody looks for the file, it is gone.",
+   "feel": "dread",
+   "see": "dw",
+   "want": "Is there no trace left?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "drawer",
+     "id": "dw",
+     "name": "an open drawer, one gap in the files",
+     "at": [
+      0,
+      0
+     ],
+     "open": [
+      0,
+      1
+     ],
+     "gap": true
+    }
+   ],
+   "mood": "enemy",
+   "up": 32,
+   "air": 0.26,
+   "hold": 0.25,
+   "must": true
+  },
+  {
+   "id": 21,
+   "part": 1,
+   "say": "He has understood something. In this country, everybody has a price.",
+   "feel": "tension",
+   "see": "en",
+   "want": "What if you don't want it?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "envelope",
+     "id": "en",
+     "name": "an envelope is pushed across a desk",
+     "at": [
+      0,
+      -0.5
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "turn": 8
+    }
+   ],
+   "mood": "enemy",
+   "up": 26,
+   "air": 0.26
+  },
+  {
+   "id": 22,
+   "part": 1,
+   "say": "If you take the money, that's silver. If you don't, it's lead.",
+   "feel": "dread",
+   "see": "bu",
+   "want": "Who will refuse?",
+   "tension": 7,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "bullet",
+     "id": "bu",
+     "name": "beside it, a single bullet",
+     "at": [
+      0.13,
+      0.04
+     ]
+    },
+    {
+     "is": "envelope",
+     "at": [
+      -0.12,
+      0
+     ],
+     "turn": 8
+    }
+   ],
+   "mood": "enemy",
+   "up": 14
+  },
+  {
+   "id": 23,
+   "part": 1,
+   "say": "Silver, or lead.",
+   "feel": "dread",
+   "see": "bu",
+   "want": "How many will take the silver?",
+   "tension": 7,
+   "set": "table",
+   "size": "extreme",
+   "from": 60,
+   "move": "still",
+   "things": [
+    {
+     "is": "bullet",
+     "id": "bu",
+     "name": "the bullet, very large",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.26,
+   "hold": 0.56,
+   "quiet": true,
+   "up": 6
+  },
+  {
+   "id": 24,
+   "part": 1,
+   "say": "And he has more silver than anyone has ever seen. In America, people can't get enough of cocaine.",
+   "feel": "curiosity",
+   "see": "ar",
+   "want": "How much is it?",
+   "tension": 5,
+   "set": "map",
+   "size": "full",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "from Medellín to Florida",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -75.6,
+      6.2
+     ],
+     "ll2": [
+      -80.3,
+      25.8
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -75.6,
+      6.2
+     ],
+     "text": "MEDELLÍN"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -80.3,
+      25.8
+     ],
+     "text": "MIAMI"
+    }
+   ],
+   "mood": "table",
+   "box": [
+    -98,
+    0,
+    -62,
+    34
+   ],
+   "up": 52,
+   "air": 0.31,
+   "turn": "the business, on the map",
+   "behind_ok": true
+  },
+  {
+   "id": 25,
+   "part": 1,
+   "say": "By the start of the eighties, his planes are bringing it in by the tonne.",
+   "feel": "tension",
+   "see": "pl",
+   "want": "What does he do with the money?",
+   "tension": 4,
+   "set": "sea",
+   "size": "wide",
+   "from": 50,
+   "move": "follow",
+   "things": [
+    {
+     "is": "plane",
+     "id": "pl",
+     "name": "a small plane, low over the water",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      50
+     ],
+     "y": 9,
+     "scale": 0.6
+    }
+   ],
+   "mood": "table",
+   "up": 9
+  },
+  {
+   "id": 26,
+   "part": 1,
+   "say": "He buys an estate as big as a town, with its own runway. He buys elephants.",
+   "feel": "curiosity",
+   "see": "el",
+   "want": "Elephants?",
+   "tension": 2,
+   "set": "field",
+   "size": "full",
+   "from": 40,
+   "move": "pan",
+   "things": [
+    {
+     "is": "elephant",
+     "id": "el",
+     "name": "an elephant on green grass",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "elephant",
+     "at": [
+      5,
+      -6
+     ],
+     "turn": 30
+    },
+    {
+     "is": "plane",
+     "at": [
+      -12,
+      -26
+     ],
+     "y": 1.6,
+     "scale": 0.5,
+     "turn": 90
+    }
+   ],
+   "mood": "plain_day",
+   "up": 5,
+   "turn": "his estate in the sun"
+  },
+  {
+   "id": 27,
+   "part": 1,
+   "say": "His brother said that they spent two and a half thousand dollars a month on rubber bands alone.",
+   "feel": "curiosity",
+   "see": "bi",
+   "want": "What for?",
+   "tension": 3,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "pan",
+   "things": [
+    {
+     "is": "bills",
+     "id": "bi",
+     "name": "stacks of money, every one with a band",
+     "at": [
+      0,
+      0
+     ],
+     "n": 30
+    }
+   ],
+   "mood": "plain_day",
+   "up": 30,
+   "behind_ok": true
+  },
+  {
+   "id": 28,
+   "part": 1,
+   "say": "Just to hold the money together.",
+   "feel": "curiosity",
+   "see": "bi",
+   "want": "What does he want with so much?",
+   "tension": 4,
+   "set": "table",
+   "size": "wide",
+   "from": 40,
+   "move": "pull",
+   "things": [
+    {
+     "is": "bills",
+     "id": "bi",
+     "name": "a whole table of money",
+     "at": [
+      0,
+      0
+     ],
+     "n": 40
+    },
+    {
+     "is": "bills",
+     "at": [
+      0.4,
+      -0.35
+     ],
+     "n": 40
+    },
+    {
+     "is": "bills",
+     "at": [
+      -0.6,
+      -0.3
+     ],
+     "n": 40
+    }
+   ],
+   "mood": "plain_day",
+   "up": 38,
+   "behind_ok": true
+  },
+  {
+   "id": 29,
+   "part": 1,
+   "say": "And then he does something clever.",
+   "feel": "curiosity",
+   "see": "esc",
+   "want": "What is it?",
+   "tension": 3,
+   "set": "field",
+   "size": "full",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "his back; before him a hill of huts",
+     "at": [
+      0,
+      14
+     ],
+     "pose": "stand",
+     "turn": 180
+    },
+    {
+     "is": "huts",
+     "at": [
+      0,
+      -24
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.31,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 30,
+   "part": 1,
+   "say": "There's a rubbish dump in Medellín, and thousands of people live on it. After a fire, they have nothing left.",
+   "feel": "loneliness",
+   "see": "hu",
+   "want": "Who helps them?",
+   "tension": 2,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "huts",
+     "id": "hu",
+     "name": "a hill of rubbish and huts at night",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "fire",
+     "at": [
+      6,
+      15
+     ],
+     "scale": 2
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 12,
+   "sky": 0.1,
+   "behind_ok": true,
+   "turn": "night over the rubbish dump"
+  },
+  {
+   "id": 31,
+   "part": 1,
+   "say": "So he builds houses for them, hundreds of them, and gives them away.",
+   "feel": "wonder",
+   "see": "ho",
+   "want": "Why would he do that?",
+   "tension": 3,
+   "set": "field",
+   "size": "medium",
+   "from": 25,
+   "move": "rise",
+   "things": [
+    {
+     "is": "houses",
+     "id": "ho",
+     "name": "rows of small new houses",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 16,
+   "behind_ok": true
+  },
+  {
+   "id": 32,
+   "part": 1,
+   "say": "He builds football pitches, and he puts up floodlights.",
+   "feel": "wonder",
+   "see": "fl",
+   "want": "What does he want for it?",
+   "tension": 5,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "pull",
+   "things": [
+    {
+     "is": "floodlight",
+     "id": "fl",
+     "name": "with a bang the floodlights go on",
+     "at": [
+      -4,
+      -4
+     ],
+     "on": 0.45
+    },
+    {
+     "is": "floodlight",
+     "at": [
+      5,
+      -4
+     ],
+     "on": 0.45
+    },
+    {
+     "is": "goal",
+     "at": [
+      0,
+      -2
+     ]
+    },
+    {
+     "is": "crowd",
+     "at": [
+      0,
+      3
+     ],
+     "n": 18
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hit": true,
+   "up": 6,
+   "hold": 0.37,
+   "behind_ok": true
+  },
+  {
+   "id": 33,
+   "part": 1,
+   "say": "They call him Robin Hood.",
+   "feel": "wonder",
+   "see": "ki",
+   "want": "Is he one?",
+   "tension": 3,
+   "set": "field",
+   "size": "full",
+   "from": 160,
+   "move": "still",
+   "things": [
+    {
+     "is": "person",
+     "id": "ki",
+     "name": "a child runs after a ball in the light",
+     "at": [
+      0,
+      2
+     ],
+     "to": [
+      0.6,
+      -1
+     ],
+     "pose": "run",
+     "scale": 0.7
+    },
+    {
+     "is": "football",
+     "at": [
+      0.2,
+      0.6
+     ],
+     "to": [
+      0.8,
+      -2.6
+     ]
+    },
+    {
+     "is": "goal",
+     "at": [
+      0,
+      -6
+     ]
+    },
+    {
+     "is": "floodlight",
+     "at": [
+      -5,
+      -8
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.26,
+   "hold": 0.31,
+   "behind_ok": true
+  },
+  {
+   "id": 34,
+   "part": 1,
+   "say": "It's nineteen eighty-two. And there's only one thing left that he wants.",
+   "feel": "curiosity",
+   "see": "cr",
+   "want": "What can he not buy?",
+   "tension": 3,
+   "set": "room",
+   "size": "wide",
+   "from": 178,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "a rich man at a window, from behind",
+     "at": [
+      1.2,
+      -1.6
+     ],
+     "pose": "stand",
+     "turn": 180
+    },
+    {
+     "is": "chair",
+     "id": "cr",
+     "name": "a big empty chair in a rich room",
+     "at": [
+      -0.8,
+      -1.2
+     ],
+     "turn": 30
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -1.6,
+      -1.2
+     ],
+     "scale": 3
+    }
+   ],
+   "mood": "plain_day",
+   "text": "1982",
+   "air": 0.37,
+   "up": 9,
+   "behind_ok": true,
+   "turn": "daylight, marble, a pale suit"
+  },
+  {
+   "id": 35,
+   "part": 1,
+   "say": "He wants people to stand up when he walks in.",
+   "feel": "curiosity",
+   "see": "su",
+   "want": "Who stands up for a smuggler?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 180,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "su",
+     "name": "a pale suit is put on, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "hold"
+    }
+   ],
+   "mood": "plain_day",
+   "up": 5,
+   "behind_ok": true
+  },
+  {
+   "id": 36,
+   "part": 1,
+   "say": "So he runs for Congress. And he wins.",
+   "feel": "curiosity",
+   "see": "esc",
+   "want": "Can nobody stop him?",
+   "tension": 5,
+   "set": "field",
+   "size": "wide",
+   "from": 178,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "he walks up the steps of parliament, from behind",
+     "at": [
+      0,
+      14
+     ],
+     "to": [
+      0,
+      7
+     ]
+    },
+    {
+     "is": "parliament",
+     "at": [
+      0,
+      -4
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -2.4,
+      6
+     ],
+     "turn": 60,
+     "pose": "salute"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2.4,
+      6
+     ],
+     "turn": -60,
+     "pose": "salute"
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.26,
+   "hold": 0.25,
+   "up": 5,
+   "behind_ok": true
+  },
+  {
+   "id": 37,
+   "part": 1,
+   "say": "Now he has a seat in parliament, and nobody may arrest him.",
+   "feel": "curiosity",
+   "see": "ch",
+   "want": "Is he safe forever?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "chair",
+     "id": "ch",
+     "name": "an empty seat, waiting",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      -1.1,
+      -0.2
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      1.1,
+      -0.2
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.75
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 14,
+   "behind_ok": true
+  },
+  {
+   "id": 38,
+   "part": 1,
+   "say": "When people ask where his money comes from, he says that it all started with a bicycle rental.",
+   "feel": "curiosity",
+   "see": "bk",
+   "want": "Does anyone believe that?",
+   "tension": 2,
+   "set": "street",
+   "size": "full",
+   "from": 70,
+   "move": "pan",
+   "things": [
+    {
+     "is": "bicycle",
+     "id": "bk",
+     "name": "one lonely bicycle",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "plain_day",
+   "up": 6
+  },
+  {
+   "id": 39,
+   "part": 1,
+   "say": "One man stands up and says it out loud. The new minister of justice, Rodrigo Lara Bonilla.",
+   "feel": "tension",
+   "see": "la",
+   "want": "Is he not afraid?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "la",
+     "name": "a slim man in a dark suit stands and points",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "point",
+     "turn": 0
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.75
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "text": "RODRIGO LARA BONILLA",
+   "turn": "one man stands up"
+  },
+  {
+   "id": 40,
+   "part": 1,
+   "say": "He says: this man is a drug dealer.",
+   "feel": "tension",
+   "see": "esc",
+   "want": "What will Escobar do?",
+   "tension": 7,
+   "set": "room",
+   "size": "full",
+   "from": 175,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "Escobar sits, from behind; everyone turns to him",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "sit",
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.5,
+      -1.6
+     ],
+     "turn": 40
+    },
+    {
+     "is": "man",
+     "at": [
+      1.4,
+      -1.8
+     ],
+     "turn": -35
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      -2.4
+     ],
+     "pose": "point",
+     "turn": 0
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.25,
+   "behind_ok": true
+  },
+  {
+   "id": 41,
+   "part": 1,
+   "say": "Escobar smiles. Prove it, or I'll see you in court.",
+   "feel": "dread",
+   "see": "sh",
+   "want": "Can he prove it?",
+   "tension": 7,
+   "set": "room",
+   "size": "medium",
+   "from": 165,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "sh",
+     "name": "his shadow and the back of his head",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.9,
+      -1.9
+     ],
+     "turn": -20
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "behind_ok": true
+  },
+  {
+   "id": 42,
+   "part": 1,
+   "say": "And the minister has no proof. The file is gone.",
+   "feel": "tension",
+   "see": "dw",
+   "want": "Then he has won?",
+   "tension": 6,
+   "set": "room",
+   "size": "close",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "drawer",
+     "id": "dw",
+     "name": "the gap in the drawer",
+     "at": [
+      0,
+      0
+     ],
+     "gap": true
+    }
+   ],
+   "mood": "danger",
+   "up": 40,
+   "hold": 0.31
+  },
+  {
+   "id": 43,
+   "part": 1,
+   "say": "But at a newspaper in Bogotá, an old editor is staring at the pictures from parliament. Guillermo Cano.",
+   "feel": "curiosity",
+   "see": "ca",
+   "want": "What does he see?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ca",
+     "name": "an old man with glasses bends over photos",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "read"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.55,
+      0.6
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "warm_office",
+   "air": 0.26,
+   "text": "GUILLERMO CANO",
+   "up": 9,
+   "behind_ok": true,
+   "turn": "a newspaper office, lamp and paper"
+  },
+  {
+   "id": 44,
+   "part": 1,
+   "say": "And he has a strange feeling.",
+   "feel": "curiosity",
+   "see": "ca",
+   "want": "What is it?",
+   "tension": 6,
+   "set": "room",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ca",
+     "name": "his face, very still",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "read"
+    }
+   ],
+   "mood": "warm_office",
+   "behind_ok": true
+  },
+  {
+   "id": 45,
+   "part": 1,
+   "say": "He has seen that face before.",
+   "feel": "curiosity",
+   "see": "sf",
+   "want": "Where?",
+   "tension": 8,
+   "set": "corridor",
+   "size": "wide",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "shelves",
+     "id": "sf",
+     "name": "a cellar full of paper; a lamp goes on",
+     "at": [
+      0,
+      -7
+     ],
+     "turn": 0,
+     "n": 2
+    },
+    {
+     "is": "shelves",
+     "at": [
+      -0.95,
+      -3
+     ],
+     "turn": 90,
+     "n": 4
+    },
+    {
+     "is": "shelves",
+     "at": [
+      0.95,
+      -3
+     ],
+     "turn": -90,
+     "n": 4
+    }
+   ],
+   "mood": "warm_office",
+   "eye": [
+    0,
+    1.6,
+    5
+   ],
+   "eye2": [
+    0,
+    1.5,
+    2.5
+   ],
+   "look": [
+    0,
+    1.1,
+    -7
+   ],
+   "hold": 0.99,
+   "must": true,
+   "quiet": true
+  },
+  {
+   "id": 46,
+   "part": 2,
+   "say": "He goes down into the archive. It's a mess.",
+   "feel": "curiosity",
+   "see": "ca",
+   "want": "Will he find it?",
+   "tension": 4,
+   "set": "corridor",
+   "size": "full",
+   "from": 175,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "ca",
+     "name": "the old man with a lamp between shelves",
+     "at": [
+      0,
+      1
+     ],
+     "to": [
+      0,
+      -2
+     ]
+    },
+    {
+     "is": "shelves",
+     "at": [
+      -0.95,
+      -3
+     ],
+     "turn": 90,
+     "n": 4
+    },
+    {
+     "is": "shelves",
+     "at": [
+      0.95,
+      -3
+     ],
+     "turn": -90,
+     "n": 4
+    }
+   ],
+   "mood": "table",
+   "air": 0.5,
+   "behind_ok": true
+  },
+  {
+   "id": 47,
+   "part": 2,
+   "say": "He and his reporters turn over years of old paper.",
+   "feel": "curiosity",
+   "see": "pa",
+   "want": "How long does it take?",
+   "tension": 3,
+   "set": "table",
+   "size": "wide",
+   "from": 12,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "paper, paper, paper",
+     "at": [
+      0,
+      0
+     ],
+     "text": "~~~~\n~~~~~\n~~~",
+     "px": 100
+    },
+    {
+     "is": "paper",
+     "at": [
+      -1.3800000000000001,
+      -0.3
+     ],
+     "turn": 8
+    },
+    {
+     "is": "paper",
+     "at": [
+      -1.3800000000000001,
+      0.25000000000000006
+     ],
+     "turn": -10
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.92,
+      -0.3
+     ],
+     "turn": -6
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.92,
+      0.25000000000000006
+     ],
+     "turn": -1
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.46,
+      -0.3
+     ],
+     "turn": 3
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.46,
+      0.25000000000000006
+     ],
+     "turn": 8
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.46,
+      -0.3
+     ],
+     "turn": -2
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.46,
+      0.25000000000000006
+     ],
+     "turn": 3
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.92,
+      -0.3
+     ],
+     "turn": 7
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.92,
+      0.25000000000000006
+     ],
+     "turn": -11
+    },
+    {
+     "is": "paper",
+     "at": [
+      1.3800000000000001,
+      -0.3
+     ],
+     "turn": -7
+    },
+    {
+     "is": "paper",
+     "at": [
+      1.3800000000000001,
+      0.25000000000000006
+     ],
+     "turn": -2
+    }
+   ],
+   "mood": "table",
+   "up": 46
+  },
+  {
+   "id": 48,
+   "part": 2,
+   "say": "Weeks go by.",
+   "feel": "calm",
+   "see": "lp",
+   "want": "Does he give up?",
+   "tension": 2,
+   "set": "room",
+   "size": "full",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "lamp",
+     "id": "lp",
+     "name": "one lamp, late at night",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.4,
+      0
+     ],
+     "y": 0.77,
+     "size": [
+      0.4,
+      0.3,
+      0.5
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 8,
+   "air": 0.26,
+   "hold": 0.37
+  },
+  {
+   "id": 49,
+   "part": 2,
+   "say": "And then, there it is.",
+   "feel": "tension",
+   "see": "ph",
+   "want": "What does it show?",
+   "tension": 7,
+   "set": "table",
+   "size": "close",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "photo",
+     "id": "ph",
+     "name": "an old photo, face down under his finger",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.35,
+     "text": "1976",
+     "px": 200
+    },
+    {
+     "is": "paper",
+     "at": [
+      0,
+      0.1
+     ]
+    }
+   ],
+   "mood": "table",
+   "air": 0.31,
+   "hold": 0.37,
+   "quiet": true,
+   "up": 30,
+   "behind_ok": true,
+   "answers": [
+    16,
+    20,
+    45
+   ]
+  },
+  {
+   "id": 50,
+   "part": 2,
+   "say": "Friday, the eleventh of June, nineteen seventy-six. A few lines, and a photograph.",
+   "feel": "tension",
+   "see": "np",
+   "want": "Did Escobar forget it?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": 5,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "np",
+     "name": "the page: the face is hidden by a finger",
+     "at": [
+      0,
+      0
+     ],
+     "text": "11 JUNE 1976\n~~~~~~\n[ ? ]\n~~~~",
+     "px": 90
+    }
+   ],
+   "mood": "table",
+   "up": 54
+  },
+  {
+   "id": 51,
+   "part": 2,
+   "say": "He'd bought the judge. He'd made the file disappear. But nobody had thought of the newspaper.",
+   "feel": "curiosity",
+   "see": "ca",
+   "want": "What does Cano do with it?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ca",
+     "name": "Cano holds the page to the lamp",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "read"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.55,
+      0.6
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "table",
+   "hold": 0.25,
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 52,
+   "part": 2,
+   "say": "On the twenty-fifth of August, nineteen eighty-three, it's on the front page.",
+   "feel": "tension",
+   "see": "pr",
+   "want": "Who will read it?",
+   "tension": 8,
+   "set": "room",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "press",
+     "id": "pr",
+     "name": "front pages race over the rollers",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.31,
+   "hit": true,
+   "text": "25 AUGUST 1983",
+   "up": 10,
+   "turn": "the presses start"
+  },
+  {
+   "id": 53,
+   "part": 2,
+   "say": "The whole country sees who is sitting in its parliament.",
+   "feel": "shock",
+   "see": "cr",
+   "want": "What does he lose?",
+   "tension": 7,
+   "set": "street",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "crowd",
+     "id": "cr",
+     "name": "people in the street, all with the same paper",
+     "at": [
+      0,
+      0
+     ],
+     "n": 34
+    }
+   ],
+   "mood": "danger",
+   "up": 10,
+   "eye": [
+    0.5,
+    4.2,
+    13
+   ],
+   "look": [
+    0,
+    1.1,
+    0
+   ],
+   "fov": 44
+  },
+  {
+   "id": 54,
+   "part": 2,
+   "say": "He loses his seat. A judge orders his arrest. He'll never be respectable again.",
+   "feel": "tension",
+   "see": "esc",
+   "want": "What will he do now?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 5,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "he walks down the steps alone, a silhouette",
+     "at": [
+      0,
+      7
+     ],
+     "to": [
+      0,
+      13
+     ]
+    },
+    {
+     "is": "parliament",
+     "at": [
+      0,
+      -4
+     ]
+    }
+   ],
+   "mood": "danger",
+   "eye": [
+    0,
+    1.2,
+    24
+   ],
+   "look": [
+    0,
+    2.2,
+    6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 55,
+   "part": 2,
+   "say": "He tried silver. Now comes lead.",
+   "feel": "dread",
+   "see": "bu",
+   "want": "Who is the first?",
+   "tension": 8,
+   "set": "table",
+   "size": "close",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "bullet",
+     "id": "bu",
+     "name": "the bullet; the envelope is taken away",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "envelope",
+     "at": [
+      -0.2,
+      0
+     ],
+     "to": [
+      -0.9,
+      -0.2
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.31,
+   "hold": 0.5,
+   "up": 10,
+   "must": true
+  },
+  {
+   "id": 56,
+   "part": 2,
+   "say": "April nineteen eighty-four. Bogotá, in the evening. The minister is on his way home.",
+   "feel": "dread",
+   "see": "car",
+   "want": "Does he get there?",
+   "tension": 5,
+   "set": "street",
+   "size": "full",
+   "from": 160,
+   "move": "follow",
+   "things": [
+    {
+     "is": "car",
+     "id": "car",
+     "name": "a dark car in the traffic",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -9
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      2.6,
+      4
+     ],
+     "to": [
+      2.6,
+      -2
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      -2.6,
+      -8
+     ],
+     "to": [
+      -2.6,
+      2
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "text": "30 APRIL 1984",
+   "air": 0.31,
+   "behind_ok": true,
+   "turn": "Bogotá, a rainy evening"
+  },
+  {
+   "id": 57,
+   "part": 2,
+   "say": "He has been told so often that they'll kill him that he's about to leave the country.",
+   "feel": "dread",
+   "see": "la",
+   "want": "When does he go?",
+   "tension": 6,
+   "set": "street",
+   "size": "medium",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "la",
+     "name": "his face at the car window, street lights",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "box",
+     "at": [
+      0.5,
+      -0.2
+     ],
+     "size": [
+      0.06,
+      0.8,
+      1.4
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "behind_ok": true
+  },
+  {
+   "id": 58,
+   "part": 2,
+   "say": "In twelve days, he'll be gone.",
+   "feel": "loneliness",
+   "see": "cs",
+   "want": "Twelve days: is that too late?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "case",
+     "id": "cs",
+     "name": "a packed suitcase",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.1
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.5,
+      0.1
+     ],
+     "scale": 0.6,
+     "text": "12 MAY",
+     "px": 170
+    }
+   ],
+   "mood": "still_night",
+   "up": 20
+  },
+  {
+   "id": 59,
+   "part": 2,
+   "say": "A motorbike comes up beside the car.",
+   "feel": "dread",
+   "see": "mb",
+   "want": "Who is on it?",
+   "tension": 9,
+   "set": "street",
+   "size": "full",
+   "from": 20,
+   "move": "follow",
+   "things": [
+    {
+     "is": "motorbike",
+     "id": "mb",
+     "name": "one headlight between the lanes",
+     "at": [
+      1.7,
+      -9
+     ],
+     "to": [
+      1.4,
+      0.4
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      0,
+      1
+     ],
+     "to": [
+      0,
+      4
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.62,
+   "quiet": true,
+   "behind_ok": true,
+   "answers": [
+    55
+   ]
+  },
+  {
+   "id": 60,
+   "part": 2,
+   "say": "He was thirty-seven years old.",
+   "feel": "sadness",
+   "see": "la",
+   "want": "Who dares to go on?",
+   "tension": 6,
+   "set": "street",
+   "size": "wide",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "car",
+     "id": "la",
+     "name": "an empty car under a street lamp, one door open",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      1.2,
+      0.4
+     ],
+     "size": [
+      0.9,
+      0.9,
+      0.05
+     ],
+     "y": 0.3
+    }
+   ],
+   "mood": "grief",
+   "night": true,
+   "air": 0.37,
+   "hold": 0.87,
+   "quiet": true,
+   "turn": "he is dead; no music",
+   "eye": [
+    3.8,
+    2.0,
+    8
+   ],
+   "look": [
+    0,
+    0.7,
+    0
+   ],
+   "fov": 36
+  },
+  {
+   "id": 61,
+   "part": 2,
+   "say": "It has never happened before in Colombia.",
+   "feel": "calm",
+   "see": "fl",
+   "want": "What does the state do now?",
+   "tension": 3,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "flag",
+     "id": "fl",
+     "name": "a flag at half mast",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "parliament",
+     "at": [
+      -4,
+      -18
+     ]
+    }
+   ],
+   "mood": "table",
+   "air": 0.31,
+   "up": 4,
+   "behind_ok": true,
+   "turn": "the law, on paper"
+  },
+  {
+   "id": 62,
+   "part": 2,
+   "say": "And now the state reaches for the one thing that Escobar is afraid of.",
+   "feel": "tension",
+   "see": "pa",
+   "want": "What is he afraid of?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "a document is signed",
+     "at": [
+      0,
+      0
+     ],
+     "text": "LEY\n~~~~~~~\n~~~~~\n~~~~~~",
+     "px": 90
+    }
+   ],
+   "mood": "table",
+   "up": 36,
+   "hold": 0.19
+  },
+  {
+   "id": 63,
+   "part": 2,
+   "say": "It isn't death, and it isn't prison. It's a prison in America, where he can't buy anyone.",
+   "feel": "tension",
+   "see": "ar",
+   "want": "What will he do to stop it?",
+   "tension": 6,
+   "set": "map",
+   "size": "full",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "arrow",
+     "id": "ar",
+     "name": "a line from Colombia to the north",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -75.6,
+      6.2
+     ],
+     "ll2": [
+      -84.4,
+      33.7
+     ]
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -75.6,
+      6.2
+     ],
+     "text": "COLOMBIA"
+    },
+    {
+     "is": "pin",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -84.4,
+      33.7
+     ],
+     "text": "U.S. PRISON"
+    }
+   ],
+   "mood": "table",
+   "box": [
+    -104,
+    0,
+    -62,
+    40
+   ],
+   "up": 54
+  },
+  {
+   "id": 64,
+   "part": 2,
+   "say": "So he makes war, on everyone who could send him there.",
+   "feel": "dread",
+   "see": "esc",
+   "want": "Who can stand that?",
+   "tension": 8,
+   "set": "black",
+   "size": "wide",
+   "from": 180,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "his outline, and before him a row of people",
+     "at": [
+      0,
+      2
+     ],
+     "pose": "stand",
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -3.3000000000000003,
+      -2.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.2,
+      -2.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.1,
+      -2.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.0,
+      -2.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      1.1,
+      -2.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      2.2,
+      -2.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      3.3000000000000003,
+      -2.5
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "behind_ok": true,
+   "turn": "war"
+  },
+  {
+   "id": 65,
+   "part": 2,
+   "say": "He and the others even have a motto. Better a grave in Colombia than a cell in the United States.",
+   "feel": "dread",
+   "see": "t",
+   "want": "Will he get his grave?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the motto",
+     "at": [
+      0,
+      0
+     ],
+     "text": "BETTER A GRAVE\nIN COLOMBIA\nTHAN A CELL IN THE\nUNITED STATES",
+     "px": 150
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.37,
+   "must": true
+  },
+  {
+   "id": 66,
+   "part": 2,
+   "say": "The judge who investigates the minister's murder is shot.",
+   "feel": "shock",
+   "see": "c1",
+   "want": "Who is next?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "wide",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "chair",
+     "id": "c1",
+     "name": "an empty chair, a lamp goes out",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.8
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.4,
+      0.8
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "up": 9,
+   "behind_ok": true
+  },
+  {
+   "id": 67,
+   "part": 2,
+   "say": "The judge who ordered his arrest is shot.",
+   "feel": "shock",
+   "see": "c2",
+   "want": "Does it ever stop?",
+   "tension": 7,
+   "set": "room",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "chair",
+     "id": "c2",
+     "name": "a second empty chair",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.8
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 12,
+   "behind_ok": true
+  },
+  {
+   "id": 68,
+   "part": 2,
+   "say": "The colonel who burned his jungle laboratories is shot.",
+   "feel": "shock",
+   "see": "c3",
+   "want": "Is anyone still against him?",
+   "tension": 9,
+   "set": "room",
+   "size": "medium",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "hat",
+     "id": "c3",
+     "name": "an officer's cap on an empty desk",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 16,
+   "hold": 0.37,
+   "hit": true
+  },
+  {
+   "id": 69,
+   "part": 2,
+   "say": "And Guillermo Cano keeps on writing. Every Sunday, in his column.",
+   "feel": "trust",
+   "see": "ca",
+   "want": "Doesn't he know what they do?",
+   "tension": 3,
+   "set": "room",
+   "size": "full",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ca",
+     "name": "the old man writes under his lamp",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0,
+     "pose": "write"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.6
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.55,
+      0.6
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "warm_office",
+   "air": 0.37,
+   "up": 8,
+   "behind_ok": true,
+   "turn": "one lamp is still on"
+  },
+  {
+   "id": 70,
+   "part": 2,
+   "say": "He asks: where are these men? Why does no one see them?",
+   "feel": "curiosity",
+   "see": "pa",
+   "want": "Who will answer him?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "his column, a question mark",
+     "at": [
+      0,
+      0
+     ],
+     "text": "¿ ... ?\n~~~~~~\n~~~~~\n~~~~~~",
+     "px": 110
+    }
+   ],
+   "mood": "warm_office",
+   "up": 40
+  },
+  {
+   "id": 71,
+   "part": 2,
+   "say": "A week before Christmas, nineteen eighty-six, he leaves the office at seven in the evening.",
+   "feel": "loneliness",
+   "see": "ca",
+   "want": "Is someone waiting for him?",
+   "tension": 6,
+   "set": "street",
+   "size": "full",
+   "from": 160,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "ca",
+     "name": "he walks to his red car",
+     "at": [
+      0,
+      3
+     ],
+     "to": [
+      0,
+      -0.5
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      2.2,
+      -2.5
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.37,
+   "text": "17 DECEMBER 1986",
+   "behind_ok": true,
+   "turn": "a week before Christmas, night"
+  },
+  {
+   "id": 72,
+   "part": 2,
+   "say": "In the back of his car are the presents.",
+   "feel": "wonder",
+   "see": "bx",
+   "want": "Will they be opened?",
+   "tension": 7,
+   "set": "street",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "bx",
+     "name": "wrapped presents on the back seat",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.6,
+     "size": [
+      0.5,
+      0.35,
+      0.4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.55,
+      0.05
+     ],
+     "y": 0.6,
+     "size": [
+      0.35,
+      0.25,
+      0.35
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.05,
+      -0.8
+     ],
+     "size": [
+      1.9,
+      1.5,
+      0.1
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.56,
+   "up": 14,
+   "behind_ok": true
+  },
+  {
+   "id": 73,
+   "part": 2,
+   "say": "",
+   "feel": "dread",
+   "see": "mb",
+   "want": "No, not him as well?",
+   "tension": 9,
+   "set": "street",
+   "size": "wide",
+   "from": 35,
+   "move": "still",
+   "things": [
+    {
+     "is": "motorbike",
+     "id": "mb",
+     "name": "across the road a motorbike waits; the street lamp flickers",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "car",
+     "at": [
+      -3,
+      -14
+     ],
+     "to": [
+      -3,
+      -7
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "still_night",
+   "secs": 3.4,
+   "night": true,
+   "quiet": true,
+   "behind_ok": true,
+   "eye": [
+    3.4,
+    1.5,
+    6.5
+   ],
+   "look": [
+    -0.6,
+    0.9,
+    -2
+   ],
+   "fov": 40
+  },
+  {
+   "id": 74,
+   "part": 2,
+   "say": "Three years later, they blow up the newspaper as well.",
+   "feel": "sadness",
+   "see": "me",
+   "want": "Is the paper dead?",
+   "tension": 6,
+   "set": "street",
+   "size": "full",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "mess",
+     "id": "me",
+     "name": "broken glass, dust, rubble",
+     "at": [
+      0,
+      0
+     ],
+     "n": 120,
+     "w": 7
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -9
+     ],
+     "size": [
+      16,
+      9,
+      6
+     ]
+    }
+   ],
+   "mood": "grief",
+   "air": 0.56,
+   "up": 10,
+   "behind_ok": true,
+   "turn": "the lamp is out"
+  },
+  {
+   "id": 75,
+   "part": 2,
+   "say": "It appears the next morning. On the front page, it says: We go on!",
+   "feel": "hope",
+   "see": "np",
+   "want": "Can one newspaper win?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 8,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "np",
+     "name": "one single sheet comes out of the machine",
+     "at": [
+      0,
+      -0.6
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "text": "WE GO ON!\n~~~~~~~\n~~~~~\n~~~~~~~",
+     "px": 110
+    },
+    {
+     "is": "mess",
+     "at": [
+      0,
+      0
+     ],
+     "n": 30,
+     "w": 2,
+     "scale": 0.6
+    }
+   ],
+   "mood": "first_light",
+   "up": 44,
+   "air": 0.26,
+   "hold": 0.5,
+   "behind_ok": true,
+   "turn": "the next morning"
+  },
+  {
+   "id": 76,
+   "part": 2,
+   "say": "Then comes nineteen eighty-nine.",
+   "feel": "dread",
+   "see": "t",
+   "want": "What happens then?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the year",
+     "at": [
+      0,
+      0
+     ],
+     "text": "1989",
+     "px": 420
+    }
+   ],
+   "mood": "danger",
+   "air": 0.37,
+   "hit": true,
+   "turn": "the worst year"
+  },
+  {
+   "id": 77,
+   "part": 2,
+   "say": "There's a man who wants to be president. Luis Carlos Galán.",
+   "feel": "tension",
+   "see": "po",
+   "want": "Has he met Escobar before?",
+   "tension": 5,
+   "set": "street",
+   "size": "full",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "photo",
+     "id": "po",
+     "name": "an election poster on a wall, no face",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.9,
+     "text": "GALÁN\n1990",
+     "px": 230
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -0.2
+     ],
+     "size": [
+      3.5,
+      3,
+      0.1
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 3,
+   "text": "LUIS CARLOS GALÁN",
+   "behind_ok": true
+  },
+  {
+   "id": 78,
+   "part": 2,
+   "say": "He threw Escobar out of his party, in front of thousands of people.",
+   "feel": "tension",
+   "see": "ga",
+   "want": "Will Escobar forgive that?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ga",
+     "name": "a man with a moustache on a stage",
+     "at": [
+      0,
+      1.2
+     ],
+     "y": 1.2,
+     "pose": "point"
+    },
+    {
+     "is": "stage",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "up": 0,
+   "behind_ok": true
+  },
+  {
+   "id": 79,
+   "part": 2,
+   "say": "And he's going to win. Everybody knows it.",
+   "feel": "tension",
+   "see": "cr",
+   "want": "Will he live to win?",
+   "tension": 7,
+   "set": "field",
+   "size": "wide",
+   "from": 175,
+   "move": "rise",
+   "things": [
+    {
+     "is": "crowd",
+     "id": "cr",
+     "name": "ten thousand people, flags",
+     "at": [
+      0,
+      8
+     ],
+     "n": 90
+    },
+    {
+     "is": "crowd",
+     "at": [
+      3,
+      13
+     ],
+     "n": 70
+    },
+    {
+     "is": "stage",
+     "at": [
+      0,
+      -3
+     ]
+    },
+    {
+     "is": "flag",
+     "at": [
+      -6,
+      6
+     ]
+    },
+    {
+     "is": "flag",
+     "at": [
+      7,
+      9
+     ]
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "up": 12,
+   "behind_ok": true,
+   "eye": [
+    0.5,
+    5.5,
+    24
+   ],
+   "eye2": [
+    0.5,
+    6.5,
+    21
+   ],
+   "look": [
+    0,
+    1.6,
+    0
+   ],
+   "fov": 36
+  },
+  {
+   "id": 80,
+   "part": 2,
+   "say": "On the eighteenth of August, he climbs onto a stage. He raises both arms.",
+   "feel": "dread",
+   "see": "ga",
+   "want": "Who is standing under the stage?",
+   "tension": 9,
+   "set": "field",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ga",
+     "name": "his back, arms up, lights in his face",
+     "at": [
+      0,
+      1.2
+     ],
+     "y": 1.2,
+     "turn": 0,
+     "pose": "wave"
+    },
+    {
+     "is": "stage",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 0
+    },
+    {
+     "is": "crowd",
+     "at": [
+      0,
+      9
+     ],
+     "n": 80
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "hold": 0.31,
+   "eye": [
+    1.6,
+    3.1,
+    -1.2
+   ],
+   "look": [
+    0,
+    2.6,
+    2
+   ],
+   "fov": 44,
+   "behind_ok": true
+  },
+  {
+   "id": 81,
+   "part": 2,
+   "say": "",
+   "feel": "sadness",
+   "see": "ha",
+   "want": "And now?",
+   "tension": 7,
+   "set": "field",
+   "size": "close",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "hat",
+     "id": "ha",
+     "name": "a single hat lies on the boards",
+     "at": [
+      0,
+      0.4
+     ],
+     "y": 1.6,
+     "toY": 1.2,
+     "to": [
+      0,
+      0.41
+     ]
+    },
+    {
+     "is": "stage",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "grief",
+   "secs": 3.06,
+   "night": true,
+   "quiet": true,
+   "up": 20,
+   "behind_ok": true,
+   "turn": "the sound cuts out"
+  },
+  {
+   "id": 82,
+   "part": 2,
+   "say": "Another man takes his place. In November, he's expected on a morning flight.",
+   "feel": "hope",
+   "see": "jet",
+   "want": "Is he on board?",
+   "tension": 4,
+   "set": "field",
+   "size": "full",
+   "from": 35,
+   "move": "pan",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "an airliner at dawn, no name on it",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      -30,
+      -40
+     ],
+     "size": [
+      60,
+      9,
+      12
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "up": 6,
+   "air": 0.31,
+   "text": "27 NOVEMBER 1989",
+   "turn": "a clear morning sky"
+  },
+  {
+   "id": 83,
+   "part": 2,
+   "say": "So Escobar has a bomb put on the plane.",
+   "feel": "shock",
+   "see": "cs",
+   "want": "And the other passengers?",
+   "tension": 9,
+   "set": "field",
+   "size": "medium",
+   "from": 60,
+   "move": "follow",
+   "things": [
+    {
+     "is": "case",
+     "id": "cs",
+     "name": "a briefcase is carried to the steps",
+     "at": [
+      0.32,
+      0
+     ],
+     "to": [
+      0.32,
+      2.4
+     ],
+     "y": 0.35
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      2.4
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.8,
+      1.4
+     ],
+     "to": [
+      -0.8,
+      3.8
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      0.8,
+      2
+     ],
+     "to": [
+      0.8,
+      4.4
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "hold": 0.31,
+   "quiet": true,
+   "behind_ok": true
+  },
+  {
+   "id": 84,
+   "part": 2,
+   "say": "A hundred and seven people are on board. And three more are killed on the ground.",
+   "feel": "shock",
+   "see": "jet",
+   "want": "And the man they wanted?",
+   "tension": 9,
+   "set": "none",
+   "size": "vast",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "a small bright point climbs; then it is gone",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      30
+     ],
+     "y": 40,
+     "toY": 48,
+     "up": true
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.31,
+   "hold": 0.74,
+   "quiet": true,
+   "up": -8
+  },
+  {
+   "id": 85,
+   "part": 2,
+   "say": "The man they wanted to kill had not got on.",
+   "feel": "shock",
+   "see": "ch",
+   "want": "How far will he go?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "full",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "chair",
+     "id": "ch",
+     "name": "an empty seat at a gate",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -0.9
+     ]
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -1.8
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "hold": 0.5,
+   "up": 10,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 86,
+   "part": 2,
+   "say": "Nine days later, a truck full of dynamite explodes in front of the security service.",
+   "feel": "shock",
+   "see": "lo",
+   "want": "How many this time?",
+   "tension": 8,
+   "set": "street",
+   "size": "full",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "lorry",
+     "id": "lo",
+     "name": "a lorry parks before a tall building",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      4,
+      -14
+     ],
+     "size": [
+      14,
+      24,
+      8
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "hit": true,
+   "up": 6,
+   "behind_ok": true,
+   "turn": "nine days later",
+   "eye": [
+    -4.2,
+    1.8,
+    9
+   ],
+   "eye2": [
+    -3.4,
+    1.8,
+    7
+   ],
+   "look": [
+    0.6,
+    2.6,
+    -3
+   ],
+   "fov": 46
+  },
+  {
+   "id": 87,
+   "part": 2,
+   "say": "More than sixty dead. More than two thousand injured.",
+   "feel": "dread",
+   "see": "sm",
+   "want": "Who can stop this man?",
+   "tension": 8,
+   "set": "street",
+   "size": "wide",
+   "from": 20,
+   "move": "pull",
+   "things": [
+    {
+     "is": "mess",
+     "id": "sm",
+     "name": "a street of dust and glass",
+     "at": [
+      0,
+      0
+     ],
+     "n": 160,
+     "w": 11
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      -8
+     ],
+     "n": 14,
+     "w": 18,
+     "d": 8,
+     "r": 4
+    },
+    {
+     "is": "person",
+     "at": [
+      2,
+      -2
+     ],
+     "turn": 200
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.37,
+   "up": 9,
+   "behind_ok": true,
+   "eye": [
+    1,
+    2.6,
+    9
+   ],
+   "eye2": [
+    1.4,
+    3.4,
+    13
+   ],
+   "look": [
+    0,
+    0.8,
+    -4
+   ],
+   "fov": 44
+  },
+  {
+   "id": 88,
+   "part": 2,
+   "say": "He pays for dead policemen. In Medellín, more than five hundred of them are murdered.",
+   "feel": "dread",
+   "see": "po",
+   "want": "Who still wants to be a policeman?",
+   "tension": 5,
+   "set": "black",
+   "size": "full",
+   "from": 180,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "po",
+     "name": "a row of policemen, one light after another goes out",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -2.7,
+      -1.5
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.8,
+      -1.0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.9,
+      -0.5
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0.9,
+      -0.5
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.8,
+      -1.0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2.7,
+      -1.5
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26,
+   "behind_ok": true,
+   "answers": [
+    85
+   ]
+  },
+  {
+   "id": 89,
+   "part": 2,
+   "say": "Car bombs go off in the middle of the city.",
+   "feel": "dread",
+   "see": "ci",
+   "want": "Does anyone sleep at night?",
+   "tension": 8,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "city",
+     "id": "ci",
+     "name": "the city at night; far off, a flash",
+     "at": [
+      0,
+      0
+     ],
+     "n": 18
+    },
+    {
+     "is": "fire",
+     "at": [
+      20,
+      30
+     ],
+     "scale": 16
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "up": 20,
+   "behind_ok": true,
+   "eye": [
+    0,
+    48,
+    140
+   ],
+   "eye2": [
+    0,
+    44,
+    118
+   ],
+   "look": [
+    0,
+    0,
+    -10
+   ],
+   "fov": 40
+  },
+  {
+   "id": 90,
+   "part": 2,
+   "say": "And in the end, the state gives in.",
+   "feel": "tension",
+   "see": "pa",
+   "want": "What does it give him?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "a new constitution",
+     "at": [
+      0,
+      0
+     ],
+     "text": "CONSTITUCIÓN\n1991",
+     "px": 110
+    }
+   ],
+   "mood": "table",
+   "up": 40,
+   "air": 0.37,
+   "hold": 0.25,
+   "turn": "the state gives in, on paper"
+  },
+  {
+   "id": 91,
+   "part": 2,
+   "say": "It writes a new constitution. No Colombian may be sent to America any more.",
+   "feel": "tension",
+   "see": "ca",
+   "want": "Is he happy now?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "card",
+     "id": "ca",
+     "name": "the arrow to America is torn in two",
+     "at": [
+      0,
+      0
+     ],
+     "text": "→ U.S.",
+     "whole": true
+    }
+   ],
+   "mood": "table",
+   "up": 44
+  },
+  {
+   "id": 92,
+   "part": 2,
+   "say": "And on the very same day, the nineteenth of June, nineteen ninety-one, Pablo Escobar gives himself up.",
+   "feel": "tension",
+   "see": "he",
+   "want": "Just like that?",
+   "tension": 6,
+   "set": "field",
+   "size": "wide",
+   "from": 40,
+   "move": "follow",
+   "things": [
+    {
+     "is": "helicopter",
+     "id": "he",
+     "name": "a helicopter rises towards the green hills",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      24
+     ],
+     "y": 14,
+     "toY": 20
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -200
+     ]
+    }
+   ],
+   "mood": "table",
+   "text": "19 JUNE 1991",
+   "up": -2,
+   "behind_ok": true
+  },
+  {
+   "id": 93,
+   "part": 2,
+   "say": "He has only one condition.",
+   "feel": "tension",
+   "see": "esc",
+   "want": "Which?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": 180,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "his back, very calm",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "stand",
+     "turn": 180
+    }
+   ],
+   "mood": "table",
+   "air": 0.26,
+   "hold": 0.25,
+   "quiet": true,
+   "behind_ok": true
+  },
+  {
+   "id": 94,
+   "part": 2,
+   "say": "He'll build the prison himself.",
+   "feel": "curiosity",
+   "see": "pl",
+   "want": "What kind of prison is that?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "plan",
+     "id": "pl",
+     "name": "a floor plan; the walls rise out of it",
+     "at": [
+      0,
+      0
+     ],
+     "grow": true
+    }
+   ],
+   "mood": "table",
+   "up": 34,
+   "hold": 0.87,
+   "must": true,
+   "hit": true
+  },
+  {
+   "id": 95,
+   "part": 3,
+   "say": "They call it La Catedral. The Cathedral.",
+   "feel": "wonder",
+   "see": "pr",
+   "want": "Is that a prison?",
+   "tension": 3,
+   "set": "none",
+   "size": "wide",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "prison",
+     "id": "pr",
+     "name": "a prison on a mountain, warm lights",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      0
+     ],
+     "h": -16,
+     "w": 170,
+     "d": 130,
+     "r": 26
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -170
+     ],
+     "y": -30
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.87,
+   "text": "LA CATEDRAL",
+   "up": 12,
+   "hold": 0.25,
+   "behind_ok": true,
+   "answers": [
+    94
+   ]
+  },
+  {
+   "id": 96,
+   "part": 3,
+   "say": "He chose the hill. He chose the guards.",
+   "feel": "curiosity",
+   "see": "gu",
+   "want": "Who guards whom?",
+   "tension": 3,
+   "set": "field",
+   "size": "full",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "a guard salutes, a little too friendly",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "salute"
+    },
+    {
+     "is": "gate",
+     "at": [
+      1.4,
+      -0.6
+     ],
+     "scale": 1.2
+    },
+    {
+     "is": "man",
+     "at": [
+      0.7,
+      2.2
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "plain_day",
+   "up": 6,
+   "behind_ok": true,
+   "turn": "a nice day on the hill"
+  },
+  {
+   "id": 97,
+   "part": 3,
+   "say": "There's a football pitch, a bar, a waterfall, and a jacuzzi.",
+   "feel": "curiosity",
+   "see": "go",
+   "want": "What else does he have?",
+   "tension": 2,
+   "set": "field",
+   "size": "medium",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "goal",
+     "id": "go",
+     "name": "a football pitch with a view",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "football",
+     "at": [
+      1,
+      2
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -170
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 7
+  },
+  {
+   "id": 98,
+   "part": 3,
+   "say": "There's a big doll's house for his daughter.",
+   "feel": "curiosity",
+   "see": "do",
+   "want": "In a prison?",
+   "tension": 2,
+   "set": "room",
+   "size": "full",
+   "from": 28,
+   "move": "push",
+   "things": [
+    {
+     "is": "dollhouse",
+     "id": "do",
+     "name": "a doll's house, as tall as a person",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 8
+  },
+  {
+   "id": 99,
+   "part": 3,
+   "say": "And there's a telescope. With it, he can see his family's home, while he talks to them on the phone.",
+   "feel": "curiosity",
+   "see": "te",
+   "want": "Does he miss them?",
+   "tension": 4,
+   "set": "field",
+   "size": "full",
+   "from": 150,
+   "move": "push",
+   "things": [
+    {
+     "is": "telescope",
+     "id": "te",
+     "name": "a telescope points down at the city",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      0.75,
+      0.3
+     ],
+     "pose": "phone",
+     "turn": 180
+    },
+    {
+     "is": "city",
+     "at": [
+      0,
+      -330
+     ],
+     "y": -60,
+     "n": 14
+    }
+   ],
+   "mood": "plain_day",
+   "hold": 0.25,
+   "up": 8,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 100,
+   "part": 3,
+   "say": "At six o'clock in the evening, the fog comes.",
+   "feel": "wonder",
+   "see": "pr",
+   "want": "Is that chance?",
+   "tension": 4,
+   "set": "none",
+   "size": "wide",
+   "from": 60,
+   "move": "pull",
+   "things": [
+    {
+     "is": "prison",
+     "id": "pr",
+     "name": "the lights sink into fog",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      0
+     ],
+     "h": -10,
+     "rise": 13,
+     "w": 90,
+     "d": 80,
+     "r": 17,
+     "thick": true,
+     "n": 40
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 20,
+   "air": 0.26,
+   "behind_ok": true,
+   "turn": "evening, the fog comes"
+  },
+  {
+   "id": 101,
+   "part": 3,
+   "say": "So no plane can see him from above. He's thought of that as well.",
+   "feel": "dread",
+   "see": "pl",
+   "want": "What is he hiding?",
+   "tension": 6,
+   "set": "none",
+   "size": "full",
+   "from": 40,
+   "move": "follow",
+   "things": [
+    {
+     "is": "plane",
+     "id": "pl",
+     "name": "a small plane over a closed lid of fog",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      26
+     ],
+     "y": 24
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      10
+     ],
+     "h": 0,
+     "w": 150,
+     "d": 110,
+     "r": 20,
+     "thick": true,
+     "n": 60
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 16,
+   "behind_ok": true
+  },
+  {
+   "id": 102,
+   "part": 3,
+   "say": "The fence isn't there to keep him in. It's there to keep his enemies out.",
+   "feel": "dread",
+   "see": "fe",
+   "want": "Who are his enemies?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "gate",
+     "id": "fe",
+     "name": "the fence, seen from inside",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -4.65,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -3.1,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -1.55,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      1.55,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      3.1,
+      0
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      4.65,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 2,
+   "hold": 0.25
+  },
+  {
+   "id": 103,
+   "part": 3,
+   "say": "He plays football with stars of the national team. He gives parties.",
+   "feel": "curiosity",
+   "see": "ba",
+   "want": "Does nobody say anything?",
+   "tension": 3,
+   "set": "field",
+   "size": "wide",
+   "from": 25,
+   "move": "follow",
+   "things": [
+    {
+     "is": "football",
+     "id": "ba",
+     "name": "a football rolls to a pair of boots",
+     "at": [
+      -1.5,
+      0
+     ],
+     "to": [
+      0.8,
+      0.4
+     ],
+     "scale": 2.2
+    },
+    {
+     "is": "man",
+     "at": [
+      1.2,
+      0.2
+     ],
+     "turn": -90,
+     "pose": "run"
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.4,
+      -1
+     ],
+     "to": [
+      -0.8,
+      -0.6
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "goal",
+     "at": [
+      0,
+      -6
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "eye": [
+    1.5,
+    1.2,
+    7
+   ],
+   "look": [
+    0,
+    0.7,
+    0
+   ],
+   "behind_ok": true,
+   "turn": "Sunday in prison"
+  },
+  {
+   "id": 104,
+   "part": 3,
+   "say": "And everything his business needs comes up the hill. In a truck, with a false floor.",
+   "feel": "curiosity",
+   "see": "lo",
+   "want": "What is under the floor?",
+   "tension": 5,
+   "set": "road",
+   "size": "full",
+   "from": 30,
+   "move": "follow",
+   "things": [
+    {
+     "is": "lorry",
+     "id": "lo",
+     "name": "a truck climbs the mountain road",
+     "at": [
+      0,
+      -14
+     ],
+     "to": [
+      0,
+      -5
+     ]
+    },
+    {
+     "is": "barrier",
+     "at": [
+      1.5,
+      2
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -260
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.26,
+   "must": true,
+   "up": 7,
+   "behind_ok": true
+  },
+  {
+   "id": 105,
+   "part": 3,
+   "say": "",
+   "feel": "curiosity",
+   "see": "gu",
+   "want": "Does he really not look?",
+   "tension": 5,
+   "set": "road",
+   "size": "wide",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "the guard looks at his watch, not at the load",
+     "at": [
+      -2.2,
+      0.8
+     ],
+     "pose": "read",
+     "turn": 70
+    },
+    {
+     "is": "barrier",
+     "at": [
+      1.2,
+      0
+     ],
+     "open": [
+      0,
+      80
+     ]
+    },
+    {
+     "is": "lorry",
+     "at": [
+      1.6,
+      -4.6
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "secs": 2.72,
+   "up": 7,
+   "behind_ok": true
+  },
+  {
+   "id": 106,
+   "part": 3,
+   "say": "While he's inside, two old friends run the business for him. Fernando Galeano, and Kiko Moncada.",
+   "feel": "curiosity",
+   "see": "g1",
+   "want": "Can he trust them?",
+   "tension": 4,
+   "set": "room",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "g1",
+     "name": "two men at a table, a calculating machine",
+     "at": [
+      -0.4,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "write"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.45,
+      -0.75
+     ],
+     "pose": "hold"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "bills",
+     "at": [
+      0.1,
+      0
+     ],
+     "y": 0.77,
+     "n": 10
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.31,
+   "text": "FERNANDO GALEANO   KIKO MONCADA",
+   "up": 10,
+   "behind_ok": true,
+   "turn": "his business, his friends"
+  },
+  {
+   "id": 107,
+   "part": 3,
+   "say": "They've made him rich. And they pay him his share.",
+   "feel": "curiosity",
+   "see": "bi",
+   "want": "All of it?",
+   "tension": 4,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "pan",
+   "things": [
+    {
+     "is": "bills",
+     "id": "bi",
+     "name": "money is counted into two piles",
+     "at": [
+      -0.35,
+      0
+     ],
+     "n": 20
+    },
+    {
+     "is": "bills",
+     "at": [
+      0.6,
+      0
+     ],
+     "n": 10
+    }
+   ],
+   "mood": "enemy",
+   "up": 28,
+   "behind_ok": true
+  },
+  {
+   "id": 108,
+   "part": 3,
+   "say": "Then his men find money, in a hiding place. Around twenty million dollars. Their money.",
+   "feel": "tension",
+   "see": "bi",
+   "want": "Why was it hidden?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "bi",
+     "name": "a torch falls on bundle after bundle",
+     "at": [
+      0,
+      0
+     ],
+     "n": 60,
+     "scale": 2.4
+    },
+    {
+     "is": "box",
+     "at": [
+      0.1,
+      -0.7
+     ],
+     "size": [
+      2.2,
+      0.9,
+      0.1
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      -1.3,
+      0.2
+     ],
+     "turn": 80,
+     "pose": "hold"
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.31,
+   "up": 22,
+   "behind_ok": true
+  },
+  {
+   "id": 109,
+   "part": 3,
+   "say": "Some of it has already started to rot.",
+   "feel": "tension",
+   "see": "bi",
+   "want": "How long has it been there?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "bi",
+     "name": "banknotes, green with mould",
+     "at": [
+      0,
+      0
+     ],
+     "n": 7,
+     "old": true
+    }
+   ],
+   "mood": "enemy",
+   "up": 34,
+   "behind_ok": true
+  },
+  {
+   "id": 110,
+   "part": 3,
+   "say": "And nobody told him about it.",
+   "feel": "dread",
+   "see": "esc",
+   "want": "What will he do?",
+   "tension": 8,
+   "set": "room",
+   "size": "medium",
+   "from": 172,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "he stands at a window, from behind",
+     "at": [
+      1.2,
+      -1.5
+     ],
+     "pose": "stand",
+     "turn": 180
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.26,
+   "hold": 0.56,
+   "quiet": true,
+   "behind_ok": true
+  },
+  {
+   "id": 111,
+   "part": 3,
+   "say": "At the beginning of July, nineteen ninety-two, he asks the two of them to come up. To talk.",
+   "feel": "dread",
+   "see": "ph",
+   "want": "Do they go?",
+   "tension": 7,
+   "set": "road",
+   "size": "wide",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ph",
+     "name": "two men wait by a road in the grey",
+     "at": [
+      0.4,
+      0
+     ],
+     "turn": 90
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.4,
+      0.3
+     ],
+     "turn": 80
+    },
+    {
+     "is": "lorry",
+     "at": [
+      -5,
+      -12
+     ],
+     "to": [
+      -3.2,
+      -3
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "text": "JULY 1992",
+   "air": 0.31,
+   "behind_ok": true,
+   "turn": "grey morning, fog on the road"
+  },
+  {
+   "id": 112,
+   "part": 3,
+   "say": "They get into the truck. It drives up into the fog.",
+   "feel": "dread",
+   "see": "lo",
+   "want": "Do they know?",
+   "tension": 8,
+   "set": "road",
+   "size": "full",
+   "from": 165,
+   "move": "follow",
+   "things": [
+    {
+     "is": "lorry",
+     "id": "lo",
+     "name": "the truck goes away from us",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -13
+     ]
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      -40
+     ],
+     "n": 22,
+     "w": 60,
+     "d": 30,
+     "r": 12,
+     "thick": true
+    }
+   ],
+   "mood": "cold_sea",
+   "behind_ok": true,
+   "answers": [
+    104
+   ]
+  },
+  {
+   "id": 113,
+   "part": 3,
+   "say": "The barrier goes up. The barrier comes down.",
+   "feel": "dread",
+   "see": "br",
+   "want": "When do they come back?",
+   "tension": 9,
+   "set": "road",
+   "size": "medium",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "barrier",
+     "id": "br",
+     "name": "red and white: up, and down",
+     "at": [
+      0,
+      0
+     ],
+     "open": [
+      0,
+      80,
+      80,
+      0
+     ]
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      -22
+     ],
+     "n": 22,
+     "w": 50,
+     "d": 16,
+     "r": 9,
+     "thick": true
+    }
+   ],
+   "mood": "cold_sea",
+   "hold": 0.37,
+   "must": true,
+   "up": 4,
+   "behind_ok": true
+  },
+  {
+   "id": 114,
+   "part": 3,
+   "say": "They never came down again.",
+   "feel": "loneliness",
+   "see": "lo",
+   "want": "What happened up there?",
+   "tension": 9,
+   "set": "road",
+   "size": "wide",
+   "from": 178,
+   "move": "pull",
+   "things": [
+    {
+     "is": "lorry",
+     "id": "lo",
+     "name": "tail lights get smaller; then only fog",
+     "at": [
+      0,
+      -10
+     ],
+     "to": [
+      0,
+      -30
+     ]
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      -44
+     ],
+     "n": 30,
+     "w": 60,
+     "d": 22,
+     "r": 12,
+     "thick": true
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.62,
+   "hold": 1.12,
+   "quiet": true,
+   "must": true,
+   "up": 5,
+   "behind_ok": true,
+   "answers": [
+    113
+   ]
+  },
+  {
+   "id": 115,
+   "part": 3,
+   "say": "All those years, he had wanted the whole world to see his dead. They were his message.",
+   "feel": "dread",
+   "see": "wl",
+   "want": "Why not this time?",
+   "tension": 6,
+   "set": "black",
+   "size": "wide",
+   "from": "front",
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "wl",
+     "name": "front pages from all those years",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0
+    },
+    {
+     "is": "paper",
+     "at": [
+      -1.5,
+      -0.3
+     ],
+     "turn": 5,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      -1.5,
+      0.35000000000000003
+     ],
+     "turn": -1,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      -1.0,
+      -0.3
+     ],
+     "turn": -5,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      -1.0,
+      0.35000000000000003
+     ],
+     "turn": 6,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.5,
+      -0.3
+     ],
+     "turn": 2,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.5,
+      0.35000000000000003
+     ],
+     "turn": -4,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.5,
+      -0.3
+     ],
+     "turn": -1,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.5,
+      0.35000000000000003
+     ],
+     "turn": -7,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      1.0,
+      -0.3
+     ],
+     "turn": 6,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      1.0,
+      0.35000000000000003
+     ],
+     "turn": 0,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      1.5,
+      -0.3
+     ],
+     "turn": -4,
+     "text": "~~~~\n~~~",
+     "px": 110
+    },
+    {
+     "is": "paper",
+     "at": [
+      1.5,
+      0.35000000000000003
+     ],
+     "turn": 7,
+     "text": "~~~~\n~~~",
+     "px": 110
+    }
+   ],
+   "mood": "black",
+   "eye": [
+    0,
+    2.4,
+    1.5
+   ],
+   "eye2": [
+    0.3,
+    2.0,
+    1.2
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "air": 0.26,
+   "turn": "a thought in the dark"
+  },
+  {
+   "id": 116,
+   "part": 3,
+   "say": "This time, for once, nobody was supposed to know.",
+   "feel": "dread",
+   "see": "do",
+   "want": "Who finds out?",
+   "tension": 7,
+   "set": "corridor",
+   "size": "full",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "door",
+     "id": "do",
+     "name": "a closed door at the end of a corridor",
+     "at": [
+      0,
+      -3
+     ]
+    }
+   ],
+   "mood": "black",
+   "hold": 0.19
+  },
+  {
+   "id": 117,
+   "part": 3,
+   "say": "And that is what broke him.",
+   "feel": "wonder",
+   "see": "t",
+   "want": "How can a secret break him?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "one word",
+     "at": [
+      0,
+      0
+     ],
+     "text": "NOBODY",
+     "px": 330
+    }
+   ],
+   "mood": "black",
+   "air": 0.26,
+   "hold": 0.56,
+   "hit": true
+  },
+  {
+   "id": 118,
+   "part": 3,
+   "say": "Because these weren't judges, or policemen. These were his own people.",
+   "feel": "tension",
+   "see": "me",
+   "want": "What do the others think?",
+   "tension": 7,
+   "set": "room",
+   "size": "wide",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "me",
+     "name": "his own men, looking at the floor",
+     "at": [
+      0,
+      -1.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.1,
+      -1.3
+     ],
+     "turn": 15
+    },
+    {
+     "is": "man",
+     "at": [
+      1.1,
+      -1.4
+     ],
+     "turn": -15
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.1,
+      -0.9
+     ],
+     "turn": 30
+    },
+    {
+     "is": "man",
+     "at": [
+      2.1,
+      -1
+     ],
+     "turn": -30
+    }
+   ],
+   "mood": "enemy",
+   "behind_ok": true,
+   "turn": "among his own people"
+  },
+  {
+   "id": 119,
+   "part": 3,
+   "say": "If he can kill them, then nobody is safe with him.",
+   "feel": "dread",
+   "see": "me",
+   "want": "Who turns against him?",
+   "tension": 8,
+   "set": "room",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "me",
+     "name": "one of them looks up",
+     "at": [
+      0,
+      -1.5
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "hold": 0.25
+  },
+  {
+   "id": 120,
+   "part": 3,
+   "say": "Their families don't keep quiet. They go to the chief prosecutor, and they tell him.",
+   "feel": "tension",
+   "see": "wo",
+   "want": "Does he believe them?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "wo",
+     "name": "a woman in black before a big desk",
+     "at": [
+      0,
+      1
+     ],
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -0.7
+     ],
+     "pose": "sit"
+    },
+    {
+     "is": "woman",
+     "at": [
+      -0.9,
+      1.2
+     ],
+     "turn": 170
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.26,
+   "behind_ok": true
+  },
+  {
+   "id": 121,
+   "part": 3,
+   "say": "There are murders in your prison.",
+   "feel": "dread",
+   "see": "t",
+   "want": "And the proof?",
+   "tension": 8,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "what they say",
+     "at": [
+      0,
+      0
+     ],
+     "text": "THERE ARE MURDERS\nIN YOUR PRISON",
+     "px": 200
+    }
+   ],
+   "mood": "enemy",
+   "hold": 0.19
+  },
+  {
+   "id": 122,
+   "part": 3,
+   "say": "And where are the bodies?",
+   "feel": "dread",
+   "see": "pr",
+   "want": "Yes, where?",
+   "tension": 8,
+   "set": "none",
+   "size": "wide",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "prison",
+     "id": "pr",
+     "name": "behind the football pitch, smoke rises",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "fire",
+     "at": [
+      -2,
+      16
+     ],
+     "scale": 9
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -170
+     ],
+     "y": -30
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.31,
+   "hold": 0.99,
+   "up": 26,
+   "quiet": true,
+   "must": true,
+   "behind_ok": true,
+   "turn": "evening on the hill, smoke"
+  },
+  {
+   "id": 123,
+   "part": 3,
+   "say": "His own men said later that they were burned. Others say they were buried, somewhere on the hill.",
+   "feel": "tension",
+   "see": "fi",
+   "want": "Which is true?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "fire",
+     "id": "fi",
+     "name": "a barbecue fire at dusk",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.6
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 8,
+   "answers": [
+    114
+   ]
+  },
+  {
+   "id": 124,
+   "part": 3,
+   "say": "Sixteen months later, investigators go up there, and they dig behind the football pitch.",
+   "feel": "curiosity",
+   "see": "di",
+   "want": "What is in the ground?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "person",
+     "id": "di",
+     "name": "people in white overalls dig",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "bend"
+    },
+    {
+     "is": "person",
+     "at": [
+      1.4,
+      -0.6
+     ],
+     "pose": "kneel",
+     "turn": -60
+    },
+    {
+     "is": "box",
+     "at": [
+      0.5,
+      0.9
+     ],
+     "size": [
+      2,
+      0.03,
+      1.1
+     ]
+    },
+    {
+     "is": "goal",
+     "at": [
+      0,
+      -9
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.26,
+   "up": 14,
+   "text": "NOVEMBER 1993",
+   "behind_ok": true,
+   "turn": "a year later, daylight"
+  },
+  {
+   "id": 125,
+   "part": 3,
+   "say": "And they find something. Bones. The papers write that a body has been found.",
+   "feel": "curiosity",
+   "see": "bo",
+   "want": "Is it them?",
+   "tension": 8,
+   "set": "table",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bones",
+     "id": "bo",
+     "name": "a sieve, earth, bones",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.0
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.75,
+      -0.1
+     ],
+     "text": "A BODY\nFOUND\n~~~~~\n~~~~",
+     "px": 120
+    }
+   ],
+   "mood": "plain_day",
+   "up": 34,
+   "hold": 0.25,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 126,
+   "part": 3,
+   "say": "Then the report comes from the laboratory.",
+   "feel": "tension",
+   "see": "pa",
+   "want": "What does it say?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pa",
+     "name": "a report, folded shut",
+     "at": [
+      0,
+      0
+     ],
+     "text": "INFORME\n~~~~~~\n~~~~",
+     "px": 110
+    }
+   ],
+   "mood": "table",
+   "air": 0.26,
+   "hold": 0.31,
+   "up": 44,
+   "quiet": true,
+   "turn": "the laboratory table"
+  },
+  {
+   "id": 127,
+   "part": 3,
+   "say": "The bones are from pigs. And from cattle.",
+   "feel": "curiosity",
+   "see": "bo",
+   "want": "Pigs?!",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "bones",
+     "id": "bo",
+     "name": "a bone, a label with a question mark",
+     "at": [
+      0,
+      0
+     ],
+     "n": 1,
+     "scale": 1.4
+    },
+    {
+     "is": "card",
+     "at": [
+      0.35,
+      0
+     ],
+     "scale": 0.5,
+     "text": "?",
+     "whole": true
+    }
+   ],
+   "mood": "table",
+   "air": 0.26,
+   "hold": 0.31,
+   "up": 26,
+   "hit": true,
+   "behind_ok": true,
+   "answers": [
+    125
+   ]
+  },
+  {
+   "id": 128,
+   "part": 3,
+   "say": "They're what was left of his barbecues.",
+   "feel": "tension",
+   "see": "fi",
+   "want": "Then where are the two men?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "food",
+     "id": "fi",
+     "name": "a plate from a party long ago",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "bottle",
+     "at": [
+      0.4,
+      -0.1
+     ]
+    },
+    {
+     "is": "bones",
+     "at": [
+      -0.4,
+      0.1
+     ],
+     "n": 2
+    }
+   ],
+   "mood": "table",
+   "up": 20,
+   "hold": 0.31,
+   "behind_ok": true
+  },
+  {
+   "id": 129,
+   "part": 3,
+   "say": "As far as anyone knows, the two men were never found.",
+   "feel": "sadness",
+   "see": "hl",
+   "want": "Who will answer for them?",
+   "tension": 5,
+   "set": "field",
+   "size": "wide",
+   "from": 25,
+   "move": "pull",
+   "things": [
+    {
+     "is": "goal",
+     "id": "hl",
+     "name": "an empty pitch, two holes in the earth",
+     "at": [
+      0,
+      -3
+     ]
+    },
+    {
+     "is": "rock",
+     "at": [
+      -1.4,
+      2
+     ],
+     "scale": 0.4
+    },
+    {
+     "is": "rock",
+     "at": [
+      1.6,
+      2.4
+     ],
+     "scale": 0.4
+    }
+   ],
+   "mood": "grief",
+   "air": 0.26,
+   "hold": 0.68,
+   "quiet": true,
+   "up": 9,
+   "behind_ok": true,
+   "turn": "empty hill",
+   "answers": [
+    122
+   ]
+  },
+  {
+   "id": 130,
+   "part": 3,
+   "say": "So in July, the president has had enough. He gives the order: move him to a real prison.",
+   "feel": "tension",
+   "see": "or",
+   "want": "Will he let them?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "or",
+     "name": "an order, a stamp",
+     "at": [
+      0,
+      0
+     ],
+     "text": "TRASLADO\n~~~~~~\n~~~~~",
+     "px": 120
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.5,
+      -0.1
+     ],
+     "scale": 1.4
+    }
+   ],
+   "mood": "danger",
+   "air": 0.37,
+   "up": 36,
+   "text": "21 JULY 1992",
+   "behind_ok": true,
+   "turn": "back to July 1992: the order"
+  },
+  {
+   "id": 131,
+   "part": 3,
+   "say": "A young deputy minister drives up in the night, to tell him. He goes in through the gate.",
+   "feel": "tension",
+   "see": "mi",
+   "want": "Does he come out again?",
+   "tension": 7,
+   "set": "field",
+   "size": "full",
+   "from": 170,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "mi",
+     "name": "a thin young man in a suit walks through the gate",
+     "at": [
+      0,
+      3
+     ],
+     "to": [
+      0,
+      -1
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      -1.6,
+      0.6
+     ]
+    },
+    {
+     "is": "gate",
+     "at": [
+      1.6,
+      0.6
+     ]
+    },
+    {
+     "is": "building",
+     "at": [
+      0,
+      -12
+     ],
+     "size": [
+      16,
+      4,
+      5
+     ]
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "behind_ok": true
+  },
+  {
+   "id": 132,
+   "part": 3,
+   "say": "And now the prison has a hostage.",
+   "feel": "shock",
+   "see": "mi",
+   "want": "What does the army do?",
+   "tension": 9,
+   "set": "room",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "mi",
+     "name": "he sits on a bed, guards round him",
+     "at": [
+      0,
+      -1
+     ],
+     "pose": "sit"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1,
+      -1.4
+     ],
+     "turn": 40
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.1,
+      -1.5
+     ],
+     "turn": -40
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.37,
+   "hit": true,
+   "behind_ok": true
+  },
+  {
+   "id": 133,
+   "part": 3,
+   "say": "Outside, the army closes the ring around the hill. Hundreds of soldiers. Nobody gets out.",
+   "feel": "tension",
+   "see": "pr",
+   "want": "Is it over for him?",
+   "tension": 7,
+   "set": "none",
+   "size": "full",
+   "from": 35,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "prison",
+     "id": "pr",
+     "name": "the hill from above, a ring of soldiers",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      26.0,
+      0.0
+     ],
+     "turn": 270,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      24.838748717265755,
+      7.683525373194828
+     ],
+     "turn": 253,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      21.458725987651636,
+      14.68070430827092
+     ],
+     "turn": 236,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      16.16185917503728,
+      20.366499650314566
+     ],
+     "turn": 219,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      9.421301616393514,
+      24.233016235147883
+     ],
+     "turn": 202,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.8391672433602755,
+      25.934869651705416
+     ],
+     "turn": 185,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -5.907254462020259,
+      25.320038402833077
+     ],
+     "turn": 168,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -13.125998719596296,
+      22.443443532870717
+     ],
+     "turn": 151,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -19.17223660407238,
+      17.562042694329925
+     ],
+     "turn": 134,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -23.505875692443585,
+      11.111876886079584
+     ],
+     "turn": 117,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -25.739804911611582,
+      3.6691202095565476
+     ],
+     "turn": 100,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -25.674474017630487,
+      -4.101388047724454
+     ],
+     "turn": 83,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -23.315718824687828,
+      -11.505531525666154
+     ],
+     "turn": 66,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -18.874239909203645,
+      -17.881920138783318
+     ],
+     "turn": 49,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -12.746781354858186,
+      -22.660970082753295
+     ],
+     "turn": 32,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -5.480690785200272,
+      -25.415783059292522
+     ],
+     "turn": 15,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2.2749735694256064,
+      -25.900279829731858
+     ],
+     "turn": -2,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      9.827421310537487,
+      -24.071181740521045
+     ],
+     "turn": -19,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      16.50201477450848,
+      -20.09187667645568
+     ],
+     "turn": -36,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      21.702532405818154,
+      -14.317824107538577
+     ],
+     "turn": -53,
+     "y": -1,
+     "scale": 2.4
+    },
+    {
+     "is": "soldier",
+     "at": [
+      24.964427452909515,
+      -7.264802953172072
+     ],
+     "turn": -70,
+     "y": -1,
+     "scale": 2.4
+    }
+   ],
+   "mood": "danger",
+   "up": 30,
+   "behind_ok": true
+  },
+  {
+   "id": 134,
+   "part": 3,
+   "say": "But he built this place.",
+   "feel": "tension",
+   "see": "pl",
+   "want": "What did he build into it?",
+   "tension": 6,
+   "set": "table",
+   "size": "wide",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "plan",
+     "id": "pl",
+     "name": "the floor plan from the beginning",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 40,
+   "air": 0.26
+  },
+  {
+   "id": 135,
+   "part": 3,
+   "say": "And when he did, he had one piece of the wall made of something else. Not concrete.",
+   "feel": "tension",
+   "see": "pw",
+   "want": "Of what?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "plaster",
+     "id": "pw",
+     "name": "a wall in the dark; one part is paler",
+     "at": [
+      0,
+      0
+     ],
+     "whole": true
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "hold": 0.25,
+   "up": 5
+  },
+  {
+   "id": 136,
+   "part": 3,
+   "say": "Plaster.",
+   "feel": "shock",
+   "see": "pw",
+   "want": "Is he gone?",
+   "tension": 9,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "plaster",
+     "id": "pw",
+     "name": "a boot kicks: the wall breaks like a biscuit",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "air": 0.31,
+   "hold": 1.24,
+   "quiet": true,
+   "hit": true,
+   "up": 6
+  },
+  {
+   "id": 137,
+   "part": 3,
+   "say": "",
+   "feel": "dread",
+   "see": "sh",
+   "want": "Did nobody see them?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": 25,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "sh",
+     "name": "ten shadows climb through and disappear",
+     "at": [
+      0,
+      0.6
+     ],
+     "to": [
+      3.5,
+      4.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.48,
+      -0.8
+     ],
+     "to": [
+      2.44,
+      3.1
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.96,
+      -1.6
+     ],
+     "to": [
+      1.8800000000000001,
+      2.2
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.4400000000000002,
+      -2.4000000000000004
+     ],
+     "to": [
+      1.3199999999999998,
+      1.2999999999999998
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.92,
+      -3.2
+     ],
+     "to": [
+      0.7600000000000002,
+      0.3999999999999999
+     ]
+    },
+    {
+     "is": "plaster",
+     "at": [
+      0,
+      0
+     ],
+     "broken": true
+    },
+    {
+     "is": "fogbank",
+     "at": [
+      0,
+      -8
+     ],
+     "n": 16,
+     "w": 30,
+     "d": 8,
+     "r": 6
+    }
+   ],
+   "mood": "still_night",
+   "secs": 3.4,
+   "night": true,
+   "up": 7,
+   "behind_ok": true,
+   "turn": "one in the morning, fog"
+  },
+  {
+   "id": 138,
+   "part": 3,
+   "say": "At dawn, the soldiers storm the hill. They find weapons, money, and the telescope.",
+   "feel": "shock",
+   "see": "te",
+   "want": "And him?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "telescope",
+     "id": "te",
+     "name": "the telescope, alone in the first light",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -2.6,
+      -3
+     ],
+     "to": [
+      -1.6,
+      -1
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2.8,
+      -4
+     ],
+     "to": [
+      2,
+      -1.5
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -170
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.26,
+   "text": "22 JULY 1992",
+   "up": 6,
+   "behind_ok": true,
+   "turn": "dawn, the army storms the hill",
+   "answers": [
+    99
+   ]
+  },
+  {
+   "id": 139,
+   "part": 3,
+   "say": "They don't find him.",
+   "feel": "shock",
+   "see": "te",
+   "want": "Where is he?",
+   "tension": 7,
+   "set": "field",
+   "size": "vast",
+   "from": 30,
+   "move": "pull",
+   "things": [
+    {
+     "is": "telescope",
+     "id": "te",
+     "name": "still pointing down at the city",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "city",
+     "at": [
+      0,
+      -330
+     ],
+     "y": -60,
+     "n": 14
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -420
+     ],
+     "y": -30
+    }
+   ],
+   "mood": "first_light",
+   "eye": [
+    1.6,
+    2.0,
+    4.0
+   ],
+   "eye2": [
+    2.6,
+    2.8,
+    7
+   ],
+   "look": [
+    0,
+    0.7,
+    -3
+   ],
+   "air": 0.31,
+   "hold": 0.99,
+   "quiet": true,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 140,
+   "part": 4,
+   "say": "Now he's free. And it's the worst thing that could have happened to him.",
+   "feel": "tension",
+   "see": "esc",
+   "want": "Why the worst?",
+   "tension": 5,
+   "set": "street",
+   "size": "full",
+   "from": 175,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "a man with a cap walks close to the walls",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -3.5
+     ],
+     "hat": true
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "air": 0.62,
+   "behind_ok": true,
+   "answers": [
+    139
+   ]
+  },
+  {
+   "id": 141,
+   "part": 4,
+   "say": "Up there, he had walls that kept his enemies out. Now everybody he has ever hurt can get to him.",
+   "feel": "dread",
+   "see": "esc",
+   "want": "Who is coming?",
+   "tension": 6,
+   "set": "street",
+   "size": "full",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "one small figure, streets on all sides",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -2
+     ],
+     "hat": true
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "up": 60,
+   "behind_ok": true
+  },
+  {
+   "id": 142,
+   "part": 4,
+   "say": "The state. The Americans. The rival cartel. And the friends of the two men who never came down.",
+   "feel": "dread",
+   "see": "pi",
+   "want": "Do they work together?",
+   "tension": 7,
+   "set": "table",
+   "size": "wide",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "pin",
+     "id": "pi",
+     "name": "four arrows, one point in the middle",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.6
+    },
+    {
+     "is": "arrow",
+     "at": [
+      -1.3,
+      -0.7
+     ],
+     "tip2": [
+      1.04,
+      0.5599999999999999
+     ]
+    },
+    {
+     "is": "arrow",
+     "at": [
+      1.3,
+      -0.7
+     ],
+     "tip2": [
+      -1.04,
+      0.5599999999999999
+     ]
+    },
+    {
+     "is": "arrow",
+     "at": [
+      -1.3,
+      0.7
+     ],
+     "tip2": [
+      1.04,
+      -0.5599999999999999
+     ]
+    },
+    {
+     "is": "arrow",
+     "at": [
+      1.3,
+      0.7
+     ],
+     "tip2": [
+      -1.04,
+      -0.5599999999999999
+     ]
+    }
+   ],
+   "mood": "danger",
+   "eye": [
+    0,
+    2.7,
+    1.9
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 143,
+   "part": 4,
+   "say": "They give themselves a name. The people persecuted by Pablo Escobar.",
+   "feel": "tension",
+   "see": "t",
+   "want": "What do they want?",
+   "tension": 7,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "their name",
+     "at": [
+      0,
+      0
+     ],
+     "text": "PERSEGUIDOS\nPOR PABLO\nESCOBAR",
+     "px": 210
+    }
+   ],
+   "mood": "danger",
+   "air": 0.26
+  },
+  {
+   "id": 144,
+   "part": 4,
+   "say": "And they do exactly what he always did. They burn his houses.",
+   "feel": "dread",
+   "see": "ho",
+   "want": "What else?",
+   "tension": 8,
+   "set": "field",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "house",
+     "id": "ho",
+     "name": "a white villa, fire in its windows",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "fire",
+     "at": [
+      0,
+      3.4
+     ],
+     "scale": 3.4
+    },
+    {
+     "is": "fire",
+     "at": [
+      2.4,
+      3.2
+     ],
+     "scale": 2.6
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "up": 7,
+   "behind_ok": true
+  },
+  {
+   "id": 145,
+   "part": 4,
+   "say": "They kill his lawyers. They kill his men, one by one.",
+   "feel": "dread",
+   "see": "la",
+   "want": "Who is left?",
+   "tension": 8,
+   "set": "black",
+   "size": "wide",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "la",
+     "name": "a chain of men from behind; one after the other goes dark",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -3.8,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.8499999999999996,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.9,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.95,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      0.95,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      1.9,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      2.8499999999999996,
+      0
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.5,
+   "up": 3,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 146,
+   "part": 4,
+   "say": "For the police, one man leads the hunt. Colonel Hugo Martínez.",
+   "feel": "trust",
+   "see": "co",
+   "want": "Can he be bought?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "co",
+     "name": "a tall, thin officer before a map of the city",
+     "at": [
+      0,
+      -1.6
+     ],
+     "turn": 0
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      -3
+     ],
+     "y": 0.8,
+     "size": [
+      2.6,
+      1.6,
+      0.05
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.37,
+   "text": "COLONEL HUGO MARTÍNEZ",
+   "behind_ok": true,
+   "turn": "the hunter"
+  },
+  {
+   "id": 147,
+   "part": 4,
+   "say": "In the first two weeks, back in nineteen eighty-nine, he had lost thirty men.",
+   "feel": "calm",
+   "see": "ca",
+   "want": "Why does he not stop?",
+   "tension": 5,
+   "set": "room",
+   "size": "wide",
+   "from": 25,
+   "move": "pan",
+   "things": [
+    {
+     "is": "hat",
+     "id": "ca",
+     "name": "thirty caps on a long table",
+     "at": [
+      0,
+      0.1
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -1.8,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -1.8,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -1.35,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -1.35,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -0.9,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -0.9,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -0.45,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      -0.45,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      0.45,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      0.45,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      0.9,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      0.9,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      1.35,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      1.35,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      1.8,
+      -0.15
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "hat",
+     "at": [
+      1.8,
+      0.35
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      1.5,
+      0
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      -1.5,
+      0
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "eye": [
+    1.2,
+    1.9,
+    2.6
+   ],
+   "look": [
+    0,
+    0.75,
+    0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 148,
+   "part": 4,
+   "say": "He was offered six million dollars to stop.",
+   "feel": "curiosity",
+   "see": "cs",
+   "want": "Does he take it?",
+   "tension": 6,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "cs",
+     "name": "a case full of money is opened",
+     "at": [
+      0,
+      0
+     ],
+     "n": 40,
+     "scale": 0.9
+    },
+    {
+     "is": "box",
+     "at": [
+      0.02,
+      -0.3
+     ],
+     "size": [
+      1.1,
+      0.5,
+      0.03
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 26,
+   "behind_ok": true
+  },
+  {
+   "id": 149,
+   "part": 4,
+   "say": "Silver, or lead. He took neither.",
+   "feel": "trust",
+   "see": "co",
+   "want": "How do you fight such a man?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "co",
+     "name": "he pushes the case back",
+     "at": [
+      0,
+      -0.75
+     ],
+     "turn": 0,
+     "pose": "point"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "case",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.77,
+     "to": [
+      0.1,
+      0.25
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.26,
+   "hold": 0.43,
+   "up": 7,
+   "must": true,
+   "behind_ok": true
+  },
+  {
+   "id": 150,
+   "part": 4,
+   "say": "And his son has become a policeman too. A young lieutenant, with a strange machine.",
+   "feel": "wonder",
+   "see": "li",
+   "want": "What can it do?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "li",
+     "name": "a young man in headphones, green light",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.65
+     ]
+    },
+    {
+     "is": "scope",
+     "at": [
+      0,
+      0.7
+     ],
+     "y": 0.77,
+     "turn": 180
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.31,
+   "text": "LIEUTENANT HUGO MARTÍNEZ JR.",
+   "behind_ok": true,
+   "turn": "the van at night, rain"
+  },
+  {
+   "id": 151,
+   "part": 4,
+   "say": "It can find a telephone by its radio waves.",
+   "feel": "wonder",
+   "see": "sc",
+   "want": "How close can it get?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "scope",
+     "id": "sc",
+     "name": "a green line jumps on a small screen",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "up": 8
+  },
+  {
+   "id": 152,
+   "part": 4,
+   "say": "He sits in a van, day and night, and listens to the city.",
+   "feel": "loneliness",
+   "see": "van",
+   "want": "What does he hear?",
+   "tension": 4,
+   "set": "street",
+   "size": "full",
+   "from": 50,
+   "move": "push",
+   "things": [
+    {
+     "is": "van",
+     "id": "van",
+     "name": "a van under a street lamp",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      2.2,
+      0.5
+     ],
+     "scale": 9
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 9,
+   "behind_ok": true,
+   "eye": [
+    4.4,
+    1.8,
+    7.5
+   ],
+   "eye2": [
+    3.6,
+    1.7,
+    6
+   ],
+   "look": [
+    0.6,
+    1.6,
+    0
+   ],
+   "fov": 44
+  },
+  {
+   "id": 153,
+   "part": 4,
+   "say": "But the city is huge, and the machine isn't exact. For months, it leads them nowhere.",
+   "feel": "loneliness",
+   "see": "ci",
+   "want": "Will they ever find him?",
+   "tension": 4,
+   "set": "field",
+   "size": "full",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "city",
+     "id": "ci",
+     "name": "a sea of lights",
+     "at": [
+      0,
+      0
+     ],
+     "n": 22
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 28,
+   "behind_ok": true,
+   "eye": [
+    -60,
+    52,
+    150
+   ],
+   "eye2": [
+    60,
+    52,
+    150
+   ],
+   "look": [
+    0,
+    0,
+    -10
+   ],
+   "fov": 42
+  },
+  {
+   "id": 154,
+   "part": 4,
+   "say": "And Escobar gets onto the police radio himself, and makes fun of them.",
+   "feel": "dread",
+   "see": "sc",
+   "want": "How long can he keep it up?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "scope",
+     "id": "sc",
+     "name": "the line laughs: it jumps to the rhythm of a voice",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "up": 5
+  },
+  {
+   "id": 155,
+   "part": 4,
+   "say": "And the man they're looking for is getting smaller. He moves from house to house.",
+   "feel": "loneliness",
+   "see": "esc",
+   "want": "Where does he sleep?",
+   "tension": 4,
+   "set": "street",
+   "size": "wide",
+   "from": 170,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "a bent shape goes from door to door",
+     "at": [
+      0,
+      3
+     ],
+     "to": [
+      0,
+      -3
+     ],
+     "hat": true
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.31,
+   "up": 10,
+   "behind_ok": true,
+   "answers": [
+    145
+   ]
+  },
+  {
+   "id": 156,
+   "part": 4,
+   "say": "His son told the story later of a night in the mountains, when his little daughter was freezing.",
+   "feel": "loneliness",
+   "see": "gi",
+   "want": "What does he do?",
+   "tension": 5,
+   "set": "room",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "gi",
+     "name": "a small girl in a blanket",
+     "at": [
+      0,
+      -0.6
+     ],
+     "pose": "sit",
+     "scale": 0.7
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      -0.65
+     ],
+     "scale": 0.6
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.26,
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 157,
+   "part": 4,
+   "say": "So he lit a fire, to keep her warm.",
+   "feel": "wonder",
+   "see": "fi",
+   "want": "With what?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "fire",
+     "id": "fi",
+     "name": "a small fire on the floor",
+     "at": [
+      0,
+      0.5
+     ],
+     "smoke": false
+    },
+    {
+     "is": "woman",
+     "at": [
+      0,
+      -0.8
+     ],
+     "pose": "sit",
+     "scale": 0.7
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "up": 10,
+   "behind_ok": true
+  },
+  {
+   "id": 158,
+   "part": 4,
+   "say": "With money. Two million dollars, his son said.",
+   "feel": "wonder",
+   "see": "bi",
+   "want": "Is that true?",
+   "tension": 7,
+   "set": "room",
+   "size": "close",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "bills",
+     "id": "bi",
+     "name": "it is burning green: bundles of dollars",
+     "at": [
+      0,
+      0
+     ],
+     "n": 20,
+     "scale": 1.6
+    },
+    {
+     "is": "fire",
+     "at": [
+      0,
+      -0.05
+     ],
+     "y": 0.06,
+     "smoke": false
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.26,
+   "hold": 0.5,
+   "up": 24,
+   "hit": true,
+   "behind_ok": true
+  },
+  {
+   "id": 159,
+   "part": 4,
+   "say": "He could burn it. There was nothing left that he could buy with it.",
+   "feel": "loneliness",
+   "see": "esc",
+   "want": "Nothing at all?",
+   "tension": 6,
+   "set": "room",
+   "size": "wide",
+   "from": 178,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "two shapes before a fire",
+     "at": [
+      0.5,
+      0.4
+     ],
+     "pose": "kneel",
+     "turn": 180
+    },
+    {
+     "is": "woman",
+     "at": [
+      -0.4,
+      0.2
+     ],
+     "pose": "sit",
+     "scale": 0.7,
+     "turn": 180
+    },
+    {
+     "is": "fire",
+     "at": [
+      0,
+      -0.8
+     ],
+     "smoke": false
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.43,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 160,
+   "part": 4,
+   "say": "He tries to get his family out of the country. Germany sends them back on the next plane.",
+   "feel": "tension",
+   "see": "jet",
+   "want": "Where can they go?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 50,
+   "move": "pan",
+   "things": [
+    {
+     "is": "jet",
+     "id": "jet",
+     "name": "an airliner on a wet runway, no name",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      5,
+      12
+     ],
+     "turn": 200
+    },
+    {
+     "is": "person",
+     "at": [
+      5.8,
+      12.3
+     ],
+     "turn": 200,
+     "scale": 0.7
+    },
+    {
+     "is": "person",
+     "at": [
+      4.3,
+      12.4
+     ],
+     "turn": 190
+    }
+   ],
+   "mood": "danger",
+   "air": 0.31,
+   "night": true,
+   "up": 6,
+   "behind_ok": true,
+   "turn": "the trap"
+  },
+  {
+   "id": 161,
+   "part": 4,
+   "say": "Now they're in a hotel in Bogotá. Guarded by the police. And every line is tapped.",
+   "feel": "tension",
+   "see": "bd",
+   "want": "Does he know that?",
+   "tension": 7,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "rise",
+   "things": [
+    {
+     "is": "building",
+     "id": "bd",
+     "name": "a tall hotel, one lit floor",
+     "at": [
+      0,
+      -8
+     ],
+     "size": [
+      14,
+      26,
+      9
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.5,
+      0
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.5,
+      0
+     ]
+    },
+    {
+     "is": "van",
+     "at": [
+      4.5,
+      1
+     ],
+     "turn": 80
+    }
+   ],
+   "mood": "danger",
+   "up": 4,
+   "night": true,
+   "behind_ok": true
+  },
+  {
+   "id": 162,
+   "part": 4,
+   "say": "He knows that. He knows it's a trap.",
+   "feel": "dread",
+   "see": "ph",
+   "want": "Then he won't call?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "a telephone in the dark",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 14,
+   "air": 0.26,
+   "hold": 0.25
+  },
+  {
+   "id": 163,
+   "part": 4,
+   "say": "He calls anyway.",
+   "feel": "dread",
+   "see": "ph",
+   "want": "What will it cost him?",
+   "tension": 9,
+   "set": "table",
+   "size": "close",
+   "from": 200,
+   "move": "still",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "a hand lifts the receiver",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 18,
+   "hold": 0.62,
+   "quiet": true,
+   "must": true
+  },
+  {
+   "id": 164,
+   "part": 4,
+   "say": "The second of December, nineteen ninety-three. The day after his forty-fourth birthday.",
+   "feel": "tension",
+   "see": "esc",
+   "want": "Is it the call from the beginning?",
+   "tension": 6,
+   "set": "room",
+   "size": "full",
+   "from": 170,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "the room from the beginning: the curtain, the phone, his back",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "phone",
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.75
+     ]
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.45,
+      -0.75
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "air": 0.43,
+   "text": "2 DECEMBER 1993",
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 165,
+   "part": 4,
+   "say": "He puts on a voice, and says that he's a reporter. They put him through.",
+   "feel": "tension",
+   "see": "sw",
+   "want": "Do they fall for it?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "woman",
+     "id": "sw",
+     "name": "a hotel operator with a headset",
+     "at": [
+      0,
+      -0.5
+     ],
+     "pose": "phone"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.2
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0,
+      0.25
+     ],
+     "y": 0.77,
+     "size": [
+      0.8,
+      0.3,
+      0.2
+     ]
+    }
+   ],
+   "mood": "danger",
+   "behind_ok": true
+  },
+  {
+   "id": 166,
+   "part": 4,
+   "say": "He hangs up in time. He calls again.",
+   "feel": "dread",
+   "see": "ck",
+   "want": "How often can that go well?",
+   "tension": 7,
+   "set": "room",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "the clock; the hand moves on",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.4,
+     "sec": [
+      20,
+      26
+     ]
+    }
+   ],
+   "mood": "danger",
+   "up": 0
+  },
+  {
+   "id": 167,
+   "part": 4,
+   "say": "In the hotel, his son has questions from a magazine. He reads them out, one by one.",
+   "feel": "tension",
+   "see": "so",
+   "want": "Doesn't he see the time?",
+   "tension": 7,
+   "set": "room",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "so",
+     "name": "a boy with a telephone, from behind, a sheet of paper",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "phone"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.75
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.2,
+      -0.7
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "behind_ok": true
+  },
+  {
+   "id": 168,
+   "part": 4,
+   "say": "And his father answers. They beg him not to call any more. He calls again.",
+   "feel": "dread",
+   "see": "esc",
+   "want": "Why can't he stop?",
+   "tension": 8,
+   "set": "room",
+   "size": "close",
+   "from": 195,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "his ear, the receiver",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "phone",
+     "turn": 180
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.25,
+   "behind_ok": true
+  },
+  {
+   "id": 169,
+   "part": 4,
+   "say": "And out there in the van sits another son. He's listening for his father, too.",
+   "feel": "wonder",
+   "see": "li",
+   "want": "Which son will lose?",
+   "tension": 8,
+   "set": "room",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "li",
+     "name": "the lieutenant in his headphones",
+     "at": [
+      0,
+      0
+     ],
+     "pose": "sit",
+     "turn": 0
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.65
+     ]
+    },
+    {
+     "is": "scope",
+     "at": [
+      0,
+      0.7
+     ],
+     "y": 0.77,
+     "turn": 180
+    }
+   ],
+   "mood": "still_night",
+   "air": 0.26,
+   "hold": 0.43,
+   "behind_ok": true,
+   "turn": "the van in the next street"
+  },
+  {
+   "id": 170,
+   "part": 4,
+   "say": "Two minutes.",
+   "feel": "tension",
+   "see": "ck",
+   "want": "Now?",
+   "tension": 9,
+   "set": "room",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "the second hand passes the top",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.4,
+     "sec": [
+      57,
+      62
+     ]
+    }
+   ],
+   "mood": "danger",
+   "air": 0.31,
+   "hold": 0.37,
+   "quiet": true,
+   "up": 0,
+   "turn": "the clock from the beginning"
+  },
+  {
+   "id": 171,
+   "part": 4,
+   "say": "The green line stands still.",
+   "feel": "shock",
+   "see": "sc",
+   "want": "Do they have him?",
+   "tension": 10,
+   "set": "table",
+   "size": "close",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "scope",
+     "id": "sc",
+     "name": "the line rises and stands still",
+     "at": [
+      0,
+      0
+     ],
+     "still": true
+    }
+   ],
+   "mood": "danger",
+   "up": 4,
+   "hold": 0.62,
+   "quiet": true,
+   "hit": true,
+   "answers": [
+    149
+   ]
+  },
+  {
+   "id": 172,
+   "part": 4,
+   "say": "The last thing his son hears is that something strange is going on.",
+   "feel": "dread",
+   "see": "ph",
+   "want": "What is it?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 25,
+   "move": "still",
+   "things": [
+    {
+     "is": "phone",
+     "id": "ph",
+     "name": "a receiver hangs from the table",
+     "at": [
+      0,
+      0
+     ],
+     "tip": 8
+    }
+   ],
+   "mood": "danger",
+   "air": 0.31,
+   "hold": 0.37,
+   "quiet": true,
+   "up": 10
+  },
+  {
+   "id": 173,
+   "part": 4,
+   "say": "They break down the door.",
+   "feel": "shock",
+   "see": "do",
+   "want": "Does he get out?",
+   "tension": 10,
+   "set": "room",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "door",
+     "id": "do",
+     "name": "the door flies open, helmets in the light",
+     "at": [
+      0,
+      -1.5
+     ],
+     "tip": 22
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.5,
+      -2.7
+     ],
+     "to": [
+      -0.2,
+      -1.6
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0.5,
+      -3
+     ],
+     "to": [
+      0.4,
+      -2.2
+     ],
+     "pose": "run"
+    }
+   ],
+   "mood": "danger",
+   "hit": true,
+   "behind_ok": true,
+   "answers": [
+    9,
+    163
+   ]
+  },
+  {
+   "id": 174,
+   "part": 4,
+   "say": "Escobar and his bodyguard climb out at the back, onto the roof. He has no shoes on.",
+   "feel": "relief",
+   "see": "esc",
+   "want": "How far does he get?",
+   "tension": 9,
+   "set": "none",
+   "size": "full",
+   "from": 165,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "esc",
+     "name": "bare feet on orange tiles, from behind",
+     "at": [
+      0.4,
+      1.5
+     ],
+     "y": 2.75,
+     "toY": 3.4,
+     "to": [
+      -0.4,
+      -0.8
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "roof",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "roof",
+     "at": [
+      -7.5,
+      -4
+     ]
+    },
+    {
+     "is": "roof",
+     "at": [
+      7.4,
+      -6
+     ]
+    }
+   ],
+   "mood": "victory",
+   "hold": 0.19,
+   "up": 12,
+   "behind_ok": true,
+   "turn": "bright afternoon sun on the roof tiles"
+  },
+  {
+   "id": 175,
+   "part": 4,
+   "say": "",
+   "feel": "sadness",
+   "see": "ro",
+   "want": "Is he dead?",
+   "tension": 8,
+   "set": "none",
+   "size": "full",
+   "from": 25,
+   "move": "pull",
+   "things": [
+    {
+     "is": "roof",
+     "id": "ro",
+     "name": "the roofs of the neighbourhood, empty; a flock of birds",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "roof",
+     "at": [
+      -7.5,
+      -4
+     ]
+    },
+    {
+     "is": "roof",
+     "at": [
+      7.4,
+      -6
+     ]
+    },
+    {
+     "is": "roof",
+     "at": [
+      1,
+      -12
+     ]
+    },
+    {
+     "is": "mountains",
+     "at": [
+      0,
+      -260
+     ]
+    }
+   ],
+   "mood": "grief",
+   "secs": 3.91,
+   "quiet": true,
+   "up": 22,
+   "hold": 0.0,
+   "behind_ok": true,
+   "turn": "shots far away; birds"
+  },
+  {
+   "id": 176,
+   "part": 4,
+   "say": "Who fired the last shot is still disputed. A policeman, say the police.",
+   "feel": "calm",
+   "see": "po",
+   "want": "Who else?",
+   "tension": 5,
+   "set": "black",
+   "size": "medium",
+   "from": 175,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "po",
+     "name": "a silhouette in uniform",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "grief",
+   "air": 0.26,
+   "behind_ok": true,
+   "answers": [
+    65
+   ]
+  },
+  {
+   "id": 177,
+   "part": 4,
+   "say": "One of his enemies, say his enemies. He did it himself, says his son.",
+   "feel": "calm",
+   "see": "tw",
+   "want": "Will we ever know?",
+   "tension": 5,
+   "set": "black",
+   "size": "full",
+   "from": 180,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "tw",
+     "name": "a second silhouette, and an empty place beside it",
+     "at": [
+      0.8,
+      0
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.8,
+      0
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "grief",
+   "hold": 0.43,
+   "behind_ok": true
+  },
+  {
+   "id": 178,
+   "part": 4,
+   "say": "More than twenty-five thousand people came to his funeral. Many of them wept.",
+   "feel": "sadness",
+   "see": "co",
+   "want": "They wept for him?",
+   "tension": 5,
+   "set": "street",
+   "size": "wide",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "coffin",
+     "id": "co",
+     "name": "a coffin over a sea of heads",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.7
+    },
+    {
+     "is": "crowd",
+     "at": [
+      0,
+      0
+     ],
+     "n": 70
+    },
+    {
+     "is": "crowd",
+     "at": [
+      1,
+      -7
+     ],
+     "n": 70
+    },
+    {
+     "is": "crowd",
+     "at": [
+      -1,
+      6
+     ],
+     "n": 50
+    }
+   ],
+   "mood": "grief",
+   "air": 0.37,
+   "up": 16,
+   "behind_ok": true
+  },
+  {
+   "id": 179,
+   "part": 4,
+   "say": "He had built them houses.",
+   "feel": "sadness",
+   "see": "ho",
+   "want": "Is that how he is remembered?",
+   "tension": 4,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "houses",
+     "id": "ho",
+     "name": "the small houses from the beginning",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "grief",
+   "hold": 0.5,
+   "up": 10,
+   "behind_ok": true
+  },
+  {
+   "id": 180,
+   "part": 4,
+   "say": "And for a long time, that was the story people told. The zoo, the money, the hippos.",
+   "feel": "amusement",
+   "see": "el",
+   "want": "What did they leave out?",
+   "tension": 2,
+   "set": "field",
+   "size": "full",
+   "from": 40,
+   "move": "pan",
+   "things": [
+    {
+     "is": "elephant",
+     "id": "el",
+     "name": "elephants in golden light, like a postcard",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "elephant",
+     "at": [
+      -5,
+      -5
+     ],
+     "turn": 20
+    },
+    {
+     "is": "floodlight",
+     "at": [
+      8,
+      -14
+     ]
+    }
+   ],
+   "mood": "warm_office",
+   "air": 0.37,
+   "up": 5,
+   "behind_ok": true,
+   "turn": "too warm, too pretty: the legend"
+  },
+  {
+   "id": 181,
+   "part": 4,
+   "say": "There are T-shirts with his face on them.",
+   "feel": "amusement",
+   "see": "sh",
+   "want": "Is that the whole story?",
+   "tension": 3,
+   "set": "street",
+   "size": "medium",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "box",
+     "id": "sh",
+     "name": "a souvenir stall; the shirts hang turned away",
+     "at": [
+      0,
+      0
+     ],
+     "y": 1.0,
+     "size": [
+      0.7,
+      0.8,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -1.9,
+      0
+     ],
+     "y": 1.0,
+     "size": [
+      0.7,
+      0.8,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.95,
+      0
+     ],
+     "y": 1.0,
+     "size": [
+      0.7,
+      0.8,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.95,
+      0
+     ],
+     "y": 1.0,
+     "size": [
+      0.7,
+      0.8,
+      0.04
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      1.9,
+      0
+     ],
+     "y": 1.0,
+     "size": [
+      0.7,
+      0.8,
+      0.04
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.5
+     ],
+     "scale": 1.1
+    }
+   ],
+   "mood": "warm_office",
+   "up": 4,
+   "behind_ok": true
+  },
+  {
+   "id": 182,
+   "part": 4,
+   "say": "One of his houses stood there for another twenty-five years. Tourists came to take photographs.",
+   "feel": "curiosity",
+   "see": "fa",
+   "want": "What does the city do with it?",
+   "tension": 3,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "falling",
+     "id": "fa",
+     "name": "a white eight-storey building, empty",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "person",
+     "at": [
+      3,
+      20
+     ],
+     "turn": 190,
+     "pose": "hold"
+    },
+    {
+     "is": "person",
+     "at": [
+      -2,
+      21
+     ],
+     "turn": 170,
+     "pose": "hold"
+    },
+    {
+     "is": "person",
+     "at": [
+      0.5,
+      22
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "warm_office",
+   "up": 3,
+   "behind_ok": true
+  },
+  {
+   "id": 183,
+   "part": 4,
+   "say": "In twenty nineteen, the city blew it up. It took less than three seconds.",
+   "feel": "shock",
+   "see": "fa",
+   "want": "What stands there now?",
+   "tension": 7,
+   "set": "field",
+   "size": "full",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "falling",
+     "id": "fa",
+     "name": "it sinks into its own dust",
+     "at": [
+      0,
+      0
+     ],
+     "fall": true
+    }
+   ],
+   "mood": "first_light",
+   "text": "22 FEBRUARY 2019",
+   "hit": true,
+   "hold": 0.74,
+   "up": 7,
+   "behind_ok": true,
+   "turn": "a new day"
+  },
+  {
+   "id": 184,
+   "part": 4,
+   "say": "Today, there's a wall in that place. It is full of small holes, and the sun shines through them.",
+   "feel": "wonder",
+   "see": "wa",
+   "want": "What are the holes for?",
+   "tension": 4,
+   "set": "field",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "holes",
+     "id": "wa",
+     "name": "a dark wall, hundreds of points of light",
+     "at": [
+      0,
+      0
+     ],
+     "fill": true
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.5,
+   "up": 2,
+   "sky": 0,
+   "eye": [
+    2.4,
+    1.6,
+    8.5
+   ],
+   "eye2": [
+    1.6,
+    1.6,
+    6
+   ],
+   "look": [
+    0,
+    1.8,
+    0
+   ],
+   "fov": 42
+  },
+  {
+   "id": 185,
+   "part": 4,
+   "say": "One hole for everyone who was killed in Medellín in those years.",
+   "feel": "wonder",
+   "see": "wa",
+   "want": "How many is that?",
+   "tension": 7,
+   "set": "field",
+   "size": "medium",
+   "from": 60,
+   "move": "pan",
+   "things": [
+    {
+     "is": "holes",
+     "id": "wa",
+     "name": "we move along the wall, it does not end",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "woman",
+     "at": [
+      2.6,
+      1.4
+     ],
+     "turn": 200
+    }
+   ],
+   "mood": "first_light",
+   "hold": 0.37,
+   "up": 2,
+   "must": true,
+   "behind_ok": true,
+   "eye": [
+    -4.2,
+    1.7,
+    3.0
+   ],
+   "eye2": [
+    1.6,
+    1.7,
+    3.0
+   ],
+   "look": [
+    -2.6,
+    1.8,
+    0
+   ],
+   "look2": [
+    3.4,
+    1.8,
+    0
+   ],
+   "fov": 42
+  },
+  {
+   "id": 186,
+   "part": 4,
+   "say": "Forty-six thousand, six hundred and twelve.",
+   "feel": "shock",
+   "see": "t",
+   "want": "All because of one man?",
+   "tension": 9,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the number",
+     "at": [
+      0,
+      0
+     ],
+     "text": "46,612",
+     "px": 400
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.26,
+   "hold": 0.99,
+   "quiet": true,
+   "answers": [
+    185
+   ]
+  },
+  {
+   "id": 187,
+   "part": 4,
+   "say": "He didn't kill them all. But he taught a city what a life costs.",
+   "feel": "wonder",
+   "see": "wo",
+   "want": "What did it all bring him?",
+   "tension": 6,
+   "set": "field",
+   "size": "full",
+   "from": 150,
+   "move": "still",
+   "things": [
+    {
+     "is": "woman",
+     "id": "wo",
+     "name": "an old woman lays her hand on the wall",
+     "at": [
+      0,
+      1.0
+     ],
+     "turn": 180,
+     "pose": "point"
+    },
+    {
+     "is": "holes",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "hold": 1.12,
+   "up": 4,
+   "behind_ok": true
+  },
+  {
+   "id": 188,
+   "part": 4,
+   "say": "He bought judges, and a seat in parliament. He bought his own prison.",
+   "feel": "calm",
+   "see": "pl",
+   "want": "And what did he not get?",
+   "tension": 4,
+   "set": "table",
+   "size": "full",
+   "from": 25,
+   "move": "pan",
+   "things": [
+    {
+     "is": "plan",
+     "id": "pl",
+     "name": "envelope, seat, floor plan: all on one table",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.7
+    },
+    {
+     "is": "envelope",
+     "at": [
+      -1.2,
+      0.1
+     ],
+     "turn": 10
+    },
+    {
+     "is": "chair",
+     "at": [
+      1.2,
+      0
+     ],
+     "scale": 0.4
+    }
+   ],
+   "mood": "table",
+   "up": 30,
+   "air": 0.31,
+   "behind_ok": true,
+   "turn": "one last look at what he bought"
+  },
+  {
+   "id": 189,
+   "part": 4,
+   "say": "He almost bought a country.",
+   "feel": "tension",
+   "see": "pn",
+   "want": "Almost?",
+   "tension": 7,
+   "set": "map",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "pin",
+     "id": "pn",
+     "name": "Colombia on the map",
+     "at": [
+      0,
+      0
+     ],
+     "ll": [
+      -74,
+      4.6
+     ],
+     "text": "COLOMBIA",
+     "scale": 1.6
+    }
+   ],
+   "mood": "table",
+   "box": [
+    -86,
+    -8,
+    -62,
+    16
+   ],
+   "up": 50,
+   "hold": 0.43,
+   "eye": [
+    0,
+    2.4,
+    1.9
+   ],
+   "eye2": [
+    0,
+    1.8,
+    1.4
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": 190,
+   "part": 4,
+   "say": "But on a Friday in June, when he was still nobody, somebody took his picture.",
+   "feel": "curiosity",
+   "see": "cam",
+   "want": "The picture nobody thought of?",
+   "tension": 5,
+   "set": "room",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "camera",
+     "id": "cam",
+     "name": "the police camera from the beginning",
+     "at": [
+      0,
+      0.6
+     ],
+     "y": 1.2,
+     "scale": 1.4,
+     "turn": 180
+    },
+    {
+     "is": "man",
+     "at": [
+      0.7,
+      -2.4
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "table",
+   "air": 0.37,
+   "behind_ok": true
+  },
+  {
+   "id": 191,
+   "part": 4,
+   "say": "And an old man with a lamp went down into a cellar, and looked for it.",
+   "feel": "calm",
+   "see": "ca",
+   "want": "Was it worth it?",
+   "tension": 6,
+   "set": "corridor",
+   "size": "full",
+   "from": 170,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "ca",
+     "name": "the old man between the shelves, from behind",
+     "at": [
+      0,
+      1
+     ],
+     "to": [
+      0,
+      -2
+     ]
+    },
+    {
+     "is": "shelves",
+     "at": [
+      -0.95,
+      -3
+     ],
+     "turn": 90,
+     "n": 4
+    },
+    {
+     "is": "shelves",
+     "at": [
+      0.95,
+      -3
+     ],
+     "turn": -90,
+     "n": 4
+    }
+   ],
+   "mood": "table",
+   "hold": 0.37,
+   "behind_ok": true
+  },
+  {
+   "id": 192,
+   "part": 4,
+   "say": "",
+   "feel": "calm",
+   "see": "dw",
+   "want": "What was it worth?",
+   "tension": 6,
+   "set": "room",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "drawer",
+     "id": "dw",
+     "name": "a hand lays the photo back and closes the drawer",
+     "at": [
+      0,
+      0
+     ],
+     "open": [
+      1,
+      0
+     ]
+    }
+   ],
+   "mood": "table",
+   "secs": 3.06,
+   "up": 32,
+   "quiet": true
+  },
+  {
+   "id": 193,
+   "part": 4,
+   "say": "That one was not for sale.",
+   "feel": "calm",
+   "see": "ph",
+   "want": "What would you have done?",
+   "tension": 8,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "still",
+   "things": [
+    {
+     "is": "photo",
+     "id": "ph",
+     "name": "the old photograph, face down",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.35,
+     "text": "1976",
+     "px": 200
+    }
+   ],
+   "mood": "table",
+   "air": 0.37,
+   "hold": 0.62,
+   "up": 34,
+   "hit": true,
+   "quiet": true,
+   "answers": [
+    "film"
+   ]
+  },
+  {
+   "id": 194,
+   "part": 4,
+   "say": "",
+   "feel": "sadness",
+   "see": "t",
+   "want": "Who picked up?",
+   "tension": 3,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "black; the click of a telephone",
+     "at": [
+      0,
+      0
+     ],
+     "text": " ",
+     "px": 60
+    }
+   ],
+   "mood": "black",
+   "secs": 2.55,
+   "quiet": true,
+   "turn": "the light goes out"
+  }
+ ]
+}
