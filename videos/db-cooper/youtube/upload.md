@@ -1,11 +1,11 @@
 # Upload sheet: The Man in the Last Row
 
-**Title (recommended):** She Sat Next to D.B. Cooper and His Bomb for Hours. Then He Jumped (goes with `thumbnail-1-jump.jpg` or `thumbnail-2-row.jpg`)
+**Title (recommended):** She Sat Next to D.B. Cooper and His Bomb for Hours. Then He Jumped (goes with `thumbnail-4-runway.jpg` or `thumbnail-5-aisle.jpg`)
 
 **Other titles:**
-- The Only Hijacker America Never Caught (goes with `thumbnail-1-jump.jpg`)
-- He Hijacked a Plane. She Could Have Run (goes with `thumbnail-2-row.jpg`)
-- He Jumped Out of a Plane With $200,000. Then the Money Came Back (goes with `thumbnail-3-sand.jpg`)
+- He Hijacked a Plane. She Could Have Run (goes with `thumbnail-4-runway.jpg` or `thumbnail-2-row.jpg`)
+- The Only Hijacker America Never Caught (goes with `thumbnail-5-aisle.jpg`, `thumbnail-6-fall.jpg` or `thumbnail-1-jump.jpg`)
+- He Jumped Out of a Plane With $200,000. Then the Money Came Back (goes with `thumbnail-6-fall.jpg` or `thumbnail-3-sand.jpg`)
 
 **Video file:** `the-man-in-the-last-row_view.mp4` (1080p, 14:35), the copy that was sent. It is not in the repository because of its size.
 
@@ -16,12 +16,13 @@
 **Subtitles:** in YouTube Studio open Subtitles, choose English, Upload file, "With timing", and take `subtitles_en.srt`. They are timed from the voice itself.
 
 **Thumbnails:** made in 3D for this film, no photographs, no likeness of a real person.
-- `thumbnail-1-jump.jpg` (my choice): a man in a business suit, a parachute on his back, on the open stairs of a plane, and nothing but clouds below
-- `thumbnail-2-row.jpg`: a man without a face opens a case, and the young woman next to him has seen what is in it
-- `thumbnail-3-sand.jpg`: a rotten bundle of twenty-dollar bills in the sand
-- "Test & compare" takes all three at once
+- `thumbnail-4-runway.jpg` (my choice): she stands in the rain with the money, and behind her he waits in the lit door of the plane
+- `thumbnail-5-aisle.jpg`: the empty plane, her from behind, and the black figure at the end of the aisle
+- `thumbnail-6-fall.jpg`: a man in a business suit falls towards a black forest, the money tied to him
+- First set: `thumbnail-1-jump.jpg` (the open stairs), `thumbnail-2-row.jpg` (the last row), `thumbnail-3-sand.jpg` (the rotten money)
+- "Test & compare" takes three at a time: best start with 4, 5 and 6
 
-What is imagined in the pictures: nobody saw him on the stairs, and nobody knows how he wore the parachute and the money (the last thing she saw was that he tied the money to his body). The red light from the case is only light for the picture. Her face is invented. The printed side of the bill is simplified, so that it is not a copy of real money.
+What is imagined in the pictures: he did not stand in the open door while she fetched the money, and the bag was not open. Nobody saw him jump, and nobody knows how he wore the parachute and the money (the last thing she saw was that he tied the money to his body). The light, the river below him and her face are invented. The bills are simplified, so that they are not a copy of real money.
 
 **Tags:** db cooper, d.b. cooper, dan cooper, tina mucklow, flight 305, hijacking 1971, unsolved mystery, skyjacking, boeing 727, tena bar, brian ingram, fbi, richard mccoy, ransom money, parachute, true crime documentary, 3d documentary, animated documentary, history documentary, pages withheld
 
