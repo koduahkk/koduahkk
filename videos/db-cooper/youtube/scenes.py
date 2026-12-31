@@ -117,5 +117,6 @@ def shot_sand():
     lamp((-.9, .75, E("LAMP", .42)), (0, 0, 0), E("SUN", 26), .12, "#ffc078"); lamp((.9, -.7, 1.1), (0, 0, 0), E("FILL", 12), .8, "#a9c4ff"); lamp((.1, -.9, .8), (0, 0, 0), 4, .4, "#ffffff"); camera((E("CX", .02), E("CY", -.34), E("CZ", .27)), (E("LX", .0), E("LY", -.008), -.01), E("LENS", 60)); shoot("sand", X)
 
 
-for n, f in list(globals().items()):
-    if n.startswith("shot_") and want(n[5:]): f()
+if __name__ == "__main__":
+    for n, f in list(globals().items()):
+        if n.startswith("shot_") and want(n[5:]): f()
