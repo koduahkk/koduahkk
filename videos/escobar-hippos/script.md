@@ -1,5 +1,7 @@
 # The Hippos He Left Behind
 
+*(On hold: the user chose the life of Pablo Escobar instead, 31 December 2026.)*
+
 **Title card:** `COLOMBIA, 1981 TO TODAY` / `THE HIPPOS HE LEFT BEHIND`
 **YouTube title ideas:** Escobar Died in 1993. His Hippos Didn't · They Tried to Fly Escobar's Hippo Home. Then the Engine Overheated · Pablo Escobar Left 4 Hippos Behind. Now There Are 260
 **Format:** 16:9, 1080p, voice Daniel. Four parts, reviewed one at a time. About 13 to 14 minutes.
