@@ -34,7 +34,7 @@ def moneybag(at, w=.40, h=.40, d=.27, full=True):
         t = i / (k - 1); s2 = (math.sin(min(1, t * 3.2) * math.pi / 2) ** .7) * (1.0 - .16 * t) if i else .02      # round at the bottom, a little narrower at the top
         for j in range(n):
             a = 2 * math.pi * j / n; f = 1 + sum(.016 * math.sin(m * a + p + 3 * t * (1 if m % 2 else -1)) for p, m in P) * (.5 + t); sq = 1 / max(abs(math.cos(a)) ** 3 + abs(math.sin(a)) ** 3, 1e-6) ** (1 / 3); V.append((w / 2 * s2 * f * math.cos(a) * sq, d / 2 * s2 * f * math.sin(a) * sq, h * (t + .03 * math.sin(3 * a + 1) * t - .02 * math.sin(math.pi * t) * math.sin(5 * a))))
-    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k - 1) for j in range(n)]; c = mat("canvas", "#cdbf98", .95, bump=.35, scale=70); o = mesh("bag", V, F, c, True); so = o.modifiers.new("t", "SOLIDIFY"); so.thickness = .008; o.location = at; X = [o]; B = bill(); e = mat("sides", "#8f9a7c", .9, bump=.6, scale=200); bd = mat("band", "#e9e2cc", .7)
+    F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(k - 1) for j in range(n)]; c = mat("canvas", "#cfc8b4", .95, bump=.5, scale=45, vary=.12); o = mesh("bag", V, F, c, True); so = o.modifiers.new("t", "SOLIDIFY"); so.thickness = .008; o.location = at; X = [o]; B = bill(); e = mat("sides", "#8f9a7c", .9, bump=.6, scale=200); bd = mat("band", "#e9e2cc", .7)
     for i in range(13 if full else 0):
         x, y = ((i % 5) - 2) * w * .112 + R.uniform(-.012, .012), (i // 5 - 1) * d * .25; z = h * (1.02 - .10 * (i // 5 == 0)) + R.uniform(-.02, .035); G = bpy.data.objects.new("g", None); bpy.context.collection.objects.link(G); L, W, T = .156, .066, .022
         b = box((W, T, L), (0, 0, 0), e, 0); pl = mesh("face", [(-W / 2, -T / 2 - .0006, -L / 2), (W / 2, -T / 2 - .0006, -L / 2), (W / 2, -T / 2 - .0006, L / 2), (-W / 2, -T / 2 - .0006, L / 2)], [(0, 1, 2, 3)], B); u = pl.data.uv_layers.new(); [setattr(u.data[q], "uv", v) for q, v in enumerate(((0, 1), (0, 0), (1, 0), (1, 1)))]; bb = box((W + .002, T + .003, .026), (0, 0, .012), bd, 0)
@@ -43,25 +43,32 @@ def moneybag(at, w=.40, h=.40, d=.27, full=True):
     bpy.context.view_layer.update(); return X
 
 
+def dull(p, col=None):
+    """hair that does not shine"""
+    for o in p.children_recursive:
+        for t in (o.material_slots if o.type == "MESH" else []):
+            if t.material.name.startswith(("skinopacity", "skinhead")): B = t.material.node_tree.nodes["Principled BSDF"]; B.inputs["Roughness"].default_value = .95; B.inputs["Specular IOR Level"].default_value = .02
+
+
 def shot_fall():
     """from the last step of the open stairs: he has just let go; forest and a river far below"""
-    studio(130, "#24406e", E("AIR", 2.6)); g = E("G", -170); R = random.Random(11); riv = lambda y: 26 * math.sin(y * .021 + .6) + 9 * math.sin(y * .05)
+    studio(130, "#24406e", E("AIR", 4.5)); g = E("G", -170); R = random.Random(11); riv = lambda y: 26 * math.sin(y * .021 + .6) + 9 * math.sin(y * .05)
     mesh("ground", [(-500, -500, g), (500, -500, g), (500, 500, g), (-500, 500, g)], [(0, 1, 2, 3)], mat("ground", "#13283a", 1.))
-    ys = [y for y in range(-260, 300, 6)]; V = [(riv(y) + q * (9 + 2.5 * math.sin(y * .09)), y, g + 1.5) for y in ys for q in (-1, 1)]; mesh("river", V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(ys) - 1)], mat("river", "#7fa6dc", .35, bump=.4, scale=.05, vary=.3, glow="#5f8fd6", power=E("RIV", .35)))
+    ys = [y for y in range(-260, 300, 6)]; V = [(riv(y) + q * (9 + 2.5 * math.sin(y * .09)), y, g + 1.5) for y in ys for q in (-1, 1)]; mesh("river", V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(ys) - 1)], mat("river", "#7fa6dc", .35, bump=.4, scale=.05, vary=.3, glow="#5f8fd6", power=E("RIV", .15)))
     t = mesh("tree", [(0, 0, 1), *[((.21 if k % 2 else .13) * math.cos(k * math.pi / 8), (.21 if k % 2 else .13) * math.sin(k * math.pi / 8), 0) for k in range(16)]], [(0, k + 1, (k + 1) % 16 + 1) for k in range(16)], mat("tree", "#2f5a55", .95)); t.location = (0, 0, g - 90)
     for _ in range(int(E("TREES", 6000))):
         x, y = R.uniform(-150, 150), R.uniform(-110, 190)
         if abs(x - riv(y)) < 13: continue
         h = R.uniform(14, 27); o = bpy.data.objects.new("t", t.data); bpy.context.collection.objects.link(o); o.location = (x, y, g); o.scale = (h * 1.1, h * 1.1, h); o.rotation_euler = (0, 0, R.uniform(0, 6))
-    d = bpy.data.lights.new("moon", "SUN"); d.energy = E("MOON", 5); d.angle = .02; d.color = rgb("#9dc0ff"); o = bpy.data.objects.new("moon", d); bpy.context.collection.objects.link(o); aimed(o, Vector((1.1, -.5, -2.6)))
+    d = bpy.data.lights.new("moon", "SUN"); d.energy = E("MOON", 4); d.angle = .02; d.color = rgb("#9dc0ff"); o = bpy.data.objects.new("moon", d); bpy.context.collection.objects.link(o); aimed(o, Vector((1.1, -.5, -2.6)))
     p = dressed("Business_Male_01", dark=1.5, height=1.81, aims={"L UpperArm": (.8, .1, .55), "L Forearm": (.45, .25, .9), "R UpperArm": (-.95, .15, .2), "R Forearm": (-.6, .2, .8), "L Thigh": (.42, .1, -1), "L Calf": (.15, .75, -.7), "R Thigh": (-.35, -.1, -1), "R Calf": (-.2, .45, -.9)})
-    X = chute((0, 0, 0)); m = soft(sack((.30, .10, .82), .36, mat("canvas", "#d8cba4", .9, bump=.5, scale=26)), 1); X.append(m); M = Matrix.Translation((E("PX", .25), E("PY", 2.25), E("PZ", -2.75))) @ Matrix.Rotation(E("RZ", 2.55), 4, "Z") @ Matrix.Rotation(E("RX", 1.35), 4, "X") @ Matrix.Rotation(E("RY", .22), 4, "Y") @ Matrix.Translation((0, 0, -1.0)); bpy.context.view_layer.update()
+    dull(p); X = chute((0, 0, 0)); m = soft(sack((.30, .10, .82), .36, mat("canvas", "#d8cba4", .9, bump=.5, scale=26)), 1); X.append(m); M = Matrix.Translation((E("PX", .25), E("PY", 2.25), E("PZ", -2.75))) @ Matrix.Rotation(E("RZ", 2.55), 4, "Z") @ Matrix.Rotation(E("RX", 1.35), 4, "X") @ Matrix.Rotation(E("RY", .22), 4, "Y") @ Matrix.Translation((0, 0, -1.0)); bpy.context.view_layer.update()
     for q in [p, *X]: q.matrix_world = M @ q.matrix_world
     S = mat("step", "#6d7278", .4, .6, bump=.2, scale=40); Y = mat("edge", "#ffcc33", .5); W = []      # the last steps, warm light from the cabin
     for i in range(4): W.append(box((1.3, .27, .04), (0, -.95 + i * .29, -.55 - i * .21), S, .01)); W.append(box((1.3, .03, .012), (0, -.83 + i * .29, -.525 - i * .21), Y, .002))
     for q in (-1, 1): W.append(box((.05, 1.5, .16), (q * .67, -.45, -.86), S, .01, (-.63, 0, 0)))
-    only(lamp((0, -1.2, 1.4), (0, 0, -1), 50, .5, "#ffb458"), W); c = M @ Vector((0, 0, 1)); only(lamp(c + Vector((-.6, -2.6, 3.0)), c, E("WARM", 170), .5, "#ffbd70"), [p, *X]); only(lamp(c + Vector((2.6, 2.2, .8)), c, E("COLD", 260), .8, "#7fb0ff"), [p, *X]); only(lamp(c + Vector((.6, 1.5, 2.2)), c, 90, .6, "#dfe9ff"), [p, *X])
-    camera((E("CX", 0), E("CY", -.15), E("CZ", 1.0)), (E("LX", .1), E("LY", 1.95), E("LZ", -3)), E("LENS", 25)); shoot("fall", [p, *X])
+    only(lamp((0, -1.2, 1.4), (0, 0, -1), 50, .5, "#ffb458"), W); c = M @ Vector((0, 0, 1)); only(lamp(c + Vector((-.6, -2.6, 3.0)), c, E("WARM", 170), .5, "#ffbd70"), [p, *X]); only(lamp(c + Vector((2.6, 2.2, .8)), c, E("COLD", 260), .8, "#7fb0ff"), [p, *X]); only(lamp(c + Vector((.6, 1.5, 2.2)), c, 40, .6, "#dfe9ff"), [p, *X])
+    camera((E("CX", 0), E("CY", -.15), E("CZ", 1.0)), (E("LX", .1), E("LY", 1.75), E("LZ", -3)), E("LENS", 25)); shoot("fall", [p, *X])
 
 
 def seat(x, y, m, c):
@@ -105,10 +112,10 @@ def shot_runway():
     for q in [j, *a]: q.matrix_world = M @ q.matrix_world
     door = M @ Vector((-2.2, 12.86, 3.6)); print("sit door", door); lamp(door, door + (M.to_3x3() @ Vector((-1, 0, -.8))) * 3, 260, .8, "#ffbe68")
     P = (E("TX", .42), 0, 0); f = dressed("Female_Adult_15", dye=(.66, .03, .06), height=1.68, at=P, yaw=E("TW", .10), face={"AU_01_InnerBrowRaiser": 1.2, "AU_05_UpperLidRaiser": .7, "AK_25_JawOpen": .2, "AK_46_MouthStretchLeft": .4, "AK_47_MouthStretchRight": .4, "AK_13_EyeLookInLeft": .9, "AK_16_EyeLookOutRight": .9}, aims={"L UpperArm": (.20, -.12, -1), "L Forearm": (-.02, -1, -.12), "R UpperArm": (-.20, -.12, -1), "R Forearm": (.02, -1, -.12), "Neck": (.0, -.1, 1)})
-    b = moneybag(Vector(P) + Vector((.0, E("BY", -.31), E("BZ", .90))), .36, .30, .24)
+    b = moneybag(Vector(P) + Vector((.0, E("BY", -.31), E("BZ", .90))), E("BW", .40), .30, .25)
     only(lamp((-1.6, -2.4, 2.4), (.6, 0, 1.4), E("KEY", 95), .5, "#ffe6c8"), [f, *b]); lamp((2.8, 2.0, 2.6), (.6, 0, 1.4), 160, .5, "#6f9dff"); lamp((-2.0, 2.4, 2.3), (.6, 0, 1.4), 150, .5, "#ffae58"); only(lamp((-22, 0, 14), at, 9000, 5, "#6f98e8"), [j, *a]); lamp((20, 34, 16), at, 9000, 5, "#4f7ad0"); R = random.Random(3); rn = mat("rain", "#bcd4ff", .3, glow="#9dbcf0", power=.6)
     for _ in range(int(E("RAIN", 330))): y = R.uniform(-1.2, 12); w = (y + 3.2) * .7; h = R.uniform(.10, .22); box((.0016 * (1 + y * .25), .002, h * (1 + y * .1)), (R.uniform(-w, w), y, R.uniform(.1, 1.4 + w * .7)), rn, 0, (0, .07, 0))
-    camera((E("CX", 0), E("CY", -1.95), E("CZ", 1.40)), (E("LX", .10), 3, E("LZ", 1.58)), E("LENS", 34)); shoot("runway", [f, *b])
+    camera((E("CX", 0), E("CY", -1.95), E("CZ", 1.40)), (E("LX", .36), 3, E("LZ", 1.58)), E("LENS", 34)); shoot("runway", [f, *b])
 
 
 for n in ("fall", "aisle", "runway"):
