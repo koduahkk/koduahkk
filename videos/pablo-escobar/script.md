@@ -126,7 +126,7 @@ A week before Christmas, nineteen eighty-six, he leaves the office at seven in t
 
 Three years later, they blow up the newspaper as well.
 
-It appears the next morning.
+It appears the next morning. On the front page, it says: We go on!
 
 *[Broken windows, dust, rubble. And in the middle, somebody switches on a machine. A single sheet comes out.]*
 
@@ -250,7 +250,7 @@ And his son has become a policeman too. A young lieutenant, with a strange machi
 
 *[The van at night. Rain on the roof. A green line jumps on a small screen. Empty coffee cups.]*
 
-And the man they're looking for is getting smaller. He moves from house to house, in a taxi. His son told the story later of a night in the mountains, when his little daughter was freezing. So he lit a fire, to keep her warm.
+And the man they're looking for is getting smaller. He moves from house to house. His son told the story later of a night in the mountains, when his little daughter was freezing. So he lit a fire, to keep her warm.
 
 With money. Two million dollars, his son said.
 

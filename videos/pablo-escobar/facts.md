@@ -23,7 +23,7 @@
 | Lara killed 30 April 1984, aged 37, by motorbike; due to leave for Prague on 12 May | WP | |
 | Judges and Colonel Ramírez killed | EE, WP | |
 | Cano killed 17 December 1986, about 7 pm, red car, motorbike; newspaper bombed 1989 | WP, EE | presents in the car: a columnist |
-| Newspaper appears next day | widely reported, **check again** | |
+| Newspaper appears the next day, headline "¡Seguimos adelante!" | El Tiempo https://www.eltiempo.com/bogota/fotos-del-atentado-a-el-espectador-407984 and encolombia.com (search summary) | |
 | Galán 18 August 1989 | WP | courts also convicted a politician and a secret service chief |
 | Plane bomb 27 November 1989: 107 + 3; Gaviria not on board | WP | |
 | Truck bomb 6 December 1989: 63 dead, 2,248 injured | WP | "widely believed" to be the cartel |
