@@ -1,0 +1,25 @@
+She could have run. She went back in. What do you think happened to him: did he live, or did he die in that forest? Tell us, and tell us which withheld story we should open next.
+
+Links to the 3D models in this film and its thumbnails (Sketchfab, CC BY 4.0, altered):
+1930s style typewriter - w/o branding by Kuba "Volant" Wójcik: https://sketchfab.com/3d-models/1930s-style-typewriter-wo-branding-1d6009449fe84fd79454c4081eb743bf
+AIRPLANE SEAT by wiwid_thoxzz: https://sketchfab.com/3d-models/airplane-seat-f724c230a35c4e2fb1d98045a5ccbfea
+Boeing 727 200 by blender aboba: https://sketchfab.com/3d-models/boeing-727-200-69e3872e2cfd4efb96c668fd3e12caaa
+Briefcase by Bryan: https://sketchfab.com/3d-models/briefcase-2b576e4feafc42cb9064d0e8724dc54e
+Lockheed SR-71 Blackbird by Spark_Customs: https://sketchfab.com/3d-models/lockheed-sr-71-blackbird-9076a8fb5a4340a9b6e543a2e4728a9c
+Oldsmobile Cutlass Supreme Sedan '71 by Barbo: https://sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab
+PSX CRT TV by Tomitos: https://sketchfab.com/3d-models/psx-crt-tv-14c4034011ff4faebd99de03c7ab1635
+Flashlight by donnichols: https://sketchfab.com/3d-models/flashlight-98f0519806ff4c4bbfcb9c1c7a922896
+1940s Fountain Pen by HossamElrayes: https://sketchfab.com/3d-models/1940s-fountain-pen-fd21f4b935954da3aa9bfe242d3f92d6
+
+Heights on the maps, Terrain Tiles on AWS (Mapzen / Tilezen Joerd):
+ArcticDEM terrain data DEM(s) were created from DigitalGlobe, Inc., imagery and funded under National Science Foundation awards 1043681, 1559691, and 1542736
+Australia terrain data © Commonwealth of Australia (Geoscience Australia) 2017
+Austria terrain data © offene Daten Österreichs – Digitales Geländemodell (DGM) Österreich
+Canada terrain data contains information licensed under the Open Government Licence – Canada
+Europe terrain data produced using Copernicus data and information funded by the European Union - EU-DEM layers
+Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration
+Mexico terrain data source: INEGI, Continental relief, 2016
+New Zealand terrain data Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)
+Norway terrain data © Kartverket
+United Kingdom terrain data © Environment Agency copyright and/or database right 2015. All rights reserved
+United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey
