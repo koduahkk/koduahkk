@@ -93,6 +93,12 @@ Sounds, Freesound, all CC0:
 - terminal1.wav by ToXXuS (CC0): https://freesound.org/people/ToXXuS/sounds/591235/
 - Proyector16mm-2.wav by espectral (CC0): https://freesound.org/people/espectral/sounds/31021/
 - coin drop into coins by kinglseyzissou (CC0): https://freesound.org/people/kinglseyzissou/sounds/435780/
+- Airplane cabin ambience / atmosphere Airbus A330-300 by FillSoko (CC0): https://freesound.org/people/FillSoko/sounds/456092/
+- Manual banknote counting.mp3 by sounds-mp3 (CC0): https://freesound.org/people/sounds-mp3/sounds/538771/
+- Intercom static and buttons.wav by sethlind (CC0): https://freesound.org/people/sethlind/sounds/264995/
+- writing - pencil - wide 04.wav by Anthousai (CC0): https://freesound.org/people/Anthousai/sounds/337090/
+- Ice cubes in a red wine glass (mic inside the glass) by nifigasebesharik (CC0): https://freesound.org/people/nifigasebesharik/sounds/784069/
+- Parachute Opening.wav by EugeneEverett (CC0): https://freesound.org/people/EugeneEverett/sounds/596522/
 - Footsteps on wooden flooring.wav by Rickmk2 (CC0): https://freesound.org/people/Rickmk2/sounds/164315/
 - Gravel Footsteps 1 by simonjeffery13 (CC0): https://freesound.org/people/simonjeffery13/sounds/750797/
 - Walking on pavement.wav by JohnsonBrandEditing (CC0): https://freesound.org/people/JohnsonBrandEditing/sounds/244310/
