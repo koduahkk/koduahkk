@@ -112,7 +112,7 @@ def shot_runway():
     for q in [j, *a]: q.matrix_world = M @ q.matrix_world
     door = M @ Vector((-2.2, 12.86, 3.6)); print("sit door", door); lamp(door, door + (M.to_3x3() @ Vector((-1, 0, -.8))) * 3, 260, .8, "#ffbe68")
     P = (E("TX", .42), 0, 0); f = dressed("Female_Adult_15", dye=(.66, .03, .06), height=1.68, at=P, yaw=E("TW", .10), face={"AU_01_InnerBrowRaiser": 1.2, "AU_05_UpperLidRaiser": .7, "AK_25_JawOpen": .2, "AK_46_MouthStretchLeft": .4, "AK_47_MouthStretchRight": .4, "AK_13_EyeLookInLeft": .9, "AK_16_EyeLookOutRight": .9}, aims={"L UpperArm": (.20, -.12, -1), "L Forearm": (-.02, -1, -.12), "R UpperArm": (-.20, -.12, -1), "R Forearm": (.02, -1, -.12), "Neck": (.0, -.1, 1)})
-    b = moneybag(Vector(P) + Vector((.0, E("BY", -.31), E("BZ", .90))), E("BW", .40), .30, .25)
+    b = moneybag(Vector(P) + Vector((E("BX", .02), E("BY", -.31), E("BZ", .90))), E("BW", .365), .30, .25)
     only(lamp((-1.6, -2.4, 2.4), (.6, 0, 1.4), E("KEY", 95), .5, "#ffe6c8"), [f, *b]); lamp((2.8, 2.0, 2.6), (.6, 0, 1.4), 160, .5, "#6f9dff"); lamp((-2.0, 2.4, 2.3), (.6, 0, 1.4), 150, .5, "#ffae58"); only(lamp((-22, 0, 14), at, 9000, 5, "#6f98e8"), [j, *a]); lamp((20, 34, 16), at, 9000, 5, "#4f7ad0"); R = random.Random(3); rn = mat("rain", "#bcd4ff", .3, glow="#9dbcf0", power=.6)
     for _ in range(int(E("RAIN", 330))): y = R.uniform(-1.2, 12); w = (y + 3.2) * .7; h = R.uniform(.10, .22); box((.0016 * (1 + y * .25), .002, h * (1 + y * .1)), (R.uniform(-w, w), y, R.uniform(.1, 1.4 + w * .7)), rn, 0, (0, .07, 0))
     camera((E("CX", 0), E("CY", -1.95), E("CZ", 1.40)), (E("LX", .36), 3, E("LZ", 1.58)), E("LENS", 34)); shoot("runway", [f, *b])
