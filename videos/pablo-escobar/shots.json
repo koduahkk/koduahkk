@@ -1533,6 +1533,611 @@
     "shot": 139
    },
    "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/street_p4.js",
+   "dur": 4.96667,
+   "at": 659.96667,
+   "say": "Now he's free. And it's the worst thing that could have happened to him.",
+   "params": {
+    "shot": 140
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/street_p4.js",
+   "dur": 7.5,
+   "at": 664.93333,
+   "say": "Up there, he had walls that kept his enemies out. Now everybody he has ever hurt can get to him.",
+   "params": {
+    "shot": 141
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 8.03333,
+   "at": 672.43333,
+   "say": "The state. The Americans. The rival cartel. And the friends of the two men who never came down.",
+   "params": {
+    "shot": 142
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/card_p4.js",
+   "dur": 5.5,
+   "at": 680.46667,
+   "say": "They give themselves a name. The people persecuted by Pablo Escobar.",
+   "params": {
+    "shot": 143
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 4.63333,
+   "at": 685.96667,
+   "say": "And they do exactly what he always did. They burn his houses.",
+   "params": {
+    "shot": 144
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.46667,
+   "at": 690.6,
+   "say": "They kill his lawyers. They kill his men, one by one.",
+   "params": {
+    "shot": 145
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.46667,
+   "at": 696.06667,
+   "say": "For the police, one man leads the hunt. Colonel Hugo Martínez.",
+   "params": {
+    "shot": 146
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.3,
+   "at": 701.53333,
+   "say": "In the first two weeks, back in nineteen eighty-nine, he had lost thirty men.",
+   "params": {
+    "shot": 147
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.76667,
+   "at": 706.83333,
+   "say": "He was offered six million dollars to stop.",
+   "params": {
+    "shot": 148
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 4.43333,
+   "at": 710.6,
+   "say": "Silver, or lead. He took neither.",
+   "params": {
+    "shot": 149
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/van_p4.js",
+   "dur": 6.26667,
+   "at": 715.03333,
+   "say": "And his son has become a policeman too. A young lieutenant, with a strange machine.",
+   "params": {
+    "shot": 150
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/van_p4.js",
+   "dur": 3.4,
+   "at": 721.3,
+   "say": "It can find a telephone by its radio waves.",
+   "params": {
+    "shot": 151
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/street_p4.js",
+   "dur": 5.13333,
+   "at": 724.7,
+   "say": "He sits in a van, day and night, and listens to the city.",
+   "params": {
+    "shot": 152
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 6.56667,
+   "at": 729.83333,
+   "say": "But the city is huge, and the machine isn't exact. For months, it leads them nowhere.",
+   "params": {
+    "shot": 153
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/van_p4.js",
+   "dur": 5.16667,
+   "at": 736.4,
+   "say": "And Escobar gets onto the police radio himself, and makes fun of them.",
+   "params": {
+    "shot": 154
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/street_p4.js",
+   "dur": 6.03333,
+   "at": 741.56667,
+   "say": "And the man they're looking for is getting smaller. He moves from house to house.",
+   "params": {
+    "shot": 155
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.76667,
+   "at": 747.6,
+   "say": "His son told the story later of a night in the mountains, when his little daughter was freezing.",
+   "params": {
+    "shot": 156
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 3.4,
+   "at": 753.36667,
+   "say": "So he lit a fire, to keep her warm.",
+   "params": {
+    "shot": 157
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 4.9,
+   "at": 756.76667,
+   "say": "With money. Two million dollars, his son said.",
+   "params": {
+    "shot": 158
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.26667,
+   "at": 761.66667,
+   "say": "He could burn it. There was nothing left that he could buy with it.",
+   "params": {
+    "shot": 159
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 5.2,
+   "at": 766.93333,
+   "say": "He tries to get his family out of the country. Germany sends them back on the next plane.",
+   "params": {
+    "shot": 160
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 6.96667,
+   "at": 772.13333,
+   "say": "Now they're in a hotel in Bogotá. Guarded by the police. And every line is tapped.",
+   "params": {
+    "shot": 161
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hide_p4.js",
+   "dur": 3.73333,
+   "at": 779.1,
+   "say": "He knows that. He knows it's a trap.",
+   "params": {
+    "shot": 162
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hide_p4.js",
+   "dur": 2.83333,
+   "at": 782.83333,
+   "say": "He calls anyway.",
+   "params": {
+    "shot": 163
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hide_p4.js",
+   "dur": 5.93333,
+   "at": 785.66667,
+   "say": "The second of December, nineteen ninety-three. The day after his forty-fourth birthday.",
+   "params": {
+    "shot": 164
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.1,
+   "at": 791.6,
+   "say": "He puts on a voice, and says that he's a reporter. They put him through.",
+   "params": {
+    "shot": 165
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hide_p4.js",
+   "dur": 2.96667,
+   "at": 796.7,
+   "say": "He hangs up in time. He calls again.",
+   "params": {
+    "shot": 166
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 6.2,
+   "at": 799.66667,
+   "say": "In the hotel, his son has questions from a magazine. He reads them out, one by one.",
+   "params": {
+    "shot": 167
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hide_p4.js",
+   "dur": 6.43333,
+   "at": 805.86667,
+   "say": "And his father answers. They beg him not to call any more. He calls again.",
+   "params": {
+    "shot": 168
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/van_p4.js",
+   "dur": 6.33333,
+   "at": 812.3,
+   "say": "And out there in the van sits another son. He's listening for his father, too.",
+   "params": {
+    "shot": 169
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hide_p4.js",
+   "dur": 2.03333,
+   "at": 818.63333,
+   "say": "Two minutes.",
+   "params": {
+    "shot": 170
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/van_p4.js",
+   "dur": 3.7,
+   "at": 820.66667,
+   "say": "The green line stands still.",
+   "params": {
+    "shot": 171
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/hide_p4.js",
+   "dur": 5.2,
+   "at": 824.36667,
+   "say": "The last thing his son hears is that something strange is going on.",
+   "params": {
+    "shot": 172
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 1.8,
+   "at": 829.56667,
+   "say": "They break down the door.",
+   "params": {
+    "shot": 173
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/roof_p4.js",
+   "dur": 6.46667,
+   "at": 831.36667,
+   "say": "Escobar and his bodyguard climb out at the back, onto the roof. He has no shoes on.",
+   "params": {
+    "shot": 174
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/roof_p4.js",
+   "dur": 3.93333,
+   "at": 837.83333,
+   "say": "",
+   "params": {
+    "shot": 175
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 5.13333,
+   "at": 841.76667,
+   "say": "Who fired the last shot is still disputed. A policeman, say the police.",
+   "params": {
+    "shot": 176
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/room_p4.js",
+   "dur": 6.23333,
+   "at": 846.9,
+   "say": "One of his enemies, say his enemies. He did it himself, says his son.",
+   "params": {
+    "shot": 177
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 5.03333,
+   "at": 853.13333,
+   "say": "More than twenty-five thousand people came to his funeral. Many of them wept.",
+   "params": {
+    "shot": 178
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 2.96667,
+   "at": 858.16667,
+   "say": "He had built them houses.",
+   "params": {
+    "shot": 179
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/out_p4.js",
+   "dur": 7.33333,
+   "at": 861.13333,
+   "say": "And for a long time, that was the story people told. The zoo, the money, the hippos.",
+   "params": {
+    "shot": 180
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wall_p4.js",
+   "dur": 2.66667,
+   "at": 868.46667,
+   "say": "There are T-shirts with his face on them.",
+   "params": {
+    "shot": 181
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wall_p4.js",
+   "dur": 6.7,
+   "at": 871.13333,
+   "say": "One of his houses stood there for another twenty-five years. Tourists came to take photographs.",
+   "params": {
+    "shot": 182
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wall_p4.js",
+   "dur": 6.16667,
+   "at": 877.83333,
+   "say": "In twenty nineteen, the city blew it up. It took less than three seconds.",
+   "params": {
+    "shot": 183
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wall_p4.js",
+   "dur": 6.86667,
+   "at": 884.0,
+   "say": "Today, there's a wall in that place. It is full of small holes, and the sun shines through them.",
+   "params": {
+    "shot": 184
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wall_p4.js",
+   "dur": 6.53333,
+   "at": 890.86667,
+   "say": "One hole for everyone who was killed in Medellín in those years.",
+   "params": {
+    "shot": 185
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/card_p4.js",
+   "dur": 4.76667,
+   "at": 897.4,
+   "say": "Forty-six thousand, six hundred and twelve.",
+   "params": {
+    "shot": 186
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/wall_p4.js",
+   "dur": 6.03333,
+   "at": 902.16667,
+   "say": "He didn't kill them all. But he taught a city what a life costs.",
+   "params": {
+    "shot": 187
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 4.76667,
+   "at": 908.2,
+   "say": "He bought judges, and a seat in parliament. He bought his own prison.",
+   "params": {
+    "shot": 188
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/map_p4.js",
+   "dur": 2.76667,
+   "at": 912.96667,
+   "say": "He almost bought a country.",
+   "params": {
+    "shot": 189
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/end_p4.js",
+   "dur": 5.9,
+   "at": 915.73333,
+   "say": "But on a Friday in June, when he was still nobody, somebody took his picture.",
+   "params": {
+    "shot": 190
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/end_p4.js",
+   "dur": 6.2,
+   "at": 921.63333,
+   "say": "And an old man with a lamp went down into a cellar, and looked for it.",
+   "params": {
+    "shot": 191
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/end_p4.js",
+   "dur": 7.13333,
+   "at": 927.83333,
+   "say": "",
+   "params": {
+    "shot": 192
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/table_p4.js",
+   "dur": 3.1,
+   "at": 934.96667,
+   "say": "That one was not for sale.",
+   "params": {
+    "shot": 193
+   },
+   "grade": "none"
+  },
+  {
+   "part": 4,
+   "src": "scenes/card_p4.js",
+   "dur": 2.56667,
+   "at": 938.06667,
+   "say": "",
+   "params": {
+    "shot": 194
+   },
+   "grade": "none"
   }
  ]
 }
