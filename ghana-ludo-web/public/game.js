@@ -31,10 +31,10 @@
   const role = c => (S.online ? net.role(c) : auto(c) ? 'cpu' : 'me');
   const tell = e => { if (S.online) net.did(e, S.g); };
 
-  /* ---------- sound: made here, except the die on glass (dice-sound.js) ---------- */
+  /* ---------- sound: made here, no files ---------- */
   /* Phones keep sound asleep until a finger lifts off the screen, and put it back to sleep after a call, a lock
      or another app. So every touch wakes it if it has to, and nothing is played into a sleeping one. */
-  let ac = null, out = null, glass = [], ready = null;
+  let ac = null, out = null;
   function wake() {
     if (!S.sound) return null;
     try {
@@ -44,7 +44,6 @@
         const soft = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = 2.2;      // loud enough for a small speaker, without crackling
         const level = ac.createGain(); level.gain.value = .5;      // the volume of the whole game: 1 is full, .5 is half
         out.connect(soft).connect(level).connect(ac.destination);
-        glass = []; ready = Promise.all((window.DICE_SOUNDS || []).map(s => new Promise(done => { const p = ac.decodeAudioData(Uint8Array.from(atob(s), c => c.charCodeAt(0)).buffer, b => { glass.push(b); done(); }, done); if (p) p.catch(done); })));
       }
       return ac.state === 'running' ? Promise.resolve() : ac.resume();
     } catch (e) { return null; }                           // no sound here
@@ -55,33 +54,20 @@
     const up = wake(); if (!up) return; up.catch(() => {});
     try { const s = ac.createBufferSource(); s.buffer = ac.createBuffer(1, 1, 22050); s.connect(ac.destination); s.start(0); } catch (e) { /* older phones want a first, silent sound */ }
   }, { capture: true, passive: true });
-  function sound(make) {
+  function hit(freq, len, vol, at = 0, type = 'triangle') {
     if (!S.sound || !touched || document.hidden) return;
     const asked = Date.now(), up = wake(); if (!up) return;
-    const go = () => { if (ac.state === 'running' && Date.now() - asked <= 400) make(ac.currentTime + .005); };      // too late: better silent than out of step
-    if (ac.state === 'running') go(); else up.then(go).catch(() => {});
-  }
-  function hit(freq, len, vol, at = 0, type = 'triangle') {
-    sound(now => {
-      const t = now + at, o = ac.createOscillator(), v = ac.createGain();
+    const go = () => {
+      if (ac.state !== 'running' || Date.now() - asked > 400) return;                  // too late: better silent than out of step
+      const t = ac.currentTime + at + .005, o = ac.createOscillator(), v = ac.createGain();
       o.type = type; o.frequency.setValueAtTime(freq, t); if (type === 'triangle') o.frequency.exponentialRampToValueAtTime(freq * 0.5, t + len);
       v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.001, t + len);
       o.connect(v).connect(out); o.start(t); o.stop(t + len);
-    });
-  }
-  /* One of the three real rolls, never the same twice running, and never at quite the same pitch. */
-  let lastRoll = -1;
-  function dieOnGlass() {
-    if (!touched || !wake()) return;
-    ready.then(() => sound(t => {
-      if (!glass.length) return [0, .09, .2, .28, .4, .47].forEach((d, i) => hit(700 + i % 3 * 220, .05, .22, d));      // this browser cannot read the recording
-      let k = Math.floor(Math.random() * glass.length); if (k === lastRoll) k = (k + 1) % glass.length; lastRoll = k;
-      const s = ac.createBufferSource(), x = glass[k].getChannelData(0); let a = 0; while (a < x.length && Math.abs(x[a]) < .02) a++;      // some browsers put a short silence in front
-      s.buffer = glass[k]; s.playbackRate.value = .96 + Math.random() * .08; s.connect(out); s.start(t, a / glass[k].sampleRate);
-    }));
+    };
+    if (ac.state === 'running') go(); else up.then(go).catch(() => {});
   }
   const snd = {
-    roll: dieOnGlass,
+    roll: () => [0, .09, .2, .28, .4, .47].forEach((d, i) => hit(700 + i % 3 * 220, .05, .22, d)),
     step: () => { hit(420, .06, .2); hit(1050, .03, .1); }, slam: () => { hit(150, .28, .7); hit(330, .2, .4); hit(620, .08, .4); },
     home: () => [523, 659, 784].forEach((f, i) => hit(f, .22, .2, i * .1, 'sine')),
     win: () => [523, 659, 784, 659, 784, 1047, 784, 1047].forEach((f, i) => hit(f, .3, .22, i * .15, 'sine'))
