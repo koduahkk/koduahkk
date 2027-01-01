@@ -463,10 +463,11 @@
     say(count ? `${who(L.current(g))}, your Laborer, rolled ${g.die}. Count it!` : g.dice.length > 1 ? `Count your ${list(g.dice)}, in any order.` : skip ? `${TWI[g.dice[0]]}! Kick with your ${g.dice[0]}, or leave it?` : `${TWI[g.dice[0]]}! Count your ${g.dice[0]}. Choose a piece.`);
     $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="chip${m.kicks ? ' kick' : ''}${inShort(c, m).length > 5 ? ' wide' : ''}" aria-label="${esc(label(c, m))}"><span class="long">${esc(label(c, m))}</span><span class="short"><i data-c="${c}">${m.piece + 1}</i>${esc(inShort(c, m))}</span></button>`).join('')
       + (skip ? '<button type="button" data-m="skip">Leave it</button>' : '') + (count ? '' : whyNot(g, c));
+    const born = performance.now(); $('play').scrollTop = 0;
     const near = b => { const m = moves[b.dataset.m]; if (m) { picked = m.piece; rings(); } };
     $('choices').querySelectorAll('button').forEach(b => { b.onpointerenter = b.onfocus = () => near(b); });
     $('choices').onclick = e => {
-      const v = e.target.dataset.m; if (v === undefined || busy) return;
+      const v = e.target.dataset.m; if (v === undefined || busy || (e.isTrusted && e.timeStamp - born < 250)) return;      // the buttons come up where the die was: not under a finger still tapping it
       if (v !== 'skip') return pick(moves[v]);
       clearMoves(); L.skipMove(g); tell({ t: 'skip' }); note(`${who(c)} left the kick.`); save(); next();
     };

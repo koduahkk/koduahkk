@@ -107,7 +107,6 @@ function Voice(line, who) {
     if (live() && own > LOUD) { const me = other(line.cid); if (me) talk.add(me.id); }
     for (const q of roster) {
       if (q.cid === line.cid || q.mic !== 'on') continue; const p = peers.get(q.cid), man = who(q.id); if (!man) continue;
-      const src = p?.pc.getReceivers()[0]?.getSynchronizationSources?.()[0]; if (src && src.audioLevel > LOUD && performance.timeOrigin + src.timestamp > now - 1500 || src && src.audioLevel > LOUD && src.timestamp > now - 1500) p.loud = now;
       ready.push(man.name); if (p && now - p.loud < 600) { talk.add(q.id); names.push(man.name); }
     }
     const b = $('mic'); b.disabled = !able || asking; b.setAttribute('aria-pressed', mic === 'on'); b.classList.toggle('loud', !!live() && own > LOUD);
@@ -120,6 +119,9 @@ function Voice(line, who) {
   $('mic').onclick = tap;
   $('ears').onclick = () => { deaf = !deaf; for (const p of peers.values()) p.audio.muted = deaf; paint(); };
   addEventListener('pointerup', () => { if (blocked) for (const p of peers.values()) if (p.audio.srcObject) hear(p); }, { passive: true });
+  setInterval(() => {                                      // looked at often, or a short word is missed
+    for (const p of peers.values()) { const s = p.pc.getReceivers()[0]?.getSynchronizationSources?.()[0], now = Date.now(); if (s && s.audioLevel > LOUD && Math.max(s.timestamp, performance.timeOrigin + s.timestamp > now + 6e4 ? 0 : performance.timeOrigin + s.timestamp) > now - 1500) p.loud = now; }
+  }, 50);
   setInterval(() => { if (on) paint(); }, 200);
 
   return {
