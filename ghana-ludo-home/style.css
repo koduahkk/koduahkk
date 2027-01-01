@@ -216,9 +216,12 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 /* the square. What is over scrolls inside it, under the die; the die takes the room that nothing else needs */
 .at-play #play{width:var(--s);max-width:100%;height:var(--s);display:flex;flex-direction:column;border-radius:max(12px,var(--s)*.025);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;container:square/inline-size}.at-play #play>*{flex:none}
 .at-play #roll{display:contents}.at-play #roll>*{flex:none}
-.at-play #play #turn{flex:1 0 0;min-height:82px;position:sticky;top:0;z-index:1;container-type:size;padding:0 max(14px,3.4cqw);gap:max(12px,3cqw)}.at-play #turn>div{display:grid;grid-template-columns:minmax(0,auto) 1fr;align-items:center;align-content:center;column-gap:10px}
-.at-play #who{font-size:clamp(22px,14cqh,max(34px,7.4cqw));line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #msg{grid-column:1/-1;grid-row:2;margin:0;min-height:0;font-size:clamp(14px,8.5cqh,max(19px,4.2cqw));line-height:1.28}
-.at-play #pool{margin:0;gap:4px;font-size:0;flex-wrap:nowrap}.at-play #pool .mini{width:max(26px,5.6cqw);height:max(26px,5.6cqw)}.at-play #pool .mini b{width:max(4px,.9cqw);height:max(4px,.9cqw)}
+.at-play #play #turn{flex:1 0 0;min-height:82px;position:sticky;top:0;z-index:1;container-type:size;padding:0 max(14px,3.4cqw);gap:max(12px,3cqw)}.at-play #turn>div{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:0 10px;min-width:0}
+/* the name, its sign and the small dice: on one line if they fit, else the small dice go under the name; where it is low only the message says the numbers */
+.at-play #who{flex:0 1 auto;max-width:100%;min-width:0;display:flex;align-items:center;gap:.3em}#who span{min-width:0;overflow:hidden;text-overflow:ellipsis}.pc-sign{flex:none;width:1.05em;height:.96em}.at-play #pool .mini{flex:none;margin:0}
+@container (max-height:125px){.at-play #turn #pool{display:none}}
+.at-play #who{font-size:clamp(22px,14cqh,max(34px,7.4cqw));line-height:1.25;white-space:nowrap}.at-play #msg{flex:1 1 100%;order:1;grid-column:1/-1;grid-row:2;margin:0;min-height:0;font-size:clamp(14px,8.5cqh,max(19px,4.2cqw));line-height:1.28}
+.at-play #pool{margin:3px 0 3px -4px;gap:4px;font-size:0;flex-wrap:nowrap}.at-play #pool .mini{width:max(26px,5.6cqw);height:max(26px,5.6cqw)}.at-play #pool .mini b{width:max(4px,.9cqw);height:max(4px,.9cqw)}
 .at-play #die{width:min(100cqh - 22px,42cqw);height:auto;aspect-ratio:1;padding:5%;border-radius:20%/20%}.at-play #die i{width:68%;height:auto;aspect-ratio:1}
 .at-play #timer{height:max(8px,1.6cqw);margin-top:min(-8px,-1.6cqw);position:relative;z-index:2}
 .at-play #choices{display:flex;flex-wrap:wrap;gap:0;padding:0 3px}.at-play #choices>:not(.sr){margin:6px 3px 0}.at-play #choices p{flex:1 1 100%;font-size:max(14px,3.1cqw)}

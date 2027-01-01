@@ -363,6 +363,7 @@
   /* On a phone the browser's bars come and go. The board and the square take all the height there is when the game opens, and keep that size
      until the phone is turned. Only if the bars come back over the square does it make room, once. */
   let held = 0, tall = 0;
+  const PC = '<svg class="pc-sign" viewBox="0 0 24 22" role="img" aria-label="computer"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" d="M3 2.5h18v12.5H3zM12 15v4.5M7 19.8h10"/></svg>';
   function steady() {
     const hold = view === 'play' && matchMedia('(pointer:coarse)').matches, same = held === innerWidth; if (hold && same && innerHeight >= tall) return;
     held = hold ? innerWidth : 0; tall = innerHeight; if (hold) document.body.style.setProperty('--h', tall + 'px'); else document.body.style.removeProperty('--h');
@@ -378,7 +379,7 @@
 
   function drawPlay() {
     const g = S.g, c = L.mover(g);
-    $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : auto(c) ? ' (computer)' : S.online && c === net.mySeat() ? ' (you)' : '');
+    $('turn').dataset.c = c; $('who').innerHTML = `<span>${esc(who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : !auto(c) && S.online && c === net.mySeat() ? ' (you)' : ''))}</span>${auto(c) && g.phase !== 'count' && !g.owner[c] ? PC : ''}`;
     $('scores').innerHTML = g.order.map(k => {
       const home = g.pieces[k].filter(p => p === L.HOME).length, out = g.pieces[k].filter(L.inPlay).length;
       return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.out && g.out.includes(k) ? 'Gave up' : g.phase === 'over' && g.order.length > 2 ? place(g, k) : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span></div>`;
