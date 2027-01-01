@@ -355,10 +355,10 @@
   const mini = n => `<i class="mini">${Array.from({ length: 9 }, (_, i) => `<b class="${PIPS[n].includes(i) ? 'on' : ''}"></b>`).join('')}</i>`;
   const throwDie = () => { const b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0] >= 252); return b[0] % 6 + 1; };
   const say = t => { $('msg').textContent = t; };
-  /* The record: this roll and the one before it. What comes of a roll is written behind it. */
-  const drawLog = () => { $('log').innerHTML = S.log.slice(0, 2).map(x => `<li>${esc(x)}</li>`).join(''); };
-  const rolled = (c, n) => { S.log = [`${who(c)} rolls ${n === 6 ? 'a six' : n}.`].concat(S.log.slice(0, 1)); drawLog(); };
-  const note = t => { if (!t) return; S.log[0] = S.log.length ? `${S.log[0]} ${t}` : t; drawLog(); };
+  /* The record: who threw what, this turn and the one before. Sixes come first: "double 6 and 1". */
+  const threw = d => { const n = d.filter(x => x === 6).length, rest = d.filter(x => x !== 6); return (n ? [['', '6', 'double 6', 'triple 6'][n] || `${n} times 6`] : []).concat(rest).join(' and '); };
+  const drawLog = () => { $('log').innerHTML = S.log.filter(x => x && x.d).slice(0, 2).map(x => `<li>${esc(who(x.c))} rolls ${threw(x.d)}</li>`).join(''); };
+  const rolled = (c, d) => { const old = S.log[0], more = d.length > 1 && old && old.c === c; S.log = [{ c, d }].concat(S.log.slice(more ? 1 : 0, more ? 2 : 1)); drawLog(); };      // more: still the same turn
   let clock = 0, dieOpen = false;
 
   /* While a game is open the phone must not go dark between turns. */
@@ -410,7 +410,7 @@
   function quit(c) {                                       // their pieces leave the field, whoever's turn it is
     epoch++; busy = false; clearMoves(); $('die').classList.remove('roll');
     L.giveUp(S.g, c); S.seats[c].auto = false; S.spots[c] = []; if (S.online) net.took(S.g);
-    note(`${who(c)} gives up. Their pieces leave the field.`); save(); snd.slam(); drawBoard(); next();
+    save(); snd.slam(); drawBoard(); next();
   }
   const list = d => (d.length > 1 ? d.slice(0, -1).join(', ') + ' and ' : '') + d[d.length - 1];
   function drawPool() {
@@ -454,7 +454,7 @@
     const same = (a, b) => a === b || g.pieces[c][a] === g.pieces[c][b] && (g.pieces[c][a] !== null);
     const pick = m => {
       clearMoves(); busy = true;
-      if (six) { L.countNow(g); tell({ t: 'stop' }); note(`${who(c)} counts and gives up the extra roll.`); }
+      if (six) { L.countNow(g); tell({ t: 'stop' }); }
       play(m, epoch);
     };
     const rings = () => {
@@ -472,7 +472,7 @@
     $('choices').onclick = e => {
       const v = e.target.dataset.m; if (v === undefined || busy || (e.isTrusted && e.timeStamp - born < 250)) return;      // the buttons come up where the die was: not under a finger still tapping it
       if (v !== 'skip') return pick(moves[v]);
-      clearMoves(); L.skipMove(g); tell({ t: 'skip' }); note(`${who(c)} left the kick.`); save(); next();
+      clearMoves(); L.skipMove(g); tell({ t: 'skip' }); save(); next();
     };
     rings();
     g.pieces[c].forEach((p, i) => {
@@ -520,15 +520,14 @@
 
   /* Rule 11: the Owner forgot. The Laborer picks one of the Owner's pieces to kick, or lets it go. */
   function forgot(far) {
-    const g = S.g; if (g.phase !== 'count') return; clearMoves(); note(`${who(L.mover(g))} forgot to count for ${who(L.current(g))}!`);
+    const g = S.g; if (g.phase !== 'count') return; clearMoves();
     L.forget(g); far === true ? net.took(g) : tell({ t: 'forget' }); save(); snd.slam(); next();
   }
   async function sentence(i, ep, far) {
       const g = S.g, c = L.current(g), o = g.owner[c];
       if (ep !== epoch || busy) return; busy = true; clearMoves();
       L.punish(g, i); far ? net.took(g) : tell({ t: 'punish', i }); if (i !== null) forget(o, i); save();
-      if (i === null) note(`${who(c)} lets it go.`);
-      else { note(`Kɔ fie! ${who(c)} kicks a piece of ${who(o)}'s to the house. ${who(o)} no longer counts for ${who(c)}.`); save(); snd.slam(); $(`p-${o}-${i}`).classList.add('fly'); layout(); await save(); await wait(560); $(`p-${o}-${i}`)?.classList.remove('fly'); if (ep !== epoch) return; }
+      if (i !== null) { save(); snd.slam(); $(`p-${o}-${i}`).classList.add('fly'); layout(); await save(); await wait(560); $(`p-${o}-${i}`)?.classList.remove('fly'); if (ep !== epoch) return; }
       next();
   }
   async function penalty(ep) {
@@ -542,8 +541,8 @@
   }
 
   async function play(m, ep, far) {
-    const g = S.g, c = L.mover(g), name = who(c), hit = victim(c, m), die = m.die, lab = g.phase === 'count' ? who(L.current(g)) : '';
-    const over = L.left(g, m), was = g.turn, res = L.applyMove(g, m); far ? net.took(g) : tell({ t: 'move', m: [m.piece, m.die, m.to, m.kind, +m.cut, +m.raid, +m.past] }); save();
+    const g = S.g, c = L.mover(g);
+    const res = L.applyMove(g, m); far ? net.took(g) : tell({ t: 'move', m: [m.piece, m.die, m.to, m.kind, +m.cut, +m.raid, +m.past] }); save();
     $('die').disabled = true;
     const word = { green: [6.27, 7.5], blue: [7.5, 6.27], red: [8.73, 7.5], yellow: [7.5, 8.73] }[c];
     const at = p => { const [x, y] = p === L.HOME ? word : centreOf(c, p, m.piece); put(c, m.piece, x, y, 1.12); };
@@ -559,16 +558,9 @@
     layout(); await wait(res.kicked || res.home ? 560 : 160);
     if (ep !== epoch) return;
     document.querySelectorAll('.fly').forEach(e => e.classList.remove('fly'));
-    const n = g.pieces[c].filter(p => p === L.HOME).length;
-    note(res.kicked ? `Kɔ fie! ${name} ${m.kind === 'enter' && m.cut ? 'takes the heaven way and kicks' : m.raid ? 'goes into the lane and kicks' : m.cut ? 'cuts across and kicks' : m.kind === 'back' ? 'back-kicks' : 'kicks'} ${hit} to the house.`
-      : res.home ? `${name} brings a piece home. ${n} of 4.`
-      : m.kind === 'enter' ? `Akwaaba! ${name} brings a piece out${res.tower ? ' and has a tower' : ''}.`
-      : res.tower ? `${name} builds a tower.` : lab ? `${name} counts ${lab}'s ${die}.` : '');
-    if (res.laborer) note(`${who(res.laborer)} is now ${name}'s Laborer.`);
-    if (over.length && !lab && !res.won && g.turn !== was) note(`${name} cannot count the ${list(over)}. It is lost.`);
     if (res.won) {
       busy = false; save(); drawPlay(); if (g.phase === 'over') return win();
-      note(`${name} is home: ${place(g, c).toLowerCase()}. The others play on.`); const seen = cheer(c);
+      const seen = cheer(c);
       if (!S.online) { await seen; if (ep !== epoch) return; }                     // round one phone everybody looks first
     }
     save(); next();
@@ -583,23 +575,20 @@
     busy = true; clearMoves(); $('die').disabled = true; $('die').classList.remove('ready'); $('die').classList.add('roll'); snd.roll();
     // the roll is settled, and sent to the other phones, before the die tumbles: everybody sees it tumble together
     const boss = g.owner[c], n = far ? far.d : throwDie(), had = g.dice.concat(n), moves = L.roll(g, n); far ? net.took(g) : tell({ t: 'roll', d: n }); save();
-    for (let i = 0; i < 6; i++) { face(1 + (i * 5 + 2) % 6); await wait(85); if (ep !== epoch) { if (S.g === g) rolled(c, n); return $('die').classList.remove('roll'); } }
-    $('die').classList.remove('roll'); face(n); rolled(c, n);
-    if (boss && n === 6) note(`${who(c)} is free!`);
+    for (let i = 0; i < 6; i++) { face(1 + (i * 5 + 2) % 6); await wait(85); if (ep !== epoch) { if (S.g === g) rolled(c, had); return $('die').classList.remove('roll'); } }
+    $('die').classList.remove('roll'); face(n); rolled(c, had);
     if (g.phase === 'six') {
       await wait(auto(c) ? 500 : 250); if (ep !== epoch) return;
       busy = false; save(); return next();
     }
     if (!moves.length) {
       if (had.length > 1) {                                // more than can be moved: all of it is forfeited
-        note(`${who(c)} played ${list(had)}. Too much to move, so all of it is lost.`);
         $('pool').innerHTML = '';
         say(`${list(had)} is more than you can move. You forfeit all of it.`);
         await wait(auto(c) ? 1200 : 2200); if (ep !== epoch) return;
         busy = false; save(); return next();
       }
       const serf = boss && n !== 6, none = !serf && n !== 6 && g.pieces[c].every(p => !L.inPlay(p));
-      note(`${serf ? who(boss) + ' has nothing to count.' : none ? 'Wasted: only a six counts.' : 'No move.'}`);
       say(`${TWI[n]}! ${n}. ` + (serf ? who(boss) + ' has nothing to count.' : none ? 'Only a six brings a piece out.' : 'No piece can move.'));
       await wait(auto(c) ? 800 : 1100); if (ep !== epoch) return;
       busy = false; save(); return next();
@@ -611,8 +600,8 @@
     const g = S.g, ep = epoch, i = e.i === null ? null : +e.i, now = g.phase; clearMoves();
     try {
       if (e.t === 'roll' && (now === 'roll' || now === 'six') && [1, 2, 3, 4, 5, 6].includes(e.d)) return rollNow(ep, e);
-      if (e.t === 'stop' && now === 'six') { L.countNow(g); net.took(g); note(`${who(L.mover(g))} counts and gives up the extra roll.`); return next(); }
-      if (e.t === 'skip') { const c = L.mover(g); L.skipMove(g); net.took(g); note(`${who(c)} left the kick.`); return next(); }
+      if (e.t === 'stop' && now === 'six') { L.countNow(g); net.took(g); return next(); }
+      if (e.t === 'skip') { L.skipMove(g); net.took(g); return next(); }
       if (e.t === 'quit' && L.playing(g).includes(e.c)) return quit(e.c);
       if (e.t === 'forget' && now === 'count') return forgot(true);
       if (e.t === 'punish' && now === 'penalty' && (i === null || L.penaltyPieces(g).includes(i))) return sentence(i, ep, true);
@@ -638,7 +627,7 @@
       busy = true; say(count ? `${who(L.current(S.g))}, the Laborer, rolled ${S.g.die}.` : `Counting ${list(S.g.dice)}.`); await wait(count ? 1000 : 500); if (ep !== epoch) return; if (role(c) !== 'cpu') return next();      // they took over again
       if (count && Math.random() < (S.fierce ? 0.04 : 0.1)) { if (S.online) busy = false; return hold(); }   // even the computer forgets
       const m = L.chooseMove(S.g, S.fierce); if (m) return play(m, ep);
-      L.skipMove(S.g); tell({ t: 'skip' }); note(`${who(c)} left the kick.`); save(); return next();
+      L.skipMove(S.g); tell({ t: 'skip' }); save(); return next();
     }
     if (S.assist && !count && moves.length === 1 && !moves[0].optional) { busy = true; say(`Assisted move: you count ${moves[0].die}.`); await wait(450); if (ep === epoch) play(moves[0], ep); return; }
     busy = false; offer(moves);
@@ -659,7 +648,7 @@
       } else say(g.owner[L.current(g)] ? `Only a six frees you. ${who(g.owner[L.current(g)])} counts the rest.` : 'Your turn. Tap the die.');
       return;
     }
-    if (six && !L.chooseRoll(g)) { note(`${who(L.current(g))} counts and gives up the extra roll.`); L.countNow(g); tell({ t: 'stop' }); save(); return next(); }
+    if (six && !L.chooseRoll(g)) { L.countNow(g); tell({ t: 'stop' }); save(); return next(); }
     say(six ? 'Six! Rolling again.' : 'Rolling.');
     await wait(550); if (ep !== epoch) return; if (role(L.current(g)) !== 'cpu') return next(); rollNow(ep);
   }
@@ -696,7 +685,7 @@
     enter() { if (!S.online) { offline = S; S = Object.assign(fresh(), { sound: S.sound, online: true }); } },
     exit() { if (!S.online) return; const at = view, sound = S.sound; S = offline; S.sound = sound; offline = null; save(); epoch++; busy = false; clearMoves(); if (at !== 'home') { if (at === 'online') show(); else go('online'); } else show(); },
     lobby() { const had = S.g; S.g = null; mirror(); if (view === 'play' || (had && view === 'online')) go('online'); else if (view === 'online') drawBoard(); else drawHome(); },
-    adopt(g, first) { S.g = g; if (first) { S.log = without(g); S.spots = {}; } mirror(); if (view === 'home') return show(); if (view !== 'play') return go('play'); epoch++; busy = false; $('die').classList.remove('roll'); clearMoves(); drawBoard(); next(); },
+    adopt(g, first) { S.g = g; if (first) { S.log = []; S.spots = {}; } mirror(); if (view === 'home') return show(); if (view !== 'play') return go('play'); epoch++; busy = false; $('die').classList.remove('roll'); clearMoves(); drawBoard(); next(); },
     seats() { mirror(); if (view === 'play' && busy) drawPlay(); },
     poke() { if (view !== 'play' || busy) return; next(); },
     place: c => (S.g && S.g.phase !== 'over' && !L.playing(S.g).includes(c) ? place(S.g, c) : ''),      // home already, and watching the others
@@ -706,8 +695,7 @@
     const off = S.g ? S.g.off || [] : S.online ? net.off() : view === 'home' ? [] : S.off;
     $('rules-off').hidden = !off.length; $('rules-off').textContent = `Switched off in this game: ${Settings.names(off)}.`; $('d-rules').showModal();
   }
-  const without = g => (g.off ? [`Playing without the ${Settings.names(g.off)}.`] : []);
-  function start() { epoch++; busy = false; for (const c of L.COLOURS) S.seats[c].auto = false; S.g = L.newGame(line(), S.off); S.log = without(S.g); S.spots = {}; save(); go('play'); }
+  function start() { epoch++; busy = false; for (const c of L.COLOURS) S.seats[c].auto = false; S.g = L.newGame(line(), S.off); S.log = []; S.spots = {}; save(); go('play'); }
   function stop() { epoch++; busy = false; clearMoves(); $('die').classList.remove('roll'); S.g = null; S.log = []; save(); go('setup'); }
 
   $('hand').onclick = $('lent').onclick = $('hand-list').onclick = hand;
