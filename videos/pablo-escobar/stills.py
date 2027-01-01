@@ -21,7 +21,7 @@ else:
         for i, s in enumerate(q):
             x, y = 10 + (i % 2) * (W + 10), 10 + (i // 2) * R; im.paste(Image.open(f"{out}/{s['id']:03d}.jpg").resize((W, 540), Image.LANCZOS), (x, y)); d.text((x + 6, y + 550), str(s["id"]), font=fb, fill="#b8281c"); line, yy = "", y + 552
             for w in (s["say"] or ("(title card)" if s["id"] == 10 else "(no words)")).split():
-                if d.textlength(line + " " + w, font=f) > W - 80: d.text((x + 62, yy), line, font=f, fill="#1d1f22"); yy += 32; line = w
+                if d.textlength(line + " " + w, font=f) > W - 100: d.text((x + 84, yy), line, font=f, fill="#1d1f22"); yy += 32; line = w
                 else: line = (line + " " + w).strip()
-            d.text((x + 62, yy), line, font=f, fill="#1d1f22")
+            d.text((x + 84, yy), line, font=f, fill="#1d1f22")
         p = os.path.join(H, "out", "boards", f"part{part}_{'abcdef'[k // per]}.jpg"); im.save(p, quality=88); print(p, im.size)
