@@ -196,38 +196,39 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 #ticket+#talk{margin-top:12px;border-radius:12px}#talk button{display:flex;align-items:center;gap:8px;min-height:48px}
 #mic{background:var(--yellow);color:var(--ink)}#mic b{font-weight:800}#mic[aria-pressed=true]{background:var(--red);color:#fff}#mic[aria-pressed=true] .slash{display:none}#mic.loud{box-shadow:0 0 0 4px var(--yellow)}
 #ears{background:#ffffff22;color:var(--cream)}.talks{outline:4px solid var(--yellow);outline-offset:-4px}.talks b::after{content:" \1F50A"}.pl.talks[data-c=yellow]{outline-color:var(--red)}
-/* the play screen on phones: the board from edge to edge, a dark gap, and everything else in one square, centred at the bottom */
-/* --h: the height of the screen, held still by game.js on phones, where the browser's bars come and go. --s: the side of the square */
-.at-play{--h:100vh;--s:min(430px,100vw - 32px)}@supports(height:1svh){.at-play{--h:100svh}}.at-play #play{justify-self:center}
-@media(min-width:900px){.at-play{--s:min((94vw - 28px)/2.35,(1212px - 6vw)/2.35,var(--h) - 126px)}}
+/* the play screen on phones and on every other screen: one layout, in two positions. Upright: the board, a dark gap, and everything else in one square under it.
+   Sideways, which is also every computer: the board on the left and the square on the right. All sizes come from the screen. */
+/* --h: the height of the screen, held still by game.js on phones, where the browser's bars come and go. --t: the height of the top line. --b: the board. --s: the side of the square */
+.at-play{--h:100vh;--e:calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));--w:calc(100vw - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))}@supports(height:1svh){.at-play{--h:100svh}}
 .at-play{touch-action:manipulation;-webkit-tap-highlight-color:#0000}.at-play #die{user-select:none;-webkit-user-select:none}
-@media(max-width:699px) and (orientation:portrait){
-.at-play #top{flex-wrap:nowrap;height:44px;padding:0 6px 0 12px}.at-play #brand{font-size:21px;white-space:nowrap;padding:12px 0}.at-play nav{flex-wrap:nowrap}.at-play nav button{font-size:14px;padding:8px 7px;white-space:nowrap}
-.at-play main{display:flex;flex-direction:column;gap:0;padding:0;max-width:none;min-height:calc(var(--h) - 44px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-.at-play{--b:min(100vw,max(272px,var(--h) - 336px));--s:min(100vw,max(222px,var(--h) - var(--b) - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}.at-play #boardwrap{max-width:var(--b);margin:10px auto}.at-play #board{filter:none}
-.at-play #play{margin:auto auto 0}}
+.at-play #top{flex-wrap:nowrap;height:var(--t)}.at-play #brand{white-space:nowrap;font-size:calc(var(--t)*.48);padding:0;line-height:var(--t)}.at-play nav{flex-wrap:nowrap}.at-play nav button{white-space:nowrap}
+.at-play #boardwrap{width:var(--b);max-width:none}.at-play #board{filter:none}
+@media(orientation:portrait){
+.at-play{--t:clamp(44px,7vw,84px);--b:min(100vw,max(272px,var(--h) - var(--t) - 20px - max(272px,var(--h)*.38)));--s:min(100vw,max(222px,var(--h) - var(--b) - var(--t) - 20px - var(--e)))}
+.at-play #top{padding:0 max(6px,1.5vw) 0 max(12px,3vw)}.at-play nav button{font-size:clamp(14px,2.3vw,24px);padding:8px max(7px,1.6vw)}
+.at-play main{display:flex;flex-direction:column;gap:0;padding:0;max-width:none;min-height:calc(var(--h) - var(--t) - var(--e))}
+.at-play #boardwrap{margin:10px auto}.at-play #play{margin:auto auto 0}}
 @media(max-width:350px) and (orientation:portrait){.at-play #brand{font-size:17px}.at-play nav button{font-size:13px;padding:8px 5px}}
-@media(orientation:landscape) and (max-height:500px){
-.at-play #top{height:40px;padding:0 12px}.at-play #brand{font-size:20px;padding:8px 0}.at-play nav button{min-height:40px;padding:6px 10px;font-size:14px}
-.at-play main{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px 10px 0 4px;align-items:start;max-width:none}
-.at-play #boardwrap{width:calc(var(--h) - 52px);max-width:54vw;margin:0;position:sticky;top:8px}.at-play #board{filter:none}
-.at-play{--s:calc(var(--h) - 48px)}.at-play #play{justify-self:center;align-self:start}}
+@media(orientation:landscape){
+.at-play{--t:clamp(40px,var(--h)*.075,120px);--r:max(222px,var(--h) - var(--t) - 8px - var(--h)*.012 - var(--e));--s:max(222px,min(var(--r),var(--w)*.49 - 10px));--b:var(--s)}
+.at-play #top{padding:0 max(12px,1.6vw)}.at-play nav button{min-height:40px;font-size:max(14px,var(--t)*.27);padding:0 max(10px,var(--t)*.22)}
+.at-play main{display:flex;justify-content:space-evenly;align-items:center;gap:0;padding:0;max-width:none;height:calc(var(--r) + 8px);min-height:0}
+.at-play #boardwrap{flex:none;margin:0;position:static}.at-play #play{flex:none;margin:0}}
 /* there, but not to be seen: for screen readers */
 .sr{position:absolute;width:1px;height:1px;min-height:0!important;padding:0!important;overflow:hidden;clip-path:inset(50%)}
 /* the square. What is over scrolls inside it, under the die; the die takes the room that nothing else needs */
-.at-play #play{width:var(--s);max-width:100%;height:var(--s);display:flex;flex-direction:column;border-radius:12px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;container:square/inline-size}.at-play #play>*{flex:none}
+.at-play #play{width:var(--s);max-width:100%;height:var(--s);display:flex;flex-direction:column;border-radius:max(12px,var(--s)*.025);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;container:square/inline-size}.at-play #play>*{flex:none}
 .at-play #roll{display:contents}.at-play #roll>*{flex:none}
-.at-play #play #turn{flex:1 0 0;min-height:82px;position:sticky;top:0;z-index:1;container-type:size;padding:0 14px;gap:12px}.at-play #turn>div{display:grid;grid-template-columns:minmax(0,auto) 1fr;align-items:center;align-content:center;column-gap:10px}
-.at-play #who{font-size:clamp(22px,14cqh,34px);line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #msg{grid-column:1/-1;grid-row:2;margin:0;min-height:0;font-size:clamp(14px,8.5cqh,19px);line-height:1.28}
-.at-play #pool{margin:0;gap:4px;font-size:0;flex-wrap:nowrap}.at-play #pool .mini{width:26px;height:26px}.at-play #pool .mini b{width:4px;height:4px}
-.at-play #die{width:min(100cqh - 22px,42cqw,190px);height:auto;aspect-ratio:1;padding:5%;border-radius:20%/20%}.at-play #die i{width:68%;height:auto;aspect-ratio:1}
-.at-play #timer{height:8px;margin-top:-8px;position:relative;z-index:2}
-.at-play #choices{display:flex;flex-wrap:wrap;gap:0;padding:0 3px}.at-play #choices>:not(.sr){margin:6px 3px 0}.at-play #choices p{flex:1 1 100%;font-size:14px}
-.at-play #choices button:not(.sr){flex:1 1 40%;min-height:44px;padding:4px 8px;font-size:15px;line-height:1.15;text-align:center}
-.at-play #stall,.at-play #lent div{padding:6px 10px;font-size:14px}.at-play #talk{flex-wrap:nowrap;gap:8px;padding:5px 6px}.at-play #talk p{order:0;flex:1 1 0;min-height:0;font-size:13px;max-height:2.6em;overflow:hidden}.at-play #talk button{min-height:42px;padding:6px 10px;font-size:14px;white-space:nowrap}
-.at-play #log{padding:6px 10px 0;font-size:14px;line-height:1.3;min-height:0}.at-play #log li{padding:0}.at-play #log li+li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #log:empty{padding:0}
-.at-play #hand{padding:6px 6px 6px;gap:6px;flex-wrap:nowrap}.at-play #hand button{flex:1 1 0;padding:5px 8px;font-size:14px;line-height:1.2}.at-play #speed-box{padding:0 6px 6px}.at-play #speed-box button{padding:5px 8px;font-size:14px}
+.at-play #play #turn{flex:1 0 0;min-height:82px;position:sticky;top:0;z-index:1;container-type:size;padding:0 max(14px,3.4cqw);gap:max(12px,3cqw)}.at-play #turn>div{display:grid;grid-template-columns:minmax(0,auto) 1fr;align-items:center;align-content:center;column-gap:10px}
+.at-play #who{font-size:clamp(22px,14cqh,max(34px,7.4cqw));line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #msg{grid-column:1/-1;grid-row:2;margin:0;min-height:0;font-size:clamp(14px,8.5cqh,max(19px,4.2cqw));line-height:1.28}
+.at-play #pool{margin:0;gap:4px;font-size:0;flex-wrap:nowrap}.at-play #pool .mini{width:max(26px,5.6cqw);height:max(26px,5.6cqw)}.at-play #pool .mini b{width:max(4px,.9cqw);height:max(4px,.9cqw)}
+.at-play #die{width:min(100cqh - 22px,42cqw);height:auto;aspect-ratio:1;padding:5%;border-radius:20%/20%}.at-play #die i{width:68%;height:auto;aspect-ratio:1}
+.at-play #timer{height:max(8px,1.6cqw);margin-top:min(-8px,-1.6cqw);position:relative;z-index:2}
+.at-play #choices{display:flex;flex-wrap:wrap;gap:0;padding:0 3px}.at-play #choices>:not(.sr){margin:6px 3px 0}.at-play #choices p{flex:1 1 100%;font-size:max(14px,3.1cqw)}
+.at-play #choices button:not(.sr){flex:1 1 40%;min-height:max(44px,9.6cqw);padding:4px 8px;font-size:max(15px,3.3cqw);line-height:1.15;text-align:center}
+.at-play #stall,.at-play #lent div{padding:6px max(10px,2.2cqw);font-size:max(14px,3.1cqw)}.at-play #talk{flex-wrap:nowrap;gap:8px;padding:5px 6px}.at-play #talk p{order:0;flex:1 1 0;min-height:0;font-size:max(13px,2.9cqw);max-height:2.6em;overflow:hidden}.at-play #talk button{min-height:max(42px,9.2cqw);padding:6px max(10px,2.2cqw);font-size:max(14px,3.1cqw);white-space:nowrap}
+.at-play #log{padding:max(6px,1.4cqw) max(10px,2.2cqw) 0;font-size:max(14px,3.1cqw);line-height:1.3;min-height:0}.at-play #log li{padding:0}.at-play #log li+li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #log:empty{padding:0}
+.at-play #hand{padding:6px 6px 6px;gap:6px;flex-wrap:nowrap}.at-play #hand button{flex:1 1 0;min-height:max(44px,9.2cqw);padding:5px 8px;font-size:max(14px,3.1cqw);line-height:1.2}.at-play #speed-box{padding:0 6px 6px}.at-play #speed-box button{min-height:max(44px,9.2cqw);padding:5px 8px;font-size:max(14px,3.1cqw)}
 @container square (max-width:329px){.at-play #play #turn{padding:0 10px;gap:8px}.at-play #hand button,.at-play #speed-box button{font-size:13px}#mic b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.at-play #talk p,.at-play #talk #ears{font-size:12px}}
-@container square (max-width:274px){.at-play #play #turn{min-height:86px}.at-play #log{padding-top:4px;font-size:13px}.at-play #hand{padding-block:4px}.at-play #hand button,.at-play #speed-box button{min-height:38px;font-size:12px;padding:3px 6px}}
-@media(min-width:700px) and (max-width:899px) and (orientation:portrait){.at-play{--s:clamp(300px,var(--h) - 626px,100vw - 32px)}.at-play #boardwrap{max-width:clamp(420px,var(--h) - var(--s) - 140px,680px)}}
+@container square (max-width:274px){.at-play #msg{font-size:13px;line-height:1.2}.at-play #who{font-size:20px;line-height:1.15}.at-play #play #turn{min-height:86px}.at-play #log{padding-top:4px;font-size:13px}.at-play #hand{padding-block:4px}.at-play #hand button,.at-play #speed-box button{min-height:38px;font-size:12px;padding:3px 6px}}
 @media(min-width:900px){.who{grid-template-columns:auto auto}.who button{font-size:15px;padding-inline:2px}}@media(min-width:900px) and (max-width:1199px){.people{grid-template-columns:minmax(0,1fr)}}
