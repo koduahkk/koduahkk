@@ -205,10 +205,12 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 .at-play #boardwrap{margin:10px auto}.at-play #play{margin:auto auto 0}}
 @media(max-width:350px) and (orientation:portrait){.at-play #brand{font-size:17px}.at-play nav button{font-size:13px;padding:8px 5px}}
 @media(orientation:landscape){
-.at-play{--t:clamp(40px,var(--h)*.075,120px);--r:max(222px,var(--h) - var(--t) - 8px - var(--h)*.012 - var(--e));--s:max(222px,min(var(--r),var(--w)*.49 - 10px));--b:var(--s)}
+.at-play{--t:clamp(40px,var(--h)*.075,120px);--r:max(222px,var(--h) - var(--t) - 8px - var(--h)*.012 - var(--e));--b:max(222px,min(var(--r),var(--w)*.49 - 10px));--s:var(--b)}
 .at-play #top{padding:0 max(12px,1.6vw)}.at-play nav button{min-height:40px;font-size:max(14px,var(--t)*.27);padding:0 max(10px,var(--t)*.22)}
 .at-play main{display:flex;justify-content:space-evenly;align-items:center;gap:0;padding:0;max-width:none;height:calc(var(--r) + 8px);min-height:0}
 .at-play #boardwrap{flex:none;margin:0;position:static}.at-play #play{flex:none;margin:0}}
+/* computers and tablets: the roll board is smaller than the ludo board, never under half of it, and the two stand together in the middle */
+@media(orientation:landscape) and (min-height:501px){.at-play{--s:min(var(--b),max(var(--b)*.5,min((94vw - 28px)/2.35,(1212px - 6vw)/2.35,var(--h) - 126px)))}.at-play main{justify-content:center;gap:clamp(14px,2.2vw,60px)}}
 /* there, but not to be seen: for screen readers */
 .sr{position:absolute;width:1px;height:1px;min-height:0!important;padding:0!important;overflow:hidden;clip-path:inset(50%)}
 /* the square. What is over scrolls inside it, under the die; the die takes the room that nothing else needs */
