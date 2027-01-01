@@ -9,11 +9,13 @@ function Online(game) {
   let id = store(WHO); if (!/^[a-z0-9]{12,40}$/.test(id)) { id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => (b % 36).toString(36)).join(''); store(WHO, id); }
 
   let room = null, code = '', stop = null, working = false;      // room: the last one the store told us about
-  let seq = 0, inbox = [], pending = [], sending = false, later = null, lost = false, since = Date.now(), opening = null;
+  let seq = 0, inbox = [], owe = false, from = 0, sending = false, later = null, lost = false, since = Date.now(), opening = null;
   let key = '', stored = { rev: -1, seq: 0 }, deaf = null;       // key: the play this board stands at; it may be ahead of the store for a moment
 
   const shown = new Map();                                 // play number -> key, for what this board has shown
-  const mark = () => { shown.set(seq, key); shown.delete(seq - 60); };
+  const mark = () => { shown.set(seq, key); shown.delete(seq - 210); };
+  let tail = [];                                           // the last plays this board has shown, with the board after each: what the store may still be missing
+  const keep = e => { tail.push({ e, n: seq, g: Rooms.cleanGame(game.now()) }); if (tail.length > 200) tail.shift(); };
 
   /* ---------- words ---------- */
   const WHY = {
@@ -33,11 +35,11 @@ function Online(game) {
   }
   function enter(c, r) {
     code = c; store(SPOT, c); tab(1); store(SPOT + '-name', r.seats[Rooms.seatOf(r, id)].name);
-    okd = null; tapped.clear(); room = null; later = null; pending = []; inbox = []; lost = false; stored = { rev: -1, seq: 0 }; tell('');
+    okd = null; tapped.clear(); room = null; later = null; owe = false; tail = []; inbox = []; lost = false; stored = { rev: -1, seq: 0 }; tell('');
     game.enter(); take(r); if (stop) stop(); if (deaf) deaf(); stop = Link.watch(c, take); deaf = Link.listen(c, hear);
   }
   function out(text) {
-    if (stop) stop(); if (deaf) deaf(); stop = deaf = null; room = null; later = null; code = ''; pending = []; inbox = []; lost = false; store(SPOT, ''); tab(''); bar();
+    if (stop) stop(); if (deaf) deaf(); stop = deaf = null; room = null; later = null; code = ''; owe = false; tail = []; inbox = []; lost = false; store(SPOT, ''); tab(''); bar();
     game.exit(); tell(text); draw();
   }
   const join = c => busily('Looking for the room…', async () => {
@@ -74,7 +76,7 @@ function Online(game) {
     if (raw === null) { if (code) out('The room has closed.'); return; }
     const r = Rooms.clean(raw); if (!r) return; if (r.rev > stored.rev) stored = { rev: r.rev, seq: r.seq };
     if (room && r.rev <= room.rev) return;
-    if (sending || pending.length) { if (!later || r.rev > later.rev) later = r; return; }      // ours first; then look again
+    if (sending || owe) { if (!later || r.rev > later.rev) later = r; return; }      // ours first; then look again
     if (!Rooms.seatOf(r, id)) return out('You are no longer in that room.');
     const old = room; room = r;
     const seats = !old || JSON.stringify(old.seats) !== JSON.stringify(r.seats);
@@ -95,55 +97,76 @@ function Online(game) {
   const level = () => JSON.stringify(Rooms.cleanGame(game.now())) === JSON.stringify(room.g);
   /* Straight from the other phone, before the store has it. The store has the last word: see take() and the watch below. */
   function hear(d) {
-    if (!room || room.status !== 'play' || d.round !== room.round || view() !== 'play' || !d.e || d.n !== seq + inbox.length + 1) return;
-    if (d.a !== undefined && d.a !== (inbox.length ? inbox[inbox.length - 1].k : key)) return;      // it follows a play that did not count
-    inbox.push(Object.assign({}, d.e, { n: d.n })); game.poke();
+    if (!room || room.status !== 'play' || d.round !== room.round || view() !== 'play') return;
+    const was = inbox.length;
+    for (const x of (Array.isArray(d.past) ? d.past.slice(-8) : []).concat(d)) {      // the plays before it come along, in case one got lost on the way
+      if (!x || !x.e || x.n !== seq + inbox.length + 1) continue;
+      if (x.a !== undefined && x.a !== (inbox.length ? inbox[inbox.length - 1].k : key)) break;      // it follows a play that did not count
+      inbox.push(Object.assign({}, x.e, { n: x.n }));
+    }
+    if (inbox.length > was) game.poke();
   }
+  function shout() {
+    const line = tail.slice(-8).map(x => ({ n: x.n, a: shown.get(x.n - 1), e: x.e })), last = line.pop();
+    if (last) Link.shout(code, { round: room.round, n: last.n, a: last.a, e: last.e, past: line });
+  }
+  setInterval(() => { if (room && room.status === 'play' && room.seq < seq && Date.now() - since > 1000) shout(); }, 1500);      // again, until the store has it
   /* The safety net: a board that stays different from the room for three seconds, with nothing under way, takes the room's. */
   let odd = 0;
   setInterval(() => {
-    const quiet = room && room.status === 'play' && view() === 'play' && !sending && !pending.length && !inbox.length;
+    const quiet = room && room.status === 'play' && view() === 'play' && !sending && !owe && !inbox.length;
     odd = quiet && (room.seq > seq || (room.seq === seq && !level())) ? odd + 1 : 0;
     if (odd > 2) { odd = 0; adopt(); }
   }, 1000);
-  setInterval(() => { if (room && room.status === 'play' && room.seq < seq && !sending && !pending.length && Date.now() - since > 6000) adopt(); }, 1000);
-  function adopt(fresh) { key = Rooms.lastKey(room); seq = room.seq; shown.clear(); mark(); inbox = []; since = Date.now(); bar(); game.adopt(JSON.parse(JSON.stringify(room.g)), fresh); }
+  /* The store is behind this board: the phone that made the last play has a slow or broken connection. The board never goes
+     back for that. This phone saves the missing plays instead. */
+  setInterval(() => { if (room && room.status === 'play' && room.seq < seq && !sending && !owe && Date.now() - since > 5000) { owe = true; from = room.seq; send(); } }, 1000);
+  function adopt(fresh) { key = Rooms.lastKey(room); seq = room.seq; shown.clear(); mark(); tail = []; inbox = []; since = Date.now(); bar(); game.adopt(JSON.parse(JSON.stringify(room.g)), fresh); }
   const took = () => {                                      // a play from another phone is now on this board too
-    const e = inbox.shift(); seq = e.n; key = e.k; mark(); since = Date.now();
-    if (!inbox.length && room && seq === room.seq && !level()) setTimeout(() => { if (room && room.status === 'play' && seq === room.seq && !pending.length && !sending) adopt(); });
+    const e = inbox.shift(); seq = e.n; key = e.k; mark(); keep(e); since = Date.now();
+    if (!inbox.length && room && seq === room.seq && !level()) setTimeout(() => { if (room && room.status === 'play' && seq === room.seq && !owe && !sending) adopt(); });
   };
-  function did(e, g) {
+  function did(e) {
     const play = Object.assign({ k: Math.random().toString(36).slice(2, 10) }, e);
-    pending.push({ e: play, after: key, g: Rooms.cleanGame(g) }); seq++; key = play.k; mark(); since = Date.now();
-    Link.shout(code, { round: room.round, n: seq, a: pending[pending.length - 1].after, e: play }); send();
+    if (!owe) { owe = true; from = seq; } seq++; key = play.k; mark(); keep(play); since = Date.now();
+    shout(); send();
   }
+  /* Brings the store level with this board: whatever it is missing, from this phone or another, in the order it was played. */
   async function send() {
     if (sending) return; sending = true;
     await null;                                            // plays made in one go travel together
-    while (pending.length && room) {
-      const batch = pending.splice(0), c = code, last = batch[batch.length - 1], base = seq - batch.length, round = room.round, was = JSON.stringify(room.seats);
-      const lostOut = () => later && shown.has(later.seq) && shown.get(later.seq) !== Rooms.lastKey(later);      // somebody was first
-      for (let i = 0; stored.seq < base && i < 60 && c === code && !lostOut(); i++) await new Promise(f => setTimeout(f, 100));   // the play before ours is still on its way
+    while (owe && room) {
+      const c = code, round = room.round;
+      for (let i = 0; stored.seq < from && i < 25 && c === code; i++) await new Promise(f => setTimeout(f, 100));      // the play before ours is probably on its way
+      if (c !== code) { sending = false; return; }
+      owe = false; const top = seq, last = key, was = JSON.stringify(room.seats); let had = false;
       for (;;) {
         try {
-          let had = false;
           const r = await Link.change(c, d => {
-            const now = Rooms.clean(d); if (!now) return null;
-            if (now.ev.some(e => e.k === last.e.k)) { had = true; return null; }      // it did arrive, only the answer was lost
-            return Rooms.play(now, id, round, base, batch.map(b => b.e), last.g, batch[0].after);
+            const now = Rooms.clean(d); had = false; if (!now || now.round !== round) return null;
+            if (now.ev.some(e => e.k === last)) { had = true; return null; }      // it is there: sent by another phone, or only the answer was lost
+            const more = tail.filter(x => x.n > now.seq && x.n <= top), key = Rooms.lastKey(now);
+            if (shown.get(now.seq) !== key || more.length !== top - now.seq) return null;
+            const next = Rooms.play(now, id, round, now.seq, more.map(x => x.e), more[more.length - 1].g, key);
+            if (next) next.rev = Math.max(next.rev, room.rev + 1, stored.rev + 1);      // newer than anything a phone has seen
+            return next;
           });
           if (c !== code) { sending = false; return; }
           lost = false; const now = r.room && Rooms.clean(r.room); if (now && now.rev > stored.rev) stored = { rev: now.rev, seq: now.seq };
-          if (!now) { sending = false; pending = []; return out('The room has closed.'); }
+          if (!now) { sending = owe = false; return out('The room has closed.'); }
           if (r.ok) room = now;
-          else if (had && now.seq === base + batch.length) room = now;
-          else { const best = later && later.rev > now.rev ? later : now; pending = []; later = null; sending = false; seq = -1; room.rev = -1; return take(best); }     // somebody was first: theirs counts
+          else if (had) { if (!later || now.rev > later.rev) later = now; }
+          else { const best = later && later.rev > now.rev ? later : now; owe = false; later = null; sending = false; seq = -1; room.rev = -1; return take(best); }     // somebody was first: theirs counts
           if (JSON.stringify(room.seats) !== was) game.seats();
           break;
         } catch (e) { if (c !== code) { sending = false; return; } lost = true; bar(); await new Promise(f => setTimeout(f, 2000)); }
       }
     }
     sending = false; bar(); if (later) { const r = later; later = null; take(r); }
+  }
+  /* Waits until the store has every play shown here. */
+  async function settled() {
+    for (let i = 0; i < 80 && room && room.status === 'play' && (room.seq < seq || sending || owe); i++) { if (!sending && !owe) { owe = true; from = room.seq; send(); } await new Promise(f => setTimeout(f, 150)); }
   }
 
   /* ---------- who does what ---------- */
@@ -250,9 +273,9 @@ function Online(game) {
 
   return {
     get on() { return !!room; }, get code() { return code; }, remembered: () => !!store(SPOT), stay: () => tab(''), here: () => !!tab(),
-    role, did, took, peek: () => inbox[0], fix: () => { if (room && room.status === 'play') adopt(); }, resume, draw, leave, pics,
+    role, did, took, peek: () => inbox[0], fix: () => { inbox = []; if (!room || room.status !== 'play') return; if (room.seq >= seq) adopt(); else game.poke(); }, resume, draw, leave, pics,
     colours: () => COL.filter(c => room && room.seats[c]), mySeat: mine, seats: () => (room ? room.seats : {}),
-    auto: on => ask(r => Rooms.auto(r, id, on)), giveUp: () => ask(r => Rooms.giveUp(r, id, Math.random().toString(36).slice(2, 10))),
+    auto: on => ask(r => Rooms.auto(r, id, on)), giveUp: () => settled().then(() => ask(r => Rooms.giveUp(r, id, Math.random().toString(36).slice(2, 10)))),
     off: () => (room ? room.off : []), host, star: s => ask(r => Rooms.star(r, id, s)), again: () => ask(r => Rooms.again(r, id))
   };
 }
