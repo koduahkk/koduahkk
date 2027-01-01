@@ -1,0 +1,561 @@
+{
+ "plan": "plan.json",
+ "key": "D",
+ "seed": 11,
+ "level": 0,
+ "themes": {
+  "photo": {
+   "stands_for": "the photograph, and the old man who goes to look for it: down the stairs, and up again with something in his hand",
+   "notes": "5:1 4:0.5 3:0.5 1:2 | 2:1 4:1 5:1 1:1"
+  },
+  "price": {
+   "stands_for": "Escobar: one big jump up, because everything can be bought, and then step by step down",
+   "notes": "1:1 6:2 5:1 | 3:1.5 2:0.5 1:2"
+  }
+ },
+ "cues": [
+  {
+   "from": 1,
+   "to": 4,
+   "style": "dread",
+   "why": "a clock, a man without shoes; something is already wrong",
+   "end": "into"
+  },
+  {
+   "from": 5,
+   "to": 7,
+   "style": "pulse",
+   "why": "the van comes closer while he talks; it stops dead at two minutes",
+   "end": "cut"
+  },
+  {
+   "from": 10,
+   "to": 10,
+   "style": "dread",
+   "why": "the title: his tune, alone, high up and then down",
+   "theme": [
+    {
+     "name": "price",
+     "at": 10,
+     "notes": 3,
+     "lead": "celli",
+     "loud": 1.5
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 11,
+   "to": 14,
+   "style": "puzzle",
+   "why": "an ordinary day, a car, a tyre",
+   "end": "hang"
+  },
+  {
+   "from": 16,
+   "to": 16,
+   "style": "lonely",
+   "why": "the flash: three notes nobody notices",
+   "theme": [
+    {
+     "name": "photo",
+     "at": 16,
+     "notes": 3,
+     "lead": "glock",
+     "loud": 1.6
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 18,
+   "to": 19,
+   "style": "puzzle",
+   "why": "everything can be made to disappear",
+   "end": "cut"
+  },
+  {
+   "from": 21,
+   "to": 22,
+   "style": "dread",
+   "why": "an envelope, a bullet; nothing under the two words",
+   "end": "cut"
+  },
+  {
+   "from": 24,
+   "to": 26,
+   "style": "march",
+   "why": "money by the tonne: his tune goes up in the world",
+   "theme": [
+    {
+     "name": "price",
+     "at": 25,
+     "lead": "trumpet"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 30,
+   "to": 32,
+   "style": "wonder",
+   "why": "a hill without light, and then the floodlights",
+   "theme": [
+    {
+     "name": "price",
+     "at": 31,
+     "lead": "horn"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 34,
+   "to": 37,
+   "style": "wry",
+   "why": "a smuggler in a pale suit, and the guards salute",
+   "theme": [
+    {
+     "name": "price",
+     "at": 35,
+     "notes": 4,
+     "lead": "bassoon"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 39,
+   "to": 40,
+   "style": "pulse",
+   "why": "one man says it out loud; nothing under the smile",
+   "end": "cut"
+  },
+  {
+   "from": 43,
+   "to": 44,
+   "style": "puzzle",
+   "why": "the old man has seen something: the three notes again",
+   "theme": [
+    {
+     "name": "photo",
+     "at": 43,
+     "notes": 3,
+     "lead": "clarinet",
+     "loud": 1.4
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 46,
+   "to": 48,
+   "style": "puzzle",
+   "why": "down the stairs, among the paper; it stops when he finds it",
+   "theme": [
+    {
+     "name": "photo",
+     "at": 46,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 51,
+   "to": 51,
+   "style": "lonely",
+   "why": "a few lines, and a face",
+   "theme": [
+    {
+     "name": "photo",
+     "at": 51,
+     "notes": 4,
+     "lead": "celli",
+     "octave": -1,
+     "loud": 0.8
+    }
+   ],
+   "end": "into",
+   "loud": 0.7
+  },
+  {
+   "from": 52,
+   "to": 54,
+   "style": "chase",
+   "why": "the presses; the whole country",
+   "end": "cut"
+  },
+  {
+   "from": 55,
+   "to": 55,
+   "style": "dread",
+   "why": "his tune, without the jump of joy",
+   "theme": [
+    {
+     "name": "price",
+     "at": 55,
+     "notes": 3,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 57,
+   "to": 58,
+   "style": "lonely",
+   "why": "twelve days too late; silence when the headlight comes",
+   "end": "cut"
+  },
+  {
+   "from": 64,
+   "to": 68,
+   "style": "march",
+   "why": "one empty chair after another; it ends on the cap",
+   "end": "cut"
+  },
+  {
+   "from": 69,
+   "to": 70,
+   "style": "warm",
+   "why": "one lamp still on",
+   "theme": [
+    {
+     "name": "photo",
+     "at": 69,
+     "notes": 4,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 71,
+   "to": 72,
+   "style": "lonely",
+   "why": "presents on the back seat",
+   "end": "cut"
+  },
+  {
+   "from": 75,
+   "to": 75,
+   "style": "hope",
+   "why": "one single sheet of paper: the answer to everything",
+   "theme": [
+    {
+     "name": "photo",
+     "at": 75,
+     "notes": 7,
+     "lead": "horn"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 76,
+   "to": 80,
+   "style": "pulse",
+   "why": "he is going to win, everybody knows it; cut dead when his arms are up",
+   "end": "cut"
+  },
+  {
+   "from": 88,
+   "to": 89,
+   "style": "dread",
+   "why": "no one is safe any more",
+   "theme": [
+    {
+     "name": "price",
+     "at": 88,
+     "notes": 4,
+     "lead": "horn"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 91,
+   "to": 92,
+   "style": "puzzle",
+   "why": "the state pays as well",
+   "theme": [
+    {
+     "name": "price",
+     "at": 91,
+     "lead": "bassoon"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 95,
+   "to": 99,
+   "style": "wry",
+   "why": "a prison with a waterfall",
+   "theme": [
+    {
+     "name": "price",
+     "at": 97,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 100,
+   "to": 102,
+   "style": "dread",
+   "why": "the fog, every evening at six",
+   "end": "hang"
+  },
+  {
+   "from": 104,
+   "to": 105,
+   "style": "wry",
+   "why": "parties, football, and a truck with a false floor",
+   "end": "cut"
+  },
+  {
+   "from": 106,
+   "to": 109,
+   "style": "puzzle",
+   "why": "old friends, and money that begins to smell",
+   "end": "cut"
+  },
+  {
+   "from": 111,
+   "to": 113,
+   "style": "dread",
+   "why": "up, and down goes the barrier; then only the engine, then nothing",
+   "end": "cut"
+  },
+  {
+   "from": 115,
+   "to": 117,
+   "style": "dread",
+   "why": "the one secret he wanted to keep",
+   "theme": [
+    {
+     "name": "price",
+     "at": 115,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 118,
+   "to": 120,
+   "style": "pulse",
+   "why": "his own people begin to look at each other",
+   "end": "cut"
+  },
+  {
+   "from": 123,
+   "to": 123,
+   "style": "lonely",
+   "why": "two stories, no grave",
+   "end": "hang"
+  },
+  {
+   "from": 124,
+   "to": 125,
+   "style": "puzzle",
+   "why": "spades behind the football pitch",
+   "end": "cut"
+  },
+  {
+   "from": 127,
+   "to": 128,
+   "style": "wry",
+   "why": "pigs; for two sentences only",
+   "end": "cut",
+   "loud": 0.7
+  },
+  {
+   "from": 131,
+   "to": 133,
+   "style": "march",
+   "why": "an order, a young man, a ring of soldiers",
+   "end": "cut"
+  },
+  {
+   "from": 135,
+   "to": 135,
+   "style": "pulse",
+   "why": "one piece of the wall",
+   "end": "cut"
+  },
+  {
+   "from": 137,
+   "to": 138,
+   "style": "chase",
+   "why": "ten shadows in the fog; the army comes too late",
+   "end": "cut"
+  },
+  {
+   "from": 140,
+   "to": 145,
+   "style": "pulse",
+   "why": "now he is the one who is hunted",
+   "theme": [
+    {
+     "name": "price",
+     "at": 141,
+     "notes": 4,
+     "lead": "horn"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 146,
+   "to": 148,
+   "style": "march",
+   "why": "the man without a price",
+   "end": "hang"
+  },
+  {
+   "from": 151,
+   "to": 153,
+   "style": "wonder",
+   "why": "rain on the roof of a van, a green line",
+   "end": "hang"
+  },
+  {
+   "from": 155,
+   "to": 157,
+   "style": "lonely",
+   "why": "a fire for a child",
+   "theme": [
+    {
+     "name": "price",
+     "at": 156,
+     "notes": 4,
+     "lead": "oboe"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 159,
+   "to": 159,
+   "style": "sorrow",
+   "why": "nothing left to buy: his tune goes only down",
+   "theme": [
+    {
+     "name": "price",
+     "at": 159,
+     "notes": [
+      4,
+      6
+     ],
+     "lead": "celli"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 161,
+   "to": 162,
+   "style": "dread",
+   "why": "a trap, and he knows it",
+   "end": "cut"
+  },
+  {
+   "from": 166,
+   "to": 168,
+   "style": "pulse",
+   "why": "the same room, the same clock: what we heard in the first minute",
+   "end": "cut"
+  },
+  {
+   "from": 169,
+   "to": 169,
+   "style": "lonely",
+   "why": "two sons",
+   "end": "cut"
+  },
+  {
+   "from": 173,
+   "to": 174,
+   "style": "chase",
+   "why": "the door, the roof; it breaks off in the sun",
+   "end": "cut"
+  },
+  {
+   "from": 178,
+   "to": 179,
+   "style": "sorrow",
+   "why": "twenty-five thousand people",
+   "theme": [
+    {
+     "name": "price",
+     "at": 178,
+     "lead": "violin"
+    }
+   ],
+   "end": "hang"
+  },
+  {
+   "from": 180,
+   "to": 182,
+   "style": "warm",
+   "why": "the postcard; blown up with the house",
+   "theme": [
+    {
+     "name": "price",
+     "at": 180,
+     "lead": "clarinet"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 184,
+   "to": 185,
+   "style": "wonder",
+   "why": "points of light; silence for the number",
+   "end": "cut"
+  },
+  {
+   "from": 188,
+   "to": 189,
+   "style": "dread",
+   "why": "what he bought: his tune for the last time, without its end",
+   "theme": [
+    {
+     "name": "price",
+     "at": 188,
+     "notes": 4,
+     "lead": "celli"
+    }
+   ],
+   "end": "cut"
+  },
+  {
+   "from": 190,
+   "to": 192,
+   "style": "wonder",
+   "why": "the picture he could not buy: its tune, whole at last, and for once without a word over it",
+   "theme": [
+    {
+     "name": "photo",
+     "at": 190,
+     "notes": 4,
+     "lead": "clarinet"
+    },
+    {
+     "name": "photo",
+     "at": 192,
+     "lead": "oboe",
+     "loud": 1.5
+    }
+   ],
+   "end": "home"
+  }
+ ]
+}

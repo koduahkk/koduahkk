@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Writes score.json (see references/music.md). The secret: the first tune after the title is not his, it is the tune of the photograph. It is in the room when the picture is taken, three notes long; whole only in the last minute."""
+import json, os
+C = []
+def c(a, b, style, why, end, theme=None, **k): C.append({"from": a, "to": b, "style": style, "why": why, **({"theme": theme} if theme else {}), "end": end, **k})
+def t(name, **k): return {"name": name, **k}
+# 1 the photograph
+c(1, 4, "dread", "a clock, a man without shoes; something is already wrong", "into")
+c(5, 7, "pulse", "the van comes closer while he talks; it stops dead at two minutes", "cut")
+c(10, 10, "dread", "the title: his tune, alone, high up and then down", "hang", [t("price", at=10, notes=3, lead="celli", loud=1.5)])
+c(11, 14, "puzzle", "an ordinary day, a car, a tyre", "hang")
+c(16, 16, "lonely", "the flash: three notes nobody notices", "cut", [t("photo", at=16, notes=3, lead="glock", loud=1.6)])
+c(18, 19, "puzzle", "everything can be made to disappear", "cut")
+c(21, 22, "dread", "an envelope, a bullet; nothing under the two words", "cut")
+c(24, 26, "march", "money by the tonne: his tune goes up in the world", "hang", [t("price", at=25, lead="trumpet")])
+c(30, 32, "wonder", "a hill without light, and then the floodlights", "hang", [t("price", at=31, lead="horn")])
+c(34, 37, "wry", "a smuggler in a pale suit, and the guards salute", "cut", [t("price", at=35, notes=4, lead="bassoon")])
+c(39, 40, "pulse", "one man says it out loud; nothing under the smile", "cut")
+c(43, 44, "puzzle", "the old man has seen something: the three notes again", "cut", [t("photo", at=43, notes=3, lead="clarinet", loud=1.4)])
+# 2 lead
+c(46, 48, "puzzle", "down the stairs, among the paper; it stops when he finds it", "cut", [t("photo", at=46, notes=4, lead="clarinet")])
+c(51, 51, "lonely", "a few lines, and a face", "into", [t("photo", at=51, notes=4, lead="celli", octave=-1, loud=0.8)], loud=0.7)
+c(52, 54, "chase", "the presses; the whole country", "cut")
+c(55, 55, "dread", "his tune, without the jump of joy", "cut", [t("price", at=55, notes=3, lead="celli")])
+c(57, 58, "lonely", "twelve days too late; silence when the headlight comes", "cut")
+c(64, 68, "march", "one empty chair after another; it ends on the cap", "cut")
+c(69, 70, "warm", "one lamp still on", "hang", [t("photo", at=69, notes=4, lead="clarinet")])
+c(71, 72, "lonely", "presents on the back seat", "cut")
+c(75, 75, "hope", "one single sheet of paper: the answer to everything", "cut", [t("photo", at=75, notes=7, lead="horn")])
+c(76, 80, "pulse", "he is going to win, everybody knows it; cut dead when his arms are up", "cut")
+c(88, 89, "dread", "no one is safe any more", "cut", [t("price", at=88, notes=4, lead="horn")])
+c(91, 92, "puzzle", "the state pays as well", "cut", [t("price", at=91, lead="bassoon")])
+# 3 the prison on the hill
+c(95, 99, "wry", "a prison with a waterfall", "hang", [t("price", at=97, lead="clarinet")])
+c(100, 102, "dread", "the fog, every evening at six", "hang")
+c(104, 105, "wry", "parties, football, and a truck with a false floor", "cut")
+c(106, 109, "puzzle", "old friends, and money that begins to smell", "cut")
+c(111, 113, "dread", "up, and down goes the barrier; then only the engine, then nothing", "cut")
+c(115, 117, "dread", "the one secret he wanted to keep", "cut", [t("price", at=115, notes=4, lead="celli")])
+c(118, 120, "pulse", "his own people begin to look at each other", "cut")
+c(123, 123, "lonely", "two stories, no grave", "hang")
+c(124, 125, "puzzle", "spades behind the football pitch", "cut")
+c(127, 128, "wry", "pigs; for two sentences only", "cut", loud=0.7)
+c(131, 133, "march", "an order, a young man, a ring of soldiers", "cut")
+c(135, 135, "pulse", "one piece of the wall", "cut")
+c(137, 138, "chase", "ten shadows in the fog; the army comes too late", "cut")
+# 4 two minutes
+c(140, 145, "pulse", "now he is the one who is hunted", "cut", [t("price", at=141, notes=4, lead="horn")])
+c(146, 148, "march", "the man without a price", "hang")
+c(151, 153, "wonder", "rain on the roof of a van, a green line", "hang")
+c(155, 157, "lonely", "a fire for a child", "cut", [t("price", at=156, notes=4, lead="oboe")])
+c(159, 159, "sorrow", "nothing left to buy: his tune goes only down", "hang", [t("price", at=159, notes=[4, 6], lead="celli")])
+c(161, 162, "dread", "a trap, and he knows it", "cut")
+c(166, 168, "pulse", "the same room, the same clock: what we heard in the first minute", "cut")
+c(169, 169, "lonely", "two sons", "cut")
+c(173, 174, "chase", "the door, the roof; it breaks off in the sun", "cut")
+c(178, 179, "sorrow", "twenty-five thousand people", "hang", [t("price", at=178, lead="violin")])
+c(180, 182, "warm", "the postcard; blown up with the house", "cut", [t("price", at=180, lead="clarinet")])
+c(184, 185, "wonder", "points of light; silence for the number", "cut")
+c(188, 189, "dread", "what he bought: his tune for the last time, without its end", "cut", [t("price", at=188, notes=4, lead="celli")])
+c(190, 192, "wonder", "the picture he could not buy: its tune, whole at last, and for once without a word over it", "home", [t("photo", at=190, notes=4, lead="clarinet"), t("photo", at=192, lead="oboe", loud=1.5)])
+json.dump({"plan": "plan.json", "key": "D", "seed": 11, "level": 0, "themes": {
+    "photo": {"stands_for": "the photograph, and the old man who goes to look for it: down the stairs, and up again with something in his hand", "notes": "5:1 4:0.5 3:0.5 1:2 | 2:1 4:1 5:1 1:1"},
+    "price": {"stands_for": "Escobar: one big jump up, because everything can be bought, and then step by step down", "notes": "1:1 6:2 5:1 | 3:1.5 2:0.5 1:2"}},
+    "cues": C}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "score.json"), "w"), indent=1, ensure_ascii=False)
