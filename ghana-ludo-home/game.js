@@ -360,13 +360,12 @@
   const rolled = (c, d) => { const old = S.log[0], more = d.length > 1 && old && old.c === c; S.log = [{ c, d }].concat(S.log.slice(more ? 1 : 0, more ? 2 : 1)); drawLog(); };      // more: still the same turn
   let clock = 0, dieOpen = false;
 
-  /* On a phone the browser's bars come and go. The board and the square keep the size they had when the game opened, until the phone is turned. */
-  let held = 0;
+  /* On a phone the browser's bars come and go. The board and the square take all the height there is when the game opens, and keep that size
+     until the phone is turned. Only if the bars come back over the square does it make room, once. */
+  let held = 0, tall = 0;
   function steady() {
-    const b = document.body, hold = view === 'play' && matchMedia('(pointer:coarse)').matches; if (hold && held === innerWidth) return;
-    held = 0; b.style.removeProperty('--h'); if (!hold) return;
-    const e = document.createElement('div'); e.style.cssText = 'position:fixed;top:0;width:0;height:var(--h)'; b.append(e); const h = e.getBoundingClientRect().height; e.remove();
-    held = innerWidth; b.style.setProperty('--h', h + 'px');
+    const hold = view === 'play' && matchMedia('(pointer:coarse)').matches, same = held === innerWidth; if (hold && same && innerHeight >= tall) return;
+    held = hold ? innerWidth : 0; tall = innerHeight; if (hold) document.body.style.setProperty('--h', tall + 'px'); else document.body.style.removeProperty('--h');
   }
   addEventListener('resize', steady);
   /* While a game is open the phone must not go dark between turns. */
