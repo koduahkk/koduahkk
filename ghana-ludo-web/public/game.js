@@ -39,7 +39,7 @@
     if (!S.sound) return null;
     try {
       if (!ac || ac.state === 'closed') {
-        if (navigator.audioSession) navigator.audioSession.type = 'playback';   // iPhone: also with the silent switch on
+        if (navigator.audioSession && navigator.audioSession.type !== 'play-and-record') navigator.audioSession.type = 'playback';   // iPhone: also with the silent switch on
         ac = new (window.AudioContext || window.webkitAudioContext)();
         const soft = ac.createDynamicsCompressor(); out = ac.createGain(); out.gain.value = 2.2;      // loud enough for a small speaker, without crackling
         const level = ac.createGain(); level.gain.value = .5;      // the volume of the whole game: 1 is full, .5 is half

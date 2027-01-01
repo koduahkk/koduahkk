@@ -14,6 +14,8 @@ function Online(game) {
   let seq = 0, inbox = [], pending = [], sending = false, later = null, lost = false, since = Date.now(), rolling = false, visit = 0;
   let key = '';                                            // the play this board stands at; it may be ahead of the server for a moment
 
+  const voice = Voice(Link.line, x => { const c = room && Rooms.seatOf(room, x); return c ? { name: room.seats[c].name, colour: c } : null; });
+  Link.voices(voice.roster, voice.letter);
   const shown = new Map();                                 // play number -> key, for what this board has shown
   const mark = () => { shown.set(seq, key); shown.delete(seq - 60); };
 
@@ -34,10 +36,10 @@ function Online(game) {
   function enter(c, r) {
     code = c; store(SPOT, c); tab(1); store(SPOT + '-name', r.seats[Rooms.seatOf(r, id)].name);
     okd = null; tapped.clear(); room = null; later = null; pending = []; inbox = []; lost = rolling = sending = false; visit++; tell('');
-    game.enter(); stop = Link.watch(take, up => { lost = !up; bar(); }); take(r);
+    game.enter(); stop = Link.watch(take, up => { lost = !up; bar(); }); take(r); voice.start(); Link.voices(voice.roster, voice.letter);
   }
   function out(text) {
-    visit++; sending = false; if (stop) stop(); stop = null; Link.close(); room = null; later = null; code = ''; pending = []; inbox = []; lost = rolling = false; store(SPOT, ''); tab(''); bar();
+    voice.stop(); visit++; sending = false; if (stop) stop(); stop = null; Link.close(); room = null; later = null; code = ''; pending = []; inbox = []; lost = rolling = false; store(SPOT, ''); tab(''); bar();
     game.exit(); tell(text); draw();
   }
   const join = c => busily('Looking for the room…', async () => {
