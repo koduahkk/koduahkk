@@ -357,9 +357,6 @@
   const note = t => { S.log.unshift(t); S.log.length = Math.min(S.log.length, 5); $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join(''); };
   let clock = 0, dieOpen = false;
 
-  /* The same in a few dots, for the slim row on phones: a little house is home, full is on the field, faint is waiting. */
-  const brief = (g, k) => `<div class="dots" aria-hidden="true">${g.done?.includes(k) || (g.phase === 'over' && g.order.length > 2 && !g.out?.includes(k)) ? esc(place(g, k)) : g.out?.includes(k) ? 'Gave up' : g.owner[k] ? 'Laborer'
-    : g.pieces[k].map(p => (p === L.HOME ? 0 : L.inPlay(p) ? 1 : 2)).sort().map(n => `<i class="${['home', 'out', ''][n]}"></i>`).join('')}</div>`;
   /* While a game is open the phone must not go dark between turns. */
   let light = null;
   async function awake() {
@@ -373,7 +370,7 @@
     $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : auto(c) ? ' (computer)' : S.online && c === net.mySeat() ? ' (you)' : '');
     $('scores').innerHTML = g.order.map(k => {
       const home = g.pieces[k].filter(p => p === L.HOME).length, out = g.pieces[k].filter(L.inPlay).length;
-      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.out && g.out.includes(k) ? 'Gave up' : g.phase === 'over' && g.order.length > 2 ? place(g, k) : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span>${brief(g, k)}</div>`;
+      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.out && g.out.includes(k) ? 'Gave up' : g.phase === 'over' && g.order.length > 2 ? place(g, k) : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span></div>`;
     }).join('');
     $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join('');
     const ready = role(c) === 'me' && !busy && (g.phase === 'roll' || g.phase === 'six');
