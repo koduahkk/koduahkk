@@ -33,3 +33,17 @@ Needs Python 3 with `requests` and `Pillow`, `ffmpeg`, the Inter font, and a fal
 ```
 
 Test without spending anything: `python3 test_studio.py`
+
+## The page
+
+`page/index.html` is a private claude.ai artifact ("Ad studio"). It collects references, prompts and
+settings, shows the price, and queues jobs. It cannot reach fal.ai, so Claude runs the queue when the
+owner says "run it":
+
+1. List `jobs` where `status` is `queued`, and check each price with a dry run. Stop if it is above `est`.
+2. Download the job's `images` and `clip` assets, trim the clip to `from`-`to`, set `status: running`.
+3. Run `studio.py image` or `studio.py video` with the job's settings and `--yes`.
+4. Upload the outputs as assets, then set `status: done` and `results: [{id, kind}]`, where `kind` is
+   `image` or `video`. On an error set `status: failed` and `error`.
+
+A finished ad is added as its own job with `final: true` and `mode: video`.

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ad studio</title>
+<meta name="claude:search" content="A studio for making AI UGC ads shot for shot. Pick a step (actor, lock clip, start frame or video Part), add reference images and a clip, fill in the prompt, see the estimated price and queue the generation. Results appear as a wall of vertical 9:16 images and videos to pick from and reuse. Similar to Arcads or an AI video generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17100f);--ink:light-dark(#1d1110,#fbeeeb);--soft:light-dark(#6d5450,#c3a8a2);--panel:light-dark(#ffd8cd,#3a1c17);--field:light-dark(#fff,#21120f);--line:light-dark(#e3b3a6,#6b3a31);--hot:light-dark(#d52f12,#ff6a4d);--on:light-dark(#fff,#230a05);--frame:light-dark(#f4e9e6,#261a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);min-height:100vh}
+#make{background:var(--panel);padding:24px max(20px,2vw) 32px}
+#wall{padding:24px max(20px,3vw) 48px}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:0 0 18px;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.1;font-weight:800;margin:0}
+h3{font-size:16px;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:10px;padding:8px 14px;background:transparent;cursor:pointer;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--field);border-radius:12px;padding:4px}
+.steps button{padding:6px 2px;font-size:14px}
+.steps button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.why{font-size:15px;margin:12px 0 4px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:16px 0 6px;min-height:32px}
+label,.lab{font-weight:700;font-size:15px}
+.link{color:var(--hot);padding:4px 6px;font-size:14px}
+textarea{width:100%;min-height:230px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:12px;font-size:16px;line-height:1.45}
+input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:8px 10px;font-size:16px}
+.refs{display:flex;flex-wrap:wrap;gap:8px}
+.ref{width:84px}
+.ref .pic{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--frame)}
+.pic img,.pic video,.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.ref span{display:block;font-size:13px;font-weight:700;margin-top:3px}
+.ref .x{position:absolute;top:0;right:0;width:44px;padding:0;color:#fff;font-size:20px;text-shadow:0 0 5px #000,0 0 2px #000}
+.add{width:84px;aspect-ratio:9/16;border:2px dashed var(--line);border-radius:10px;font-size:14px;padding:4px;color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.tick{display:flex;align-items:center;gap:8px;min-height:44px}
+.tick input{width:22px;min-height:22px;accent-color:var(--hot);flex:none}
+#go{width:100%;margin-top:18px;background:var(--hot);color:var(--on);font-size:18px;min-height:54px}
+#note{font-size:14px;margin-top:8px;min-height:21px}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-bottom:16px}
+.top p{font-size:15px;color:var(--soft)}
+#wait{background:var(--ink);color:var(--bg);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-weight:500}
+.job{margin-bottom:34px}
+.jh{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:8px}
+.jh p{font-size:14px;color:var(--soft)}
+.jh div:last-child{display:flex}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile .box{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--frame);position:relative;display:grid;place-items:center;text-align:center;font-size:14px;color:var(--soft)}
+.tile.on .box{outline:4px solid var(--hot);outline-offset:-4px}
+.tile .acts{display:flex;flex-wrap:wrap}
+.tile .acts button{font-size:14px;padding:4px 8px 4px 0;color:var(--hot)}
+.bad{color:var(--hot);font-size:15px}
+#empty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#empty button{display:flex;flex-direction:column;justify-content:flex-start;padding:0;text-align:left;font-weight:400}
+#empty svg{display:block;width:100%;border-radius:16px}
+#empty b{display:block;margin-top:8px;font-size:17px}
+#empty span{font-size:14px;color:var(--soft)}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:86vh;padding:20px}
+dialog::backdrop{background:#1d1110b3}
+#lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:14px 0}
+#lib button{padding:0;aspect-ratio:9/16;overflow:hidden;background:var(--frame)}
+#lib img,#lib video{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.solid{background:var(--ink);color:var(--bg)}
+[hidden]{display:none!important}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#make,#wall{padding-inline:16px}}
+@media(max-width:600px){#empty{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<main>
+<section id="make">
+  <h1>Ad studio</h1>
+  <div class="steps" id="steps" role="group" aria-label="What to make"></div>
+  <p class="why" id="why"></p>
+  <div class="head"><span class="lab">References</span></div>
+  <div class="refs" id="refs"></div>
+  <div id="clipopts" class="opts" hidden>
+    <div><label for="from">Clip from (s)</label><input id="from" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    <div><label for="to">Clip to (s)</label><input id="to" type="number" min="0" step="0.1" inputmode="decimal"></div>
+  </div>
+  <div class="head"><label for="prompt">Prompt</label><span><button class="link" id="blank"></button><button class="link" id="reset">Reset</button></span></div>
+  <textarea id="prompt" spellcheck="true"></textarea>
+  <div class="opts">
+    <div><label for="name">Name</label><input id="name" maxlength="40"></div>
+    <div id="nbox"><label for="n">How many (1–4)</label><input id="n" type="number" min="1" max="4"></div>
+    <div id="sbox"><label for="sec">Length (4–30 s)</label><input id="sec" type="number" min="4" max="30"></div>
+    <label class="tick" id="abox"><input id="audio" type="checkbox">She talks</label>
+    <label class="tick" id="dbox"><input id="draft" type="checkbox">Cheap 480p draft</label>
+  </div>
+  <button id="go">Generate</button>
+  <p id="note" role="status"></p>
+</section>
+<section id="wall">
+  <div class="top"><h2>Your shots</h2><p id="spent"></p></div>
+  <p id="wait" hidden></p>
+  <p id="state">Loading your shots…</p>
+  <div id="empty" hidden></div>
+  <div id="jobs"></div>
+</section>
+</main>
+<dialog id="pick" aria-labelledby="pickh">
+  <h2 id="pickh">Add a reference</h2>
+  <div id="lib"></div><p id="pickmsg" role="status"></p>
+  <input id="file" type="file" hidden>
+  <button class="solid" id="up">Upload a file</button> <button id="close">Close</button>
+</dialog>
+<script>
+{
+const STEPS={
+actor:{t:'Actor',mode:'image',n:4,name:'actor',clip:false,why:'Make the new person. Reference 1 is one frame of the original, for angle and light only.',
+d:'A new person, clearly not the creator',p:`Use @image1 ONLY for camera angle, framing, crop and lighting. Do not copy her face, hair, body or identity: this is a completely different woman.
+A candid phone selfie of [NEW PERSON: age, ethnicity, face shape, eyes, brows, nose, lips, skin tone and texture, freckles or marks, hair colour, length and style, build], wearing [OUTFIT matching the original's vibe], in [ROOM matching the original's kind of room and light].
+Everyday-pretty, not a model: real skin with visible pores, light mascara, groomed brows, natural lips. Real phone camera, real dynamic range, no HDR look, no studio light, no smoothing. No jewellery, no logos, no posters, no readable text in the room.`},
+lock:{t:'Lock',mode:'video',sec:5,audio:false,name:'lock',clip:false,why:'Turn the approved actor into a 5-second clip, then grab a frame from it. That frame is her face for every Part.',
+d:'A short clip that fixes her face',p:`Starts exactly as @image1. A handheld phone selfie, she looks into the lens, small natural head movement, a slow blink, a tiny smile, mouth closed at the end. Same face, same [SKIN DETAILS], same room and light in every frame. Real phone camera, real dynamic range, no HDR look, real skin texture, no smoothing. No text.`},
+start:{t:'Start frame',mode:'image',n:4,name:'start',clip:false,why:'For a Part that opens in a new pose, outfit or room. Add the actor frame, then the product, then the original shot for pose.',
+d:'Her, holding your product',p:`The same woman as @image1, identical face, hair and skin. Pose, framing and camera angle like @image3 only (do not copy that person or room). [WHAT SHE IS DOING and where the product is], the product from @image2 exactly: [PRODUCT DESCRIPTION]. [ROOM and light]. Real phone camera, real skin texture, no HDR, no smoothing, no jewellery, no text.`},
+part:{t:'Part',mode:'video',sec:10,audio:true,name:'part1',clip:true,why:'Several shots in one go. Add the start frame, the product, and that piece of the original as the clip.',
+d:'The shots, joined by jump cuts',p:`Copy @video1 shot for shot for camera, framing, movement, pacing, light and energy, but with the woman from @image1 and the product from @image2. Do not copy the person, room, product, nails, jewellery, words, captions or any overlays from @video1. Ignore all text in @video1.
+A TikTok made of [N] shots joined with hard jump cuts. The same woman in every shot: same face, [HAIR], [OUTFIT], same [ROOM], same light. [CAMERA: handheld selfie, or phone propped up with no phone visible].
+The product is identical in every shot: [PRODUCT DESCRIPTION, word for word].
+
+SHOT 1 (0–[X] s): Starts exactly as @image1. [WHAT SHE DOES, exactly as the original].
+"[HER LINE]"
+SHOT 2 ([X]–[Y] s): Jump cut. [WHAT SHE DOES, exactly as the original].
+"[HER LINE]"
+
+Natural hands, five fingers, short natural nails, no rings, no jewellery. Voice: a natural young [ACCENT] woman, casual, like a voice note, not a voiceover. Performance: relaxed, not presenting; slow blinks, small head tilts. Look: real phone camera, real dynamic range, no HDR look, no studio light, real skin texture with pores and slight shine, no smoothing. Real room sound, no music, no captions, no text on screen.`}};
+const $=i=>document.getElementById(i),KEY='ad-studio-draft';
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const fresh=k=>{const s=STEPS[k];return{prompt:s.p,name:s.name,n:s.n||1,sec:s.sec||5,audio:!!s.audio,draft:false,images:[],clip:null,from:'',to:''}};
+let S={step:'actor',forms:{}},db,assets,jobs=[],uploads=[],want='image',busy=false;
+const F=()=>S.forms[S.step]??=fresh(S.step);
+const url=id=>'/_blob/'+encodeURIComponent(id);
+const media=(r,play)=>r.kind==='video'?el('video',{src:url(r.id)+(play?'':'#t=0.1'),controls:!!play,playsInline:true,preload:'metadata',muted:!play}):el('img',{src:url(r.id),alt:r.name||'',loading:'lazy'});
+const say=(t,bad)=>{$('note').textContent=t;$('note').className=bad?'bad':''};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}window.claude?.hot?.snapshot(()=>S)};
+const blanks=()=>[...$('prompt').value.matchAll(/\[[^\]]+\]/g)];
+
+// fal.ai list prices, the same numbers as studio.py
+const price=()=>{const f=F();if(STEPS[S.step].mode==='image')return .15*(+f.n||0);
+  const hi=!f.draft,r=hi?1.164:.2205,k=hi?.0140/.0234:.0128/.0214;
+  const ref=f.clip?Math.max(0,(+f.to||0)-(+f.from||0)):0;
+  return ref?r*k*((+f.sec||0)+ref):r*(+f.sec||0)};
+const totals=()=>{$('go').textContent=`Generate, about $${price().toFixed(2)}`;
+  const b=blanks().length;$('blank').hidden=!b;$('blank').textContent=b===1?'1 blank to fill':`${b} blanks to fill`};
+
+function drawRefs(){const f=F(),box=$('refs');box.replaceChildren();
+  const card=(r,tag,drop)=>el('div',{className:'ref'},el('div',{className:'pic'},media(r),el('button',{className:'x',textContent:'×',ariaLabel:'Remove '+tag,onclick(){drop();draw()}})),el('span',{textContent:tag}));
+  f.images.forEach((r,i)=>box.append(card(r,'@image'+(i+1),()=>f.images.splice(i,1))));
+  if(f.images.length<9)box.append(el('button',{className:'add',textContent:'Add image',onclick:()=>openPick('image')}));
+  if(STEPS[S.step].clip)box.append(f.clip?card(f.clip,'@video1',()=>{f.clip=null}):el('button',{className:'add',textContent:'Add clip',onclick:()=>openPick('video')}));
+  $('clipopts').hidden=!f.clip}
+function draw(){const s=STEPS[S.step],f=F(),img=s.mode==='image';
+  for(const b of $('steps').children)b.setAttribute('aria-pressed',b.dataset.k===S.step);
+  $('why').textContent=s.why;$('prompt').value=f.prompt;$('name').value=f.name;$('n').value=f.n;$('sec').value=f.sec;
+  $('audio').checked=f.audio;$('draft').checked=f.draft;$('from').value=f.from;$('to').value=f.to;
+  $('nbox').hidden=!img;$('sbox').hidden=$('abox').hidden=img;$('dbox').hidden=S.step!=='part';
+  drawRefs();totals();keep()}
+function go(k){S.step=k;say('');draw()}
+
+for(const k in STEPS)$('steps').append(el('button',{textContent:STEPS[k].t,onclick:()=>go(k)}));
+[...$('steps').children].forEach((b,i)=>b.dataset.k=Object.keys(STEPS)[i]);
+for(const[id,key]of[['prompt','prompt'],['name','name'],['n','n'],['sec','sec'],['from','from'],['to','to']])$(id).oninput=e=>{F()[key]=e.target.value;totals();keep()};
+for(const id of['audio','draft'])$(id).onchange=e=>{F()[id]=e.target.checked;totals();keep()};
+$('blank').onclick=()=>{const t=$('prompt'),b=blanks(),n=b.find(m=>m.index>=t.selectionEnd)||b[0];if(n){t.focus();t.setSelectionRange(n.index,n.index+n[0].length)}};
+$('reset').onclick=e=>{const b=e.target;if(b.textContent==='Reset'){b.textContent='Clear this step?';setTimeout(()=>b.textContent='Reset',4000);return}b.textContent='Reset';S.forms[S.step]=fresh(S.step);draw()};
+
+const drawings={actor:'<circle cx="45" cy="62" r="19" fill="#8a4a32"/><path d="M25 66q-3-32 20-32t20 32q-4-20-20-20t-20 20" fill="#2b1512"/><path d="M8 160q2-62 37-62t37 62" fill="#d52f12"/>',
+lock:'<circle cx="45" cy="74" r="30" fill="#8a4a32"/><path d="M13 82q-5-52 32-52t32 52q-6-32-32-32t-32 32" fill="#2b1512"/><path d="M0 160q4-46 45-46t45 46" fill="#d52f12"/><path d="M10 26V12h14M80 26V12H66M10 134v14h14M80 134v14H66" fill="none" stroke="#fff" stroke-width="4"/>',
+start:'<circle cx="38" cy="62" r="19" fill="#8a4a32"/><path d="M18 66q-3-32 20-32t20 32q-4-20-20-20t-20 20" fill="#2b1512"/><path d="M0 160q2-62 38-62t40 62" fill="#d52f12"/><rect x="59" y="74" width="20" height="30" rx="4" fill="#fff"/><rect x="62" y="67" width="14" height="8" rx="2" fill="#1d1110"/><path d="M56 112q14-20 26-6l-4 30H58z" fill="#8a4a32"/>',
+part:'<path d="M0 0h90v52H0z" fill="#ff9f87"/><path d="M0 54h90v52H0z" fill="#d52f12"/><path d="M0 108h90v52H0z" fill="#5b1a10"/><circle cx="30" cy="26" r="12" fill="#8a4a32"/><path d="M10 52q2-14 20-14t20 14z" fill="#fff"/><rect x="34" y="66" width="22" height="32" rx="4" fill="#fff"/><rect x="38" y="60" width="14" height="7" fill="#1d1110"/><circle cx="58" cy="132" r="12" fill="#c98a6b"/><path d="M36 160q2-16 22-16t22 16z" fill="#ff9f87"/>'};
+for(const k in STEPS){const b=el('button',{onclick(){go(k);$('make').scrollIntoView();$('prompt').focus()}});
+  b.innerHTML=`<svg viewBox="0 0 90 160" aria-hidden="true"><path d="M0 0h90v160H0z" fill="#ffc0ae"/>${drawings[k]}</svg>`;
+  b.append(el('b',{textContent:STEPS[k].t}),el('span',{textContent:STEPS[k].d}));$('empty').append(b)}
+
+// ---- references ----
+const library=()=>[...jobs.flatMap(j=>(j.results||[]).map(r=>({...r,name:j.name}))),...uploads.map(u=>({id:u.asset,kind:u.kind,name:u.name}))].filter(r=>r.kind===want);
+function openPick(kind){want=kind;$('file').accept=kind==='image'?'image/*':'video/mp4,video/quicktime';
+  const l=library();$('lib').replaceChildren(...l.map(r=>el('button',{ariaLabel:'Use '+r.name,onclick:()=>use(r)},media(r))));
+  $('pickmsg').textContent=l.length?'':`No ${kind==='image'?'images':'clips'} yet. Upload one to start.`;$('up').hidden=!assets;$('pick').open||$('pick').showModal()}
+async function use(r){const f=F(),ref={id:r.id,kind:r.kind,name:r.name};
+  if(r.kind==='image')f.images.push(ref);else{f.clip=ref;f.from='0';const v=el('video',{preload:'metadata',src:url(r.id)});
+    v.onloadedmetadata=()=>{if(f.clip===ref&&!f.to){f.to=v.duration.toFixed(1);draw()}};f.to=''}
+  $('pick').close();draw()}
+const shrink=async file=>{const b=await createImageBitmap(file),k=Math.min(1,2048/Math.max(b.width,b.height)),c=el('canvas',{width:b.width*k|0,height:b.height*k|0});
+  const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);return toBlob(c)};
+const toBlob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('Could not read that picture')),'image/jpeg',.9));
+async function store(blob,kind,name){const a=await assets.upload(blob),id=crypto.randomUUID();
+  await db.doc('refs/'+id).set({asset:a.id,kind,name:name.slice(0,80),createdAt:Date.now()});return{id:a.id,kind,name}}
+$('up').onclick=()=>$('file').click();$('close').onclick=()=>$('pick').close();
+$('file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+  if(want==='video'&&file.size>32*1048576){$('pickmsg').textContent='That clip is over 32 MB. Send it to Claude in the chat instead.';return}
+  $('pickmsg').textContent='Uploading…';$('up').disabled=true;
+  try{await use(await store(want==='image'?await shrink(file):file,want,file.name))}catch(x){$('pickmsg').textContent='Upload failed: '+x.message}
+  $('up').disabled=false};
+
+// ---- generate ----
+$('go').onclick=async()=>{if(busy)return;const s=STEPS[S.step],f=F(),img=s.mode==='image';
+  const len=(+f.to)-(+f.from),sec=+f.sec,n=+f.n;
+  const used=Math.max(0,...[...f.prompt.matchAll(/@image(\d+)/gi)].map(m=>+m[1]));
+  const no=!db?'Your saved shots are not connected, so this cannot be queued here.':blanks().length?'Fill in the blanks in [brackets] first.':f.prompt.trim().length<3?'Write a prompt first.':
+    used>f.images.length?`The prompt uses @image${used}, but you added ${f.images.length} image${f.images.length===1?'':'s'}.`:
+    /@video1/i.test(f.prompt)&&!f.clip?'The prompt uses @video1. Add the clip first.':
+    !img&&!f.images.length?'Add at least one image.':
+    img&&!(Number.isInteger(n)&&n>=1&&n<=4)?'Choose 1 to 4 images.':!img&&!(Number.isInteger(sec)&&sec>=4&&sec<=30)?'Length must be a whole number from 4 to 30 seconds.':
+    f.clip&&!(len>=1.8&&len<=30.2)?'The clip piece must be 1.8 to 30.2 seconds long.':'';
+  if(no){say(no,1);return}
+  busy=true;$('go').disabled=true;
+  try{await db.doc('jobs/'+crypto.randomUUID()).set({step:S.step,mode:s.mode,name:f.name.trim()||s.name,prompt:f.prompt.trim(),images:f.images,
+      clip:f.clip?{...f.clip,from:+f.from,to:+f.to}:null,n:img?n:1,sec:img?0:sec,audio:!!f.audio,draft:!!f.draft&&!img,est:+price().toFixed(2),status:'queued',results:[],createdAt:Date.now()});
+    say('Queued. Say “run it” to Claude in the chat to start.')}
+  catch(x){say('Could not queue it: '+x.message,1)}
+  busy=false;$('go').disabled=false};
+
+// ---- results ----
+const nodes=new Map();
+const change=(id,data)=>db.doc('jobs/'+id).update(data).catch(x=>say('Could not save: '+x.message,1));
+async function grab(v,j,btn){btn.disabled=true;try{const c=el('canvas',{width:v.videoWidth,height:v.videoHeight});c.getContext('2d').drawImage(v,0,0);
+    const r=await store(await toBlob(c),'image',j.name+' frame');F().images.push(r);draw();btn.textContent='Added to references'}
+  catch(x){btn.textContent='Ask Claude for this frame'}btn.disabled=false;setTimeout(()=>btn.textContent='Grab frame',3500)}
+function jobNode(j){const box=el('article',{className:'job'}),acts=el('div'),when=new Date(j.createdAt).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+  const what=j.mode==='image'?`${j.n} image${j.n===1?'':'s'}`:`${j.sec} s video${j.draft?', draft':''}`;
+  acts.append(el('button',{className:'link',textContent:'Reuse prompt',onclick(){const k=STEPS[j.step]?j.step:'part';S.forms[k]={prompt:j.prompt,name:j.name,n:j.n,sec:j.sec||5,audio:j.audio,draft:j.draft,images:[...(j.images||[])],clip:j.clip?{id:j.clip.id,kind:'video',name:j.clip.name}:null,from:String(j.clip?.from??''),to:String(j.clip?.to??'')};go(k);$('make').scrollIntoView()}}));
+  if(j.status==='queued')acts.append(el('button',{className:'link',textContent:'Cancel',onclick:()=>db.doc('jobs/'+j.id).delete().catch(x=>say(x.message,1))}));
+  box.append(el('div',{className:'jh'},el('div',{},el('h3',{textContent:j.name}),el('p',{textContent:j.final?'Finished ad, '+when:`${what}, about $${(+j.est||0).toFixed(2)}, ${when}`})),acts));
+  if(j.status==='failed'){box.append(el('p',{className:'bad',textContent:'Did not work: '+(j.error||'no reason given')}));return box}
+  const tiles=el('div',{className:'tiles'});
+  if(j.status!=='done')for(let i=0;i<(j.mode==='image'?j.n:1);i++)tiles.append(el('div',{className:'tile'},el('div',{className:'box',textContent:j.status==='running'?'Generating…':'Waiting'})));
+  else (j.results||[]).forEach((r,i)=>{const m=media({...r,name:`${j.name} ${i+1}`},true),on=j.picked===i,a=el('div',{className:'acts'});
+    a.append(el('button',{textContent:on?'Picked':'Pick',ariaPressed:String(on),onclick:()=>change(j.id,{picked:on?null:i})}));
+    if(r.kind==='image')a.append(el('button',{textContent:'Use as reference',onclick(){F().images.push({id:r.id,kind:'image',name:j.name});draw();say(`Added as @image${F().images.length}.`)}}));
+    else a.append(el('button',{textContent:'Grab frame',onclick(e){grab(m,j,e.target)}}));
+    tiles.append(el('div',{className:'tile'+(on?' on':'')},el('div',{className:'box'},m),a))});
+  box.append(tiles);return box}
+function drawJobs(){const list=[...jobs].sort((a,b)=>b.createdAt-a.createdAt),live=new Set(list.map(j=>j.id));
+  for(const[id,n]of nodes)if(!live.has(id)){n.node.remove();nodes.delete(id)}
+  list.forEach((j,i)=>{const sig=JSON.stringify(j),old=nodes.get(j.id);let node=old?.node;
+    if(!old||old.sig!==sig){node=jobNode(j);old?.node.replaceWith(node);nodes.set(j.id,{node,sig})}
+    if($('jobs').children[i]!==node)$('jobs').insertBefore(node,$('jobs').children[i]||null)});
+  $('state').hidden=true;$('empty').hidden=!!list.length;
+  const q=list.filter(j=>j.status==='queued'),sum=a=>a.reduce((t,j)=>t+(+j.est||0),0);
+  $('wait').hidden=!q.length;$('wait').textContent=`${q.length} waiting, about $${sum(q).toFixed(2)}. Say “run it” to Claude in the chat to start.`;
+  const d=list.filter(j=>j.status==='done'||j.status==='running');$('spent').textContent=d.length?`About $${sum(d).toFixed(2)} spent so far`:''}
+
+const start=d=>{let saved=d?.forms?d:null;if(!saved)try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(saved?.forms&&STEPS[saved.step])S=saved;draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+(async()=>{const off=t=>{$('state').hidden=false;$('state').textContent=t;$('empty').hidden=false};
+  const slow=setTimeout(()=>off('Your saved shots are taking a while to load. You can still write prompts.'),10000);
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):null;
+  [db,assets]=await Promise.all([use('db'),use('assets')]);
+  if(!db){clearTimeout(slow);off('Open this page signed in to your Claude account to save and generate shots.');return}
+  const rows=s=>s.docs.map(x=>({...x.data(),id:x.id}));
+  db.collection('refs').onSnapshot(s=>{uploads=rows(s).sort((a,b)=>b.createdAt-a.createdAt)},()=>{});
+  db.collection('jobs').onSnapshot(s=>{clearTimeout(slow);jobs=rows(s);drawJobs()},x=>{clearTimeout(slow);off('Could not load your shots: '+x.message)})})();
+}
+</script></body></html>

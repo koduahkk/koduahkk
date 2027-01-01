@@ -212,7 +212,9 @@ def cmd_video(a):
     if not 4 <= a.seconds <= 30:
         die("Seedance makes 4 to 30 seconds per Part")
     ref_s = 0
-    payload = {"prompt": need(a.prompt).read_text().strip(), "task": "reference",
+    # Seedance names its references @Image1 and @Video1.
+    prompt = re.sub(r"@(image|video)(?=\d)", lambda m: "@" + m[1].capitalize(), need(a.prompt).read_text().strip())
+    payload = {"prompt": prompt, "task": "reference",
                "resolution": "1080p", "duration": str(a.seconds), "aspect_ratio": "9:16",
                "generate_audio": not a.no_audio, "draft": a.draft,
                "image_urls": [image_uri(r) for r in a.image]}

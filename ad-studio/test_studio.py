@@ -70,7 +70,7 @@ ff("-f", "lavfi", "-i", "testsrc=s=540x960:r=24:d=3", "-f", "lavfi", "-i", "colo
    "-map", "[v]", "-map", "[a]", "-pix_fmt", "yuv420p", T / "talk.mp4")
 ff("-f", "lavfi", "-i", "color=blue:s=900x1600", "-frames:v", "1", T / "a.png")
 ff("-f", "lavfi", "-i", "sine=f=200:d=30", T / "song.mp3")
-(T / "p.txt").write_text("a prompt")
+(T / "p.txt").write_text("copy @video1 with @image1")
 (T / "bad.txt").write_text("BLOCKED")
 P = T / "projects" / "demo"
 
@@ -89,7 +89,7 @@ vid = ["video", "demo", "--prompt", T / "p.txt", "--image", T / "a.png", "--vide
 assert "$18.1" in s(*vid)                      # 1.164 * 0.598 * (20 + 6)
 assert "$3.43" in s(*vid, "--draft", "--yes")  # 480p
 body = seen[-1][1]
-assert body["draft"] and body["duration"] == "20" and body["video_urls"][0].startswith("data:video/mp4")
+assert body["prompt"] == "copy @Video1 with @Image1" and body["draft"] and body["duration"] == "20" and body["video_urls"][0].startswith("data:video/mp4")
 s(*vid, "--yes")
 assert seen[-1][1]["resolution"] == "1080p" and not seen[-1][1]["draft"]
 s("image", "demo", "--prompt", T / "bad.txt", "--out", "x", "--yes", ok=False)
