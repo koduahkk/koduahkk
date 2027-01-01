@@ -1,0 +1,4 @@
+// part 4, map on a table: 189 he almost bought a country. Card: maps/north.json.
+import { tableLook } from '/engine/lib/atlas.js'; const D = 2.769;
+export const meta = tableLook({ dur: D });
+export async function build({ world, atlas, graphic, sound }) { const g = graphic.layer(world); world.aimKey(0, 0.8, 0); await atlas.desk(world, { w: 2.05, d: 1.45 }); const map = await atlas.make(world, '/fs/home/user/koduahkk/videos/pablo-escobar/maps/north', { width: 1.45, y: 0.8, at: [0, 0] }); sound.room('room', { floor: 'wood' }); map.pin('Bogotá', { at: -1, color: '#a33a2c' }); g.tag('COLOMBIA', { on: map.at(...map.place('Bogotá')), at: 0.25, side: 'r', key: true }); const fly = map.fly([[0, map.view(-74.0, 6.5, { span: 2500, tilt: 30, turn: 3 })], [D, map.view(-73.8, 6.0, { span: 1900, tilt: 32, turn: 1 })]]); return (t) => { map.update(t); const f = fly(t); g.update(t); return f; }; }
