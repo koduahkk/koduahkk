@@ -201,7 +201,6 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 .at-play{--h:100vh;--s:min(430px,100vw - 32px)}@supports(height:1svh){.at-play{--h:100svh}}.at-play #play{justify-self:center}
 @media(min-width:900px){.at-play{--s:min((94vw - 28px)/2.35,(1212px - 6vw)/2.35,var(--h) - 126px)}}
 .at-play{touch-action:manipulation;-webkit-tap-highlight-color:#0000}.at-play #die{user-select:none;-webkit-user-select:none}
-.short{display:none}#choices button *{pointer-events:none}
 @media(max-width:699px) and (orientation:portrait){
 .at-play #top{flex-wrap:nowrap;height:44px;padding:0 6px 0 12px}.at-play #brand{font-size:21px;white-space:nowrap;padding:12px 0}.at-play nav{flex-wrap:nowrap}.at-play nav button{font-size:14px;padding:8px 7px;white-space:nowrap}
 .at-play main{display:flex;flex-direction:column;gap:0;padding:0;max-width:none;min-height:calc(var(--h) - 44px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
@@ -213,7 +212,8 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 .at-play main{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px 10px 0 4px;align-items:start;max-width:none}
 .at-play #boardwrap{width:calc(var(--h) - 52px);max-width:54vw;margin:0;position:sticky;top:8px}.at-play #board{filter:none}
 .at-play{--s:calc(var(--h) - 48px)}.at-play #play{justify-self:center;align-self:start}}
-/* every move as a small button: the piece as it looks on the board, and what it does */
+/* there, but not to be seen: for screen readers */
+.sr{position:absolute;width:1px;height:1px;min-height:0!important;padding:0!important;overflow:hidden;clip-path:inset(50%)}
 /* the square. What is over scrolls inside it, under the die; the die takes the room that nothing else needs */
 .at-play #play{width:var(--s);max-width:100%;height:var(--s);display:flex;flex-direction:column;border-radius:12px;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;container:square/inline-size}.at-play #play>*{flex:none}
 .at-play #roll{display:contents}.at-play #roll>*{flex:none}
@@ -222,14 +222,12 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 .at-play #pool{margin:0;gap:4px;font-size:0;flex-wrap:nowrap}.at-play #pool .mini{width:26px;height:26px}.at-play #pool .mini b{width:4px;height:4px}
 .at-play #die{width:min(100cqh - 22px,42cqw,190px);height:auto;aspect-ratio:1;padding:5%;border-radius:20%/20%}.at-play #die i{width:68%;height:auto;aspect-ratio:1}
 .at-play #timer{height:8px;margin-top:-8px;position:relative;z-index:2}
-.at-play #choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(42px,auto);gap:5px;padding:6px 6px 0}.at-play #choices:empty{display:none}.at-play #choices p{grid-column:1/-1;padding:0 6px;font-size:14px}
-.at-play #choices p{order:1}.at-play #choices button{grid-column:span 2;min-height:0;padding:2px 8px;font-size:15px;line-height:1.1;text-align:center}.at-play #choices button:only-of-type{grid-column:1/-1}
-.at-play #choices .kick{order:-1}.at-play #choices .chip{display:flex;align-items:center;justify-content:center;gap:7px}.at-play #choices .chip:not(.wide,:only-of-type){grid-column:span 1;padding:2px 4px;font-size:17px}
-#choices .long{display:none}#choices .short{display:contents}.short i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--on);border:2px solid #fff;font:800 13px/22px "Noto Sans",system-ui,sans-serif;text-align:center}
+.at-play #choices{display:flex;flex-wrap:wrap;gap:0;padding:0 3px}.at-play #choices>:not(.sr){margin:6px 3px 0}.at-play #choices p{flex:1 1 100%;font-size:14px}
+.at-play #choices button:not(.sr){flex:1 1 40%;min-height:44px;padding:4px 8px;font-size:15px;line-height:1.15;text-align:center}
 .at-play #stall,.at-play #lent div{padding:6px 10px;font-size:14px}.at-play #talk{flex-wrap:nowrap;gap:8px;padding:5px 6px}.at-play #talk p{order:0;flex:1 1 0;min-height:0;font-size:13px;max-height:2.6em;overflow:hidden}.at-play #talk button{min-height:42px;padding:6px 10px;font-size:14px;white-space:nowrap}
 .at-play #log{padding:6px 10px 0;font-size:14px;line-height:1.3;min-height:0}.at-play #log li{padding:0}.at-play #log li+li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #log:empty{padding:0}
 .at-play #hand{padding:6px 6px 6px;gap:6px;flex-wrap:nowrap}.at-play #hand button{flex:1 1 0;padding:5px 8px;font-size:14px;line-height:1.2}.at-play #speed-box{padding:0 6px 6px}.at-play #speed-box button{padding:5px 8px;font-size:14px}
-@container square (max-width:329px){#choices{grid-template-columns:repeat(6,minmax(0,1fr))!important}.at-play #choices .wide{grid-column:span 3;font-size:14px;padding:2px 5px;gap:5px}.at-play #choices .chip:not(.wide,:only-of-type){grid-column:span 2}.at-play #play #turn{padding:0 10px;gap:8px}.at-play #hand button,.at-play #speed-box button{font-size:13px}#mic b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.at-play #talk p,.at-play #talk #ears{font-size:12px}}
-@container square (max-width:274px){.at-play #choices .wide{grid-column:1/-1}.at-play #play #turn{min-height:86px}.at-play #log{padding-top:4px;font-size:13px}.at-play #hand{padding-block:4px}.at-play #hand button,.at-play #speed-box button{min-height:38px;font-size:12px;padding:3px 6px}}
+@container square (max-width:329px){.at-play #play #turn{padding:0 10px;gap:8px}.at-play #hand button,.at-play #speed-box button{font-size:13px}#mic b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.at-play #talk p,.at-play #talk #ears{font-size:12px}}
+@container square (max-width:274px){.at-play #play #turn{min-height:86px}.at-play #log{padding-top:4px;font-size:13px}.at-play #hand{padding-block:4px}.at-play #hand button,.at-play #speed-box button{min-height:38px;font-size:12px;padding:3px 6px}}
 @media(min-width:700px) and (max-width:899px) and (orientation:portrait){.at-play{--s:clamp(300px,var(--h) - 626px,100vw - 32px)}.at-play #boardwrap{max-width:clamp(420px,var(--h) - var(--s) - 140px,680px)}}
 @media(min-width:900px){.who{grid-template-columns:auto auto}.who button{font-size:15px;padding-inline:2px}}@media(min-width:900px) and (max-width:1199px){.people{grid-template-columns:minmax(0,1fr)}}

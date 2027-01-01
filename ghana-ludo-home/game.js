@@ -448,33 +448,29 @@
     return p + way + (m.kicks ? `, kick ${victim(c, m)}${lap}` : m.to === L.HOME ? ', home!' : '');
   }
 
-  /* The same on a phone, next to a picture of the piece. */
-  function inShort(c, m) {
-    const n = (m.kind === 'back' ? 'Back ' : '') + m.dice.join('+'), hit = m.kicks ? `kick ${victim(c, m)}` : '';
-    if (m.kind === 'enter') return m.cut ? `Heaven way, ${hit}` : hit ? `Out, ${hit}` : 'Out';
-    return n + (m.raid ? `: home ${hit}` : m.cut ? `: side ${hit}` : hit ? `: ${hit}` : m.to === L.HOME ? ': home!' : m.past ? ', past your lane' : m.kind === 'forward' && m.to < m.from ? ', one more lap' : '');
-  }
-
+  /* The moves are chosen on the board. The same moves are also buttons (.sr) that only a screen reader and the keyboard find. */
   function offer(moves) {
     const g = S.g, c = L.mover(g), six = g.phase === 'six', skip = L.canSkip(g, moves), count = g.phase === 'count';
     const mine = () => moves.filter(m => picked === null || same(m.piece, picked));
     const same = (a, b) => a === b || g.pieces[c][a] === g.pieces[c][b] && (g.pieces[c][a] !== null);
+    const ask = some => $('choices').querySelectorAll('[data-m]').forEach(b => { if (moves[b.dataset.m]) b.classList.toggle('sr', !some.includes(moves[b.dataset.m])); });
     const pick = m => {
       clearMoves(); busy = true;
       if (six) { L.countNow(g); tell({ t: 'stop' }); }
       play(m, epoch);
     };
     const rings = () => {
+      ask([]);
       $('dests').innerHTML = mine().map(m => {
         const [x, y] = centreOf(c, m.to, m.piece);
         return `<circle class="dest" data-m="${moves.indexOf(m)}" cx="${x}" cy="${y}" r=".47" fill="${m.kicks ? '#fff3' : HEX[c] + '55'}"${m.kicks || picked !== null ? '' : ' pointer-events="none"'} stroke="${m.kicks ? '#e00000' : '#111'}" stroke-width=".11" stroke-dasharray=".22 .14"/>`;
       }).join('');
     };
-    say(count ? `${who(L.current(g))}, your Laborer, rolled ${g.die}. Count it!` : g.dice.length > 1 ? `Count your ${list(g.dice)}, in any order.` : skip ? `${TWI[g.dice[0]]}! Kick with your ${g.dice[0]}, or leave it?` : `${TWI[g.dice[0]]}! Count your ${g.dice[0]}. Choose a piece.`);
-    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="chip${m.kicks ? ' kick' : ''}${inShort(c, m).length > 5 ? ' wide' : ''}" aria-label="${esc(label(c, m))}"><span class="long">${esc(label(c, m))}</span><span class="short"><i data-c="${c}">${m.piece + 1}</i>${esc(inShort(c, m))}</span></button>`).join('')
+    const ready = () => say(count ? `${who(L.current(g))}, your Laborer, rolled ${g.die}. Count it!` : g.dice.length > 1 ? `Count your ${list(g.dice)}, in any order. Tap a piece.` : skip ? `${TWI[g.dice[0]]}! Kick with your ${g.dice[0]}, or leave it?` : `${TWI[g.dice[0]]}! Count your ${g.dice[0]}. Tap a piece.`); ready();
+    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="sr${m.kicks ? ' kick' : ''}">${esc(label(c, m))}</button>`).join('')
       + (skip ? '<button type="button" data-m="skip">Leave it</button>' : '') + (count ? '' : whyNot(g, c));
     const born = performance.now(); $('play').scrollTop = 0;
-    const near = b => { const m = moves[b.dataset.m]; if (m) { picked = m.piece; rings(); } };
+    const near = b => { const m = moves[b.dataset.m]; if (m && b.classList.contains('sr')) { picked = m.piece; rings(); } };
     $('choices').querySelectorAll('button').forEach(b => { b.onpointerenter = b.onfocus = () => near(b); });
     $('choices').onclick = e => {
       const v = e.target.dataset.m; if (v === undefined || busy || (e.isTrusted && e.timeStamp - born < 250)) return;      // the buttons come up where the die was: not under a finger still tapping it
@@ -490,6 +486,7 @@
       e.onclick = () => {
         if (busy || !e.classList.contains('can')) return;
         if (at.length === 1) return pick(at[0].kind === 'enter' ? Object.assign({}, at[0]) : at[0]);
+        if (picked !== null && same(picked, at[0].piece)) { picked = null; rings(); return ready(); }      // tapped again: another piece after all
         picked = at[0].piece; rings(); say('Now tap the square you want.');
       };
     });
@@ -497,7 +494,9 @@
       if (busy) return;
       const d = moves[e.target.dataset.m]; if (!d) return;
       const fit = mine().filter(m => L.cellKey(c, m.to) === L.cellKey(c, d.to));
-      if (fit.length === 1) pick(fit[0]); else say('Two pieces can go there. Choose one from the list.');
+      if (fit.every(m => same(m.piece, fit[0].piece) && m.to === fit[0].to && m.dice.join() === fit[0].dice.join())) return pick(fit[0]);
+      if (fit.some(m => !same(m.piece, fit[0].piece))) return say('More than one of your pieces can go there. Tap the piece first.');
+      say('There are two ways to do that. Which one?'); ask(fit);          // the board cannot show the difference
     };
     if (count) hold();
   }
@@ -540,9 +539,9 @@
   async function penalty(ep) {
     const g = S.g, c = L.current(g), o = g.owner[c], can = L.penaltyPieces(g), done = i => sentence(i, ep);
     if (role(c) === 'wait') { say(`${who(o)} forgot to count. ${who(c)} may kick one of their pieces home.`); return; }
-    say(`${who(o)} forgot to count your roll. Kick one of their pieces home!`);
+    say(`${who(o)} forgot to count your roll. Tap one of their pieces to kick it home!`);
     if (role(c) === 'cpu') { await wait(900); if (ep !== epoch) return; if (role(c) !== 'cpu') return next(); done(can.reduce((a, b) => (g.pieces[o][b] > g.pieces[o][a] ? b : a))); return; }
-    $('choices').innerHTML = can.map(i => `<button type="button" class="kick" data-i="${i}">Kick piece ${i + 1}</button>`).join('') + '<button type="button" data-i="none">Let it go</button>';
+    $('choices').innerHTML = can.map(i => `<button type="button" class="sr kick" data-i="${i}">Kick piece ${i + 1}</button>`).join('') + '<button type="button" data-i="none">Let it go</button>';
     $('choices').onclick = e => { const v = e.target.dataset.i; if (v !== undefined) done(v === 'none' ? null : +v); };
     can.forEach(i => { const e = $(`p-${o}-${i}`); e.classList.add('can'); e.tabIndex = 0; e.setAttribute('role', 'button'); e.setAttribute('aria-label', `Kick piece ${i + 1}`); e.onclick = () => done(i); });
   }
@@ -646,7 +645,7 @@
     if (r === 'me') {
       if (six) {                                           // Rule 12: the next roll is theirs, unless they start counting
         const moves = L.canCountAll(g) ? L.allMoves(g) : []; if (moves.length) offer(moves);
-        say(moves.length ? 'Nsia, a six! Roll again. To stop here, count a piece instead.' : 'Nsia, a six! Roll again.');
+        say(moves.length ? 'Nsia, a six! Roll again. To stop here, tap a piece instead.' : 'Nsia, a six! Roll again.');
       } else say(g.owner[L.current(g)] ? `Only a six frees you. ${who(g.owner[L.current(g)])} counts the rest.` : 'Your turn. Tap the die.');
       return;
     }
