@@ -6,9 +6,9 @@
   atlas.py check maps/west_med.json              what is wrong: places in the sea, places without a source, borders of another time
   atlas.py years | names maps/west_med.json      the border recipes; the countries on this map
 Card: {"title", "center": [lon, lat], "width_km", "aspect": 1.6, "year": 1943, "borders": "1938", "style": "land" | "paper", "palette": "south" | "north" | "dry",
-       "places": [{"name", "lon", "lat", "kind": "city" | "town" | "point" | "sea", "source", "approx": true}], "rename": {"Istanbul": "…"}, "print": true}
+       "places": [{"name", "lon", "lat", "kind": "city" | "town" | "point" | "sea", "source", "approx": true, "side": "l" (name left of the dot), "quiet": true (no printed name: a tag in the shot says it)}], "rename": {"Istanbul": "…"}, "print": true}
 """
-import concurrent.futures, io, json, math, os, sys, urllib.request
+import concurrent.futures, io, json, math, os, sys, unicodedata, urllib.request
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 HERE = os.path.dirname(os.path.abspath(__file__)); KIT = os.path.join(HERE, "..", "assets", "atlas"); FONTS = os.path.join(HERE, "..", "assets", "fonts"); R = 6371.0; Image.MAX_IMAGE_PIXELS = None
@@ -239,7 +239,7 @@ def letters(s, im, sh, lab, card, u, L):
     for i, (a, w) in enumerate(((fr * 0.55, 3), (fr * 1.25, 8))): d.rectangle([a, a, W - a, H - a], outline=ink, width=max(1, int(w * u)))
     for q in card.get("places", []):                                              # the card's own places first: they must be there
         x, y = [float(v) for v in s.px(q["lon"], q["lat"])]; used.append((x - 9 * u, y - 9 * u, x + 9 * u, y + 9 * u))
-    towns = [(q["name"], *[float(v) for v in s.px(q["lon"], q["lat"])], 1 if q.get("kind") == "city" else 4, True) for q in card.get("places", []) if q.get("kind") in ("city", "town")]; mine = {t[0] for t in towns}; far = 3 if s.wk > 3500 else 4 if s.wk > 1800 else 6 if s.wk > 700 else 8
+    towns = [(q["name"], *[float(v) for v in s.px(q["lon"], q["lat"])], 1 if q.get("kind") == "city" else 4, True) for q in card.get("places", []) if q.get("kind") in ("city", "town") and not q.get("quiet")]; bare = lambda n: "".join(c for c in unicodedata.normalize("NFD", n) if not unicodedata.combining(c)).lower(); mine = {bare(q["name"]) for q in card.get("places", [])}; left = {q["name"] for q in card.get("places", []) if q.get("side") == "l"}; far = 3 if s.wk > 3500 else 4 if s.wk > 1800 else 6 if s.wk > 700 else 8
     def country(k):
         x, y, z = lab[k]; t = ren.get(k, k).upper(); f = font("serif", min(120, max(27, z * 330)) * u); gap = min(60, z * 170) * u
         for dx, dy in [(0, 0), (0, -90), (0, 90), (0, -180), (0, 180), (-300, 0), (300, 0), (-300, -150), (300, -150), (-300, 200), (300, 200), (0, -300), (0, 300), (-600, 0), (600, 0)]:
@@ -248,10 +248,10 @@ def letters(s, im, sh, lab, card, u, L):
     [country(k) for k in sorted(lab, key=lambda k: -lab[k][2]) if lab[k][2] > 0.035]
     for f in sorted(load("ne_10m_populated_places"), key=lambda f: (f["properties"]["SCALERANK"], -f["properties"]["POP_MAX"])):
         p = f["properties"]
-        if p["SCALERANK"] <= far and p["NAME"] not in mine and ren.get(p["NAME"], p["NAME"]): x, y = [float(v) for v in s.px(p["LONGITUDE"], p["LATITUDE"])]; 0 < x < W and 0 < y < H and towns.append((plain(ren.get(p["NAME"], p["NAME"])), x, y, p["SCALERANK"], False))
+        if p["SCALERANK"] <= far and bare(p["NAME"]) not in mine and ren.get(p["NAME"], p["NAME"]): x, y = [float(v) for v in s.px(p["LONGITUDE"], p["LATITUDE"])]; 0 < x < W and 0 < y < H and towns.append((plain(ren.get(p["NAME"], p["NAME"])), x, y, p["SCALERANK"], False))
     for t, x, y, r, own in towns:
         f = font("bold" if r <= 1 else "serif", (40 if r <= 1 else 33 if r <= 3 else 28) * u); w = d.textlength(t, f); c = 8 * u if r <= 1 else 6 * u
-        for ax, ay in ((1, 0), (-1, 0), (0.0, -1), (0.0, 1), (0.7, -0.8), (0.7, 0.8), (-0.7, -0.8), (-0.7, 0.8)):
+        for ax, ay in (((-1, 0),) if own and t in left else ()) + ((1, 0), (-1, 0), (0.0, -1), (0.0, 1), (0.7, -0.8), (0.7, 0.8), (-0.7, -0.8), (-0.7, 0.8)):
             cx = x + ax * (w / 2 + c * 2.1) if abs(ax) > 0.1 else x; cy = y + ay * (f.size * 0.62 + c); b = (cx - w / 2, cy - f.size * 0.42, cx + w / 2, cy + f.size * 0.42)
             if free(b, 3):
                 d.text((cx, cy), t, font=f, fill=ink, anchor="mm", stroke_width=max(1, int(2.2 * u)), stroke_fill="#e6dcc1"); used.append(b); d.ellipse([x - c, y - c, x + c, y + c], fill="#e9dfc3", outline=ink, width=max(1, int(2.6 * u))); r <= 1 and d.ellipse([x - c * 0.4, y - c * 0.4, x + c * 0.4, y + c * 0.4], fill=ink); used.append((x - c, y - c, x + c, y + c)); break
