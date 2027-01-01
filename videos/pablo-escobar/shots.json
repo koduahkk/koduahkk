@@ -612,7 +612,7 @@
   },
   {
    "part": 2,
-   "src": "scenes/car_p2.js",
+   "src": "scenes/car2_p2.js",
    "dur": 7.56667,
    "at": 261.16667,
    "say": "April nineteen eighty-four. Bogotá, in the evening. The minister is on his way home.",
@@ -799,7 +799,7 @@
   },
   {
    "part": 2,
-   "src": "scenes/car_p2.js",
+   "src": "scenes/car2_p2.js",
    "dur": 3.4,
    "at": 343.8,
    "say": "",
