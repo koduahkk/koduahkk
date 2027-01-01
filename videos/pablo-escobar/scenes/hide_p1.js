@@ -1,4 +1,4 @@
-// part 1, the last hiding place: 1 the clock, 2 he telephones, 3 his neck, 4 the telephone, 6 a small man in a bare room, 7 bare feet, 8 the second hand reaches the top. params.shot = number in plan.json. Free rebuild; he is only seen from behind.
+// part 1, the last hiding place: 1 the clock, 2 he telephones, 3 his neck, 4 the telephone, 6 a small man in a bare room, 7 bare feet flat on the tiles, 8 the second hand reaches the top. params.shot = number in plan.json. Free rebuild; he is only seen from behind.
 import * as light from '/engine/lib/light.js'; import { Q, crew, ease } from './_film.js'; import { hide } from './_rooms.js'; import { clock, barefoot, frame } from './_things.js';
 const N = Q.shot || 2, D = { 1: 2.39, 2: 5.22, 3: 3.68, 4: 6.89, 6: 5.89, 7: 4.87, 8: 1.91 }[N];
 export const meta = light.meta('office_day', { dur: D, fov: 42, mood: 'danger', blur: 0.5, override: { grade: { sat: 0.6, gain: 1.0, vig: 1.0 } } });

@@ -302,6 +302,8 @@ light: `scenes/briefing.js`. All of it is opt-in, so older films keep their look
   blend: 0.4 }], { turn, ground: 0 })`. Clips and what each shows: `engine/assets/motion/index.json` (walk, run, stop, sit, stand
   up, ladder, hang and drop, stumble, cower, explain, phone, wait ...). `hips`, `upright`, `hands`, `warp`, `still` bend a clip to
   the set. More clips: `tools/mocap_bake.py sheet` to look, `bake` to add. Credit line: `engine/assets/motion/CREDITS.md`.
+  Football: `kick` (strikes at 1.73 s), `kick_run` (1.47), `kick_pass` (1.37); read `ball_r` at that second to place the ball (example: shot 103 of
+  `videos/pablo-escobar/scenes/hill_p3.js`). `jog` and `sprint` run on the spot: with `along` he never gets anywhere; use `m_run` for people who cover ground.
   Prefer this to hand-made poses for anything that moves.
 - **Clothes** (`lib/tailor.js`): presets `dress_suit shirt_trousers shirt_tie police_shirt police_vest fatigues`, or a list of
   `t_shirt t_tie t_trousers t_belt t_jacket t_field t_vest t_boots`. Mid-tone colours: dark ones go black in the comic look.
