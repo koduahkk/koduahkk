@@ -1,0 +1,504 @@
+{
+ "title": "The Man Who Bought a Country",
+ "fps": 30,
+ "size": [
+  1920,
+  1080
+ ],
+ "look": "flat",
+ "soundtrack": "assets/soundtrack.wav",
+ "shots": [
+  {
+   "part": 1,
+   "src": "scenes/hide_p1.js",
+   "dur": 2.4,
+   "at": 0.0,
+   "say": "Two minutes.",
+   "params": {
+    "shot": 1
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hide_p1.js",
+   "dur": 5.2,
+   "at": 2.4,
+   "say": "That's the rule. If he hangs up before two minutes, they can't find him.",
+   "params": {
+    "shot": 2
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hide_p1.js",
+   "dur": 3.7,
+   "at": 7.6,
+   "say": "He has lived by that rule for more than a year.",
+   "params": {
+    "shot": 3
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hide_p1.js",
+   "dur": 6.86667,
+   "at": 11.3,
+   "say": "But today he is talking to his son. And yesterday was his birthday.",
+   "params": {
+    "shot": 4
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 4.3,
+   "at": 18.16667,
+   "say": "One minute fifty. One minute fifty-five.",
+   "params": {
+    "shot": 5
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hide_p1.js",
+   "dur": 5.9,
+   "at": 22.46667,
+   "say": "He used to have an army. He used to have planes, and judges, and a zoo.",
+   "params": {
+    "shot": 6
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hide_p1.js",
+   "dur": 4.86667,
+   "at": 28.36667,
+   "say": "Now he has one bodyguard, and a pair of jeans.",
+   "params": {
+    "shot": 7
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/hide_p1.js",
+   "dur": 1.93333,
+   "at": 33.23333,
+   "say": "Two minutes.",
+   "params": {
+    "shot": 8
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 3.23333,
+   "at": 35.16667,
+   "say": "He keeps on talking.",
+   "params": {
+    "shot": 9
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "assets/opener.mp4",
+   "dur": 4.06667,
+   "at": 38.4,
+   "say": "",
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/road_p1.js",
+   "dur": 2.0,
+   "at": 42.46667,
+   "say": "Seventeen years earlier.",
+   "params": {
+    "shot": 11
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/road_p1.js",
+   "dur": 6.4,
+   "at": 44.46667,
+   "say": "June nineteen seventy-six. A policeman unscrews the spare wheel of a car.",
+   "params": {
+    "shot": 12
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 4.03333,
+   "at": 50.86667,
+   "say": "And inside the tyre, he finds cocaine.",
+   "params": {
+    "shot": 13
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/jail_p1.js",
+   "dur": 4.96667,
+   "at": 54.9,
+   "say": "They arrest six men. One of them is twenty-six years old.",
+   "params": {
+    "shot": 14
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 6.3,
+   "at": 59.86667,
+   "say": "He has stolen cars, and sold smuggled cigarettes. Nobody knows his name.",
+   "params": {
+    "shot": 15
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/jail_p1.js",
+   "dur": 5.2,
+   "at": 66.16667,
+   "say": "They stand him against a wall. And they take his picture.",
+   "params": {
+    "shot": 16
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/card_p1.js",
+   "dur": 2.83333,
+   "at": 71.36667,
+   "say": "Pablo Escobar.",
+   "params": {
+    "shot": 17
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 5.23333,
+   "at": 74.2,
+   "say": "A newspaper prints a few lines about it. The next day, everybody has forgotten.",
+   "params": {
+    "shot": 18
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/jail_p1.js",
+   "dur": 6.0,
+   "at": 79.43333,
+   "say": "He tries to bribe the police. Then a judge. A few months later, he's free.",
+   "params": {
+    "shot": 19
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 6.83333,
+   "at": 85.43333,
+   "say": "The two agents who arrested him are murdered. And when somebody looks for the file, it is gone.",
+   "params": {
+    "shot": 20
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 5.1,
+   "at": 92.26667,
+   "say": "He has understood something. In this country, everybody has a price.",
+   "params": {
+    "shot": 21
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 5.36667,
+   "at": 97.36667,
+   "say": "If you take the money, that's silver. If you don't, it's lead.",
+   "params": {
+    "shot": 22
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 3.26667,
+   "at": 102.73333,
+   "say": "Silver, or lead.",
+   "params": {
+    "shot": 23
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/map_p1.js",
+   "dur": 7.2,
+   "at": 106.0,
+   "say": "And he has more silver than anyone has ever seen. In America, people can't get enough of cocaine.",
+   "params": {
+    "shot": 24
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 4.2,
+   "at": 113.2,
+   "say": "By the start of the eighties, his planes are bringing it in by the tonne.",
+   "params": {
+    "shot": 25
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 5.7,
+   "at": 117.4,
+   "say": "He buys an estate as big as a town, with its own runway. He buys elephants.",
+   "params": {
+    "shot": 26
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 5.7,
+   "at": 123.1,
+   "say": "His brother said that they spent two and a half thousand dollars a month on rubber bands alone.",
+   "params": {
+    "shot": 27
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 2.53333,
+   "at": 128.8,
+   "say": "Just to hold the money together.",
+   "params": {
+    "shot": 28
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 2.56667,
+   "at": 131.33333,
+   "say": "And then he does something clever.",
+   "params": {
+    "shot": 29
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 6.93333,
+   "at": 133.9,
+   "say": "There's a rubbish dump in Medellín, and thousands of people live on it. After a fire, they have nothing left.",
+   "params": {
+    "shot": 30
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 4.5,
+   "at": 140.83333,
+   "say": "So he builds houses for them, hundreds of them, and gives them away.",
+   "params": {
+    "shot": 31
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 4.36667,
+   "at": 145.33333,
+   "say": "He builds football pitches, and he puts up floodlights.",
+   "params": {
+    "shot": 32
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/out_p1.js",
+   "dur": 3.0,
+   "at": 149.7,
+   "say": "They call him Robin Hood.",
+   "params": {
+    "shot": 33
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rich_p1.js",
+   "dur": 5.5,
+   "at": 152.7,
+   "say": "It's nineteen eighty-two. And there's only one thing left that he wants.",
+   "params": {
+    "shot": 34
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rich_p1.js",
+   "dur": 3.5,
+   "at": 158.2,
+   "say": "He wants people to stand up when he walks in.",
+   "params": {
+    "shot": 35
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rich_p1.js",
+   "dur": 4.0,
+   "at": 161.7,
+   "say": "So he runs for Congress. And he wins.",
+   "params": {
+    "shot": 36
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rich_p1.js",
+   "dur": 4.56667,
+   "at": 165.7,
+   "say": "Now he has a seat in parliament, and nobody may arrest him.",
+   "params": {
+    "shot": 37
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/street_p1.js",
+   "dur": 7.43333,
+   "at": 170.26667,
+   "say": "When people ask where his money comes from, he says that it all started with a bicycle rental.",
+   "params": {
+    "shot": 38
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rich_p1.js",
+   "dur": 7.0,
+   "at": 177.7,
+   "say": "One man stands up and says it out loud. The new minister of justice, Rodrigo Lara Bonilla.",
+   "params": {
+    "shot": 39
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rich_p1.js",
+   "dur": 4.3,
+   "at": 184.7,
+   "say": "He says: this man is a drug dealer.",
+   "params": {
+    "shot": 40
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/rich_p1.js",
+   "dur": 4.16667,
+   "at": 189.0,
+   "say": "Escobar smiles. Prove it, or I'll see you in court.",
+   "params": {
+    "shot": 41
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/things_p1.js",
+   "dur": 5.23333,
+   "at": 193.16667,
+   "say": "And the minister has no proof. The file is gone.",
+   "params": {
+    "shot": 42
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/archive_p1.js",
+   "dur": 7.93333,
+   "at": 198.4,
+   "say": "But at a newspaper in Bogotá, an old editor is staring at the pictures from parliament. Guillermo Cano.",
+   "params": {
+    "shot": 43
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/archive_p1.js",
+   "dur": 2.06667,
+   "at": 206.33333,
+   "say": "And he has a strange feeling.",
+   "params": {
+    "shot": 44
+   },
+   "grade": "none"
+  },
+  {
+   "part": 1,
+   "src": "scenes/archive_p1.js",
+   "dur": 3.73333,
+   "at": 208.4,
+   "say": "He has seen that face before.",
+   "params": {
+    "shot": 45
+   },
+   "grade": "none"
+  }
+ ]
+}

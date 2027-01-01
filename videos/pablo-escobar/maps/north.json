@@ -1,0 +1,5 @@
+{ "title": "From Colombia to Florida", "center": [-77.5, 16.5], "width_km": 4600, "aspect": 1.42, "pixels": 5000, "year": 1981, "borders": "now", "style": "paper", "palette": "paper",
+  "places": [
+    { "name": "Medellín", "lon": -75.57, "lat": 6.24, "kind": "city", "source": "Natural Earth" },
+    { "name": "Miami", "lon": -80.19, "lat": 25.76, "kind": "city", "source": "Natural Earth" },
+    { "name": "Bogotá", "lon": -74.08, "lat": 4.61, "kind": "city", "source": "Natural Earth" } ] }

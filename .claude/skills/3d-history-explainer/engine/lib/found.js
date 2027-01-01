@@ -31,11 +31,12 @@ const url = (src) => (src.startsWith('/') && !src.startsWith('/fs/') && !src.sta
  *   hide: '<regex>'  hide parts by mesh/material name (e.g. modern number plates, logos, extra props)
  *   flatColours: true  replace every texture by its average colour (clean comic fills, faster)
  *   anim: true | '<clip name regex>'  play the model's own animation via group.userData.update(t)
+ *   skinned: true  a model with bones (an animal): its own copy of the bones, so that it can be scaled, placed and used more than once
  *   names: true  console.warn the mesh/material names (to find what to paint/hide)
  */
-export async function model(src, { height, length, width, size, yaw = 0, paint, tint, hide, flatColours = false, anim, names = false } = {}) {
+export async function model(src, { height, length, width, size, yaw = 0, paint, tint, hide, flatColours = false, anim, skinned = false, names = false } = {}) {
   const gltf = await (cache[src] ??= loader.loadAsync(url(src)));
-  const inner = gltf.scene.clone(true);
+  const inner = skinned ? (await import('three/addons/utils/SkeletonUtils.js')).clone(gltf.scene) : gltf.scene.clone(true);
   const g = new THREE.Group();
   inner.rotation.y = yaw;
   g.add(inner);

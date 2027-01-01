@@ -52,9 +52,9 @@
    },
    "parliament": {
     "wear": "suit",
-    "over": {
-     "jacket": "#cfc6ae",
-     "trousers": "#cfc6ae",
+    "over": {"wear": "suit", 
+     "jacket": "#b3a98f",
+     "trousers": "#b3a98f",
      "shirt": "#efece4",
      "tie": "#5a2f2a",
      "shoes": "#4a3222",

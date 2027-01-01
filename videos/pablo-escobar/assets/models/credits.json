@@ -22,5 +22,29 @@
   "licence": "CC-BY-4.0",
   "credit": "\"[CC0] Newspaper Stack - Ready to Unity HDRP\" by karlwirbelwind (https://sketchfab.com/karlwirbelwind), CC-BY-4.0",
   "url": "https://sketchfab.com/3d-models/cc0-newspaper-stack-ready-to-unity-hdrp-c4311a0b918643af97904e10c7a34efc"
+ },
+ "tyre": {
+  "source": "polyhaven:old_tyre",
+  "licence": "CC0-1.0",
+  "credit": "Old Tyre by MP, Poly Haven (CC0)",
+  "url": "https://polyhaven.com/a/old_tyre"
+ },
+ "twin": {
+  "source": "sketchfab:2061b48ecff84dd3b4f9de8f6c8a31f2",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Cessna Golden Eagle 421\" by al.sarem12 (https://sketchfab.com/al.sarem12), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/cessna-golden-eagle-421-2061b48ecff84dd3b4f9de8f6c8a31f2"
+ },
+ "elephant": {
+  "source": "sketchfab:436483857ce84c77bd0f6c76fb3d4d2d",
+  "licence": "CC-BY-4.0",
+  "credit": "\"African Elephant Bull - Rigged & Animated\" by Animal Animator (https://sketchfab.com/animalanimator), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/african-elephant-bull-rigged-animated-436483857ce84c77bd0f6c76fb3d4d2d"
+ },
+ "foot": {
+  "source": "sketchfab:faa562894ac84c58a8a89016523f2877",
+  "licence": "CC-BY-4.0",
+  "credit": "\"Foot v2\" by Sept (https://sketchfab.com/12342423534), CC-BY-4.0",
+  "url": "https://sketchfab.com/3d-models/foot-v2-faa562894ac84c58a8a89016523f2877"
  }
 }
