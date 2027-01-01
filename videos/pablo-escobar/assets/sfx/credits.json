@@ -1,0 +1,866 @@
+{
+ "foghorn_far": {
+  "id": 507471,
+  "title": "Long Distant Foghorn.aiff",
+  "author": "Danjocross",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Danjocross/sounds/507471/",
+  "duration": 8.2
+ },
+ "wind": {
+  "id": 156414,
+  "title": "Wind blowing into some cactus spine, on the top of the mountain, in the desert of Atacama (Chile).",
+  "author": "felix.blume",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/felix.blume/sounds/156414/",
+  "duration": 120.1
+ },
+ "heli_pass_a": {
+  "id": 534855,
+  "title": "Helicopter Flyby",
+  "author": "m_cel",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/m_cel/sounds/534855/",
+  "duration": 31.9
+ },
+ "heli_pass_b": {
+  "id": 546805,
+  "title": "Vehicle_Helicopter_Flyby_Distant_Stereo.wav",
+  "author": "Nox_Sound",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/546805/",
+  "duration": 33.7
+ },
+ "heli_pass_c": {
+  "id": 776241,
+  "title": "AMB-Helicopter,Flyby,CarPass-09Oct2022,11.38",
+  "author": "soundandmelodies",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/soundandmelodies/sounds/776241/",
+  "duration": 40.8
+ },
+ "hull_waves": {
+  "id": 637980,
+  "title": "waves lap at small boat hull motorboat +distant birds.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637980/",
+  "duration": 119.2
+ },
+ "door_bang": {
+  "id": 637480,
+  "title": "door metal knock heavy bang from other side.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637480/",
+  "duration": 5.1
+ },
+ "klaxon": {
+  "id": 266157,
+  "title": "FmKlaxonReverberant.wav",
+  "author": "zimbot",
+  "license": "CC-BY-4.0",
+  "url": "https://freesound.org/people/zimbot/sounds/266157/",
+  "duration": 3.0
+ },
+ "paper": {
+  "id": 180244,
+  "title": "shuffle-papers_1.wav",
+  "author": "mohomran",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mohomran/sounds/180244/",
+  "duration": 3.2
+ },
+ "underwater": {
+  "id": 504641,
+  "title": "Underwater Ambience",
+  "author": "Fission9",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Fission9/sounds/504641/",
+  "duration": 46.9
+ },
+ "storm": {
+  "id": 330408,
+  "title": "Pirita Storm waves06.12.2015.flac",
+  "author": "jrosin",
+  "license": "CC-BY-4.0",
+  "url": "https://freesound.org/people/jrosin/sounds/330408/",
+  "duration": 129.7
+ },
+ "tape_rewind": {
+  "id": 261022,
+  "title": "Reel to Reel tape rewind.wav",
+  "author": "nomenclatures",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/nomenclatures/sounds/261022/",
+  "duration": 36.5
+ },
+ "camera_flash": {
+  "id": 353044,
+  "title": "Camera shutter and flash combined",
+  "author": "montclairguy",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/montclairguy/sounds/353044/",
+  "duration": 3.0
+ },
+ "flash_charge": {
+  "id": 119902,
+  "title": "Camera Flash Charging.aif",
+  "author": "ftpalad",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/ftpalad/sounds/119902/",
+  "duration": 7.4
+ },
+ "sonar_deep": {
+  "id": 883527,
+  "title": "Deep Sonar Ping",
+  "author": "Qvantor",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Qvantor/sounds/883527/",
+  "duration": 6.1
+ },
+ "sonar_echo": {
+  "id": 883529,
+  "title": "Sonar Ping and Echo",
+  "author": "Qvantor",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Qvantor/sounds/883529/",
+  "duration": 6.5
+ },
+ "sub_engine": {
+  "id": 438726,
+  "title": "G45-24-Submarine Interior Engine Room.wav",
+  "author": "craigsmith",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/craigsmith/sounds/438726/",
+  "duration": 133.0
+ },
+ "horn_near": {
+  "id": 507472,
+  "title": "Great echoing foghorn.aiff",
+  "author": "Danjocross",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Danjocross/sounds/507472/",
+  "duration": 6.0
+ },
+ "applause": {
+  "id": 455659,
+  "title": "applause cheer ext medium crowd enthusiastic whistling for outdoor show nice if take out close claps.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/455659/",
+  "duration": 31.8
+ },
+ "typewriter": {
+  "id": 455044,
+  "title": "Typewriter Typing.wav",
+  "author": "escritor1",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/escritor1/sounds/455044/",
+  "duration": 27.7
+ },
+ "metal_creak": {
+  "id": 508277,
+  "title": "Old_Truck_Metal_Squeaks-Creaks-Rattle-Impact_Small_Squeaks_Noisey.wav",
+  "author": "dilsun",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/dilsun/sounds/508277/",
+  "duration": 12.6
+ },
+ "chain": {
+  "id": 477129,
+  "title": "anchor raising",
+  "author": "mycompasstv",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mycompasstv/sounds/477129/",
+  "duration": 36.4
+ },
+ "ship_engine": {
+  "id": 74915,
+  "title": "ferry engine room2.wav",
+  "author": "mrmayo",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/mrmayo/sounds/74915/",
+  "duration": 58.8
+ },
+ "heli_pass": {
+  "id": 534855,
+  "title": "Helicopter Flyby",
+  "author": "m_cel",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/m_cel/sounds/534855/",
+  "duration": 31.9
+ },
+ "crickets": {
+  "id": 522298,
+  "title": "Crickets At Night - Clean sound",
+  "author": "Defelozedd94",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Defelozedd94/sounds/522298/",
+  "duration": 169.0
+ },
+ "dog_far": {
+  "id": 450341,
+  "title": "country rural night crickets and distant dog bark with nice slap echo and gust of wind through trees and distant scooter pass Mallorca, Spain.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/450341/",
+  "duration": 83.7
+ },
+ "typing": {
+  "id": 561102,
+  "title": "typing on laptop keyboard 1.wav",
+  "author": "Sorinious_Genious",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Sorinious_Genious/sounds/561102/",
+  "duration": 35.2
+ },
+ "heli_hover": {
+  "id": 548340,
+  "title": "helicopter hovering (close)",
+  "author": "thegreatbelow",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/thegreatbelow/sounds/548340/",
+  "duration": 60.6
+ },
+ "heli_int": {
+  "id": 702748,
+  "title": "Helicopter interior recording",
+  "author": "Sanderboah",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Sanderboah/sounds/702748/",
+  "duration": 48.0
+ },
+ "blast": {
+  "id": 621000,
+  "title": "Cannon explosion sound",
+  "author": "SamsterBirdies",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/SamsterBirdies/sounds/621000/",
+  "duration": 6.7
+ },
+ "bomb_low": {
+  "id": 147875,
+  "title": "DepthBomb_02.aif",
+  "author": "ZeSoundResearchInc.",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/ZeSoundResearchInc./sounds/147875/",
+  "duration": 8.6
+ },
+ "shot_quiet": {
+  "id": 627087,
+  "title": "silenced pistol shot",
+  "author": "Clutvh",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Clutvh/sounds/627087/",
+  "duration": 3.0
+ },
+ "shot_far1": {
+  "id": 384717,
+  "title": "Distant Gunshot 1.wav",
+  "author": "morganpurkis",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/morganpurkis/sounds/384717/",
+  "duration": 3.5
+ },
+ "shot_far2": {
+  "id": 384715,
+  "title": "Distant Gunshot 3.wav",
+  "author": "morganpurkis",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/morganpurkis/sounds/384715/",
+  "duration": 3.8
+ },
+ "phone_buzz": {
+  "id": 369839,
+  "title": "Cell phone vibrate, on table hard surface.wav",
+  "author": "SpliceSound",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/SpliceSound/sounds/369839/",
+  "duration": 10.0
+ },
+ "bulldozer": {
+  "id": 637340,
+  "title": "bulldozer truck throaty nearby nice.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637340/",
+  "duration": 25.7
+ },
+ "collapse": {
+  "id": 712918,
+  "title": "building collapse / demolition",
+  "author": "greyfeather",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/greyfeather/sounds/712918/",
+  "duration": 3.0
+ },
+ "jet_f15": {
+  "id": 324370,
+  "title": "F15 Eagle flyover.wav",
+  "author": "klangfabrik",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/klangfabrik/sounds/324370/",
+  "duration": 30.6
+ },
+ "children": {
+  "id": 274988,
+  "title": "Distant suburban children playing nature sounds.wav",
+  "author": "myserval",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/myserval/sounds/274988/",
+  "duration": 135.1
+ },
+ "fire": {
+  "id": 779876,
+  "title": "Wood fire crackling near flames",
+  "author": "felix.blume",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/felix.blume/sounds/779876/",
+  "duration": 61.0
+ },
+ "plastic_bag": {
+  "id": 339961,
+  "title": "plastic bag rustle",
+  "author": "vladnegrila",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/vladnegrila/sounds/339961/",
+  "duration": 25.8
+ },
+ "market": {
+  "id": 784650,
+  "title": "Crowded market square in Valencia",
+  "author": "jdpietrzak",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/jdpietrzak/sounds/784650/",
+  "duration": 75.1
+ },
+ "march": {
+  "id": 333907,
+  "title": "squad march.wav",
+  "author": "martian",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/martian/sounds/333907/",
+  "duration": 36.7
+ },
+ "tape_out": {
+  "id": 565501,
+  "title": "Tape Measure_1.wav",
+  "author": "NinjaSharkStudios",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/NinjaSharkStudios/sounds/565501/",
+  "duration": 2.3
+ },
+ "tape_snap": {
+  "id": 248040,
+  "title": "Tape Measure Open and Close 1.wav",
+  "author": "sophiehall3535",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/sophiehall3535/sounds/248040/",
+  "duration": 2.1
+ },
+ "stairs_run": {
+  "id": 766741,
+  "title": "FEETHmn_Running Up Stairs_ODIMog_OWISFX",
+  "author": "OMogadime",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/OMogadime/sounds/766741/",
+  "duration": 6.1
+ },
+ "birds_morning": {
+  "id": 732076,
+  "title": "Birds Desert Morn",
+  "author": "cyanidecup45",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/cyanidecup45/sounds/732076/",
+  "duration": 28.0
+ },
+ "dirt_road": {
+  "id": 637192,
+  "title": "auto truck int driving on dirt road +small rocks hitting bottom of car.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637192/",
+  "duration": 52.2
+ },
+ "murmur": {
+  "id": 634880,
+  "title": "Generic Exterior Walla",
+  "author": "brunoboselli",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/brunoboselli/sounds/634880/",
+  "duration": 31.0
+ },
+ "gate_open": {
+  "id": 682776,
+  "title": "Metal gate opening.WAV",
+  "author": "thomasanthony321",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/thomasanthony321/sounds/682776/",
+  "duration": 3.9
+ },
+ "flapping": {
+  "id": 701647,
+  "title": "Fabric Flapping",
+  "author": "IENBA",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/IENBA/sounds/701647/",
+  "duration": 13.8
+ },
+ "zipper": {
+  "id": 212180,
+  "title": "Bag Zipper",
+  "author": "OwlStorm",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/OwlStorm/sounds/212180/",
+  "duration": 7.3
+ },
+ "cheer": {
+  "id": 637440,
+  "title": "crowd ext large cheering parade overhead4 +firecracker Montreal, Canada.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/637440/",
+  "duration": 118.1
+ },
+ "crowd": {
+  "id": 472606,
+  "title": "Large Crowd at an Outdoor Reception",
+  "author": "timothyd4y",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/timothyd4y/sounds/472606/",
+  "duration": 57.5
+ },
+ "drone_hover": {
+  "id": 854353,
+  "title": "Quadcopter Drone Stalking Hovering 1",
+  "author": "qubodup",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/qubodup/sounds/854353/",
+  "duration": 6.4
+ },
+ "drone_fly": {
+  "id": 854352,
+  "title": "Quadcopter Drone Flyby",
+  "author": "qubodup",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/qubodup/sounds/854352/",
+  "duration": 4.7
+ },
+ "ring": {
+  "id": 85344,
+  "title": "phone02_j008b.wav",
+  "author": "j008b",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/j008b/sounds/85344/",
+  "duration": 8.0
+ },
+ "tractor": {
+  "id": 518294,
+  "title": "Tractor Engine",
+  "author": "lucasfuchs",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/lucasfuchs/sounds/518294/",
+  "duration": 43.7
+ },
+ "truck": {
+  "id": 571437,
+  "title": "Driving a Truck in Gravel.wav",
+  "author": "nvisiblesound",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/nvisiblesound/sounds/571437/",
+  "duration": 118.2
+ },
+ "gavel": {
+  "id": 675979,
+  "title": "S31-33 Gavel pounding short & long.wav",
+  "author": "craigsmith",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/craigsmith/sounds/675979/",
+  "duration": 14.6
+ },
+ "gasp": {
+  "id": 324895,
+  "title": "Crowd gasp.wav",
+  "author": "deleted_user_2104797",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/deleted_user_2104797/sounds/324895/",
+  "duration": 7.4
+ },
+ "stamp": {
+  "id": 470710,
+  "title": "traditional stamp.wav",
+  "author": "I.fekry",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/I.fekry/sounds/470710/",
+  "duration": 1.6
+ },
+ "vault_close": {
+  "id": 814881,
+  "title": "Closing large metal door-003",
+  "author": "AudioPapkin",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/AudioPapkin/sounds/814881/",
+  "duration": 6.3
+ },
+ "vault_open": {
+  "id": 445099,
+  "title": "Vault 2",
+  "author": "lezaarth",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/lezaarth/sounds/445099/",
+  "duration": 2.7
+ },
+ "dial": {
+  "id": 678252,
+  "title": "Bank Vault Combination Lock Sound - V4",
+  "author": "Pixeliota",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Pixeliota/sounds/678252/",
+  "duration": 3.1
+ },
+ "keys": {
+  "id": 321476,
+  "title": "Keys Jangle (Close)",
+  "author": "dslrguide",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/dslrguide/sounds/321476/",
+  "duration": 7.0
+ },
+ "drawer": {
+  "id": 454015,
+  "title": "file cabinet metal open drawer nearby roomy +CD drop on table.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/454015/",
+  "duration": 4.3
+ },
+ "drawer2": {
+  "id": 119909,
+  "title": "File Drawer Open and Close.aif",
+  "author": "ftpalad",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/ftpalad/sounds/119909/",
+  "duration": 9.9
+ },
+ "cell_door": {
+  "id": 80449,
+  "title": "JailDoorClose.wav",
+  "author": "TurtleLG",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/TurtleLG/sounds/80449/",
+  "duration": 6.7
+ },
+ "tape": {
+  "id": 245200,
+  "title": "duct tape unroll 5",
+  "author": "AlaskaRobotics",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/AlaskaRobotics/sounds/245200/",
+  "duration": 1.9
+ },
+ "coins": {
+  "id": 435780,
+  "title": "coin drop into coins",
+  "author": "kinglseyzissou",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kinglseyzissou/sounds/435780/",
+  "duration": 6.0
+ },
+ "torch": {
+  "id": 366897,
+  "title": "Flashlight clicking.wav",
+  "author": "Marissrar",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Marissrar/sounds/366897/",
+  "duration": 17.5
+ },
+ "airport": {
+  "id": 591235,
+  "title": "terminal1.wav",
+  "author": "ToXXuS",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/ToXXuS/sounds/591235/",
+  "duration": 20.7
+ },
+ "vhs": {
+  "id": 837697,
+  "title": "VHS_Eject",
+  "author": "telescapes",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/telescapes/sounds/837697/",
+  "duration": 16.4
+ },
+ "van_doors": {
+  "id": 873238,
+  "title": "Various Vehicle Door Sounds",
+  "author": "Robo9418",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Robo9418/sounds/873238/",
+  "duration": 23.4
+ },
+ "projector": {
+  "id": 31021,
+  "title": "Proyector16mm-2.wav",
+  "author": "espectral",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/espectral/sounds/31021/",
+  "duration": 27.3
+ },
+ "metal_things": {
+  "id": 810892,
+  "title": "Metallic object - Havoc Bazaar",
+  "author": "Vrymaa",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Vrymaa/sounds/810892/",
+  "duration": 15.8
+ },
+ "car": {
+  "id": 715363,
+  "title": "Car_2",
+  "author": "Vsalmi",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Vsalmi/sounds/715363/",
+  "duration": 5.5
+ },
+ "dog": {
+  "id": 724909,
+  "title": "dog panting",
+  "author": "PanFlutist",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/PanFlutist/sounds/724909/",
+  "duration": 10.4
+ },
+ "marker": {
+  "id": 751055,
+  "title": "pen (marker pen) writes on paper",
+  "author": "SSkiba88",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/SSkiba88/sounds/751055/",
+  "duration": 6.0
+ },
+ "notif": {
+  "id": 413691,
+  "title": "Phone Notification",
+  "author": "PearceWilsonKing",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/PearceWilsonKing/sounds/413691/",
+  "duration": 1.9
+ },
+ "powerdown": {
+  "id": 207321,
+  "title": "Machine Shutdown",
+  "author": "PatrickLieberkind",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/PatrickLieberkind/sounds/207321/",
+  "duration": 6.0
+ },
+ "siren": {
+  "id": 635740,
+  "title": "sirens police distant wail city echo really great clicks to RX out.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/635740/",
+  "duration": 47.4
+ },
+ "squelch": {
+  "id": 524205,
+  "title": "Radio Sign Off / Squelch",
+  "author": "JovianSounds",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/JovianSounds/sounds/524205/",
+  "duration": 1.2
+ },
+ "tvhum": {
+  "id": 818513,
+  "title": "CRT TV Hum",
+  "author": "X3SB",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/X3SB/sounds/818513/",
+  "duration": 17.9
+ },
+ "cuffs": {
+  "id": 666604,
+  "title": "cuffs locking.mp3",
+  "author": "Mbytemama93",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Mbytemama93/sounds/666604/",
+  "duration": 7.3
+ },
+ "burst": {
+  "id": 854635,
+  "title": "Distant Machine Gun Firing",
+  "author": "qubodup",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/qubodup/sounds/854635/",
+  "duration": 1.2
+ },
+ "steelslam": {
+  "id": 570001,
+  "title": "Metal Door Slam Heavy Reverb 4",
+  "author": "Sheyvan",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Sheyvan/sounds/570001/",
+  "duration": 5.6
+ },
+ "money": {
+  "id": 407138,
+  "title": "Counting Money (Bills).wav",
+  "author": "contadordehistoriascast",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/contadordehistoriascast/sounds/407138/",
+  "duration": 7.0
+ },
+ "weld": {
+  "id": 385991,
+  "title": "Welding_2_long_take_II.wav",
+  "author": "ivolipa",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/ivolipa/sounds/385991/",
+  "duration": 17.9
+ },
+ "crowdwalk": {
+  "id": 453869,
+  "title": "crowd ext large moving with3 smoothed soft wash with steps quebecois voices Montreal, Canada.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/453869/",
+  "duration": 53.4
+ },
+ "chime": {
+  "id": 845147,
+  "title": "Airplane ding",
+  "author": "Sadiquecat",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Sadiquecat/sounds/845147/",
+  "duration": 1.7
+ },
+ "lighter": {
+  "id": 838149,
+  "title": "Zippo lighter ignite",
+  "author": "RSSC",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/RSSC/sounds/838149/",
+  "duration": 2.2
+ },
+ "lighter_close": {
+  "id": 838151,
+  "title": "Zippo lighter open & close #2",
+  "author": "RSSC",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/RSSC/sounds/838151/",
+  "duration": 2.0
+ },
+ "takeoff": {
+  "id": 251976,
+  "title": "Takeoff 5 (Distant)",
+  "author": "clif_creates",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/clif_creates/sounds/251976/",
+  "duration": 23.3
+ },
+ "jet_over": {
+  "id": 635475,
+  "title": "airplane jet passby overhead loud good detail but some nearby sound intrusions good for distant pass.flac",
+  "author": "kyles",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/kyles/sounds/635475/",
+  "duration": 147.4
+ },
+ "cabin": {
+  "id": 456092,
+  "title": "Airplane cabin ambience / atmosphere Airbus A330-300",
+  "author": "FillSoko",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/FillSoko/sounds/456092/",
+  "duration": 154.8
+ },
+ "notes": {
+  "id": 538771,
+  "title": "Manual banknote counting.mp3",
+  "author": "sounds-mp3",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/sounds-mp3/sounds/538771/",
+  "duration": 17.6
+ },
+ "intercom": {
+  "id": 264995,
+  "title": "Intercom static and buttons.wav",
+  "author": "sethlind",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/sethlind/sounds/264995/",
+  "duration": 85.2
+ },
+ "pencil": {
+  "id": 337090,
+  "title": "writing - pencil - wide 04.wav",
+  "author": "Anthousai",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Anthousai/sounds/337090/",
+  "duration": 5.4
+ },
+ "ice": {
+  "id": 784069,
+  "title": "Ice cubes in a red wine glass (mic inside the glass)",
+  "author": "nifigasebesharik",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/nifigasebesharik/sounds/784069/",
+  "duration": 42.6
+ },
+ "chute": {
+  "id": 596522,
+  "title": "Parachute Opening.wav",
+  "author": "EugeneEverett",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/EugeneEverett/sounds/596522/",
+  "duration": 13.5
+ },
+ "handset": {
+  "id": 616840,
+  "title": "Phone, old wired handset, pick up hang up, cu then medium (2012).wav",
+  "author": "TRP",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/TRP/sounds/616840/",
+  "duration": 19.1
+ },
+ "elephant": {
+  "id": 885934,
+  "title": "elephant_trumpeting",
+  "author": "okaywhatever444",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/okaywhatever444/sounds/885934/",
+  "duration": 3.1
+ },
+ "kick": {
+  "id": 816823,
+  "title": "soccer ball kick 2 edit",
+  "author": "Luisa_Sanchez",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/Luisa_Sanchez/sounds/816823/",
+  "duration": 2.6
+ },
+ "shovel": {
+  "id": 353907,
+  "title": "Shovel_dirt.wav",
+  "author": "dr19",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/dr19/sounds/353907/",
+  "duration": 9.1
+ },
+ "tuning": {
+  "id": 552160,
+  "title": "Radio tuning-static-interference",
+  "author": "quantumriver",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/quantumriver/sounds/552160/",
+  "duration": 18.6
+ },
+ "static": {
+  "id": 805684,
+  "title": "Radio static 1",
+  "author": "giddster",
+  "license": "CC0-1.0",
+  "url": "https://freesound.org/people/giddster/sounds/805684/",
+  "duration": 104.1
+ }
+}
