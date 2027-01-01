@@ -188,7 +188,7 @@
   }
   function show() {
     const home = view === 'home', on = view === 'play', far = view === 'online';
-    document.body.classList.toggle('at-home', home); if (!home) onScroll();
+    document.body.classList.toggle('at-home', home); document.body.classList.toggle('at-play', on); awake(); if (!home) onScroll();
     $('home').hidden = !home; $('table').hidden = home;
     if (home) $('stage').prepend($('boardwrap')); else if (on) $('table').prepend($('boardwrap'));    // one board, three places; frame() has the third
     frame();
@@ -357,12 +357,23 @@
   const note = t => { S.log.unshift(t); S.log.length = Math.min(S.log.length, 5); $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join(''); };
   let clock = 0, dieOpen = false;
 
+  /* The same in a few dots, for the slim row on phones: a little house is home, full is on the field, faint is waiting. */
+  const brief = (g, k) => `<div class="dots" aria-hidden="true">${g.done?.includes(k) || (g.phase === 'over' && g.order.length > 2 && !g.out?.includes(k)) ? esc(place(g, k)) : g.out?.includes(k) ? 'Gave up' : g.owner[k] ? 'Laborer'
+    : g.pieces[k].map(p => (p === L.HOME ? 0 : L.inPlay(p) ? 1 : 2)).sort().map(n => `<i class="${['home', 'out', ''][n]}"></i>`).join('')}</div>`;
+  /* While a game is open the phone must not go dark between turns. */
+  let light = null;
+  async function awake() {
+    const want = view === 'play' && !document.hidden; if (!want) { const l = light; light = null; if (l) l.release().catch(() => {}); return; }
+    if (light) return; try { const l = await navigator.wakeLock.request('screen'); if (view !== 'play') return void l.release(); light = l; l.onrelease = () => { if (light === l) light = null; }; } catch (e) { /* this browser, or a flat battery, says no */ }
+  }
+  document.addEventListener('visibilitychange', awake);
+
   function drawPlay() {
     const g = S.g, c = L.mover(g);
     $('turn').dataset.c = c; $('who').textContent = who(c) + (g.phase === 'count' ? ' counts' : g.owner[c] ? ', Laborer' : auto(c) ? ' (computer)' : S.online && c === net.mySeat() ? ' (you)' : '');
     $('scores').innerHTML = g.order.map(k => {
       const home = g.pieces[k].filter(p => p === L.HOME).length, out = g.pieces[k].filter(L.inPlay).length;
-      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.out && g.out.includes(k) ? 'Gave up' : g.phase === 'over' && g.order.length > 2 ? place(g, k) : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span></div>`;
+      return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.out && g.out.includes(k) ? 'Gave up' : g.phase === 'over' && g.order.length > 2 ? place(g, k) : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span>${brief(g, k)}</div>`;
     }).join('');
     $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join('');
     const ready = role(c) === 'me' && !busy && (g.phase === 'roll' || g.phase === 'six');
@@ -429,6 +440,13 @@
     return p + way + (m.kicks ? `, kick ${victim(c, m)}${lap}` : m.to === L.HOME ? ', home!' : '');
   }
 
+  /* The same on a phone, next to a picture of the piece. */
+  function inShort(c, m) {
+    const n = (m.kind === 'back' ? 'Back ' : '') + m.dice.join('+'), hit = m.kicks ? `kick ${victim(c, m)}` : '';
+    if (m.kind === 'enter') return m.cut ? `Heaven way, ${hit}` : hit ? `Out, ${hit}` : 'Out';
+    return n + (m.raid ? `: home ${hit}` : m.cut ? `: side ${hit}` : hit ? `: ${hit}` : m.to === L.HOME ? ': home!' : m.past ? ', past your lane' : m.kind === 'forward' && m.to < m.from ? ', one more lap' : '');
+  }
+
   function offer(moves) {
     const g = S.g, c = L.mover(g), six = g.phase === 'six', skip = L.canSkip(g, moves), count = g.phase === 'count';
     const mine = () => moves.filter(m => picked === null || same(m.piece, picked));
@@ -445,7 +463,7 @@
       }).join('');
     };
     say(count ? `${who(L.current(g))}, your Laborer, rolled ${g.die}. Count it!` : g.dice.length > 1 ? `Count your ${list(g.dice)}, in any order.` : skip ? `${TWI[g.dice[0]]}! Kick with your ${g.dice[0]}, or leave it?` : `${TWI[g.dice[0]]}! Count your ${g.dice[0]}. Choose a piece.`);
-    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="${m.kicks ? 'kick' : ''}">${esc(label(c, m))}</button>`).join('')
+    $('choices').innerHTML = moves.map((m, i) => `<button type="button" data-m="${i}" class="chip${m.kicks ? ' kick' : ''}${inShort(c, m).length > 5 ? ' wide' : ''}" aria-label="${esc(label(c, m))}"><span class="long">${esc(label(c, m))}</span><span class="short"><i data-c="${c}">${m.piece + 1}</i>${esc(inShort(c, m))}</span></button>`).join('')
       + (skip ? '<button type="button" data-m="skip">Leave it</button>' : '') + (count ? '' : whyNot(g, c));
     const near = b => { const m = moves[b.dataset.m]; if (m) { picked = m.piece; rings(); } };
     $('choices').querySelectorAll('button').forEach(b => { b.onpointerenter = b.onfocus = () => near(b); });
@@ -701,7 +719,14 @@
   $('b-rules').onclick = openRules; document.querySelectorAll('[data-rules]').forEach(b => { b.onclick = openRules; });
   $('b-credits').onclick = () => $('d-credits').showModal();
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d && d.id !== 'd-win' || e.target.closest('.x')) d.close(); }));
-  $('board').onclick = e => { const h = e.target.closest('[data-slot]'); if (h && view === 'setup') openPick(h.dataset.slot); };
+  $('board').onclick = e => {
+    const h = e.target.closest('[data-slot]'); if (h && view === 'setup') return openPick(h.dataset.slot);
+    if (view !== 'play' || busy || !e.isTrusted || e.target.closest('.pc.can,.dest')) return;
+    /* A finger is wider than a piece: a tap just beside one counts for the nearest. */
+    let best = null, d = 24;
+    for (const x of document.querySelectorAll('.pc.can,.dest:not([pointer-events])')) { const r = x.getBoundingClientRect(), n = Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); if (n < d) { d = n; best = x; } }
+    if (best) best.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  };
   $('board').onkeydown = e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const t = e.target.closest('[data-slot],.pc.can'); if (!t) return;

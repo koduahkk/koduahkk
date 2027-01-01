@@ -199,3 +199,38 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 #lent div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 16px;background:var(--ink);color:var(--cream);font-weight:600;border-inline-start:12px solid var(--c)}#lent span{flex:1 1 150px}#lent button{background:var(--yellow);color:var(--ink)}
 #hand{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}#hand:empty{display:none}#hand button{flex:1 1 140px}.sure{background:var(--red);color:#fff}
 #hand-list{display:grid;gap:8px;margin-top:14px}#hand-list button{background:var(--cream);color:var(--ink)}#hand-list .sure{background:var(--ink);color:#fff}
+/* the play screen on phones: players on top, the board from edge to edge, die and moves by the thumb */
+.at-play{touch-action:manipulation;-webkit-tap-highlight-color:#0000}.at-play #die,.score{user-select:none;-webkit-user-select:none}
+.dots,.short{display:none}#choices button *{pointer-events:none}
+@media(max-width:699px) and (orientation:portrait){
+.at-play #top{flex-wrap:nowrap;height:44px;padding:0 6px 0 12px}.at-play #brand{font-size:21px;white-space:nowrap;padding:12px 0}.at-play nav{flex-wrap:nowrap}.at-play nav button{font-size:14px;padding:8px 7px;white-space:nowrap}.at-play #top-k{display:none}
+.at-play main{position:relative;display:block;padding:48px 0 0;max-width:none}
+.at-play #boardwrap{max-width:min(100%,max(300px,100vh - 290px));max-width:min(100%,max(300px,100svh - 290px))}.at-play #board{filter:none}
+.at-play #play{display:flex;flex-direction:column;border-radius:0}.at-play #play>*{flex:none}
+.at-play #scores{position:absolute;inset:0 0 auto;height:48px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;padding:4px 6px}
+.at-play .score{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 8px}.at-play .score b{font-size:14px;line-height:1.1}.at-play .score.now{box-shadow:0 0 0 3px var(--cream)}
+.at-play .score span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.at-play .dots{display:flex;gap:4px;align-items:center;min-height:13px;font:600 12px/13px "Noto Sans",system-ui,sans-serif;white-space:nowrap}
+.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--on);opacity:.5}.dots .out{opacity:1;background:var(--on)}.dots .home{opacity:1;border-radius:2px;background:var(--on);clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%)}
+.at-play #turn{min-height:98px;padding:6px 14px 8px;gap:12px}.at-play #turn>div{display:grid;grid-template-columns:minmax(0,auto) 1fr;align-items:center;align-content:center;column-gap:10px}
+.at-play #who{font-size:23px;line-height:30px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #msg{grid-column:1/-1;grid-row:2;margin-top:2px;min-height:2.6em;font-size:15px;line-height:1.3}
+.at-play #pool{margin:0;gap:4px;font-size:0;flex-wrap:nowrap}.at-play #pool .mini{width:26px;height:26px}.at-play #pool .mini b{width:4px;height:4px}
+.at-play #die{width:84px;height:84px}
+.at-play #timer{height:8px;margin-top:-8px;position:relative}
+.at-play #talk{order:1;flex-wrap:nowrap;padding:6px 8px;margin-top:8px}.at-play #talk p{order:0;flex:1 1 0;min-height:0;font-size:14px;max-height:2.6em;overflow:hidden}.at-play #talk button{min-height:44px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.at-play #log{order:2;padding:6px 14px;font-size:14px}.at-play #log li:first-child{border:0;font-weight:600}.at-play #log li{padding:4px 0}
+.at-play #hand{order:3;padding:4px 8px 10px;gap:6px}.at-play #hand button{font-size:14px;line-height:1.25}.at-play #speed-box{order:4;padding:0 8px 12px}}
+@media(max-width:350px) and (orientation:portrait){.at-play #brand{font-size:17px}.at-play nav button{font-size:13px;padding:8px 5px}.at-play #who{font-size:20px}.at-play #die{width:76px;height:76px}}
+@media(orientation:landscape) and (max-height:500px){
+.at-play #top{height:40px;padding:0 12px}.at-play #brand{font-size:20px;padding:8px 0}.at-play nav button{min-height:40px;padding:6px 10px;font-size:14px}.at-play #top-k{display:none}
+.at-play main{grid-template-columns:auto minmax(0,1fr);gap:10px;padding:0 10px 0 0;align-items:start;max-width:none}
+.at-play #boardwrap{width:calc(100vh - 44px);width:calc(100svh - 44px);max-width:54vw;margin:0;position:sticky;top:2px}.at-play #board{filter:none}
+.at-play #play{display:flex;flex-direction:column;align-self:start}.at-play #play>*{flex:none}.at-play #turn{min-height:100px;padding:8px 14px}.at-play #who{font-size:22px}.at-play #msg{margin-top:2px;font-size:15px;line-height:1.3}.at-play #die{width:76px;height:76px}.at-play #die i{width:13px;height:13px}
+.at-play #scores{order:1;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 10px}.at-play #talk{order:1;padding:6px 10px}.at-play #talk p{order:0;flex:1 1 120px;min-height:0}.at-play #log{order:2}.at-play #hand{order:3}.at-play #speed-box{order:4}}
+/* every move as a small button: the piece as it looks on the board, and what it does */
+@media(max-width:699px) and (orientation:portrait),(orientation:landscape) and (max-height:500px){
+.at-play #choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 8px 0}.at-play #choices:empty{display:none}.at-play #choices p{grid-column:1/-1;padding:0 6px;font-size:14px}
+.at-play #choices p{order:1}.at-play #choices button{grid-column:span 2;min-height:44px;padding:4px 8px;font-size:15px;line-height:1.15;text-align:center}.at-play #choices button:only-of-type{grid-column:1/-1}
+.at-play #choices .kick{order:-1}.at-play #choices .chip{display:flex;align-items:center;justify-content:center;gap:7px}.at-play #choices .chip:not(.wide,:only-of-type){grid-column:span 1;padding:4px;font-size:17px}
+.long{display:none}.short{display:contents}.short i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--on);border:2px solid #fff;font:800 13px/22px "Noto Sans",system-ui,sans-serif;text-align:center}}
+@media(min-width:700px) and (max-width:899px) and (orientation:portrait){.at-play #boardwrap{max-width:min(680px,max(420px,100vh - 430px));max-width:min(680px,max(420px,100svh - 430px))}}
