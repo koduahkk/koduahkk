@@ -199,7 +199,7 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 .at-play #top{flex-wrap:nowrap;height:var(--t)}.at-play #brand{white-space:nowrap;font-size:calc(var(--t)*.48);padding:0;line-height:var(--t)}.at-play nav{flex-wrap:nowrap}.at-play nav button{white-space:nowrap}
 .at-play #boardwrap{width:var(--b);max-width:none}.at-play #board{filter:none}
 @media(orientation:portrait){
-.at-play{--t:clamp(44px,7vw,84px);--b:min(100vw,max(272px,var(--h) - var(--t) - 20px - max(272px,var(--h)*.38)));--s:min(100vw,max(222px,var(--h) - var(--b) - var(--t) - 20px - var(--e)))}
+.at-play{--t:clamp(44px,7vw,84px);--b:min(100vw,max(272px,var(--h) - var(--t) - 20px - max(272px,var(--h)*.3)));--s:min(100vw,max(222px,var(--h) - var(--b) - var(--t) - 20px - var(--e)))}
 .at-play #top{padding:0 max(6px,1.5vw) 0 max(12px,3vw)}.at-play nav button{font-size:clamp(14px,2.3vw,24px);padding:8px max(7px,1.6vw)}
 .at-play main{display:flex;flex-direction:column;gap:0;padding:0;max-width:none;min-height:calc(var(--h) - var(--t) - var(--e))}
 .at-play #boardwrap{margin:10px auto}.at-play #play{margin:auto auto 0}}
@@ -209,8 +209,8 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 .at-play #top{padding:0 max(12px,1.6vw)}.at-play nav button{min-height:40px;font-size:max(14px,var(--t)*.27);padding:0 max(10px,var(--t)*.22)}
 .at-play main{display:flex;justify-content:space-evenly;align-items:center;gap:0;padding:0;max-width:none;height:calc(var(--r) + 8px);min-height:0}
 .at-play #boardwrap{flex:none;margin:0;position:static}.at-play #play{flex:none;margin:0}}
-/* computers and tablets: the roll board is smaller than the ludo board, never under half of it, and the two stand together in the middle */
-@media(orientation:landscape) and (min-height:501px){.at-play{--s:min(var(--b),max(var(--b)*.5,min((94vw - 28px)/2.35,(1212px - 6vw)/2.35,var(--h) - 126px)))}.at-play main{justify-content:center;gap:clamp(14px,2.2vw,60px)}}
+/* computers and tablets: the roll board has its own size (--o), never under half the ludo board; the ludo board takes the rest of the width, up to the full height. The two stand together in the middle */
+@media(orientation:landscape) and (min-height:501px){.at-play{--o:min((94vw - 28px)/2.35,(1212px - 6vw)/2.35,var(--h) - 126px);--g:clamp(14px,2.2vw,60px);--l:calc(var(--w) - var(--g) - max(20px,var(--w)*.024));--b:max(222px,min(var(--r),var(--l) - var(--o),var(--l)/1.5));--s:min(var(--b),max(var(--b)*.5,var(--o)))}.at-play main{justify-content:center;gap:var(--g)}}
 /* there, but not to be seen: for screen readers */
 .sr{position:absolute;width:1px;height:1px;min-height:0!important;padding:0!important;overflow:hidden;clip-path:inset(50%)}
 /* the square. What is over scrolls inside it, under the die; the die takes the room that nothing else needs */
