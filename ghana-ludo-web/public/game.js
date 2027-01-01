@@ -188,7 +188,7 @@
   }
   function show() {
     const home = view === 'home', on = view === 'play', far = view === 'online';
-    document.body.classList.toggle('at-home', home); document.body.classList.toggle('at-play', on); awake(); if (!home) onScroll();
+    document.body.classList.toggle('at-home', home); document.body.classList.toggle('at-play', on); steady(); awake(); if (!home) onScroll();
     $('home').hidden = !home; $('table').hidden = home;
     if (home) $('stage').prepend($('boardwrap')); else if (on) $('table').prepend($('boardwrap'));    // one board, three places; frame() has the third
     frame();
@@ -361,6 +361,15 @@
   const rolled = (c, d) => { const old = S.log[0], more = d.length > 1 && old && old.c === c; S.log = [{ c, d }].concat(S.log.slice(more ? 1 : 0, more ? 2 : 1)); drawLog(); };      // more: still the same turn
   let clock = 0, dieOpen = false;
 
+  /* On a phone the browser's bars come and go. The board and the square keep the size they had when the game opened, until the phone is turned. */
+  let held = 0;
+  function steady() {
+    const b = document.body, hold = view === 'play' && matchMedia('(pointer:coarse)').matches; if (hold && held === innerWidth) return;
+    held = 0; b.style.removeProperty('--h'); if (!hold) return;
+    const e = document.createElement('div'); e.style.cssText = 'position:fixed;top:0;width:0;height:var(--h)'; b.append(e); const h = e.getBoundingClientRect().height; e.remove();
+    held = innerWidth; b.style.setProperty('--h', h + 'px');
+  }
+  addEventListener('resize', steady);
   /* While a game is open the phone must not go dark between turns. */
   let light = null;
   async function awake() {
