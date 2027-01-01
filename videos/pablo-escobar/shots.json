@@ -499,6 +499,1040 @@
     "shot": 45
    },
    "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 4.03333,
+   "at": 212.13333,
+   "say": "He goes down into the archive. It's a mess.",
+   "params": {
+    "shot": 46
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 4.36667,
+   "at": 216.16667,
+   "say": "He and his reporters turn over years of old paper.",
+   "params": {
+    "shot": 47
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 2.46667,
+   "at": 220.53333,
+   "say": "Weeks go by.",
+   "params": {
+    "shot": 48
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 3.06667,
+   "at": 223.0,
+   "say": "And then, there it is.",
+   "params": {
+    "shot": 49
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 6.96667,
+   "at": 226.06667,
+   "say": "Friday, the eleventh of June, nineteen seventy-six. A few lines, and a photograph.",
+   "params": {
+    "shot": 50
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 7.83333,
+   "at": 233.03333,
+   "say": "He'd bought the judge. He'd made the file disappear. But nobody had thought of the newspaper.",
+   "params": {
+    "shot": 51
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/press_p2.js",
+   "dur": 5.13333,
+   "at": 240.86667,
+   "say": "On the twenty-fifth of August, nineteen eighty-three, it's on the front page.",
+   "params": {
+    "shot": 52
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/press_p2.js",
+   "dur": 3.83333,
+   "at": 246.0,
+   "say": "The whole country sees who is sitting in its parliament.",
+   "params": {
+    "shot": 53
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/state_p2.js",
+   "dur": 6.83333,
+   "at": 249.83333,
+   "say": "He loses his seat. A judge orders his arrest. He'll never be respectable again.",
+   "params": {
+    "shot": 54
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.5,
+   "at": 256.66667,
+   "say": "He tried silver. Now comes lead.",
+   "params": {
+    "shot": 55
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/car_p2.js",
+   "dur": 7.56667,
+   "at": 261.16667,
+   "say": "April nineteen eighty-four. Bogotá, in the evening. The minister is on his way home.",
+   "params": {
+    "shot": 56
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/car_p2.js",
+   "dur": 4.7,
+   "at": 268.73333,
+   "say": "He has been told so often that they'll kill him that he's about to leave the country.",
+   "params": {
+    "shot": 57
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 2.63333,
+   "at": 273.43333,
+   "say": "In twelve days, he'll be gone.",
+   "params": {
+    "shot": 58
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/car_p2.js",
+   "dur": 4.06667,
+   "at": 276.06667,
+   "say": "A motorbike comes up beside the car.",
+   "params": {
+    "shot": 59
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/car_p2.js",
+   "dur": 3.73333,
+   "at": 280.13333,
+   "say": "He was thirty-seven years old.",
+   "params": {
+    "shot": 60
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/state_p2.js",
+   "dur": 2.53333,
+   "at": 283.86667,
+   "say": "It has never happened before in Colombia.",
+   "params": {
+    "shot": 61
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/state_p2.js",
+   "dur": 6.0,
+   "at": 286.4,
+   "say": "And now the state reaches for the one thing that Escobar is afraid of.",
+   "params": {
+    "shot": 62
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/map_p2.js",
+   "dur": 7.2,
+   "at": 292.4,
+   "say": "It isn't death, and it isn't prison. It's a prison in America, where he can't buy anyone.",
+   "params": {
+    "shot": 63
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/state_p2.js",
+   "dur": 4.03333,
+   "at": 299.6,
+   "say": "So he makes war, on everyone who could send him there.",
+   "params": {
+    "shot": 64
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/card_p2.js",
+   "dur": 8.26667,
+   "at": 303.63333,
+   "say": "He and the others even have a motto. Better a grave in Colombia than a cell in the United States.",
+   "params": {
+    "shot": 65
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 3.6,
+   "at": 311.9,
+   "say": "The judge who investigates the minister's murder is shot.",
+   "params": {
+    "shot": 66
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 2.76667,
+   "at": 315.5,
+   "say": "The judge who ordered his arrest is shot.",
+   "params": {
+    "shot": 67
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 4.13333,
+   "at": 318.26667,
+   "say": "The colonel who burned his jungle laboratories is shot.",
+   "params": {
+    "shot": 68
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 5.36667,
+   "at": 322.4,
+   "say": "And Guillermo Cano keeps on writing. Every Sunday, in his column.",
+   "params": {
+    "shot": 69
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/archive_p2.js",
+   "dur": 5.8,
+   "at": 327.76667,
+   "say": "He asks: where are these men? Why does no one see them?",
+   "params": {
+    "shot": 70
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/car_p2.js",
+   "dur": 6.46667,
+   "at": 333.56667,
+   "say": "A week before Christmas, nineteen eighty-six, he leaves the office at seven in the evening.",
+   "params": {
+    "shot": 71
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/car_p2.js",
+   "dur": 3.76667,
+   "at": 340.03333,
+   "say": "In the back of his car are the presents.",
+   "params": {
+    "shot": 72
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/car_p2.js",
+   "dur": 3.4,
+   "at": 343.8,
+   "say": "",
+   "params": {
+    "shot": 73
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/press_p2.js",
+   "dur": 4.46667,
+   "at": 347.2,
+   "say": "Three years later, they blow up the newspaper as well.",
+   "params": {
+    "shot": 74
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/press_p2.js",
+   "dur": 6.3,
+   "at": 351.66667,
+   "say": "It appears the next morning. On the front page, it says: We go on!",
+   "params": {
+    "shot": 75
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/card_p2.js",
+   "dur": 2.3,
+   "at": 357.96667,
+   "say": "Then comes nineteen eighty-nine.",
+   "params": {
+    "shot": 76
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/stage_p2.js",
+   "dur": 4.4,
+   "at": 360.26667,
+   "say": "There's a man who wants to be president. Luis Carlos Galán.",
+   "params": {
+    "shot": 77
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/stage_p2.js",
+   "dur": 4.26667,
+   "at": 364.66667,
+   "say": "He threw Escobar out of his party, in front of thousands of people.",
+   "params": {
+    "shot": 78
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/stage_p2.js",
+   "dur": 3.06667,
+   "at": 368.93333,
+   "say": "And he's going to win. Everybody knows it.",
+   "params": {
+    "shot": 79
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/stage_p2.js",
+   "dur": 5.93333,
+   "at": 372.0,
+   "say": "On the eighteenth of August, he climbs onto a stage. He raises both arms.",
+   "params": {
+    "shot": 80
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/stage_p2.js",
+   "dur": 3.06667,
+   "at": 377.93333,
+   "say": "",
+   "params": {
+    "shot": 81
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/plane_p2.js",
+   "dur": 5.73333,
+   "at": 381.0,
+   "say": "Another man takes his place. In November, he's expected on a morning flight.",
+   "params": {
+    "shot": 82
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/plane_p2.js",
+   "dur": 3.93333,
+   "at": 386.73333,
+   "say": "So Escobar has a bomb put on the plane.",
+   "params": {
+    "shot": 83
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/plane_p2.js",
+   "dur": 6.2,
+   "at": 390.66667,
+   "say": "A hundred and seven people are on board. And three more are killed on the ground.",
+   "params": {
+    "shot": 84
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/plane_p2.js",
+   "dur": 4.96667,
+   "at": 396.86667,
+   "say": "The man they wanted to kill had not got on.",
+   "params": {
+    "shot": 85
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/city_p2.js",
+   "dur": 6.4,
+   "at": 401.83333,
+   "say": "Nine days later, a truck full of dynamite explodes in front of the security service.",
+   "params": {
+    "shot": 86
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/city_p2.js",
+   "dur": 4.7,
+   "at": 408.23333,
+   "say": "More than sixty dead. More than two thousand injured.",
+   "params": {
+    "shot": 87
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/city_p2.js",
+   "dur": 6.3,
+   "at": 412.93333,
+   "say": "He pays for dead policemen. In Medellín, more than five hundred of them are murdered.",
+   "params": {
+    "shot": 88
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/city_p2.js",
+   "dur": 3.26667,
+   "at": 419.23333,
+   "say": "Car bombs go off in the middle of the city.",
+   "params": {
+    "shot": 89
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 3.63333,
+   "at": 422.5,
+   "say": "And in the end, the state gives in.",
+   "params": {
+    "shot": 90
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 5.83333,
+   "at": 426.13333,
+   "say": "It writes a new constitution. No Colombian may be sent to America any more.",
+   "params": {
+    "shot": 91
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/heli_p2.js",
+   "dur": 8.86667,
+   "at": 431.96667,
+   "say": "And on the very same day, the nineteenth of June, nineteen ninety-one, Pablo Escobar gives himself up.",
+   "params": {
+    "shot": 92
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/heli_p2.js",
+   "dur": 2.73333,
+   "at": 440.83333,
+   "say": "He has only one condition.",
+   "params": {
+    "shot": 93
+   },
+   "grade": "none"
+  },
+  {
+   "part": 2,
+   "src": "scenes/things_p2.js",
+   "dur": 3.53333,
+   "at": 443.56667,
+   "say": "He'll build the prison himself.",
+   "params": {
+    "shot": 94
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 4.7,
+   "at": 447.1,
+   "say": "They call it La Catedral. The Cathedral.",
+   "params": {
+    "shot": 95
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 3.56667,
+   "at": 451.8,
+   "say": "He chose the hill. He chose the guards.",
+   "params": {
+    "shot": 96
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 4.63333,
+   "at": 455.36667,
+   "say": "There's a football pitch, a bar, a waterfall, and a jacuzzi.",
+   "params": {
+    "shot": 97
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 2.36667,
+   "at": 460.0,
+   "say": "There's a big doll's house for his daughter.",
+   "params": {
+    "shot": 98
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/view_p3.js",
+   "dur": 7.56667,
+   "at": 462.36667,
+   "say": "And there's a telescope. With it, he can see his family's home, while he talks to them on the phone.",
+   "params": {
+    "shot": 99
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 3.73333,
+   "at": 469.93333,
+   "say": "At six o'clock in the evening, the fog comes.",
+   "params": {
+    "shot": 100
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/view_p3.js",
+   "dur": 4.63333,
+   "at": 473.66667,
+   "say": "So no plane can see him from above. He's thought of that as well.",
+   "params": {
+    "shot": 101
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 5.06667,
+   "at": 478.3,
+   "say": "The fence isn't there to keep him in. It's there to keep his enemies out.",
+   "params": {
+    "shot": 102
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 5.26667,
+   "at": 483.36667,
+   "say": "He plays football with stars of the national team. He gives parties.",
+   "params": {
+    "shot": 103
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/road_p3.js",
+   "dur": 6.8,
+   "at": 488.63333,
+   "say": "And everything his business needs comes up the hill. In a truck, with a false floor.",
+   "params": {
+    "shot": 104
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/road_p3.js",
+   "dur": 2.73333,
+   "at": 495.43333,
+   "say": "",
+   "params": {
+    "shot": 105
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 7.13333,
+   "at": 498.16667,
+   "say": "While he's inside, two old friends run the business for him. Fernando Galeano, and Kiko Moncada.",
+   "params": {
+    "shot": 106
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 3.96667,
+   "at": 505.3,
+   "say": "They've made him rich. And they pay him his share.",
+   "params": {
+    "shot": 107
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 6.2,
+   "at": 509.26667,
+   "say": "Then his men find money, in a hiding place. Around twenty million dollars. Their money.",
+   "params": {
+    "shot": 108
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 3.4,
+   "at": 515.46667,
+   "say": "Some of it has already started to rot.",
+   "params": {
+    "shot": 109
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 3.2,
+   "at": 518.86667,
+   "say": "And nobody told him about it.",
+   "params": {
+    "shot": 110
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/road_p3.js",
+   "dur": 6.6,
+   "at": 522.06667,
+   "say": "At the beginning of July, nineteen ninety-two, he asks the two of them to come up. To talk.",
+   "params": {
+    "shot": 111
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/road_p3.js",
+   "dur": 3.6,
+   "at": 528.66667,
+   "say": "They get into the truck. It drives up into the fog.",
+   "params": {
+    "shot": 112
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/road_p3.js",
+   "dur": 4.06667,
+   "at": 532.26667,
+   "say": "The barrier goes up. The barrier comes down.",
+   "params": {
+    "shot": 113
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/road_p3.js",
+   "dur": 4.2,
+   "at": 536.33333,
+   "say": "They never came down again.",
+   "params": {
+    "shot": 114
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 5.06667,
+   "at": 540.53333,
+   "say": "All those years, he had wanted the whole world to see his dead. They were his message.",
+   "params": {
+    "shot": 115
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 3.86667,
+   "at": 545.6,
+   "say": "This time, for once, nobody was supposed to know.",
+   "params": {
+    "shot": 116
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/card_p3.js",
+   "dur": 3.33333,
+   "at": 549.46667,
+   "say": "And that is what broke him.",
+   "params": {
+    "shot": 117
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 4.86667,
+   "at": 552.8,
+   "say": "Because these weren't judges, or policemen. These were his own people.",
+   "params": {
+    "shot": 118
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 4.43333,
+   "at": 557.66667,
+   "say": "If he can kill them, then nobody is safe with him.",
+   "params": {
+    "shot": 119
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 5.46667,
+   "at": 562.1,
+   "say": "Their families don't keep quiet. They go to the chief prosecutor, and they tell him.",
+   "params": {
+    "shot": 120
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/card_p3.js",
+   "dur": 2.9,
+   "at": 567.56667,
+   "say": "There are murders in your prison.",
+   "params": {
+    "shot": 121
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 3.2,
+   "at": 570.46667,
+   "say": "And where are the bodies?",
+   "params": {
+    "shot": 122
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 7.36667,
+   "at": 573.66667,
+   "say": "His own men said later that they were burned. Others say they were buried, somewhere on the hill.",
+   "params": {
+    "shot": 123
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 5.96667,
+   "at": 581.03333,
+   "say": "Sixteen months later, investigators go up there, and they dig behind the football pitch.",
+   "params": {
+    "shot": 124
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 7.0,
+   "at": 587.0,
+   "say": "And they find something. Bones. The papers write that a body has been found.",
+   "params": {
+    "shot": 125
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 3.7,
+   "at": 594.0,
+   "say": "Then the report comes from the laboratory.",
+   "params": {
+    "shot": 126
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 4.2,
+   "at": 597.7,
+   "say": "The bones are from pigs. And from cattle.",
+   "params": {
+    "shot": 127
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 3.23333,
+   "at": 601.9,
+   "say": "They're what was left of his barbecues.",
+   "params": {
+    "shot": 128
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 5.3,
+   "at": 605.13333,
+   "say": "As far as anyone knows, the two men were never found.",
+   "params": {
+    "shot": 129
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/table_p3.js",
+   "dur": 7.2,
+   "at": 610.43333,
+   "say": "So in July, the president has had enough. He gives the order: move him to a real prison.",
+   "params": {
+    "shot": 130
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 6.83333,
+   "at": 617.63333,
+   "say": "A young deputy minister drives up in the night, to tell him. He goes in through the gate.",
+   "params": {
+    "shot": 131
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/room_p3.js",
+   "dur": 3.56667,
+   "at": 624.46667,
+   "say": "And now the prison has a hostage.",
+   "params": {
+    "shot": 132
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/hill_p3.js",
+   "dur": 7.7,
+   "at": 628.03333,
+   "say": "Outside, the army closes the ring around the hill. Hundreds of soldiers. Nobody gets out.",
+   "params": {
+    "shot": 133
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/things_p2.js",
+   "dur": 1.66667,
+   "at": 635.73333,
+   "say": "But he built this place.",
+   "params": {
+    "shot": 134
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wall_p3.js",
+   "dur": 6.66667,
+   "at": 637.4,
+   "say": "And when he did, he had one piece of the wall made of something else. Not concrete.",
+   "params": {
+    "shot": 135
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wall_p3.js",
+   "dur": 3.1,
+   "at": 644.06667,
+   "say": "Plaster.",
+   "params": {
+    "shot": 136
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/wall_p3.js",
+   "dur": 3.4,
+   "at": 647.16667,
+   "say": "",
+   "params": {
+    "shot": 137
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/view_p3.js",
+   "dur": 6.33333,
+   "at": 650.56667,
+   "say": "At dawn, the soldiers storm the hill. They find weapons, money, and the telescope.",
+   "params": {
+    "shot": 138
+   },
+   "grade": "none"
+  },
+  {
+   "part": 3,
+   "src": "scenes/view_p3.js",
+   "dur": 3.06667,
+   "at": 656.9,
+   "say": "They don't find him.",
+   "params": {
+    "shot": 139
+   },
+   "grade": "none"
   }
  ]
 }
