@@ -355,7 +355,10 @@
   const mini = n => `<i class="mini">${Array.from({ length: 9 }, (_, i) => `<b class="${PIPS[n].includes(i) ? 'on' : ''}"></b>`).join('')}</i>`;
   const throwDie = () => { const b = new Uint8Array(1); do crypto.getRandomValues(b); while (b[0] >= 252); return b[0] % 6 + 1; };
   const say = t => { $('msg').textContent = t; };
-  const note = t => { S.log.unshift(t); S.log.length = Math.min(S.log.length, 5); $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join(''); };
+  /* The record: this roll and the one before it. What comes of a roll is written behind it. */
+  const drawLog = () => { $('log').innerHTML = S.log.slice(0, 2).map(x => `<li>${esc(x)}</li>`).join(''); };
+  const rolled = (c, n) => { S.log = [`${who(c)} rolls ${n === 6 ? 'a six' : n}.`].concat(S.log.slice(0, 1)); drawLog(); };
+  const note = t => { if (!t) return; S.log[0] = S.log.length ? `${S.log[0]} ${t}` : t; drawLog(); };
   let clock = 0, dieOpen = false;
 
   /* While a game is open the phone must not go dark between turns. */
@@ -373,7 +376,7 @@
       const home = g.pieces[k].filter(p => p === L.HOME).length, out = g.pieces[k].filter(L.inPlay).length;
       return `<div class="score${k === c ? ' now' : ''}" data-c="${k}"><b>${esc(who(k))}</b><span>${g.done && g.done.includes(k) ? place(g, k) + ', all home' : g.out && g.out.includes(k) ? 'Gave up' : g.phase === 'over' && g.order.length > 2 ? place(g, k) : `${home} of 4 home, ${g.owner[k] ? 'Laborer of ' + esc(who(g.owner[k])) : out + ' out'}`}</span></div>`;
     }).join('');
-    $('log').innerHTML = S.log.map(x => `<li>${esc(x)}</li>`).join('');
+    drawLog();
     const ready = role(c) === 'me' && !busy && (g.phase === 'roll' || g.phase === 'six');
     $('die').disabled = !ready; $('die').classList.toggle('ready', ready);
     face(g.phase === 'count' || g.phase === 'move' ? g.dice[g.dice.length - 1] : g.die); drawSpeed(); drawHand();
@@ -401,7 +404,7 @@
     quitting = null; if ($('d-hand').open) $('d-hand').close();
     if (S.online) { waiting = true; drawHand(); await (what === 'quit' ? net.giveUp() : net.auto(what === 'lend')); waiting = false; if (view === 'play' && S.g) drawHand(); return; }
     if (what === 'quit') return quit(c);
-    S.seats[c].auto = what === 'lend'; note(what === 'lend' ? `The computer plays for ${who(c)}.` : `${who(c)} is back in control.`); save();
+    S.seats[c].auto = what === 'lend'; save();
     if (busy) drawHand(); else { epoch++; next(); }        // in the middle of a move it counts from the next one
   }
   function quit(c) {                                       // their pieces leave the field, whoever's turn it is
@@ -560,7 +563,7 @@
     note(res.kicked ? `Kɔ fie! ${name} ${m.kind === 'enter' && m.cut ? 'takes the heaven way and kicks' : m.raid ? 'goes into the lane and kicks' : m.cut ? 'cuts across and kicks' : m.kind === 'back' ? 'back-kicks' : 'kicks'} ${hit} to the house.`
       : res.home ? `${name} brings a piece home. ${n} of 4.`
       : m.kind === 'enter' ? `Akwaaba! ${name} brings a piece out${res.tower ? ' and has a tower' : ''}.`
-      : res.tower ? `${name} rolls ${die} and builds a tower.` : lab ? `${name} counts ${lab}'s ${die}.` : `${name} rolls ${die}.`);
+      : res.tower ? `${name} builds a tower.` : lab ? `${name} counts ${lab}'s ${die}.` : '');
     if (res.laborer) note(`${who(res.laborer)} is now ${name}'s Laborer.`);
     if (over.length && !lab && !res.won && g.turn !== was) note(`${name} cannot count the ${list(over)}. It is lost.`);
     if (res.won) {
@@ -580,11 +583,11 @@
     busy = true; clearMoves(); $('die').disabled = true; $('die').classList.remove('ready'); $('die').classList.add('roll'); snd.roll();
     // the roll is settled, and sent to the other phones, before the die tumbles: everybody sees it tumble together
     const boss = g.owner[c], n = far ? far.d : throwDie(), had = g.dice.concat(n), moves = L.roll(g, n); far ? net.took(g) : tell({ t: 'roll', d: n }); save();
-    for (let i = 0; i < 6; i++) { face(1 + (i * 5 + 2) % 6); await wait(85); if (ep !== epoch) return $('die').classList.remove('roll'); }
-    $('die').classList.remove('roll'); face(n);
-    if (boss && n === 6) note(`${who(c)} rolls a six and is free!`);
+    for (let i = 0; i < 6; i++) { face(1 + (i * 5 + 2) % 6); await wait(85); if (ep !== epoch) { if (S.g === g) rolled(c, n); return $('die').classList.remove('roll'); } }
+    $('die').classList.remove('roll'); face(n); rolled(c, n);
+    if (boss && n === 6) note(`${who(c)} is free!`);
     if (g.phase === 'six') {
-      note(`${who(c)} rolls a six.`); await wait(auto(c) ? 500 : 250); if (ep !== epoch) return;
+      await wait(auto(c) ? 500 : 250); if (ep !== epoch) return;
       busy = false; save(); return next();
     }
     if (!moves.length) {
@@ -596,7 +599,7 @@
         busy = false; save(); return next();
       }
       const serf = boss && n !== 6, none = !serf && n !== 6 && g.pieces[c].every(p => !L.inPlay(p));
-      note(`${who(c)} rolls ${n}. ${serf ? who(boss) + ' has nothing to count.' : none ? 'Wasted: only a six counts.' : 'No move.'}`);
+      note(`${serf ? who(boss) + ' has nothing to count.' : none ? 'Wasted: only a six counts.' : 'No move.'}`);
       say(`${TWI[n]}! ${n}. ` + (serf ? who(boss) + ' has nothing to count.' : none ? 'Only a six brings a piece out.' : 'No piece can move.'));
       await wait(auto(c) ? 800 : 1100); if (ep !== epoch) return;
       busy = false; save(); return next();

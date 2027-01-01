@@ -50,7 +50,7 @@ button:hover:not(:disabled){filter:brightness(1.07)}
 #choices:empty{display:none}#choices p{flex:1 1 100%;margin:2px 0 0;font-size:.95rem}
 #choices button{background:var(--ink);color:var(--cream);flex:1 1 46%;text-align:start}#choices .kick{background:var(--red);color:#fff}
 #scores{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* who has what: for screen readers, everybody else sees the board */
-#log{list-style:none;margin:0;padding:0 16px 14px;font-size:15px}#log li{padding:5px 0;border-top:1px solid #d9c797}
+#log{list-style:none;margin:0;padding:10px 16px 12px;font-size:15px;min-height:72px}#log li{padding:2px 0;font-weight:600}#log li+li{font-weight:400}
 .foot{margin:0;padding:0 16px 16px}
 /* home page */
 .at-home #top,.at-home #top-k{display:none}
@@ -224,8 +224,8 @@ dialog ul{padding-inline-start:20px}dialog li{margin:5px 0;overflow-wrap:anywher
 .at-play #choices .kick{order:-1}.at-play #choices .chip{display:flex;align-items:center;justify-content:center;gap:7px}.at-play #choices .chip:not(.wide,:only-of-type){grid-column:span 1;padding:2px 4px;font-size:17px}
 .long{display:none}.short{display:contents}.short i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--on);border:2px solid #fff;font:800 13px/22px "Noto Sans",system-ui,sans-serif;text-align:center}
 .at-play #stall,.at-play #lent div{padding:6px 10px;font-size:14px}.at-play #talk{flex-wrap:nowrap;gap:8px;padding:5px 6px}.at-play #talk p{order:0;flex:1 1 0;min-height:0;font-size:13px;max-height:2.6em;overflow:hidden}.at-play #talk button{min-height:42px;padding:6px 10px;font-size:14px;white-space:nowrap}
-.at-play #log{padding:6px 10px 0;font-size:14px;line-height:1.3}.at-play #log li{padding:0;border:0;font-weight:600}.at-play #log li+li{display:none}.at-play #log:empty{padding:0}
-.at-play #hand{order:1;padding:6px 6px 6px;gap:6px;flex-wrap:nowrap}.at-play #hand button{flex:1 1 0;padding:5px 8px;font-size:14px;line-height:1.2}.at-play #speed-box{order:2;padding:0 6px 6px}.at-play #speed-box button{padding:5px 8px;font-size:14px}
+.at-play #log{padding:6px 10px 0;font-size:14px;line-height:1.3;min-height:0}.at-play #log li{padding:0}.at-play #log li+li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.at-play #log:empty{padding:0}
+.at-play #hand{padding:6px 6px 6px;gap:6px;flex-wrap:nowrap}.at-play #hand button{flex:1 1 0;padding:5px 8px;font-size:14px;line-height:1.2}.at-play #speed-box{padding:0 6px 6px}.at-play #speed-box button{padding:5px 8px;font-size:14px}
 @container square (max-width:329px){#choices{grid-template-columns:repeat(6,minmax(0,1fr))!important}.at-play #choices .wide{grid-column:span 3;font-size:14px;padding:2px 5px;gap:5px}.at-play #choices .chip:not(.wide,:only-of-type){grid-column:span 2}.at-play #play #turn{padding:0 10px;gap:8px}.at-play #hand button,.at-play #speed-box button{font-size:13px}#mic b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.at-play #talk p,.at-play #talk #ears{font-size:12px}}
 @container square (max-width:274px){.at-play #choices .wide{grid-column:1/-1}.at-play #play #turn{min-height:86px}.at-play #log{padding-top:4px;font-size:13px}.at-play #hand{padding-block:4px}.at-play #hand button,.at-play #speed-box button{min-height:38px;font-size:12px;padding:3px 6px}}}
 @media(min-width:700px) and (max-width:899px) and (orientation:portrait){.at-play #boardwrap{max-width:min(680px,max(420px,100vh - 430px));max-width:min(680px,max(420px,100svh - 430px))}}
