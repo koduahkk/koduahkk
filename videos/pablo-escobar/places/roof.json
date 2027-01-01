@@ -1,0 +1,125 @@
+{
+ "id": "roof",
+ "name": "Behind the house: the roofs",
+ "real": true,
+ "inside": false,
+ "lat": 6.25,
+ "lon": -75.59,
+ "when": "1993-12-02T15:00",
+ "zone": "America/Bogota",
+ "weather": "light clouds",
+ "size_m": [
+  40,
+  10,
+  40
+ ],
+ "facts": [
+  {
+   "fact": "He and his bodyguard climbed out at the back onto the tile roof and were shot there",
+   "source": "https://en.wikipedia.org/wiki/Death_of_Pablo_Escobar",
+   "sure": true
+  },
+  {
+   "fact": "An orange tile roof (search summary)",
+   "source": "https://finance.yahoo.com/news/23-years-ago-pablo-escobar-151443083.html",
+   "sure": false
+  },
+  {
+   "fact": "Barefoot, in jeans",
+   "source": "https://www.infobae.com/colombia/2026/12/02/asi-cayo-pablo-escobar-el-2-de-noviembre-de-1993-historia-de-la-muerte-de-uno-de-los-hombres-mas-perseguidos-del-mundo/",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "Slope, size and neighbours of the roof",
+  "His bare feet still have to be modelled: shoes on the board"
+ ],
+ "light": {
+  "preset": "overcast",
+  "sources": [
+   "sun from the west"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:clay tiles, each its own"
+  },
+  {
+   "what": "walls",
+   "texture": "code:brick and plaster"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:sky"
+  }
+ ],
+ "things": [
+  {
+   "what": "clay tiles",
+   "n": 900,
+   "model": "code:tiles",
+   "why": "he runs on them"
+  },
+  {
+   "what": "open window",
+   "n": 1,
+   "model": "code:box",
+   "why": "the way out"
+  },
+  {
+   "what": "neighbours’ roofs",
+   "n": 11,
+   "model": "code:tiles",
+   "why": "nowhere to go"
+  },
+  {
+   "what": "washing line",
+   "n": 1,
+   "model": "code:cable",
+   "why": "an ordinary afternoon"
+  },
+  {
+   "what": "aerials",
+   "n": 6,
+   "model": "code:box",
+   "why": "roofs of 1993"
+  },
+  {
+   "what": "water tank",
+   "n": 1,
+   "model": "code:cylinder",
+   "why": "every house has one"
+  },
+  {
+   "what": "brick wall",
+   "n": 2,
+   "model": "code:brick",
+   "why": "closes the way"
+  },
+  {
+   "what": "houses on the hill",
+   "n": 1000,
+   "model": "code:hills",
+   "why": "the city"
+  }
+ ],
+ "wear": [
+  "moss and replaced tiles",
+  "stains on the plaster",
+  "weathered bricks"
+ ],
+ "life": [
+  "the two men move",
+  "clouds"
+ ],
+ "contact": [
+  "shadows on the tiles",
+  "feet on the slope"
+ ],
+ "avoid": [
+  "blood",
+  "today’s high-rises"
+ ],
+ "approved": ""
+}

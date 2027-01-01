@@ -1,0 +1,126 @@
+{
+ "id": "van",
+ "name": "Inside the van that listens (at night; on the last day it is daylight outside)",
+ "real": true,
+ "inside": true,
+ "lat": 6.25,
+ "lon": -75.59,
+ "when": "1993-11-20T21:00",
+ "zone": "America/Bogota",
+ "weather": "inside",
+ "size_m": [
+  1.9,
+  1.8,
+  3.9
+ ],
+ "facts": [
+  {
+   "fact": "The colonel's son, a lieutenant, found the telephone by its radio waves",
+   "source": "https://www.eltiempo.com/unidad-investigativa/pablo-escobar-el-informe-secreto-del-operativo-y-muerte-del-capo-831943",
+   "sure": true
+  },
+  {
+   "fact": "Hugo Martínez led the police unit",
+   "source": "https://en.wikipedia.org/wiki/Hugo_Mart%C3%ADnez_(police_officer)",
+   "sure": true
+  },
+  {
+   "fact": "The family's hotel line in Bogotá was tapped, the calls were traced",
+   "source": "https://en.wikipedia.org/wiki/Pablo_Escobar",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The machine: a type, no real device; the green line is how the story tells it"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "green tube",
+   "one small lamp",
+   "city lights through the windscreen"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:metal"
+  },
+  {
+   "what": "walls",
+   "texture": "code:metal"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:metal"
+  }
+ ],
+ "things": [
+  {
+   "what": "tube with the green line",
+   "n": 1,
+   "model": "videos/pablo-escobar/assets/models/scope",
+   "why": "it stands still when he talks too long"
+  },
+  {
+   "what": "receivers",
+   "n": 4,
+   "model": "code:unit",
+   "why": "they search the air"
+  },
+  {
+   "what": "headphones",
+   "n": 1,
+   "model": "videos/pablo-escobar/assets/models/headphones",
+   "why": "he knows the voice"
+  },
+  {
+   "what": "ring to turn the aerial",
+   "n": 1,
+   "model": "code:torus",
+   "why": "it shows the direction"
+  },
+  {
+   "what": "cables",
+   "n": 6,
+   "model": "code:cable",
+   "why": "built in a hurry"
+  },
+  {
+   "what": "boxes of tapes",
+   "n": 4,
+   "model": "code:box",
+   "why": "every call is kept"
+  },
+  {
+   "what": "stool",
+   "n": 1,
+   "model": "code:box",
+   "why": "day and night"
+  },
+  {
+   "what": "lamp",
+   "n": 1,
+   "model": "code:lamp",
+   "why": "small, nobody may see it"
+  }
+ ],
+ "wear": [
+  "scratched metal",
+  "worn edge of the bench",
+  "dust on the boxes"
+ ],
+ "life": [
+  "lights of the city",
+  "the green line"
+ ],
+ "contact": [
+  "elbows on the bench",
+  "headphones on the ears"
+ ],
+ "avoid": [
+  "real brands",
+  "screens of today"
+ ],
+ "approved": ""
+}

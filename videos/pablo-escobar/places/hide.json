@@ -1,0 +1,125 @@
+{
+ "id": "hide",
+ "name": "A hiding place with a telephone",
+ "real": true,
+ "inside": true,
+ "lat": 6.25,
+ "lon": -75.59,
+ "when": "1993-12-02T14:45",
+ "zone": "America/Bogota",
+ "weather": "daylight behind a curtain",
+ "size_m": [
+  4.2,
+  2.6,
+  4.4
+ ],
+ "facts": [
+  {
+   "fact": "He called his son several times that day, longer than two minutes",
+   "source": "https://en.wikipedia.org/wiki/Death_of_Pablo_Escobar",
+   "sure": true
+  },
+  {
+   "fact": "His son read him questions from a magazine",
+   "source": "https://www.infobae.com/colombia/2026/12/02/asi-cayo-pablo-escobar-el-2-de-noviembre-de-1993-historia-de-la-muerte-de-uno-de-los-hombres-mas-perseguidos-del-mundo/",
+   "sure": true
+  },
+  {
+   "fact": "He wore jeans and no shoes",
+   "source": "https://en.wikipedia.org/wiki/Death_of_Pablo_Escobar",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The room and its furniture; he used a radio telephone, its exact type is not known to us"
+ ],
+ "light": {
+  "preset": "room_day",
+  "sources": [
+   "sun behind the curtain",
+   "a gap at its edge"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:surface flattile"
+  },
+  {
+   "what": "walls",
+   "texture": "code:plaster"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:plaster"
+  }
+ ],
+ "things": [
+  {
+   "what": "closed curtain",
+   "n": 1,
+   "model": "code:cloth",
+   "why": "nobody may see him"
+  },
+  {
+   "what": "bed",
+   "n": 1,
+   "model": "code:box",
+   "why": "he never stays long"
+  },
+  {
+   "what": "blanket",
+   "n": 1,
+   "model": "code:cloth",
+   "why": "thrown back"
+  },
+  {
+   "what": "telephone",
+   "n": 1,
+   "model": "code:phone",
+   "why": "it gives him away"
+  },
+  {
+   "what": "small table",
+   "n": 1,
+   "model": "code:box",
+   "why": "only for the telephone"
+  },
+  {
+   "what": "chair with a jacket",
+   "n": 1,
+   "model": "code:box",
+   "why": "ready to go"
+  },
+  {
+   "what": "sandals",
+   "n": 1,
+   "model": "code:box",
+   "why": "left behind"
+  },
+  {
+   "what": "pocket radio",
+   "n": 1,
+   "model": "code:box",
+   "why": "he listens to the police"
+  }
+ ],
+ "wear": [
+  "damp on the walls",
+  "scratches on the floor",
+  "faded curtain"
+ ],
+ "life": [
+  "the curtain stirs",
+  "he moves while he talks"
+ ],
+ "contact": [
+  "the mattress gives",
+  "hand at the ear"
+ ],
+ "avoid": [
+  "his face",
+  "luxury"
+ ],
+ "approved": ""
+}

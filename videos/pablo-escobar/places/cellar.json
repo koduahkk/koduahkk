@@ -1,0 +1,125 @@
+{
+ "id": "cellar",
+ "name": "The archive of the newspaper",
+ "real": true,
+ "inside": true,
+ "lat": 4.62,
+ "lon": -74.1,
+ "when": "1983-08-20T20:00",
+ "zone": "America/Bogota",
+ "weather": "inside",
+ "size_m": [
+  7.6,
+  2.55,
+  8
+ ],
+ "facts": [
+  {
+   "fact": "Cano remembered the face; he and his reporters searched the archive for weeks; the archive was in disorder",
+   "source": "https://www.elespectador.com/investigacion/pablo-escobar-y-la-historia-de-la-noticia-que-marco-su-muerte-politica/",
+   "sure": true
+  },
+  {
+   "fact": "The old report was from June 1976",
+   "source": "https://en.wikipedia.org/wiki/Guillermo_Cano_Isaza",
+   "sure": true
+  },
+  {
+   "fact": "Front page with the old photograph on 25 August 1983",
+   "source": "https://www.infobae.com/colombia/2023/08/26/pablo-escobar-hoy-hace-40-anos-el-capo-fue-desenmascarado/",
+   "sure": true
+  }
+ ],
+ "unknown": [
+  "The look of the room, and whether it lay under ground: a free rebuild, 'cellar' is our picture"
+ ],
+ "light": {
+  "preset": "room_night",
+  "sources": [
+   "desk lamp",
+   "one bulb over the racks"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:surface flattile"
+  },
+  {
+   "what": "walls",
+   "texture": "code:concrete"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:concrete"
+  }
+ ],
+ "things": [
+  {
+   "what": "steel racks",
+   "n": 10,
+   "model": "code:rack",
+   "why": "seven years of paper, and more"
+  },
+  {
+   "what": "bound volumes",
+   "n": 250,
+   "model": "code:box",
+   "why": "one of them holds the picture"
+  },
+  {
+   "what": "bundles",
+   "n": 200,
+   "model": "code:box",
+   "why": "never sorted"
+  },
+  {
+   "what": "table",
+   "n": 1,
+   "model": "code:box",
+   "why": "he works here at night"
+  },
+  {
+   "what": "green lamp",
+   "n": 1,
+   "model": "code:lamp",
+   "why": "his light; it comes back at the end"
+  },
+  {
+   "what": "magnifying glass",
+   "n": 1,
+   "model": "code:torus",
+   "why": "small faces"
+  },
+  {
+   "what": "coffee cup",
+   "n": 1,
+   "model": "code:cylinder",
+   "why": "a long evening"
+  },
+  {
+   "what": "loose pages",
+   "n": 30,
+   "model": "code:sheet",
+   "why": "it is a mess"
+  }
+ ],
+ "wear": [
+  "dust",
+  "stains on the concrete",
+  "yellow edges of the paper"
+ ],
+ "life": [
+  "dust in the light",
+  "he turns pages"
+ ],
+ "contact": [
+  "his hands on the paper",
+  "bundles lean on each other"
+ ],
+ "avoid": [
+  "computers",
+  "the real masthead"
+ ],
+ "approved": ""
+}

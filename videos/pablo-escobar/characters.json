@@ -1,0 +1,357 @@
+{
+ "_": "Cast of The Man Who Bought a Country. Types, not portraits: no photo of a real person was used for a face or a figure. Escobar is only ever seen from behind, as a shadow, a silhouette or a hand.",
+ "escobar": {
+  "name": "Pablo Escobar",
+  "role": "from behind, in shadow, a hand; never his face",
+  "real": true,
+  "seen": "back",
+  "known": [
+   "26 in June 1976, 44 on the last day; barefoot, jeans, dark polo shirt on the last day (facts.md)"
+  ],
+  "guess": [
+   "height, build, hair: a type",
+   "the white shirt of the rich years",
+   "the pale suit of parliament"
+  ],
+  "head": "m_beige",
+  "height": 1.72,
+  "wear": "shirt",
+  "over": {
+   "shirt": "#e4dfd2",
+   "jacket": "#e4dfd2",
+   "trousers": "#55697e",
+   "shoes": "#d8d4ca",
+   "hat": null,
+   "seam": true
+  },
+  "hair": {
+   "color": "#15110e"
+  },
+  "build": {
+   "belly": 0.7,
+   "broad": 0.3
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "wardrobe": {
+   "young": {
+    "over": {
+     "shirt": "#8a6a48",
+     "jacket": "#8a6a48",
+     "trousers": "#4a4038",
+     "shoes": "#3a2417",
+     "hat": null,
+     "seam": true
+    },
+    "build": {
+     "thin": 0.3
+    }
+   },
+   "parliament": {
+    "wear": "suit",
+    "over": {
+     "jacket": "#cfc6ae",
+     "trousers": "#cfc6ae",
+     "shirt": "#efece4",
+     "tie": "#5a2f2a",
+     "shoes": "#4a3222",
+     "seam": true
+    }
+   },
+   "hunted": {
+    "over": {
+     "shirt": "#2b3448",
+     "jacket": "#2b3448",
+     "trousers": "#4f657d",
+     "shoes": "#9c6f52",
+     "hat": null,
+     "seam": true
+    }
+   }
+  }
+ },
+ "cano": {
+  "name": "Guillermo Cano",
+  "role": "the old editor who remembers a face",
+  "real": true,
+  "known": [
+   "editor of El Espectador, 58 in 1983 (born 12 August 1925), https://en.wikipedia.org/wiki/Guillermo_Cano_Isaza"
+  ],
+  "guess": [
+   "face, hair, glasses, clothes: a type"
+  ],
+  "head": "m_white",
+  "height": 1.7,
+  "wear": "casual",
+  "over": {
+   "jacket": "#6e5a44",
+   "shirt": "#dcd6c6",
+   "trousers": "#4a4a4c",
+   "shoes": "#33241a",
+   "hat": null,
+   "seam": true
+  },
+  "glasses": {
+   "type": "square",
+   "color": "#1d1a18"
+  },
+  "bearing": {
+   "slump": 0.35
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  }
+ },
+ "lara": {
+  "name": "Rodrigo Lara Bonilla",
+  "role": "the young minister who says it out loud",
+  "real": true,
+  "known": [
+   "minister of justice, 37 when he was killed, https://en.wikipedia.org/wiki/Rodrigo_Lara_Bonilla"
+  ],
+  "guess": [
+   "face, hair, suit: a type"
+  ],
+  "head": "m_suit",
+  "height": 1.78,
+  "wear": "suit",
+  "over": {
+   "jacket": "#2c364c",
+   "trousers": "#2c364c",
+   "shirt": "#eceae4",
+   "tie": "#4a2024",
+   "shoes": "#1e1815",
+   "hat": null,
+   "seam": true
+  },
+  "hair": {
+   "color": "#1b1512"
+  },
+  "build": {
+   "thin": 0.4
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  }
+ },
+ "galan": {
+  "name": "Luis Carlos Galán",
+  "role": "the candidate on the stage",
+  "real": true,
+  "known": [
+   "candidate for president, 45 in August 1989, https://en.wikipedia.org/wiki/Luis_Carlos_Gal%C3%A1n"
+  ],
+  "guess": [
+   "face, hair, clothes: a type; shown mostly from behind, arms raised"
+  ],
+  "head": "m_casual",
+  "height": 1.84,
+  "wear": "casual",
+  "over": {
+   "jacket": "#85888c",
+   "shirt": "#a8362e",
+   "trousers": "#54575c",
+   "shoes": "#1e1815",
+   "hat": null,
+   "seam": true
+  },
+  "hair": {
+   "color": "#231a14"
+  },
+  "build": {
+   "broad": 0.5
+  },
+  "bearing": {
+   "slump": -0.3
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "beard": {
+   "style": "moustache",
+   "color": "#1f1712"
+  }
+ },
+ "colonel": {
+  "name": "Colonel Hugo Martínez",
+  "role": "leads the hunt; takes neither silver nor lead",
+  "real": true,
+  "known": [
+   "colonel of the police, https://en.wikipedia.org/wiki/Hugo_Mart%C3%ADnez_(police_officer)"
+  ],
+  "guess": [
+   "face, height, build; plain olive uniform without badges"
+  ],
+  "head": "m_grey",
+  "height": 1.87,
+  "wear": "soldier",
+  "over": {
+   "plain": true,
+   "jacket": "#4e5438",
+   "trousers": "#4e5438",
+   "shirt": "#3d432d",
+   "shoes": "#1c1b19",
+   "belt": "#2a2a20",
+   "buttons": "#33382a",
+   "hat": null
+  },
+  "hair": {
+   "grey": 0.5
+  },
+  "build": {
+   "thin": 0.7
+  },
+  "bearing": {
+   "slump": -0.3
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "outfit": "soldier_1940s"
+ },
+ "lieutenant": {
+  "name": "His son, the lieutenant",
+  "role": "sits in the van and listens",
+  "real": true,
+  "known": [
+   "son of the colonel, police lieutenant, worked with the direction finder (facts.md)"
+  ],
+  "guess": [
+   "face; civilian clothes, so that nobody sees a policeman in the van"
+  ],
+  "head": "m_shirt",
+  "height": 1.76,
+  "wear": "shirt",
+  "over": {
+   "shirt": "#7f9aa0",
+   "jacket": "#7f9aa0",
+   "trousers": "#3c3f46",
+   "shoes": "#2a211c",
+   "hat": null,
+   "seam": true
+  },
+  "build": {
+   "thin": 0.4
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "gear": {
+   "helmet": {
+    "file": "/fs/home/user/koduahkk/videos/pablo-escobar/assets/models/headphones/scene.gltf",
+    "width": 20,
+    "lift": 0
+   }
+  }
+ },
+ "guard": {
+  "name": "The bodyguard",
+  "role": "the last man who is still with him",
+  "real": true,
+  "known": [
+   "one bodyguard on the last day, Álvaro de Jesús Agudelo, https://en.wikipedia.org/wiki/Death_of_Pablo_Escobar"
+  ],
+  "guess": [
+   "everything"
+  ],
+  "head": "m_worker",
+  "height": 1.82,
+  "wear": "shirt",
+  "over": {
+   "shirt": "#8a4034",
+   "jacket": "#8a4034",
+   "trousers": "#38332c",
+   "shoes": "#d6d0c4",
+   "hat": null,
+   "seam": true
+  },
+  "beard": "stubble",
+  "build": {
+   "thin": 0.6
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  }
+ },
+ "galeano": {
+  "name": "Fernando Galeano",
+  "role": "old friend, runs the business",
+  "real": true,
+  "known": [
+   "ran the business while Escobar was in prison, killed there in July 1992 (facts.md)"
+  ],
+  "guess": [
+   "everything"
+  ],
+  "head": "m_waistcoat",
+  "height": 1.66,
+  "wear": "shirt",
+  "over": {
+   "shirt": "#b58a3c",
+   "jacket": "#b58a3c",
+   "trousers": "#5a4a38",
+   "shoes": "#4a2e1a",
+   "hat": null,
+   "seam": true
+  },
+  "build": {
+   "belly": 1
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "hair": {
+   "grey": 0.6
+  }
+ },
+ "moncada": {
+  "name": "Kiko Moncada",
+  "role": "old friend, runs the business",
+  "real": true,
+  "known": [
+   "ran the business while Escobar was in prison, killed there in July 1992 (facts.md)"
+  ],
+  "guess": [
+   "everything"
+  ],
+  "head": "m_red",
+  "height": 1.82,
+  "wear": "shirt",
+  "over": {
+   "shirt": "#46706a",
+   "jacket": "#46706a",
+   "trousers": "#cbbf9f",
+   "shoes": "#4a2e1a",
+   "hat": null,
+   "seam": true
+  },
+  "build": {
+   "broad": 0.6
+  },
+  "moves": {
+   "walk": "m_walk",
+   "idle": "m_idle",
+   "sit": "m_sit"
+  },
+  "hair": {
+   "color": "#2a1d14"
+  }
+ }
+}

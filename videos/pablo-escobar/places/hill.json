@@ -1,0 +1,133 @@
+{
+ "id": "hill",
+ "name": "La Catedral, the prison on the hill",
+ "real": true,
+ "inside": false,
+ "lat": 6.11,
+ "lon": -75.58,
+ "when": "1992-07-03T18:00",
+ "zone": "America/Bogota",
+ "weather": "fog in the evening",
+ "size_m": [
+  90,
+  12,
+  60
+ ],
+ "facts": [
+  {
+   "fact": "On a hill above Envigado; he chose the place and the guards; football pitch, bar, jacuzzi, waterfall, doll's house, telescope",
+   "source": "https://en.wikipedia.org/wiki/La_Catedral",
+   "sure": true
+  },
+  {
+   "fact": "Fog from six in the evening hides it from aircraft",
+   "source": "https://en.wikipedia.org/wiki/La_Catedral",
+   "sure": true
+  },
+  {
+   "fact": "Fence and walls were meant to keep his enemies out",
+   "source": "https://en.wikipedia.org/wiki/La_Catedral",
+   "sure": true
+  },
+  {
+   "fact": "Steep ground, forest around, view over the city",
+   "source": "https://www.infobae.com/america/colombia/2022/07/22/la-fuga-de-la-catedral-el-principio-del-fin-de-pablo-escobar/",
+   "sure": false
+  }
+ ],
+ "unknown": [
+  "Plan, colour and number of the buildings: our own rebuild",
+  "Uniform of the guards: plain blue-grey without badges"
+ ],
+ "light": {
+  "preset": "overcast",
+  "sources": [
+   "grey evening sky",
+   "floodlights",
+   "lit windows",
+   "lamp in the watch hut"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:surface grass"
+  },
+  {
+   "what": "walls",
+   "texture": "code:plaster"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:sky, fog"
+  }
+ ],
+ "things": [
+  {
+   "what": "long low buildings",
+   "n": 3,
+   "model": "code:block",
+   "why": "his men live here"
+  },
+  {
+   "what": "football pitch",
+   "n": 1,
+   "model": "code:lines",
+   "why": "he plays with stars"
+  },
+  {
+   "what": "floodlights",
+   "n": 2,
+   "model": "code:box",
+   "why": "he always gave floodlights"
+  },
+  {
+   "what": "double fence",
+   "n": 2,
+   "model": "code:mesh",
+   "why": "to keep enemies out"
+  },
+  {
+   "what": "watch huts",
+   "n": 2,
+   "model": "code:hut",
+   "why": "guards he pays himself"
+  },
+  {
+   "what": "barrier",
+   "n": 1,
+   "model": "code:box",
+   "why": "it goes up for two friends, and comes down"
+  },
+  {
+   "what": "forest",
+   "n": 300,
+   "model": "code:trees",
+   "why": "nobody sees in"
+  },
+  {
+   "what": "fog banks",
+   "n": 26,
+   "model": "code:mist",
+   "why": "it comes at six"
+  }
+ ],
+ "wear": [
+  "bare earth before the goals",
+  "wheel tracks to the gate",
+  "rust on the posts"
+ ],
+ "life": [
+  "fog drifts",
+  "the guard looks round"
+ ],
+ "contact": [
+  "posts stand in the grass",
+  "the track ends at the pole"
+ ],
+ "avoid": [
+  "palm trees",
+  "real badges"
+ ],
+ "approved": ""
+}

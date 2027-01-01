@@ -1,0 +1,134 @@
+{
+ "id": "street",
+ "name": "A street of row houses in Medellín",
+ "real": true,
+ "inside": false,
+ "lat": 6.25,
+ "lon": -75.59,
+ "when": "1993-11-20T21:00",
+ "zone": "America/Bogota",
+ "weather": "dry night",
+ "size_m": [
+  10,
+  9,
+  84
+ ],
+ "facts": [
+  {
+   "fact": "The last hiding place was a house in the district Los Olivos",
+   "source": "https://en.wikipedia.org/wiki/Death_of_Pablo_Escobar",
+   "sure": true
+  },
+  {
+   "fact": "Pale coral stone on the front, windows on the second floor, an opening on the third level towards the roofs (search summary)",
+   "source": "https://www.publimetro.co/entretenimiento/2026/12/03/casa-donde-pablo-escobar-paso-sus-ultimas-horas-abrio-sus-puertas-asi-luce-33-anos-despues/",
+   "sure": false
+  },
+  {
+   "fact": "An orange tile roof behind the house (search summary)",
+   "source": "https://finance.yahoo.com/news/23-years-ago-pablo-escobar-151443083.html",
+   "sure": false
+  }
+ ],
+ "unknown": [
+  "The real street is not copied: a type of street with brick row houses",
+  "Everything about the neighbours"
+ ],
+ "light": {
+  "preset": "street",
+  "sources": [
+   "street lamps",
+   "lit windows",
+   "lights on the hills"
+  ]
+ },
+ "surfaces": [
+  {
+   "what": "floor",
+   "texture": "code:asphalt with patches"
+  },
+  {
+   "what": "walls",
+   "texture": "code:hollow brick, plaster, pale stone"
+  },
+  {
+   "what": "ceiling or sky",
+   "texture": "code:sky"
+  }
+ ],
+ "things": [
+  {
+   "what": "row houses",
+   "n": 28,
+   "model": "code:house",
+   "why": "people live next to him and know nothing"
+  },
+  {
+   "what": "iron grilles",
+   "n": 20,
+   "model": "code:box",
+   "why": "everybody locks up in those years"
+  },
+  {
+   "what": "garage doors",
+   "n": 8,
+   "model": "code:box",
+   "why": "the house has one"
+  },
+  {
+   "what": "poles and wires",
+   "n": 8,
+   "model": "code:cable",
+   "why": "telephone lines: how he is found"
+  },
+  {
+   "what": "van without a name",
+   "n": 1,
+   "model": "code:vehicles.get van_1996",
+   "why": "the machine that listens"
+  },
+  {
+   "what": "street lamps",
+   "n": 5,
+   "model": "code:spot",
+   "why": "the only light"
+  },
+  {
+   "what": "houses on the hill",
+   "n": 620,
+   "model": "code:hills",
+   "why": "a city too big to search"
+  },
+  {
+   "what": "water tanks and aerials",
+   "n": 20,
+   "model": "code:box",
+   "why": "roofs of the city"
+  },
+  {
+   "what": "flower pots",
+   "n": 12,
+   "model": "code:leafy",
+   "why": "somebody waters them"
+  }
+ ],
+ "wear": [
+  "patches in the asphalt",
+  "stains under the gutters",
+  "dirt on the van"
+ ],
+ "life": [
+  "a man walks home",
+  "light shakes on the road"
+ ],
+ "contact": [
+  "tyres in their own shadow",
+  "steps worn at the doors"
+ ],
+ "avoid": [
+  "today’s cars",
+  "shop brands",
+  "high-rise blocks close by"
+ ],
+ "approved": ""
+}
