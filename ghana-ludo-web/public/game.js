@@ -721,7 +721,7 @@
   $('b-sound').onclick = () => { S.sound = !S.sound; save(); $('b-sound').textContent = S.sound ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', S.sound); snd.step(); };
   $('b-fast').onclick = () => { S.fast = !S.fast; save(); drawSpeed(); };
   $('b-rules').onclick = openRules; document.querySelectorAll('[data-rules]').forEach(b => { b.onclick = openRules; });
-  $('b-credits').onclick = () => $('d-credits').showModal();
+  document.querySelectorAll('[data-credits]').forEach(b => { b.onclick = () => $('d-credits').showModal(); });
   document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d && d.id !== 'd-win' || e.target.closest('.x')) d.close(); }));
   $('board').onclick = e => {
     const h = e.target.closest('[data-slot]'); if (h && view === 'setup') return openPick(h.dataset.slot);
