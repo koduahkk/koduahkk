@@ -20,7 +20,7 @@ d = direct.load(os.path.join(HERE, "plan.json")); direct.times(d); who = {n: f f
 if miss: print("no scene yet:", miss[0], "…", miss[-1], len(miss))
 for s in d["shots"]:
     if s["id"] in miss: continue
-    a, b = fr(s["at"]), fr(s["at"] + s["dur"]); q = {"part": s["part"], "src": "assets/opener.mp4" if s["id"] == 10 else f"scenes/{who[s['id']]}.js", "dur": round((b - a) / FPS, 5), "at": round(a / FPS, 5), "say": s["say"]}
+    a, b = fr(s["at"]), fr(s["at"] + s["dur"]); q = {"part": s["part"], "src": "assets/opener.mp4" if s["id"] == 10 else "assets/black.mp4" if s["id"] == 194 else f"scenes/{who[s['id']]}.js", "dur": round((b - a) / FPS, 5), "at": round(a / FPS, 5), "say": s["say"]}
     if s["id"] != 10: q["params"] = {"shot": s["id"]}
     q["grade"] = "none"; out.append(q)
 json.dump({"title": d["title"], "fps": FPS, "size": [1920, 1080], "look": "flat", "soundtrack": "assets/soundtrack.wav", "shots": out}, open(os.path.join(HERE, "shots.json"), "w"), indent=1, ensure_ascii=False)
