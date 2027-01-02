@@ -1,0 +1,10423 @@
+{
+ "title": "The Fourth Man",
+ "question": "Did they make it?",
+ "parts": [
+  {
+   "n": 1,
+   "mood": "first_light"
+  },
+  {
+   "n": 2,
+   "mood": "still_night"
+  },
+  {
+   "n": 3,
+   "mood": "still_night"
+  },
+  {
+   "n": 4,
+   "mood": "cold_sea"
+  }
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "part": 1,
+   "say": "Quarter past seven in the morning. Alcatraz.",
+   "feel": "wonder",
+   "see": "of",
+   "want": "Who is he counting?",
+   "tension": 3,
+   "set": "cells",
+   "size": "wide",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "of",
+     "name": "an officer walks along the cells, from behind, counting",
+     "at": [
+      -3.2,
+      1.5
+     ],
+     "to": [
+      -0.6,
+      1.5
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.56,
+   "hold": 0.19,
+   "text": "12 JUNE 1962, 7:15 AM",
+   "eye": [
+    -5.6,
+    1.9,
+    4.6
+   ],
+   "look": [
+    0.5,
+    2.2,
+    0
+   ],
+   "fov": 46,
+   "eye2": [
+    -5.0,
+    1.8,
+    4.2
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 2,
+   "part": 1,
+   "say": "Every man stands at his bars and gets counted.",
+   "feel": "wonder",
+   "see": "m0",
+   "want": "Is anybody missing?",
+   "tension": 3,
+   "set": "cells",
+   "size": "full",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "m0",
+     "name": "men stand behind the bars",
+     "at": [
+      -0.85,
+      -0.35
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      -4.25,
+      -0.35
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.55,
+      -0.35
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      2.55,
+      -0.35
+     ],
+     "turn": 0
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.9,
+      1.3
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "first_light",
+   "eye": [
+    -3.4,
+    1.6,
+    3.3
+   ],
+   "look": [
+    -0.6,
+    1.1,
+    0
+   ],
+   "fov": 44,
+   "eye2": [
+    -2.0,
+    1.6,
+    3.3
+   ],
+   "look2": [
+    0.8,
+    1.1,
+    0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 3,
+   "part": 1,
+   "say": "Every man, except one.",
+   "feel": "shock",
+   "see": "bu",
+   "want": "Why doesn't he get up?",
+   "tension": 5,
+   "set": "cell",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "one man lies in bed, face to the wall",
+     "at": [
+      -0.45,
+      0
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.15,
+   "hold": 0.31,
+   "eye": [
+    0.55,
+    1.7,
+    3.1
+   ],
+   "look": [
+    -0.3,
+    0.65,
+    -0.5
+   ],
+   "fov": 36,
+   "eye2": [
+    0.45,
+    1.6,
+    2.7
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 4,
+   "part": 1,
+   "say": "The officer pats the pillow. The man doesn't move.",
+   "feel": "shock",
+   "see": "of",
+   "want": "Is he dead?",
+   "tension": 6,
+   "set": "cell",
+   "size": "full",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "of",
+     "name": "he reaches through the bars",
+     "at": [
+      -0.45,
+      1.85
+     ],
+     "turn": 180,
+     "pose": "bend"
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ]
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.31,
+   "side": false,
+   "eye": [
+    3.0,
+    1.7,
+    2.6
+   ],
+   "look": [
+    -0.35,
+    0.9,
+    0.6
+   ],
+   "fov": 36,
+   "eye2": [
+    2.6,
+    1.6,
+    2.3
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 5,
+   "part": 1,
+   "say": "He runs to the desk. He says: we either have a dead man, or a dummy.",
+   "feel": "shock",
+   "see": "of",
+   "want": "A dummy?",
+   "tension": 7,
+   "set": "cells",
+   "size": "full",
+   "from": 30,
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "of",
+     "name": "he runs along the cells",
+     "at": [
+      -4.5,
+      1.6
+     ],
+     "to": [
+      3.0,
+      1.6
+     ],
+     "pose": "run"
+    }
+   ],
+   "mood": "first_light",
+   "hold": 0.19,
+   "eye": [
+    -1.6,
+    1.5,
+    6.4
+   ],
+   "look": [
+    -3.2,
+    1.1,
+    0.4
+   ],
+   "fov": 44,
+   "eye2": [
+    0.4,
+    1.5,
+    6.4
+   ],
+   "look2": [
+    1.9,
+    1.1,
+    0.4
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 6,
+   "part": 1,
+   "say": "A second officer reaches in, and taps the head. It feels as if it's crumbling.",
+   "feel": "shock",
+   "see": "bu",
+   "want": "What is he touching?",
+   "tension": 8,
+   "set": "cell",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "fingers touch the hair",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "head"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.75,
+      1.8
+     ],
+     "turn": 180,
+     "pose": "point"
+    }
+   ],
+   "mood": "first_light",
+   "bars": false,
+   "eye": [
+    0.55,
+    1.15,
+    0.5
+   ],
+   "look": [
+    -0.45,
+    0.72,
+    -0.65
+   ],
+   "fov": 34,
+   "eye2": [
+    0.35,
+    1.05,
+    0.25
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 7,
+   "part": 1,
+   "say": "So he slaps it.",
+   "feel": "shock",
+   "see": "bu",
+   "want": "What falls down there?",
+   "tension": 9,
+   "set": "cell",
+   "size": "extreme",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "body"
+    },
+    {
+     "is": "head",
+     "id": "bu",
+     "name": "the head tips off the pillow",
+     "at": [
+      -0.3,
+      -0.55
+     ],
+     "y": 0.66,
+     "fall": true,
+     "turn": 40
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.15,
+   "bars": false,
+   "eye": [
+    0.5,
+    0.95,
+    0.35
+   ],
+   "look": [
+    -0.25,
+    0.5,
+    -0.5
+   ],
+   "fov": 40,
+   "behind_ok": true
+  },
+  {
+   "id": 8,
+   "part": 1,
+   "say": "And it rolls across the floor.",
+   "feel": "shock",
+   "see": "he",
+   "want": "Whose face is that?",
+   "tension": 10,
+   "set": "cells",
+   "size": "close",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "head",
+     "id": "he",
+     "name": "it rolls to our feet: painted eyes, a broken nose",
+     "at": [
+      0.1,
+      1.4
+     ],
+     "roll": true
+    }
+   ],
+   "mood": "first_light",
+   "air": 0.15,
+   "hold": 0.93,
+   "hit": true,
+   "must": true,
+   "quiet": true,
+   "eye": [
+    0.2,
+    0.16,
+    2.4
+   ],
+   "look": [
+    0.0,
+    0.13,
+    1.4
+   ],
+   "fov": 32,
+   "behind_ok": true
+  },
+  {
+   "id": 9,
+   "part": 1,
+   "say": "Three beds. Three heads, made of cement and soap and real human hair.",
+   "feel": "shock",
+   "see": "h2",
+   "want": "Who made them?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": 10,
+   "move": "pan",
+   "things": [
+    {
+     "is": "head",
+     "at": [
+      -0.42,
+      0
+     ],
+     "turn": 12
+    },
+    {
+     "is": "head",
+     "id": "h2",
+     "name": "three heads side by side",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "head",
+     "at": [
+      0.42,
+      0
+     ],
+     "turn": -14
+    }
+   ],
+   "mood": "danger",
+   "air": 0.25,
+   "eye": [
+    0.15,
+    0.42,
+    1.75
+   ],
+   "look": [
+    0,
+    0.1,
+    0
+   ],
+   "fov": 36,
+   "eye2": [
+    0.05,
+    0.36,
+    1.45
+   ],
+   "behind_ok": true,
+   "turn": "the siren"
+  },
+  {
+   "id": 10,
+   "part": 1,
+   "say": "Three men are gone, from the one prison that nobody gets out of.",
+   "feel": "tension",
+   "see": "is",
+   "want": "How did they get off it?",
+   "tension": 6,
+   "set": "sea",
+   "size": "vast",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "island",
+     "id": "is",
+     "name": "the island, alone in the water",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "eye": [
+    90,
+    26,
+    230
+   ],
+   "look": [
+    0,
+    14,
+    0
+   ],
+   "fov": 38,
+   "eye2": [
+    80,
+    24,
+    205
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 11,
+   "part": 1,
+   "say": "But there is a fourth cell. Number one hundred and forty. There's a hole in that wall, too.",
+   "feel": "curiosity",
+   "see": "ve",
+   "want": "A fourth man?",
+   "tension": 7,
+   "set": "cell",
+   "size": "medium",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ve",
+     "name": "a black hole under the sink",
+     "at": [
+      0.3,
+      -1.44
+     ],
+     "y": 0.3,
+     "size": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "enemy",
+   "vent": "open",
+   "air": 0.31,
+   "hold": 0.19,
+   "text": "CELL 140",
+   "eye": [
+    0.1,
+    1.2,
+    3.4
+   ],
+   "look": [
+    0.2,
+    0.7,
+    -1.5
+   ],
+   "fov": 40,
+   "eye2": [
+    0.15,
+    1.0,
+    2.6
+   ],
+   "behind_ok": true,
+   "turn": "one cell is different"
+  },
+  {
+   "id": 12,
+   "part": 1,
+   "say": "And the man is still inside.",
+   "feel": "dread",
+   "see": "we",
+   "want": "Why didn't he go?",
+   "tension": 8,
+   "set": "cell",
+   "size": "full",
+   "from": 180,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "a man sits on his bed, a shadow",
+     "at": [
+      -0.3,
+      -0.2
+     ],
+     "pose": "sit",
+     "turn": 150
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "enemy",
+   "vent": "open",
+   "air": 0.15,
+   "hold": 0.62,
+   "hit": true,
+   "must": true,
+   "eye": [
+    0.5,
+    1.45,
+    3.9
+   ],
+   "look": [
+    -0.1,
+    0.95,
+    -0.3
+   ],
+   "fov": 36,
+   "behind_ok": true
+  },
+  {
+   "id": 13,
+   "part": 1,
+   "say": "He's holding up a false air vent, made of cardboard, and he's beating on it with his fist.",
+   "feel": "curiosity",
+   "see": "cb",
+   "want": "What is he so proud of?",
+   "tension": 6,
+   "set": "cell",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "at": [
+      -0.3,
+      -0.2
+     ],
+     "pose": "hold",
+     "turn": 150
+    },
+    {
+     "is": "box",
+     "id": "cb",
+     "name": "a painted piece of cardboard",
+     "at": [
+      -0.05,
+      -0.5
+     ],
+     "y": 0.95,
+     "size": [
+      0.42,
+      0.32,
+      0.02
+     ],
+     "turn": -20
+    }
+   ],
+   "mood": "enemy",
+   "vent": "open",
+   "bars": false,
+   "eye": [
+    0.7,
+    1.35,
+    1.2
+   ],
+   "look": [
+    -0.1,
+    1.05,
+    -0.5
+   ],
+   "fov": 42,
+   "eye2": [
+    0.6,
+    1.3,
+    0.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 14,
+   "part": 1,
+   "say": "He sounds almost proud.",
+   "feel": "curiosity",
+   "see": "cb",
+   "want": "What does he say?",
+   "tension": 5,
+   "set": "cell",
+   "size": "close",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "cb",
+     "name": "the cardboard, close: you would believe it",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.9,
+     "size": [
+      0.5,
+      0.36,
+      0.02
+     ],
+     "turn": 8
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.2,
+      -0.5
+     ],
+     "pose": "hold",
+     "turn": 0
+    }
+   ],
+   "mood": "enemy",
+   "bars": false,
+   "eye": [
+    0.25,
+    1.2,
+    1.1
+   ],
+   "look": [
+    0.0,
+    1.06,
+    0
+   ],
+   "fov": 32,
+   "behind_ok": true
+  },
+  {
+   "id": 15,
+   "part": 1,
+   "say": "\"No shakedown could ever discover this,\" he says.",
+   "feel": "tension",
+   "see": "we",
+   "want": "How long did they fool everybody?",
+   "tension": 7,
+   "set": "cell",
+   "size": "medium",
+   "from": 200,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "only his back, and two officers at the bars",
+     "at": [
+      -0.2,
+      0.1
+     ],
+     "turn": 0,
+     "pose": "hold"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -0.4,
+      2.1
+     ],
+     "turn": 180
+    },
+    {
+     "is": "soldier",
+     "at": [
+      0.35,
+      2.2
+     ],
+     "turn": 190
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.19,
+   "hold": 0.31,
+   "quiet": true,
+   "eye": [
+    0.65,
+    1.75,
+    -1.2
+   ],
+   "look": [
+    -0.25,
+    1.35,
+    0.8
+   ],
+   "fov": 52,
+   "eye2": [
+    0.6,
+    1.7,
+    -1.05
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 16,
+   "part": 1,
+   "say": "His name is Allen West. He knows everything.",
+   "feel": "curiosity",
+   "see": "t",
+   "want": "What does he know?",
+   "tension": 6,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "his name",
+     "at": [
+      0,
+      0
+     ],
+     "text": "ALLEN WEST\nAZ-1335",
+     "px": 190
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.25,
+   "hold": 0.19
+  },
+  {
+   "id": 17,
+   "part": 1,
+   "say": "And for about ten hours, he has been waiting for somebody to ask.",
+   "feel": "dread",
+   "see": "ck",
+   "want": "Ten hours?",
+   "tension": 6,
+   "set": "cells",
+   "size": "medium",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "the clock in the cell house",
+     "at": [
+      0,
+      0.9
+     ],
+     "time": [
+      7,
+      20
+     ],
+     "y": 2.6,
+     "scale": 1.5,
+     "sec": [
+      0,
+      6
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.85,
+      -0.5
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "enemy",
+   "up": -6,
+   "behind_ok": true
+  },
+  {
+   "id": 18,
+   "part": 1,
+   "say": "This is the story, the way he told it to the FBI.",
+   "feel": "curiosity",
+   "see": "ve",
+   "want": "Where does it begin?",
+   "tension": 7,
+   "set": "cell",
+   "size": "close",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ve",
+     "name": "we go into the black hole",
+     "at": [
+      0.3,
+      -1.6
+     ],
+     "y": 0.4,
+     "size": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "vent": "open",
+   "bars": false,
+   "air": 0.19,
+   "hold": 0.74,
+   "quiet": true,
+   "eye": [
+    0.3,
+    0.6,
+    1.3
+   ],
+   "look": [
+    0.3,
+    0.42,
+    -1.6
+   ],
+   "fov": 40,
+   "eye2": [
+    0.3,
+    0.42,
+    -1.25
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 19,
+   "part": 1,
+   "say": "",
+   "feel": "shock",
+   "see": "t",
+   "want": "Who is the fourth man?",
+   "tension": 5,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "the title card",
+     "at": [
+      0,
+      0
+     ],
+     "text": "ALCATRAZ, JUNE 1962\nTHE\nFOURTH MAN",
+     "px": 180
+    }
+   ],
+   "mood": "black",
+   "secs": 5.6,
+   "hit": true,
+   "quiet": true,
+   "turn": "the black of the hole: the title"
+  },
+  {
+   "id": 20,
+   "part": 1,
+   "say": "One year earlier.",
+   "feel": "loneliness",
+   "see": "is",
+   "want": "Where are we?",
+   "tension": 1,
+   "set": "sea",
+   "size": "vast",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "island",
+     "id": "is",
+     "name": "the island at night, its light turns",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.37,
+   "hold": 0.31,
+   "text": "1961",
+   "eye": [
+    -60,
+    60,
+    260
+   ],
+   "look": [
+    10,
+    10,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    -40,
+    56,
+    240
+   ],
+   "behind_ok": true,
+   "turn": "a year earlier, night on the bay"
+  },
+  {
+   "id": 21,
+   "part": 1,
+   "say": "Alcatraz is a rock, a little over a mile from San Francisco.",
+   "feel": "loneliness",
+   "see": "bay",
+   "want": "Is that far?",
+   "tension": 2,
+   "set": "table",
+   "size": "full",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "Alcatraz in the bay, the city close by",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 0
+    }
+   ],
+   "mood": "still_night",
+   "eye": [
+    0.25,
+    1.9,
+    1.3
+   ],
+   "look": [
+    0.3,
+    0,
+    0.02
+   ],
+   "fov": 44,
+   "eye2": [
+    0.3,
+    1.25,
+    0.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 22,
+   "part": 1,
+   "say": "At night, the prisoners can see the lights of the city.",
+   "feel": "loneliness",
+   "see": "ma",
+   "want": "What does that do to you?",
+   "tension": 2,
+   "set": "rooftop",
+   "size": "full",
+   "from": 180,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "ma",
+     "name": "a man at the edge, behind him a thousand lights",
+     "at": [
+      0,
+      -11
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    2.5,
+    2.2,
+    -3.2
+   ],
+   "look": [
+    -0.5,
+    1.2,
+    -30
+   ],
+   "fov": 38,
+   "eye2": [
+    2.0,
+    2.0,
+    -5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 23,
+   "part": 1,
+   "say": "In between there's nothing but cold, black water, and a current that pulls straight out into the Pacific.",
+   "feel": "dread",
+   "see": "bay",
+   "want": "Can anyone cross it?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "the current begins to move, out through the gate",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 2,
+     "tags": true
+    }
+   ],
+   "mood": "still_night",
+   "hold": 0.19,
+   "eye": [
+    0.0,
+    1.5,
+    1.1
+   ],
+   "look": [
+    0,
+    0,
+    0.05
+   ],
+   "fov": 44,
+   "eye2": [
+    -0.5,
+    1.2,
+    0.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 24,
+   "part": 1,
+   "say": "This is where they send the men who run away from everywhere else.",
+   "feel": "calm",
+   "see": "pr",
+   "want": "How do you keep such men?",
+   "tension": 2,
+   "set": "cells",
+   "size": "wide",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "pr",
+     "name": "a line of men walks past the cells",
+     "at": [
+      -3,
+      1.4
+     ],
+     "to": [
+      0.5,
+      1.4
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -4.1,
+      1.4
+     ],
+     "to": [
+      -0.6000000000000001,
+      1.4
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -5.2,
+      1.4
+     ],
+     "to": [
+      -1.7000000000000002,
+      1.4
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -6.300000000000001,
+      1.4
+     ],
+     "to": [
+      -2.8000000000000003,
+      1.4
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      1.5,
+      2.8
+     ],
+     "turn": -90
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.31,
+   "eye": [
+    3.4,
+    2.4,
+    6.0
+   ],
+   "look": [
+    -0.8,
+    1.6,
+    0
+   ],
+   "fov": 46,
+   "eye2": [
+    3.0,
+    2.3,
+    5.4
+   ],
+   "behind_ok": true,
+   "turn": "an ordinary day inside"
+  },
+  {
+   "id": 25,
+   "part": 1,
+   "say": "They get counted a dozen times a day.",
+   "feel": "calm",
+   "see": "of",
+   "want": "How can anyone hide from that?",
+   "tension": 3,
+   "set": "cells",
+   "size": "full",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "of",
+     "name": "an officer counts with his finger",
+     "at": [
+      0.2,
+      1.3
+     ],
+     "turn": 180,
+     "pose": "point"
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.55,
+      -0.4
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.85,
+      -0.4
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.85,
+      -0.4
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      2.55,
+      -0.4
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "plain_day",
+   "eye": [
+    1.9,
+    1.6,
+    4.4
+   ],
+   "look": [
+    0.2,
+    1.2,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    1.5,
+    1.6,
+    4.0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 26,
+   "part": 1,
+   "say": "And in twenty-eight years, nobody is known to have got away.",
+   "feel": "curiosity",
+   "see": "ga",
+   "want": "Nobody at all?",
+   "tension": 4,
+   "set": "cells",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "gate",
+     "id": "ga",
+     "name": "a steel gate falls shut",
+     "at": [
+      0,
+      2.6
+     ],
+     "scale": 1.3
+    }
+   ],
+   "mood": "plain_day",
+   "hold": 0.19,
+   "eye": [
+    1.2,
+    1.5,
+    7.2
+   ],
+   "look": [
+    0,
+    1.5,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    0.8,
+    1.5,
+    6.4
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 27,
+   "part": 1,
+   "say": "Allen West is a car thief, and he talks too much.",
+   "feel": "curiosity",
+   "see": "we",
+   "want": "What is he doing up there?",
+   "tension": 2,
+   "set": "loft",
+   "size": "full",
+   "from": 150,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "a painter at work, from behind",
+     "at": [
+      0,
+      -2.3
+     ],
+     "turn": 180,
+     "pose": "point"
+    },
+    {
+     "is": "canister",
+     "at": [
+      1.2,
+      -1.6
+     ],
+     "scale": 0.5
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.31,
+   "text": "ALLEN WEST",
+   "eye": [
+    1.9,
+    1.5,
+    1.9
+   ],
+   "look": [
+    0,
+    1.1,
+    -2.6
+   ],
+   "fov": 42,
+   "eye2": [
+    1.4,
+    1.5,
+    1.7
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 28,
+   "part": 1,
+   "say": "But he has a job that lets him look around. He paints.",
+   "feel": "curiosity",
+   "see": "br",
+   "want": "What does he see?",
+   "tension": 3,
+   "set": "table",
+   "size": "close",
+   "from": 150,
+   "move": "pan",
+   "things": [
+    {
+     "is": "brush",
+     "id": "br",
+     "name": "a brush and grey paint",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 40
+    },
+    {
+     "is": "cup",
+     "at": [
+      0.22,
+      -0.06
+     ],
+     "scale": 1.4
+    }
+   ],
+   "mood": "plain_day",
+   "behind_ok": true,
+   "up": 26
+  },
+  {
+   "id": 29,
+   "part": 1,
+   "say": "And one day, painting high up above the cells, he looks at an old ventilator in the roof.",
+   "feel": "curiosity",
+   "see": "we",
+   "want": "What is wrong with it?",
+   "tension": 4,
+   "set": "loft",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "the brush stops. He looks up",
+     "at": [
+      0.3,
+      -0.7
+     ],
+     "turn": 170,
+     "pose": "stand"
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.19,
+   "eye": [
+    -1.1,
+    0.9,
+    1.6
+   ],
+   "look": [
+    0.7,
+    2.1,
+    -1.6
+   ],
+   "fov": 48,
+   "eye2": [
+    -0.6,
+    0.85,
+    1.1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 30,
+   "part": 1,
+   "say": "Everybody says that those are sealed with cement.",
+   "feel": "curiosity",
+   "see": "du",
+   "want": "Are they?",
+   "tension": 4,
+   "set": "loft",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "du",
+     "name": "the round shaft, the lid",
+     "at": [
+      0.9,
+      -1.6
+     ],
+     "y": 2.0,
+     "size": [
+      0.1,
+      0.05,
+      0.1
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "eye": [
+    0.2,
+    0.7,
+    0.2
+   ],
+   "look": [
+    0.9,
+    2.5,
+    -1.6
+   ],
+   "fov": 40,
+   "eye2": [
+    0.4,
+    0.8,
+    -0.3
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 31,
+   "part": 1,
+   "say": "This one isn't. It's only a lid. And on the other side is the sky.",
+   "feel": "curiosity",
+   "see": "ho",
+   "want": "Can you get up there?",
+   "tension": 6,
+   "set": "rooftop",
+   "size": "full",
+   "from": 30,
+   "move": "pull",
+   "things": [
+    {
+     "is": "hood",
+     "id": "ho",
+     "name": "the same lid, from outside, under the open sky",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.19,
+   "hold": 0.31,
+   "must": true,
+   "eye": [
+    1.6,
+    1.3,
+    2.6
+   ],
+   "look": [
+    0,
+    0.5,
+    0
+   ],
+   "fov": 38,
+   "eye2": [
+    4,
+    4.2,
+    9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 32,
+   "part": 1,
+   "say": "Then they send him to clean out a corridor behind the cells.",
+   "feel": "curiosity",
+   "see": "we",
+   "want": "What is behind the cells?",
+   "tension": 4,
+   "set": "pipes",
+   "size": "full",
+   "from": 180,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he stands between the pipes, from behind",
+     "at": [
+      0,
+      1.6
+     ],
+     "to": [
+      0,
+      -0.6
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "holes": false,
+   "air": 0.25,
+   "eye": [
+    0,
+    1.5,
+    5.4
+   ],
+   "look": [
+    0,
+    1.3,
+    -3
+   ],
+   "fov": 50,
+   "eye2": [
+    0,
+    1.5,
+    3.6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 33,
+   "part": 1,
+   "say": "It's three feet wide, and full of pipes.",
+   "feel": "curiosity",
+   "see": "we",
+   "want": "Where does it lead?",
+   "tension": 5,
+   "set": "pipes",
+   "size": "wide",
+   "from": 180,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "pipes, far into the dark",
+     "at": [
+      0,
+      -1.6
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "plain_day",
+   "holes": false,
+   "eye": [
+    -0.15,
+    2.6,
+    4.4
+   ],
+   "look": [
+    0,
+    1.2,
+    -4
+   ],
+   "fov": 50,
+   "eye2": [
+    0,
+    1.5,
+    3.6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 34,
+   "part": 1,
+   "say": "It runs all the way up to the roof, and nobody guards it.",
+   "feel": "curiosity",
+   "see": "we",
+   "want": "Really nobody?",
+   "tension": 6,
+   "set": "pipes",
+   "size": "wide",
+   "from": 180,
+   "move": "rise",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "far below him we see how small he is",
+     "at": [
+      0,
+      -0.6
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "plain_day",
+   "holes": false,
+   "hold": 0.19,
+   "eye": [
+    0,
+    2.0,
+    3.0
+   ],
+   "look": [
+    0,
+    2.5,
+    -4
+   ],
+   "fov": 52,
+   "eye2": [
+    0,
+    7.2,
+    2.2
+   ],
+   "look2": [
+    0,
+    1.0,
+    -1.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 35,
+   "part": 1,
+   "say": "And there, under a block of cement, he finds a little packet, wrapped in oil paper.",
+   "feel": "curiosity",
+   "see": "we",
+   "want": "What is in it?",
+   "tension": 6,
+   "set": "pipes",
+   "size": "medium",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "on his knees, his hand under a block",
+     "at": [
+      0,
+      -0.4
+     ],
+     "turn": 160,
+     "pose": "crawl"
+    },
+    {
+     "is": "box",
+     "at": [
+      0.1,
+      -1.3
+     ],
+     "size": [
+      0.5,
+      0.22,
+      0.4
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "holes": false,
+   "eye": [
+    -0.1,
+    1.15,
+    1.9
+   ],
+   "look": [
+    0,
+    0.35,
+    -0.7
+   ],
+   "fov": 46,
+   "eye2": [
+    -0.1,
+    0.95,
+    1.3
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 36,
+   "part": 1,
+   "say": "Saw blades. Old, and rusty.",
+   "feel": "curiosity",
+   "see": "bl",
+   "want": "Who put them there?",
+   "tension": 7,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "blades",
+     "id": "bl",
+     "name": "rusty blades on old oil paper",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 46,
+   "air": 0.19,
+   "hold": 0.19,
+   "must": true
+  },
+  {
+   "id": 37,
+   "part": 1,
+   "say": "Somebody hid them there ten, maybe twenty years ago. Somebody who had the same idea.",
+   "feel": "curiosity",
+   "see": "bl",
+   "want": "What became of him?",
+   "tension": 5,
+   "set": "table",
+   "size": "extreme",
+   "from": 50,
+   "move": "pan",
+   "things": [
+    {
+     "is": "blades",
+     "id": "bl",
+     "name": "one blade, notched by hand",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "plain_day",
+   "up": 20,
+   "hold": 0.25,
+   "behind_ok": true
+  },
+  {
+   "id": 38,
+   "part": 1,
+   "say": "He puts them back. And he tells John Anglin.",
+   "feel": "curiosity",
+   "see": "jo",
+   "want": "Who is that?",
+   "tension": 3,
+   "set": "cells",
+   "size": "medium",
+   "from": 200,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "jo",
+     "name": "two men whisper in the yard line, from behind",
+     "at": [
+      0.3,
+      1.6
+     ],
+     "turn": 170
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.35,
+      1.7
+     ],
+     "turn": 150
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.15,
+   "eye": [
+    0.6,
+    1.7,
+    4.4
+   ],
+   "look": [
+    0,
+    1.2,
+    1.4
+   ],
+   "fov": 38,
+   "eye2": [
+    0.5,
+    1.65,
+    3.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 39,
+   "part": 1,
+   "say": "It was his idea, he'll say later. Others say that it was Frank Morris's.",
+   "feel": "curiosity",
+   "see": "jo",
+   "want": "Who is telling the truth?",
+   "tension": 2,
+   "set": "cells",
+   "size": "full",
+   "from": 230,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "jo",
+     "name": "the whispering goes along the line",
+     "at": [
+      0.9,
+      1.5
+     ],
+     "turn": 200
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      1.5
+     ],
+     "turn": 170
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.5,
+      1.6
+     ],
+     "turn": 160
+    }
+   ],
+   "mood": "plain_day",
+   "eye": [
+    3.6,
+    1.8,
+    4.6
+   ],
+   "look": [
+    0.2,
+    1.1,
+    1.2
+   ],
+   "fov": 38,
+   "eye2": [
+    3.2,
+    1.8,
+    4.3
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 40,
+   "part": 1,
+   "say": "John and his brother Clarence are bank robbers, and strong swimmers.",
+   "feel": "curiosity",
+   "see": "cu",
+   "want": "And the third one?",
+   "tension": 5,
+   "set": "table",
+   "size": "full",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "cutaway",
+     "id": "cu",
+     "name": "the cell block like a doll's house, lights go on",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.14
+    }
+   ],
+   "mood": "table",
+   "air": 0.25,
+   "text": "JOHN AND CLARENCE ANGLIN",
+   "eye": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "look": [
+    0,
+    0.45,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    0.45,
+    0.85,
+    1.7
+   ],
+   "behind_ok": true,
+   "turn": "the plan of the building"
+  },
+  {
+   "id": 41,
+   "part": 1,
+   "say": "And Frank Morris has the cell next to West's.",
+   "feel": "tension",
+   "see": "fm",
+   "want": "What kind of man is he?",
+   "tension": 3,
+   "set": "cell",
+   "size": "medium",
+   "from": 190,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "fm",
+     "name": "a man reads on his bed, from behind",
+     "at": [
+      -0.3,
+      0
+     ],
+     "pose": "sit",
+     "turn": 170
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "table",
+   "text": "FRANK MORRIS",
+   "eye": [
+    0.5,
+    1.5,
+    3.3
+   ],
+   "look": [
+    -0.2,
+    0.95,
+    -0.2
+   ],
+   "fov": 34,
+   "eye2": [
+    0.45,
+    1.4,
+    2.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 42,
+   "part": 1,
+   "say": "He's an orphan, a burglar, and by his test scores, cleverer than ninety-eight men out of a hundred.",
+   "feel": "tension",
+   "see": "hd",
+   "want": "Is he clever enough?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "hd",
+     "name": "a prison file, the photo is turned away",
+     "at": [
+      0,
+      0
+     ],
+     "text": "~~~~~~~\n~~~~\n[ ? ]\n~~~~~~",
+     "px": 90
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      -0.35
+     ]
+    }
+   ],
+   "mood": "table",
+   "behind_ok": true,
+   "up": 30
+  },
+  {
+   "id": 43,
+   "part": 1,
+   "say": "Four men. Four cells.",
+   "feel": "tension",
+   "see": "cu",
+   "want": "What is behind the cells?",
+   "tension": 4,
+   "set": "table",
+   "size": "medium",
+   "from": 10,
+   "move": "still",
+   "things": [
+    {
+     "is": "cutaway",
+     "id": "cu",
+     "name": "four small lights",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.14
+    }
+   ],
+   "mood": "table",
+   "air": 0.19,
+   "eye": [
+    0.05,
+    0.55,
+    1.55
+   ],
+   "look": [
+    0,
+    0.3,
+    0
+   ],
+   "fov": 40,
+   "behind_ok": true
+  },
+  {
+   "id": 44,
+   "part": 1,
+   "say": "And between them and that corridor, there's a wall of old, damp cement, with an air vent in it.",
+   "feel": "curiosity",
+   "see": "ve",
+   "want": "How big is that vent?",
+   "tension": 5,
+   "set": "cell",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "the air vent under the sink",
+     "at": [
+      0,
+      0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "bars": false,
+   "side": false,
+   "eye": [
+    -0.2,
+    0.9,
+    2.9
+   ],
+   "look": [
+    0.3,
+    0.5,
+    0.4
+   ],
+   "fov": 40,
+   "eye2": [
+    0.15,
+    0.6,
+    1.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 45,
+   "part": 1,
+   "say": "It's about as big as a book.",
+   "feel": "curiosity",
+   "see": "ve",
+   "want": "How do you get through that?",
+   "tension": 3,
+   "set": "cell",
+   "size": "close",
+   "from": 0,
+   "move": "still",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "the vent, close",
+     "at": [
+      0,
+      0.4
+     ]
+    }
+   ],
+   "mood": "table",
+   "bars": false,
+   "side": false,
+   "eye": [
+    0.4,
+    0.5,
+    1.5
+   ],
+   "look": [
+    0.3,
+    0.42,
+    0.4
+   ],
+   "fov": 34,
+   "eye2": [
+    0.15,
+    0.6,
+    1.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 46,
+   "part": 1,
+   "say": "They start with spoons.",
+   "feel": "tension",
+   "see": "sp",
+   "want": "With spoons?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "spoon",
+     "id": "sp",
+     "name": "a spoon, its edge ground sharp",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "table",
+   "up": 18,
+   "air": 0.31,
+   "hold": 0.81,
+   "hit": true,
+   "quiet": true
+  },
+  {
+   "id": 47,
+   "part": 2,
+   "say": "Every evening, after the count at half past five, they dig. Until the lights go out, at half past nine.",
+   "feel": "dread",
+   "see": "we",
+   "want": "How long will it take?",
+   "tension": 4,
+   "set": "cell",
+   "size": "medium",
+   "from": 200,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "a man crouches at the wall, scratching",
+     "at": [
+      0.25,
+      -0.85
+     ],
+     "turn": 180,
+     "pose": "kneel"
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "shut",
+   "holes": true,
+   "night": true,
+   "air": 0.62,
+   "text": "DECEMBER 1961",
+   "eye": [
+    -0.1,
+    1.4,
+    2.4
+   ],
+   "look": [
+    0.2,
+    0.6,
+    -1.2
+   ],
+   "fov": 42,
+   "eye2": [
+    -0.05,
+    1.25,
+    1.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 48,
+   "part": 2,
+   "say": "One man works. The man in the next cell keeps watch.",
+   "feel": "dread",
+   "see": "wa",
+   "want": "And if somebody comes?",
+   "tension": 3,
+   "set": "cells",
+   "size": "full",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "wa",
+     "name": "one watches at the bars; the other is on his knees",
+     "at": [
+      -0.85,
+      -0.3
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.85,
+      -1.9
+     ],
+     "turn": 180,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    -1.5,
+    1.5,
+    4.4
+   ],
+   "look": [
+    -0.4,
+    1.0,
+    -0.8
+   ],
+   "fov": 42,
+   "eye2": [
+    0.6,
+    1.5,
+    4.4
+   ],
+   "look2": [
+    0.2,
+    1.0,
+    -0.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 49,
+   "part": 2,
+   "say": "One small hole. Then another one beside it. About fifty holes, in a line round the vent.",
+   "feel": "wonder",
+   "see": "ve",
+   "want": "Does nobody see that?",
+   "tension": 4,
+   "set": "cell",
+   "size": "close",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "hole by hole, in a line round the vent",
+     "at": [
+      0,
+      0.4
+     ],
+     "holes": true
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "eye": [
+    0.1,
+    0.62,
+    1.55
+   ],
+   "look": [
+    0.3,
+    0.42,
+    0.4
+   ],
+   "fov": 36,
+   "eye2": [
+    0.2,
+    0.52,
+    1.25
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 50,
+   "part": 2,
+   "say": "And every night they fill them up with soap and toilet paper, and paint over it.",
+   "feel": "wonder",
+   "see": "br",
+   "want": "Will it hold?",
+   "tension": 2,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "brush",
+     "id": "br",
+     "name": "a brush, soap, a little paint",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.3,
+      0.05
+     ],
+     "size": [
+      0.14,
+      0.05,
+      0.09
+     ]
+    },
+    {
+     "is": "cup",
+     "at": [
+      -0.28,
+      -0.05
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "up": 34
+  },
+  {
+   "id": 51,
+   "part": 2,
+   "say": "It takes months.",
+   "feel": "loneliness",
+   "see": "gu",
+   "want": "Will he notice?",
+   "tension": 4,
+   "set": "cells",
+   "size": "full",
+   "from": 160,
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "a guard walks past fifty holes that he doesn't see",
+     "at": [
+      -3.5,
+      1.3
+     ],
+     "to": [
+      1.5,
+      1.3
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.85,
+      -0.6
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.19,
+   "hold": 0.81,
+   "eye": [
+    3.6,
+    1.6,
+    5.0
+   ],
+   "look": [
+    -1.2,
+    1.1,
+    0.6
+   ],
+   "fov": 42,
+   "eye2": [
+    3.6,
+    1.6,
+    4.6
+   ],
+   "look2": [
+    0.6,
+    1.1,
+    0.6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 52,
+   "part": 2,
+   "say": "And one evening, John Anglin pushes. And the wall gives way.",
+   "feel": "wonder",
+   "see": "pl",
+   "want": "What is behind it?",
+   "tension": 7,
+   "set": "cell",
+   "size": "close",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "pl",
+     "name": "the slab comes loose; behind it, black",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "open"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.35,
+      0.9
+     ],
+     "turn": 140,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "air": 0.25,
+   "hold": 0.37,
+   "hit": true,
+   "must": true,
+   "eye": [
+    0.5,
+    0.85,
+    2.3
+   ],
+   "look": [
+    0.25,
+    0.45,
+    0.4
+   ],
+   "fov": 38,
+   "eye2": [
+    0.42,
+    0.7,
+    1.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 53,
+   "part": 2,
+   "say": "He squeezes through, into the corridor. Then his brother. Then Morris.",
+   "feel": "wonder",
+   "see": "jo",
+   "want": "Where do they go?",
+   "tension": 7,
+   "set": "pipes",
+   "size": "full",
+   "from": 150,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "jo",
+     "name": "one after another crawls out between the pipes",
+     "at": [
+      0.05,
+      0.5
+     ],
+     "turn": 180,
+     "pose": "crawl"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.1,
+      -1.2
+     ],
+     "turn": 180,
+     "pose": "crawl"
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -3.0
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    -0.05,
+    1.7,
+    3.2
+   ],
+   "look": [
+    0.05,
+    0.6,
+    -1.2
+   ],
+   "fov": 50,
+   "eye2": [
+    0,
+    1.5,
+    2.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 54,
+   "part": 2,
+   "say": "They climb up the pipes like a ladder, three floors, in the dark.",
+   "feel": "dread",
+   "see": "cl",
+   "want": "And at the top?",
+   "tension": 7,
+   "set": "pipes",
+   "size": "wide",
+   "from": 180,
+   "move": "rise",
+   "things": [
+    {
+     "is": "man",
+     "id": "cl",
+     "name": "three climbers between the pipes",
+     "at": [
+      0.05,
+      -1.0
+     ],
+     "y": 2.6,
+     "toY": 4.2,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.1,
+      -1.4
+     ],
+     "y": 4.9,
+     "toY": 6.4,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.1,
+      -0.8
+     ],
+     "y": 0.5,
+     "toY": 2.0,
+     "turn": 180,
+     "pose": "climb"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    0,
+    0.6,
+    2.8
+   ],
+   "look": [
+    0,
+    3.6,
+    -1
+   ],
+   "fov": 54,
+   "eye2": [
+    0,
+    1.6,
+    2.4
+   ],
+   "look2": [
+    0,
+    5.2,
+    -1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 55,
+   "part": 2,
+   "say": "And on top of the cells, right under the roof, they build themselves a workshop.",
+   "feel": "wonder",
+   "see": "ma",
+   "want": "Does nobody hear them?",
+   "tension": 5,
+   "set": "loft",
+   "size": "wide",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "ma",
+     "name": "a tiny lamp, three shadows at work",
+     "at": [
+      0,
+      -0.8
+     ],
+     "turn": 20,
+     "pose": "kneel"
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.3,
+      -1.2
+     ],
+     "turn": 70,
+     "pose": "kneel"
+    },
+    {
+     "is": "man",
+     "at": [
+      1.5,
+      -0.6
+     ],
+     "turn": -60,
+     "pose": "stand"
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      -0.4
+     ],
+     "scale": 0.8
+    },
+    {
+     "is": "box",
+     "at": [
+      -0.5,
+      -0.3
+     ],
+     "size": [
+      0.8,
+      0.25,
+      0.4
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.19,
+   "eye": [
+    3.2,
+    2.2,
+    2.9
+   ],
+   "look": [
+    0,
+    0.8,
+    -0.8
+   ],
+   "fov": 48,
+   "eye2": [
+    2.4,
+    2.0,
+    2.8
+   ],
+   "behind_ok": true,
+   "answers": [
+    52
+   ]
+  },
+  {
+   "id": 56,
+   "part": 2,
+   "say": "While the guards are walking around underneath.",
+   "feel": "dread",
+   "see": "gu",
+   "want": "What if he looks up?",
+   "tension": 7,
+   "set": "cells",
+   "size": "wide",
+   "from": 20,
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "far below, a guard. He yawns",
+     "at": [
+      -3,
+      2.0
+     ],
+     "to": [
+      0.5,
+      2.0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.31,
+   "eye": [
+    1.5,
+    8.8,
+    7.5
+   ],
+   "look": [
+    -1,
+    1.2,
+    0.6
+   ],
+   "fov": 44,
+   "eye2": [
+    1.3,
+    8.6,
+    7.3
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 57,
+   "part": 2,
+   "say": "But a man who's up on the roof isn't in his bed. And the guards count the beds.",
+   "feel": "tension",
+   "see": "bu",
+   "want": "How do they fool the count?",
+   "tension": 7,
+   "set": "cell",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "an empty bed, a torch beam comes near",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.5,
+      2.6
+     ],
+     "to": [
+      -1.0,
+      2.6
+     ],
+     "turn": 150
+    }
+   ],
+   "mood": "danger",
+   "air": 0.31,
+   "side": false,
+   "eye": [
+    1.6,
+    1.7,
+    3.5
+   ],
+   "look": [
+    -0.3,
+    0.6,
+    0
+   ],
+   "fov": 38,
+   "eye2": [
+    1.4,
+    1.6,
+    3.1
+   ],
+   "behind_ok": true,
+   "turn": "a problem"
+  },
+  {
+   "id": 58,
+   "part": 2,
+   "say": "So they make a man.",
+   "feel": "curiosity",
+   "see": "he",
+   "want": "How do you make a man?",
+   "tension": 5,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "cover",
+     "id": "he",
+     "name": "a lump of wet cement in the lamplight",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.55
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.55,
+      -0.4
+     ]
+    }
+   ],
+   "mood": "warm_office",
+   "air": 0.19,
+   "hold": 0.31,
+   "up": 14,
+   "turn": "strange, careful work",
+   "answers": [
+    8
+   ]
+  },
+  {
+   "id": 59,
+   "part": 2,
+   "say": "A face out of cement, painted the colour of skin. Real hair from the prison barber, glued on.",
+   "feel": "curiosity",
+   "see": "he",
+   "want": "Will that fool anybody?",
+   "tension": 4,
+   "set": "table",
+   "size": "medium",
+   "from": 35,
+   "move": "orbit",
+   "things": [
+    {
+     "is": "head",
+     "id": "he",
+     "name": "a face appears: paint, glue, hair",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "brush",
+     "at": [
+      0.28,
+      0.12
+     ],
+     "turn": 30
+    },
+    {
+     "is": "lamp",
+     "at": [
+      -0.5,
+      -0.35
+     ]
+    }
+   ],
+   "mood": "warm_office",
+   "up": 10
+  },
+  {
+   "id": 60,
+   "part": 2,
+   "say": "Eyebrows, too.",
+   "feel": "amusement",
+   "see": "he",
+   "want": "What is he called?",
+   "tension": 3,
+   "set": "table",
+   "size": "close",
+   "from": 8,
+   "move": "still",
+   "things": [
+    {
+     "is": "head",
+     "id": "he",
+     "name": "one eyebrow, a little crooked",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "warm_office",
+   "air": 0.15,
+   "hold": 0.31,
+   "up": 4
+  },
+  {
+   "id": 61,
+   "part": 2,
+   "say": "They give him a name. They call him Oink.",
+   "feel": "amusement",
+   "see": "he",
+   "want": "Oink?",
+   "tension": 2,
+   "set": "table",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "head",
+     "id": "he",
+     "name": "he looks at us",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "warm_office",
+   "air": 0.19,
+   "hold": 0.37,
+   "up": 6,
+   "text": "OINK"
+  },
+  {
+   "id": 62,
+   "part": 2,
+   "say": "The next one is Oscar.",
+   "feel": "amusement",
+   "see": "h2",
+   "want": "Do they work?",
+   "tension": 2,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "pull",
+   "things": [
+    {
+     "is": "head",
+     "at": [
+      -0.2,
+      0
+     ],
+     "turn": 60
+    },
+    {
+     "is": "head",
+     "id": "h2",
+     "name": "two heads look at each other, almost friends",
+     "at": [
+      0.2,
+      0
+     ],
+     "turn": -60
+    }
+   ],
+   "mood": "warm_office",
+   "hold": 0.37,
+   "up": 8,
+   "text": "OSCAR"
+  },
+  {
+   "id": 63,
+   "part": 2,
+   "say": "So when a guard looks into the cell, somebody is asleep in there.",
+   "feel": "dread",
+   "see": "bu",
+   "want": "How long can this go well?",
+   "tension": 6,
+   "set": "cell",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "the beam slides over the blanket, over the hair, and away",
+     "at": [
+      -0.45,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.19,
+   "hold": 0.37,
+   "eye": [
+    0.5,
+    1.7,
+    3.4
+   ],
+   "look": [
+    -0.35,
+    0.65,
+    -0.4
+   ],
+   "fov": 36,
+   "eye2": [
+    0.3,
+    1.6,
+    2.7
+   ],
+   "behind_ok": true,
+   "turn": "the test"
+  },
+  {
+   "id": 64,
+   "part": 2,
+   "say": "Next, the lid. It's held down with bolts, so they need a drill.",
+   "feel": "curiosity",
+   "see": "ho",
+   "want": "Where do you get a drill in prison?",
+   "tension": 4,
+   "set": "rooftop",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "hood",
+     "id": "ho",
+     "name": "the lid on the roof, its bolts",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.25,
+   "eye": [
+    1.3,
+    1.6,
+    1.9
+   ],
+   "look": [
+    0,
+    0.55,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    1.0,
+    1.3,
+    1.4
+   ],
+   "behind_ok": true,
+   "turn": "back to work"
+  },
+  {
+   "id": 65,
+   "part": 2,
+   "say": "Then the prison's vacuum cleaner breaks, and Allen West gets to have a look at it.",
+   "feel": "curiosity",
+   "see": "va",
+   "want": "What does he find?",
+   "tension": 3,
+   "set": "room",
+   "size": "full",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "vacuum",
+     "id": "va",
+     "name": "a broken vacuum cleaner",
+     "at": [
+      0.2,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.4,
+      -0.3
+     ],
+     "turn": 50,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "enemy",
+   "up": 14
+  },
+  {
+   "id": 66,
+   "part": 2,
+   "say": "It has two motors in it.",
+   "feel": "curiosity",
+   "see": "mo",
+   "want": "Will he dare?",
+   "tension": 6,
+   "set": "table",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "canister",
+     "id": "mo",
+     "name": "two motors, side by side",
+     "at": [
+      -0.13,
+      0
+     ],
+     "scale": 0.12
+    },
+    {
+     "is": "canister",
+     "at": [
+      0.13,
+      0
+     ],
+     "scale": 0.12
+    }
+   ],
+   "mood": "enemy",
+   "up": 28,
+   "hold": 0.19
+  },
+  {
+   "id": 67,
+   "part": 2,
+   "say": "He takes one. He connects the other one again, so that the thing still works.",
+   "feel": "curiosity",
+   "see": "mo",
+   "want": "Does nobody notice?",
+   "tension": 5,
+   "set": "table",
+   "size": "wide",
+   "from": 30,
+   "move": "pull",
+   "things": [
+    {
+     "is": "canister",
+     "id": "mo",
+     "name": "one motor goes, one stays",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      -0.9,
+      0.2
+     ],
+     "turn": 0,
+     "scale": 0.12
+    },
+    {
+     "is": "vacuum",
+     "at": [
+      0.6,
+      -0.1
+     ],
+     "scale": 0.6
+    }
+   ],
+   "mood": "enemy",
+   "up": 26,
+   "hold": 0.19,
+   "behind_ok": true
+  },
+  {
+   "id": 68,
+   "part": 2,
+   "say": "But how do you carry a motor through a prison?",
+   "feel": "tension",
+   "see": "gu",
+   "want": "What about the guards?",
+   "tension": 6,
+   "set": "corridor",
+   "size": "full",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "a guard at the end of the corridor",
+     "at": [
+      0,
+      -3
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      2.2
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.19,
+   "up": 6,
+   "eye": [
+    -0.7,
+    1.7,
+    4.8
+   ],
+   "look": [
+    0.1,
+    1.2,
+    -3
+   ],
+   "fov": 42,
+   "behind_ok": true
+  },
+  {
+   "id": 69,
+   "part": 2,
+   "say": "That day, one prisoner hits another one over the head. Everybody runs to look.",
+   "feel": "tension",
+   "see": "f1",
+   "want": "Is that luck?",
+   "tension": 7,
+   "set": "room",
+   "size": "wide",
+   "from": 70,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "f1",
+     "name": "a fight in the kitchen, guards run in",
+     "at": [
+      0,
+      -1.2
+     ],
+     "turn": 60,
+     "pose": "point"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.7,
+      -0.9
+     ],
+     "turn": -120,
+     "pose": "bend"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -2.5,
+      1.5
+     ],
+     "to": [
+      -0.8,
+      -0.4
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2.6,
+      2
+     ],
+     "to": [
+      1.3,
+      0.1
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "table",
+     "at": [
+      1.6,
+      -2.2
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      -1.6,
+      -2.2
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "hit": true,
+   "up": 12
+  },
+  {
+   "id": 70,
+   "part": 2,
+   "say": "And West just walks to his cell, with the motor.",
+   "feel": "curiosity",
+   "see": "we",
+   "want": "What is still missing?",
+   "tension": 4,
+   "set": "corridor",
+   "size": "full",
+   "from": 175,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he walks the other way, arms pressed to his jacket",
+     "at": [
+      0,
+      2
+     ],
+     "to": [
+      0,
+      -1.6
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "hold": 0.31,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 71,
+   "part": 2,
+   "say": "Now they only need a boat.",
+   "feel": "curiosity",
+   "see": "rc",
+   "want": "A boat out of what?",
+   "tension": 2,
+   "set": "field",
+   "size": "wide",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "rc",
+     "name": "prisoners in raincoats in the yard",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 170
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.6,
+      1
+     ],
+     "turn": 120
+    },
+    {
+     "is": "man",
+     "at": [
+      1.4,
+      -1
+     ],
+     "turn": 200
+    },
+    {
+     "is": "man",
+     "at": [
+      -3,
+      -1.5
+     ],
+     "turn": 90
+    },
+    {
+     "is": "man",
+     "at": [
+      3,
+      0.6
+     ],
+     "turn": 250
+    }
+   ],
+   "mood": "plain_day",
+   "air": 0.31,
+   "up": 9,
+   "behind_ok": true,
+   "turn": "rain in the yard"
+  },
+  {
+   "id": 72,
+   "part": 2,
+   "say": "They make it out of raincoats. More than fifty of them, that just disappear when nobody's looking.",
+   "feel": "curiosity",
+   "see": "co",
+   "want": "Where do they hide them?",
+   "tension": 3,
+   "set": "field",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "co",
+     "name": "a raincoat on a bench; then it's gone",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.45,
+     "size": [
+      0.9,
+      0.12,
+      0.45
+     ]
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 0.6
+    },
+    {
+     "is": "man",
+     "at": [
+      -1.3,
+      -1.5
+     ],
+     "turn": 200
+    },
+    {
+     "is": "man",
+     "at": [
+      1.6,
+      -2
+     ],
+     "turn": 160
+    }
+   ],
+   "mood": "plain_day",
+   "up": 16,
+   "hold": 0.19
+  },
+  {
+   "id": 73,
+   "part": 2,
+   "say": "They cut them up, and sew them, and glue them together.",
+   "feel": "wonder",
+   "see": "ra",
+   "want": "How big does it get?",
+   "tension": 4,
+   "set": "loft",
+   "size": "wide",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "raft",
+     "id": "ra",
+     "name": "the raft, flat, on the concrete",
+     "at": [
+      -0.5,
+      0.3
+     ],
+     "turn": 75,
+     "fill": false
+    },
+    {
+     "is": "man",
+     "at": [
+      1.6,
+      0.9
+     ],
+     "turn": -100,
+     "pose": "kneel"
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.6,
+      -0.8
+     ],
+     "turn": 70,
+     "pose": "kneel"
+    },
+    {
+     "is": "lamp",
+     "at": [
+      1.4,
+      -0.9
+     ],
+     "scale": 0.8
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    3.0,
+    2.6,
+    3.0
+   ],
+   "look": [
+    -0.4,
+    0.2,
+    0
+   ],
+   "fov": 46,
+   "eye2": [
+    2.3,
+    2.3,
+    2.9
+   ],
+   "behind_ok": true,
+   "turn": "night work under the roof",
+   "answers": [
+    36
+   ]
+  },
+  {
+   "id": 74,
+   "part": 2,
+   "say": "Six feet wide, and fourteen feet long.",
+   "feel": "wonder",
+   "see": "ra",
+   "want": "Will it float?",
+   "tension": 5,
+   "set": "loft",
+   "size": "full",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "raft",
+     "id": "ra",
+     "name": "the raft, flat, on the concrete",
+     "at": [
+      -0.5,
+      0.3
+     ],
+     "turn": 75,
+     "fill": false
+    },
+    {
+     "is": "man",
+     "at": [
+      1.6,
+      0.9
+     ],
+     "turn": -100,
+     "pose": "kneel"
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.6,
+      -0.8
+     ],
+     "turn": 70,
+     "pose": "kneel"
+    },
+    {
+     "is": "lamp",
+     "at": [
+      1.4,
+      -0.9
+     ],
+     "scale": 0.8
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    -0.5,
+    2.9,
+    2.9
+   ],
+   "look": [
+    -0.5,
+    0,
+    0.2
+   ],
+   "fov": 50,
+   "eye2": [
+    2.3,
+    2.3,
+    2.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 75,
+   "part": 2,
+   "say": "And to blow it up, Morris buys a concertina. He takes out the keys, and turns it into a pump.",
+   "feel": "wonder",
+   "see": "cc",
+   "want": "What is West doing?",
+   "tension": 3,
+   "set": "table",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "concertina",
+     "id": "cc",
+     "name": "a concertina breathes in and out",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.3,
+      0.1
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.33499999999999996,
+      0.1
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.37,
+      0.1
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.405,
+      0.1
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.3,
+      0.14
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.33499999999999996,
+      0.14
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.37,
+      0.14
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.405,
+      0.14
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.3,
+      0.18
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.33499999999999996,
+      0.18
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.37,
+      0.18
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.405,
+      0.18
+     ],
+     "size": [
+      0.016,
+      0.01,
+      0.016
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "up": 16,
+   "air": 0.15,
+   "behind_ok": true
+  },
+  {
+   "id": 76,
+   "part": 2,
+   "say": "West has a job of his own. He makes the paddles. And he makes the life vests. Four of them.",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "Who are they for?",
+   "tension": 3,
+   "set": "cell",
+   "size": "medium",
+   "from": 150,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he sews on his bed, from behind",
+     "at": [
+      -0.3,
+      0.2
+     ],
+     "pose": "sit",
+     "turn": 200
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    },
+    {
+     "is": "vest",
+     "at": [
+      0.45,
+      0.3
+     ],
+     "scale": 0.6
+    },
+    {
+     "is": "vest",
+     "at": [
+      0.45,
+      0.85
+     ],
+     "scale": 0.6
+    },
+    {
+     "is": "vest",
+     "at": [
+      0.45,
+      -0.3
+     ],
+     "scale": 0.6
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.19,
+   "eye": [
+    0.3,
+    1.9,
+    3.0
+   ],
+   "look": [
+    0.0,
+    0.6,
+    0.2
+   ],
+   "fov": 42,
+   "eye2": [
+    0.3,
+    1.7,
+    2.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 77,
+   "part": 2,
+   "say": "Remember those vests.",
+   "feel": "dread",
+   "see": "v4",
+   "want": "Why?",
+   "tension": 6,
+   "set": "table",
+   "size": "full",
+   "from": 12,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "at": [
+      -1.05,
+      0
+     ]
+    },
+    {
+     "is": "vest",
+     "at": [
+      -0.35,
+      0
+     ]
+    },
+    {
+     "is": "vest",
+     "at": [
+      0.35,
+      0
+     ]
+    },
+    {
+     "is": "vest",
+     "id": "v4",
+     "name": "four vests in a row; the last one glows",
+     "at": [
+      1.05,
+      0
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "air": 0.19,
+   "hold": 0.56,
+   "quiet": true,
+   "must": true,
+   "eye": [
+    0.2,
+    1.5,
+    2.6
+   ],
+   "look": [
+    0.15,
+    0,
+    0
+   ],
+   "fov": 44,
+   "eye2": [
+    0.5,
+    1.2,
+    2.1
+   ],
+   "look2": [
+    0.4,
+    0,
+    0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 78,
+   "part": 2,
+   "say": "He's so busy with them, that he never finishes his hole.",
+   "feel": "loneliness",
+   "see": "ve",
+   "want": "How much is missing?",
+   "tension": 5,
+   "set": "cell",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "his hole: open in front, closed at the back",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "cement"
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "eye": [
+    -0.1,
+    0.9,
+    2.6
+   ],
+   "look": [
+    0.3,
+    0.45,
+    0.4
+   ],
+   "fov": 38,
+   "eye2": [
+    0.1,
+    0.7,
+    2.0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 79,
+   "part": 2,
+   "say": "It's nearly done. Just a little cement is left, at the very back.",
+   "feel": "dread",
+   "see": "ve",
+   "want": "Why doesn't he finish it?",
+   "tension": 5,
+   "set": "cell",
+   "size": "close",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "his arm is in the hole, his fingers touch the last cement",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "cement"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.15,
+      1.05
+     ],
+     "turn": 165,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "eye": [
+    0.9,
+    0.75,
+    1.7
+   ],
+   "look": [
+    0.25,
+    0.45,
+    0.4
+   ],
+   "fov": 40,
+   "eye2": [
+    0.75,
+    0.65,
+    1.45
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 80,
+   "part": 2,
+   "say": "But if he breaks it out now, somebody might see it.",
+   "feel": "dread",
+   "see": "gu",
+   "want": "When will he do it?",
+   "tension": 6,
+   "set": "pipes",
+   "size": "full",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "a guard's torch at the end of the corridor",
+     "at": [
+      0,
+      -5
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "eye": [
+    0,
+    1.5,
+    2.8
+   ],
+   "look": [
+    0,
+    1.1,
+    -5
+   ],
+   "fov": 40,
+   "eye2": [
+    0,
+    1.5,
+    2.2
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 81,
+   "part": 2,
+   "say": "He can do that at the end. It's only a few minutes' work.",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "Is it?",
+   "tension": 6,
+   "set": "cell",
+   "size": "full",
+   "from": 190,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he lies on his bed and looks at the ceiling",
+     "at": [
+      -0.45,
+      0
+     ],
+     "y": 0.45,
+     "pose": "lie",
+     "turn": 180
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.31,
+   "eye": [
+    0.6,
+    1.6,
+    2.9
+   ],
+   "look": [
+    -0.35,
+    0.6,
+    -0.1
+   ],
+   "fov": 38,
+   "behind_ok": true
+  },
+  {
+   "id": 82,
+   "part": 2,
+   "say": "There's even a crack in it already.",
+   "feel": "dread",
+   "see": "jo",
+   "want": "Who can see that crack?",
+   "tension": 6,
+   "set": "pipes",
+   "size": "medium",
+   "from": 120,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "jo",
+     "name": "on the other side: a kneeling man, a bucket",
+     "at": [
+      0.1,
+      -0.7
+     ],
+     "turn": -60,
+     "pose": "kneel"
+    },
+    {
+     "is": "canister",
+     "at": [
+      0.2,
+      0.1
+     ],
+     "scale": 0.25
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    0.2,
+    1.5,
+    2.2
+   ],
+   "look": [
+    -0.1,
+    0.6,
+    -0.6
+   ],
+   "fov": 46,
+   "eye2": [
+    0.15,
+    1.3,
+    1.7
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 83,
+   "part": 2,
+   "say": "John Anglin comes round on the other side, and closes it up for him.",
+   "feel": "dread",
+   "see": "jo",
+   "want": "What does he close it with?",
+   "tension": 7,
+   "set": "pipes",
+   "size": "close",
+   "from": 120,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "jo",
+     "name": "on the other side: a kneeling man, a bucket",
+     "at": [
+      0.1,
+      -0.7
+     ],
+     "turn": -60,
+     "pose": "kneel"
+    },
+    {
+     "is": "canister",
+     "at": [
+      0.2,
+      0.1
+     ],
+     "scale": 0.25
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    0.3,
+    1.0,
+    0.75
+   ],
+   "look": [
+    -0.35,
+    0.45,
+    -0.55
+   ],
+   "fov": 42,
+   "eye2": [
+    0.22,
+    0.9,
+    0.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 84,
+   "part": 2,
+   "say": "With fresh cement.",
+   "feel": "dread",
+   "see": "ve",
+   "want": "Does he know what that means?",
+   "tension": 9,
+   "set": "pipes",
+   "size": "close",
+   "from": 90,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ve",
+     "name": "a strip of light in the wall gets thinner, and goes out",
+     "at": [
+      -0.44,
+      -1.7
+     ],
+     "y": 0.3,
+     "size": [
+      0.02,
+      0.24,
+      0.3
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.25,
+   "hold": 1.12,
+   "hit": true,
+   "quiet": true,
+   "must": true,
+   "eye": [
+    0.3,
+    0.75,
+    -0.9
+   ],
+   "look": [
+    -0.46,
+    0.42,
+    -1.7
+   ],
+   "fov": 40,
+   "eye2": [
+    0.15,
+    0.65,
+    -1.1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 85,
+   "part": 3,
+   "say": "Monday, the eleventh of June, nineteen sixty-two. Seven in the evening.",
+   "feel": "wonder",
+   "see": "ck",
+   "want": "Is it tonight?",
+   "tension": 3,
+   "set": "cells",
+   "size": "wide",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "the clock: seven",
+     "at": [
+      0,
+      1.0
+     ],
+     "time": [
+      19,
+      0
+     ],
+     "y": 5.2,
+     "scale": 2.2,
+     "sec": [
+      0,
+      5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.55,
+      -0.5
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.85,
+      -0.5
+     ],
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      2.55,
+      -0.5
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.62,
+   "text": "11 JUNE 1962, 7:00 PM",
+   "eye": [
+    0.3,
+    3.2,
+    11.5
+   ],
+   "look": [
+    0,
+    3.9,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    0.2,
+    3.4,
+    10
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 86,
+   "part": 3,
+   "say": "Morris and Clarence climb up to work on the lid. Nobody has decided that it's tonight.",
+   "feel": "dread",
+   "see": "cl",
+   "want": "What will decide it?",
+   "tension": 4,
+   "set": "pipes",
+   "size": "wide",
+   "from": 180,
+   "move": "rise",
+   "things": [
+    {
+     "is": "man",
+     "id": "cl",
+     "name": "two men climb",
+     "at": [
+      0,
+      -0.9
+     ],
+     "y": 3.0,
+     "toY": 5,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.05,
+      -0.6
+     ],
+     "y": 0.8,
+     "toY": 2.8,
+     "turn": 180,
+     "pose": "climb"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    0,
+    0.7,
+    2.6
+   ],
+   "look": [
+    0,
+    4.0,
+    -1
+   ],
+   "fov": 50,
+   "eye2": [
+    0,
+    1.5,
+    2.3
+   ],
+   "look2": [
+    0,
+    5.4,
+    -1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 87,
+   "part": 3,
+   "say": "At a quarter to nine, Morris comes back down. He's thirsty. West passes him some water through the vent.",
+   "feel": "loneliness",
+   "see": "cu",
+   "want": "What does he have to say?",
+   "tension": 4,
+   "set": "pipes",
+   "size": "close",
+   "from": 90,
+   "move": "push",
+   "things": [
+    {
+     "is": "cup",
+     "id": "cu",
+     "name": "a tin cup, two hands, a hole in a wall",
+     "at": [
+      -0.3,
+      0
+     ],
+     "y": 0.38,
+     "scale": 1.6
+    },
+    {
+     "is": "man",
+     "at": [
+      0.15,
+      0.5
+     ],
+     "turn": -120,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.31,
+   "text": "8:45 PM",
+   "eye": [
+    0.3,
+    0.95,
+    -1.0
+   ],
+   "look": [
+    -0.3,
+    0.5,
+    0.05
+   ],
+   "fov": 44,
+   "eye2": [
+    0.2,
+    0.85,
+    -0.7
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 88,
+   "part": 3,
+   "say": "And Morris tells him: the bars are out.",
+   "feel": "dread",
+   "see": "we",
+   "want": "Can they go?",
+   "tension": 7,
+   "set": "cell",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he listens at the vent, from behind",
+     "at": [
+      0.1,
+      -0.9
+     ],
+     "turn": 170,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "cement",
+   "night": true,
+   "air": 0.19,
+   "hit": true,
+   "eye": [
+    -0.5,
+    1.35,
+    1.35
+   ],
+   "look": [
+    0.15,
+    0.65,
+    -1.1
+   ],
+   "fov": 42,
+   "eye2": [
+    -0.4,
+    1.2,
+    1.0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 89,
+   "part": 3,
+   "say": "If they get the lid off, they can go. Tonight.",
+   "feel": "dread",
+   "see": "ho",
+   "want": "And West?",
+   "tension": 8,
+   "set": "loft",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ho",
+     "name": "the shaft above him, the lid, tonight",
+     "at": [
+      0.9,
+      -1.6
+     ],
+     "y": 2.0,
+     "size": [
+      0.1,
+      0.05,
+      0.1
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.3,
+      -1.0
+     ],
+     "turn": 150
+    }
+   ],
+   "mood": "still_night",
+   "vent": "cement",
+   "night": true,
+   "hold": 0.31,
+   "eye": [
+    -0.5,
+    0.8,
+    1.2
+   ],
+   "look": [
+    0.8,
+    2.2,
+    -1.6
+   ],
+   "fov": 46,
+   "eye2": [
+    -0.2,
+    0.9,
+    0.7
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 90,
+   "part": 3,
+   "say": "And West's wall is still closed.",
+   "feel": "dread",
+   "see": "ve",
+   "want": "Can he still make it?",
+   "tension": 8,
+   "set": "cell",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "the last cement at the back of his hole",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "cement"
+    }
+   ],
+   "mood": "danger",
+   "bars": false,
+   "side": false,
+   "hold": 0.31,
+   "must": true,
+   "eye": [
+    0.1,
+    0.65,
+    1.9
+   ],
+   "look": [
+    0.3,
+    0.42,
+    0.4
+   ],
+   "fov": 36,
+   "eye2": [
+    0.24,
+    0.5,
+    1.2
+   ],
+   "behind_ok": true,
+   "turn": "now it is tonight"
+  },
+  {
+   "id": 91,
+   "part": 3,
+   "say": "Then he hears noises from the roof. Much too loud.",
+   "feel": "tension",
+   "see": "gu",
+   "want": "Does the guard hear them too?",
+   "tension": 8,
+   "set": "cells",
+   "size": "wide",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "a guard stops and lifts his head",
+     "at": [
+      -0.6,
+      2.4
+     ],
+     "turn": 150
+    }
+   ],
+   "mood": "danger",
+   "air": 0.19,
+   "eye": [
+    3.4,
+    1.2,
+    6.0
+   ],
+   "look": [
+    -0.6,
+    2.6,
+    0
+   ],
+   "fov": 46,
+   "behind_ok": true
+  },
+  {
+   "id": 92,
+   "part": 3,
+   "say": "So he starts to make noise himself, to cover them.",
+   "feel": "tension",
+   "see": "we",
+   "want": "Does it work?",
+   "tension": 7,
+   "set": "cell",
+   "size": "full",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he bangs his bed, runs the tap, coughs",
+     "at": [
+      0.2,
+      0.2
+     ],
+     "turn": 150,
+     "pose": "wave"
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.6,
+      2.5
+     ],
+     "to": [
+      -2.4,
+      2.6
+     ]
+    }
+   ],
+   "mood": "danger",
+   "vent": "cement",
+   "hold": 0.37,
+   "side": false,
+   "eye": [
+    2.0,
+    1.7,
+    4.0
+   ],
+   "look": [
+    0.1,
+    0.9,
+    0.2
+   ],
+   "fov": 40,
+   "behind_ok": true
+  },
+  {
+   "id": 93,
+   "part": 3,
+   "say": "Nine twenty-two. Something taps on his vent.",
+   "feel": "dread",
+   "see": "ve",
+   "want": "Who is it?",
+   "tension": 7,
+   "set": "cell",
+   "size": "close",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "the vent. A tap",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "cement"
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "air": 0.31,
+   "hold": 0.25,
+   "text": "9:22 PM",
+   "quiet": true,
+   "eye": [
+    0.5,
+    0.7,
+    1.5
+   ],
+   "look": [
+    0.3,
+    0.42,
+    0.4
+   ],
+   "fov": 34,
+   "eye2": [
+    0.42,
+    0.58,
+    1.2
+   ],
+   "behind_ok": true,
+   "turn": "a tap on the wall"
+  },
+  {
+   "id": 94,
+   "part": 3,
+   "say": "It's Clarence. He says that they can see the moon.",
+   "feel": "wonder",
+   "see": "mo",
+   "want": "Will West ever see it?",
+   "tension": 9,
+   "set": "loft",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "football",
+     "id": "mo",
+     "name": "a round hole in the dark. In it, the moon",
+     "at": [
+      0.95,
+      -1.6
+     ],
+     "y": 5.2,
+     "scale": 1.6
+    },
+    {
+     "is": "man",
+     "at": [
+      0.4,
+      -0.9
+     ],
+     "turn": 160,
+     "pose": "stand"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.19,
+   "hold": 0.87,
+   "must": true,
+   "eye": [
+    0.72,
+    0.3,
+    -1.05
+   ],
+   "look": [
+    0.9,
+    3.4,
+    -1.6
+   ],
+   "fov": 50,
+   "eye2": [
+    0.82,
+    0.8,
+    -1.35
+   ],
+   "look2": [
+    0.92,
+    3.8,
+    -1.6
+   ],
+   "behind_ok": true,
+   "answers": [
+    31
+   ]
+  },
+  {
+   "id": 95,
+   "part": 3,
+   "say": "West lies down on the floor and kicks. He kicks at the cement with everything he has.",
+   "feel": "tension",
+   "see": "we",
+   "want": "Does it break?",
+   "tension": 9,
+   "set": "cell",
+   "size": "full",
+   "from": 60,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he kicks at the wall",
+     "at": [
+      0.3,
+      -0.2
+     ],
+     "turn": 0,
+     "pose": "kick"
+    }
+   ],
+   "mood": "danger",
+   "vent": "cement",
+   "bars": false,
+   "side": false,
+   "air": 0.15,
+   "eye": [
+    2.4,
+    1.25,
+    1.1
+   ],
+   "look": [
+    0.3,
+    0.35,
+    -0.45
+   ],
+   "fov": 42,
+   "eye2": [
+    2.0,
+    1.05,
+    0.8
+   ],
+   "behind_ok": true,
+   "turn": "he has minutes"
+  },
+  {
+   "id": 96,
+   "part": 3,
+   "say": "Clarence pulls from the other side.",
+   "feel": "tension",
+   "see": "cl",
+   "want": "Together?",
+   "tension": 9,
+   "set": "pipes",
+   "size": "medium",
+   "from": 90,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "cl",
+     "name": "on the other side, somebody tears at the edge",
+     "at": [
+      0.1,
+      0.2
+     ],
+     "turn": -90,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "danger",
+   "night": true,
+   "eye": [
+    0.25,
+    1.3,
+    2.3
+   ],
+   "look": [
+    -0.15,
+    0.55,
+    0.1
+   ],
+   "fov": 44,
+   "eye2": [
+    0.2,
+    1.1,
+    1.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 97,
+   "part": 3,
+   "say": "It doesn't move.",
+   "feel": "dread",
+   "see": "ve",
+   "want": "What now?",
+   "tension": 8,
+   "set": "cell",
+   "size": "extreme",
+   "from": 0,
+   "move": "still",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "dust falls. The cement holds",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "cement"
+    }
+   ],
+   "mood": "danger",
+   "bars": false,
+   "side": false,
+   "air": 0.15,
+   "hold": 0.5,
+   "quiet": true,
+   "eye": [
+    0.3,
+    0.45,
+    1.0
+   ],
+   "look": [
+    0.3,
+    0.42,
+    0.4
+   ],
+   "fov": 34,
+   "behind_ok": true,
+   "answers": [
+    84
+   ]
+  },
+  {
+   "id": 98,
+   "part": 3,
+   "say": "Clarence goes up to get Morris. Morris comes down.",
+   "feel": "loneliness",
+   "see": "fm",
+   "want": "Will they wait?",
+   "tension": 6,
+   "set": "pipes",
+   "size": "full",
+   "from": 180,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "fm",
+     "name": "one climbs up, one climbs down",
+     "at": [
+      0.1,
+      -0.7
+     ],
+     "y": 3.2,
+     "toY": 0.6,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.15,
+      -1.6
+     ],
+     "y": 1.5,
+     "toY": 5.0,
+     "turn": 180,
+     "pose": "climb"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    0,
+    1.5,
+    3.4
+   ],
+   "look": [
+    0,
+    2.2,
+    -1
+   ],
+   "fov": 52,
+   "behind_ok": true,
+   "turn": "the others get ready"
+  },
+  {
+   "id": 99,
+   "part": 3,
+   "say": "He climbs into his own cell, he lays the cement head on the pillow,",
+   "feel": "loneliness",
+   "see": "bu",
+   "want": "Does it look real?",
+   "tension": 6,
+   "set": "cell",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "a hand strokes the blanket flat, almost tenderly",
+     "at": [
+      -0.45,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.35,
+      -0.2
+     ],
+     "turn": -70,
+     "pose": "bend"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "eye": [
+    1.7,
+    1.5,
+    1.7
+   ],
+   "look": [
+    -0.35,
+    0.65,
+    -0.3
+   ],
+   "fov": 40,
+   "eye2": [
+    1.3,
+    1.35,
+    1.3
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 100,
+   "part": 3,
+   "say": "and he pulls up the blanket.",
+   "feel": "loneliness",
+   "see": "bu",
+   "want": "Is he saying goodbye?",
+   "tension": 7,
+   "set": "cell",
+   "size": "close",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "the blanket, the hair: a man asleep",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "head"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "hold": 0.31,
+   "eye": [
+    0.5,
+    1.15,
+    0.55
+   ],
+   "look": [
+    -0.45,
+    0.7,
+    -0.6
+   ],
+   "fov": 36,
+   "eye2": [
+    1.3,
+    1.35,
+    1.3
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 101,
+   "part": 3,
+   "say": "Nine thirty. Lights out.",
+   "feel": "dread",
+   "see": "ck",
+   "want": "How can he work in the dark?",
+   "tension": 7,
+   "set": "cells",
+   "size": "wide",
+   "from": 0,
+   "move": "still",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "one floor after another goes dark",
+     "at": [
+      0,
+      1.0
+     ],
+     "time": [
+      21,
+      30
+     ],
+     "y": 5.2,
+     "scale": 2.2,
+     "sec": [
+      0,
+      3
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "lit": false,
+   "air": 0.19,
+   "hold": 0.5,
+   "hit": true,
+   "text": "9:30 PM",
+   "eye": [
+    0,
+    3.4,
+    11
+   ],
+   "look": [
+    0,
+    3.9,
+    0
+   ],
+   "fov": 42,
+   "behind_ok": true
+  },
+  {
+   "id": 102,
+   "part": 3,
+   "say": "Now it's silent. And now, everybody can hear every kick.",
+   "feel": "dread",
+   "see": "gu",
+   "want": "Can he still kick?",
+   "tension": 8,
+   "set": "cells",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "a guard sits at his desk in the dark and listens",
+     "at": [
+      2.2,
+      3.4
+     ],
+     "turn": 200,
+     "pose": "sit"
+    },
+    {
+     "is": "chair",
+     "at": [
+      2.2,
+      3.35
+     ],
+     "turn": 200
+    },
+    {
+     "is": "lamp",
+     "at": [
+      1.7,
+      2.6
+     ],
+     "y": 0.77
+    },
+    {
+     "is": "table",
+     "at": [
+      1.9,
+      2.6
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "lit": false,
+   "quiet": true,
+   "eye": [
+    4.6,
+    1.9,
+    6.4
+   ],
+   "look": [
+    1.8,
+    1.0,
+    2.8
+   ],
+   "fov": 38,
+   "eye2": [
+    4.1,
+    1.8,
+    5.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 103,
+   "part": 3,
+   "say": "Morris passes him a piece of iron pipe. West pushes. He can't do it without noise.",
+   "feel": "dread",
+   "see": "we",
+   "want": "Is there nobody who can help?",
+   "tension": 8,
+   "set": "cell",
+   "size": "medium",
+   "from": 160,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he leans on the pipe with all his weight",
+     "at": [
+      0.25,
+      -0.75
+     ],
+     "turn": 180,
+     "pose": "kneel"
+    },
+    {
+     "is": "box",
+     "at": [
+      0.3,
+      -1.3
+     ],
+     "y": 0.42,
+     "size": [
+      0.04,
+      0.04,
+      0.7
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "vent": "cement",
+   "bars": false,
+   "night": true,
+   "eye": [
+    -0.3,
+    1.2,
+    1.1
+   ],
+   "look": [
+    0.25,
+    0.55,
+    -1.1
+   ],
+   "fov": 42,
+   "eye2": [
+    -0.2,
+    1.05,
+    0.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 104,
+   "part": 3,
+   "say": "Morris whispers that he'll get Clarence, to help.",
+   "feel": "wonder",
+   "see": "fm",
+   "want": "Will he come back?",
+   "tension": 7,
+   "set": "pipes",
+   "size": "medium",
+   "from": 180,
+   "move": "still",
+   "things": [
+    {
+     "is": "man",
+     "id": "fm",
+     "name": "a shadow stands up between the pipes",
+     "at": [
+      0.05,
+      -0.5
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    -0.1,
+    1.5,
+    2.1
+   ],
+   "look": [
+    0.05,
+    1.1,
+    -0.6
+   ],
+   "fov": 42,
+   "behind_ok": true
+  },
+  {
+   "id": 105,
+   "part": 3,
+   "say": "It's nine thirty-seven.",
+   "feel": "dread",
+   "see": "ck",
+   "want": "Why that minute?",
+   "tension": 8,
+   "set": "cells",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "the clock, huge: 9:37",
+     "at": [
+      0,
+      1.0
+     ],
+     "time": [
+      21,
+      37
+     ],
+     "y": 2.0,
+     "scale": 2.4,
+     "sec": [
+      30,
+      33
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "lit": false,
+   "air": 0.19,
+   "hold": 0.56,
+   "text": "9:37 PM",
+   "quiet": true,
+   "eye": [
+    0,
+    2.8,
+    4.4
+   ],
+   "look": [
+    0,
+    2.75,
+    1
+   ],
+   "fov": 40,
+   "eye2": [
+    0,
+    2.8,
+    3.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 106,
+   "part": 3,
+   "say": "\"This is the last I heard or saw of them.\"",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "They don't come back?",
+   "tension": 10,
+   "set": "cell",
+   "size": "close",
+   "from": 200,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he holds his ear to the wall",
+     "at": [
+      0.1,
+      -1.0
+     ],
+     "turn": 170,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "cement",
+   "bars": false,
+   "night": true,
+   "air": 0.87,
+   "hold": 1.12,
+   "hit": true,
+   "quiet": true,
+   "must": true,
+   "eye": [
+    -0.55,
+    1.1,
+    0.5
+   ],
+   "look": [
+    0.1,
+    0.8,
+    -1.2
+   ],
+   "fov": 42,
+   "eye2": [
+    -0.45,
+    1.0,
+    0.25
+   ],
+   "behind_ok": true,
+   "answers": [
+    12
+   ]
+  },
+  {
+   "id": 107,
+   "part": 3,
+   "say": "He waits.",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "How long?",
+   "tension": 5,
+   "set": "cell",
+   "size": "wide",
+   "from": 190,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "a man sits on the floor of a dark cell",
+     "at": [
+      0.2,
+      -1.0
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "cement",
+   "night": true,
+   "air": 0.25,
+   "hold": 0.99,
+   "eye": [
+    0.3,
+    1.5,
+    2.9
+   ],
+   "look": [
+    0,
+    0.8,
+    -0.6
+   ],
+   "fov": 42,
+   "eye2": [
+    0.5,
+    1.7,
+    4.6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 108,
+   "part": 3,
+   "say": "He doesn't have a head for his bed.",
+   "feel": "dread",
+   "see": "bu",
+   "want": "What if they look in?",
+   "tension": 6,
+   "set": "cell",
+   "size": "medium",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "his empty pillow",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -1.6,
+      2.4
+     ],
+     "to": [
+      0.9,
+      2.4
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    0.5,
+    1.55,
+    -1.2
+   ],
+   "look": [
+    -0.3,
+    0.9,
+    1.6
+   ],
+   "fov": 54,
+   "eye2": [
+    0.45,
+    1.5,
+    -1.0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 109,
+   "part": 3,
+   "say": "If he breaks through now, and a guard comes by, it's over for all four of them.",
+   "feel": "dread",
+   "see": "so",
+   "want": "Is he protecting them?",
+   "tension": 8,
+   "set": "cells",
+   "size": "full",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "a guard with a torch, cell after cell",
+     "at": [
+      -3,
+      1.5
+     ],
+     "to": [
+      0.5,
+      1.5
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    3.8,
+    1.7,
+    5.4
+   ],
+   "look": [
+    -0.8,
+    1.2,
+    0.5
+   ],
+   "fov": 42,
+   "eye2": [
+    3.5,
+    1.7,
+    5.0
+   ],
+   "behind_ok": true,
+   "lit": false
+  },
+  {
+   "id": 110,
+   "part": 3,
+   "say": "So he lies there in the dark, and he listens.",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "What does he hear?",
+   "tension": 6,
+   "set": "cell",
+   "size": "full",
+   "from": 190,
+   "move": "rise",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he lies on his bed, eyes open",
+     "at": [
+      -0.45,
+      0
+     ],
+     "y": 0.45,
+     "pose": "lie",
+     "turn": 180
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.31,
+   "eye": [
+    0.3,
+    1.7,
+    1.4
+   ],
+   "look": [
+    -0.4,
+    0.6,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    0.1,
+    2.9,
+    0.8
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 111,
+   "part": 3,
+   "say": "Up on the roof, three men push the lid aside.",
+   "feel": "tension",
+   "see": "ho",
+   "want": "Does it hold still?",
+   "tension": 8,
+   "set": "rooftop",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "hood",
+     "id": "ho",
+     "name": "the heavy lid slides, tips, and bangs like a drum",
+     "at": [
+      0,
+      0
+     ],
+     "slide": true
+    },
+    {
+     "is": "lighthouse",
+     "at": [
+      -34,
+      46
+     ],
+     "from0": 150
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "air": 0.31,
+   "hold": 0.62,
+   "hit": true,
+   "eye": [
+    2.4,
+    1.2,
+    3.0
+   ],
+   "look": [
+    0.2,
+    0.5,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    2.0,
+    1.0,
+    2.5
+   ],
+   "behind_ok": true,
+   "turn": "through the ceiling, into the wind"
+  },
+  {
+   "id": 112,
+   "part": 3,
+   "say": "About half past ten, a guard hears it.",
+   "feel": "tension",
+   "see": "gu",
+   "want": "What does it sound like?",
+   "tension": 9,
+   "set": "cells",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "a guard on the gallery jerks his head up",
+     "at": [
+      0.5,
+      3.0
+     ],
+     "turn": 170
+    }
+   ],
+   "mood": "danger",
+   "text": "10:30 PM",
+   "eye": [
+    2.2,
+    1.5,
+    6.2
+   ],
+   "look": [
+    0.3,
+    1.6,
+    2
+   ],
+   "fov": 42,
+   "eye2": [
+    1.9,
+    1.5,
+    5.4
+   ],
+   "behind_ok": true,
+   "turn": "somebody hears it"
+  },
+  {
+   "id": 113,
+   "part": 3,
+   "say": "He says later that it sounded like somebody hitting an empty oil drum.",
+   "feel": "tension",
+   "see": "dr",
+   "want": "Will he find them?",
+   "tension": 10,
+   "set": "room",
+   "size": "wide",
+   "from": 20,
+   "move": "still",
+   "things": [
+    {
+     "is": "canister",
+     "id": "dr",
+     "name": "the sound: an empty oil drum",
+     "at": [
+      0,
+      0
+     ],
+     "scale": 1.4,
+     "turn": 70
+    }
+   ],
+   "mood": "danger",
+   "behind_ok": true,
+   "up": 14
+  },
+  {
+   "id": 114,
+   "part": 3,
+   "say": "He picks up the telephone. Two minutes later, he hears it again. Then, a third time.",
+   "feel": "tension",
+   "see": "gu",
+   "want": "What does he do about it?",
+   "tension": 9,
+   "set": "room",
+   "size": "medium",
+   "from": 35,
+   "move": "push",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "gu",
+     "name": "he holds the receiver and listens",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 10,
+     "pose": "phone"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0.7
+     ]
+    },
+    {
+     "is": "phone",
+     "at": [
+      0.3,
+      0.7
+     ],
+     "y": 0.77
+    }
+   ],
+   "mood": "danger",
+   "hold": 0.25,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 115,
+   "part": 3,
+   "say": "Another officer listens in through the loudspeakers.",
+   "feel": "tension",
+   "see": "of",
+   "want": "Does he hear them?",
+   "tension": 9,
+   "set": "cells",
+   "size": "full",
+   "from": 160,
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "of",
+     "name": "he walks past the cells with a torch",
+     "at": [
+      -4,
+      1.5
+     ],
+     "to": [
+      2.4,
+      1.5
+     ]
+    }
+   ],
+   "mood": "danger",
+   "lit": false,
+   "eye": [
+    -1.5,
+    1.7,
+    6.0
+   ],
+   "look": [
+    -2.6,
+    1.3,
+    0.4
+   ],
+   "fov": 44,
+   "eye2": [
+    2.6,
+    1.7,
+    6.0
+   ],
+   "look2": [
+    1.4,
+    1.3,
+    0.4
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 116,
+   "part": 3,
+   "say": "Then he walks through the whole building. He searches for forty-five minutes.",
+   "feel": "tension",
+   "see": "of",
+   "want": "Does he look up?",
+   "tension": 8,
+   "set": "cells",
+   "size": "wide",
+   "from": 160,
+   "move": "follow",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "of",
+     "name": "from above: one small light, the whole dark building",
+     "at": [
+      3,
+      2.0
+     ],
+     "to": [
+      -2,
+      2.0
+     ]
+    }
+   ],
+   "mood": "danger",
+   "lit": false,
+   "eye": [
+    1.5,
+    8.4,
+    9
+   ],
+   "look": [
+    0.3,
+    1.5,
+    0.6
+   ],
+   "fov": 44,
+   "eye2": [
+    1.2,
+    8.2,
+    8.6
+   ],
+   "look2": [
+    1.4,
+    1.3,
+    0.4
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 117,
+   "part": 3,
+   "say": "Everything appears to be normal. Everybody's in bed.",
+   "feel": "dread",
+   "see": "bu",
+   "want": "Does he see it?",
+   "tension": 10,
+   "set": "cell",
+   "size": "close",
+   "from": 30,
+   "move": "still",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "the beam stops on the hair. For one breath. It moves on",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "head"
+    }
+   ],
+   "mood": "danger",
+   "bars": false,
+   "air": 0.43,
+   "hold": 0.87,
+   "quiet": true,
+   "must": true,
+   "eye": [
+    0.45,
+    1.05,
+    0.35
+   ],
+   "look": [
+    -0.45,
+    0.72,
+    -0.62
+   ],
+   "fov": 34,
+   "behind_ok": true
+  },
+  {
+   "id": 118,
+   "part": 3,
+   "say": "And the three of them are on the roof.",
+   "feel": "tension",
+   "see": "p1",
+   "want": "How do they get down?",
+   "tension": 8,
+   "set": "field",
+   "size": "wide",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "building",
+     "at": [
+      0,
+      -6
+     ],
+     "size": [
+      24,
+      15,
+      9
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.6,
+      -1.3
+     ],
+     "size": [
+      0.3,
+      15,
+      0.3
+     ]
+    },
+    {
+     "is": "man",
+     "id": "p1",
+     "name": "three shadows slide down a pipe",
+     "at": [
+      0.6,
+      -0.95
+     ],
+     "y": 9,
+     "toY": 5.5,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.6,
+      -0.95
+     ],
+     "y": 12,
+     "toY": 8.5,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.6,
+      -0.95
+     ],
+     "y": 4.5,
+     "toY": 1.2,
+     "turn": 180,
+     "pose": "climb"
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "air": 0.25,
+   "eye": [
+    7,
+    2.0,
+    13
+   ],
+   "look": [
+    0.5,
+    7.5,
+    -1
+   ],
+   "fov": 46,
+   "eye2": [
+    6.5,
+    1.6,
+    12
+   ],
+   "look2": [
+    0.5,
+    5,
+    -1
+   ],
+   "behind_ok": true,
+   "turn": "out in the open",
+   "answers": [
+    117
+   ]
+  },
+  {
+   "id": 119,
+   "part": 3,
+   "say": "They slide down a pipe on the outside wall, fifty feet to the ground.",
+   "feel": "tension",
+   "see": "p1",
+   "want": "Does the light find them?",
+   "tension": 8,
+   "set": "field",
+   "size": "medium",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "building",
+     "at": [
+      0,
+      -6
+     ],
+     "size": [
+      24,
+      15,
+      9
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      0.6,
+      -1.3
+     ],
+     "size": [
+      0.3,
+      15,
+      0.3
+     ]
+    },
+    {
+     "is": "man",
+     "id": "p1",
+     "name": "three shadows slide down a pipe",
+     "at": [
+      0.6,
+      -0.95
+     ],
+     "y": 9,
+     "toY": 5.5,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.6,
+      -0.95
+     ],
+     "y": 12,
+     "toY": 8.5,
+     "turn": 180,
+     "pose": "climb"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.6,
+      -0.95
+     ],
+     "y": 4.5,
+     "toY": 1.2,
+     "turn": 180,
+     "pose": "climb"
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "eye": [
+    3.2,
+    3.6,
+    4.6
+   ],
+   "look": [
+    0.5,
+    6.4,
+    -1
+   ],
+   "fov": 46,
+   "eye2": [
+    3.0,
+    2.6,
+    4.4
+   ],
+   "look2": [
+    0.5,
+    4.2,
+    -1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 120,
+   "part": 3,
+   "say": "Over one fence with barbed wire. Over another one.",
+   "feel": "tension",
+   "see": "r1",
+   "want": "How far is the water?",
+   "tension": 8,
+   "set": "field",
+   "size": "full",
+   "from": 30,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "r1",
+     "name": "the beam passes over them. They run",
+     "at": [
+      -4,
+      0
+     ],
+     "to": [
+      1.5,
+      0
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "man",
+     "at": [
+      -5.3,
+      0.5
+     ],
+     "to": [
+      0.2,
+      0.5
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "man",
+     "at": [
+      -6.5,
+      -0.2
+     ],
+     "to": [
+      -1,
+      -0.2
+     ],
+     "pose": "run"
+    },
+    {
+     "is": "gate",
+     "at": [
+      -6,
+      -1.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "is": "gate",
+     "at": [
+      -3.7,
+      -1.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "is": "gate",
+     "at": [
+      -1.4,
+      -1.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "is": "gate",
+     "at": [
+      0.9,
+      -1.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "is": "gate",
+     "at": [
+      3.2,
+      -1.6
+     ],
+     "scale": 1.5
+    },
+    {
+     "is": "lighthouse",
+     "at": [
+      -30,
+      -60
+     ],
+     "from0": 60
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "eye": [
+    -0.5,
+    1.5,
+    8
+   ],
+   "look": [
+    -2.5,
+    1.2,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    2.8,
+    1.5,
+    8
+   ],
+   "look2": [
+    1,
+    1.2,
+    0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 121,
+   "part": 3,
+   "say": "Down at the water, in a corner that no tower can see,",
+   "feel": "tension",
+   "see": "ra",
+   "want": "What do they do there?",
+   "tension": 7,
+   "set": "beach",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "raft",
+     "id": "ra",
+     "name": "the raft slowly lifts itself off the stones",
+     "at": [
+      0,
+      0.5
+     ],
+     "turn": 70,
+     "fill": true
+    },
+    {
+     "is": "man",
+     "at": [
+      1.9,
+      1.6
+     ],
+     "turn": -130,
+     "pose": "bend"
+    },
+    {
+     "is": "man",
+     "at": [
+      -2.3,
+      1.2
+     ],
+     "turn": 100,
+     "pose": "kneel"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      2.6
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "eye": [
+    3.6,
+    2.0,
+    7.0
+   ],
+   "look": [
+    0,
+    0.5,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    3.1,
+    1.8,
+    6.2
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 122,
+   "part": 3,
+   "say": "they blow up their raincoats with a concertina.",
+   "feel": "tension",
+   "see": "cc",
+   "want": "Will it hold air?",
+   "tension": 7,
+   "set": "beach",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "concertina",
+     "id": "cc",
+     "name": "two hands press the concertina, the raft lifts behind it",
+     "at": [
+      1.2,
+      1.8
+     ],
+     "scale": 1.6
+    },
+    {
+     "is": "man",
+     "at": [
+      1.25,
+      2.5
+     ],
+     "turn": 185,
+     "pose": "bend"
+    },
+    {
+     "is": "raft",
+     "at": [
+      0,
+      0.3
+     ],
+     "turn": 70,
+     "fill": true
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "hold": 0.31,
+   "eye": [
+    3.0,
+    1.1,
+    3.4
+   ],
+   "look": [
+    1.1,
+    0.5,
+    1.5
+   ],
+   "fov": 40,
+   "eye2": [
+    2.7,
+    1.0,
+    3.1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 123,
+   "part": 3,
+   "say": "And then they push off.",
+   "feel": "dread",
+   "see": "ra",
+   "want": "Where are they going?",
+   "tension": 9,
+   "set": "sea",
+   "size": "wide",
+   "from": 170,
+   "move": "follow",
+   "things": [
+    {
+     "is": "raft",
+     "id": "ra",
+     "name": "three backs, black water, the lights far away",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -14
+     ],
+     "y": -0.12,
+     "turn": 0
+    },
+    {
+     "is": "man",
+     "at": [
+      0.35,
+      1.0
+     ],
+     "to": [
+      0.35,
+      -13
+     ],
+     "y": 0.1,
+     "turn": 180,
+     "pose": "row",
+     "slide": true
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.35,
+      0
+     ],
+     "to": [
+      -0.35,
+      -14
+     ],
+     "y": 0.1,
+     "turn": 180,
+     "pose": "row",
+     "slide": true
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      -1.1
+     ],
+     "to": [
+      0.2,
+      -15.1
+     ],
+     "y": 0.1,
+     "turn": 180,
+     "pose": "sit",
+     "slide": true
+    },
+    {
+     "is": "city",
+     "at": [
+      0,
+      -420
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "air": 0.19,
+   "hold": 1.49,
+   "quiet": true,
+   "must": true,
+   "eye": [
+    2.2,
+    2.0,
+    7.5
+   ],
+   "look": [
+    0,
+    0.6,
+    -6
+   ],
+   "fov": 42,
+   "eye2": [
+    1.8,
+    2.4,
+    6.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 124,
+   "part": 3,
+   "say": "That's the last thing that anybody knows for sure.",
+   "feel": "loneliness",
+   "see": "be",
+   "want": "What about West?",
+   "tension": 6,
+   "set": "sea",
+   "size": "vast",
+   "from": 170,
+   "move": "pull",
+   "things": [
+    {
+     "is": "island",
+     "id": "be",
+     "name": "the beam sweeps over the empty water",
+     "at": [
+      0,
+      -150
+     ],
+     "from0": 30
+    }
+   ],
+   "mood": "cold_sea",
+   "night": true,
+   "air": 0.37,
+   "hold": 0.5,
+   "eye": [
+    0,
+    5,
+    90
+   ],
+   "look": [
+    0,
+    12,
+    -150
+   ],
+   "fov": 42,
+   "eye2": [
+    0,
+    7,
+    120
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 125,
+   "part": 3,
+   "say": "Quarter to two in the morning. Cell one hundred and forty. Something gives.",
+   "feel": "dread",
+   "see": "ve",
+   "want": "Is he through?",
+   "tension": 8,
+   "set": "cell",
+   "size": "close",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "a dull crack, cement dust",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "cement"
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.2,
+      1.0
+     ],
+     "turn": 165,
+     "pose": "kneel"
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "air": 0.37,
+   "hold": 0.31,
+   "text": "1:45 AM",
+   "eye": [
+    0.7,
+    0.8,
+    1.9
+   ],
+   "look": [
+    0.25,
+    0.45,
+    0.4
+   ],
+   "fov": 38,
+   "eye2": [
+    0.55,
+    0.62,
+    1.4
+   ],
+   "behind_ok": true,
+   "turn": "back to the cell"
+  },
+  {
+   "id": 126,
+   "part": 3,
+   "say": "The wall is open.",
+   "feel": "wonder",
+   "see": "ve",
+   "want": "Is it too late?",
+   "tension": 8,
+   "set": "cell",
+   "size": "medium",
+   "from": 0,
+   "move": "still",
+   "things": [
+    {
+     "is": "vent",
+     "id": "ve",
+     "name": "a black hole, as wide as a man",
+     "at": [
+      0,
+      0.4
+     ],
+     "state": "open"
+    }
+   ],
+   "mood": "still_night",
+   "bars": false,
+   "side": false,
+   "night": true,
+   "hold": 0.31,
+   "hit": true,
+   "eye": [
+    0.2,
+    0.65,
+    1.7
+   ],
+   "look": [
+    0.3,
+    0.42,
+    0.4
+   ],
+   "fov": 36,
+   "behind_ok": true,
+   "answers": [
+    90
+   ]
+  },
+  {
+   "id": 127,
+   "part": 3,
+   "say": "West crawls through. In the corridor, somebody has left something for him.",
+   "feel": "dread",
+   "see": "we",
+   "want": "What is it?",
+   "tension": 7,
+   "set": "pipes",
+   "size": "full",
+   "from": 150,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he crawls out between the pipes",
+     "at": [
+      0.05,
+      0.9
+     ],
+     "to": [
+      0.05,
+      0.1
+     ],
+     "pose": "crawl"
+    },
+    {
+     "is": "head",
+     "at": [
+      0.1,
+      -1.1
+     ],
+     "turn": 10
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.15,
+   "eye": [
+    0.05,
+    1.5,
+    3.4
+   ],
+   "look": [
+    0.05,
+    0.5,
+    -0.4
+   ],
+   "fov": 48,
+   "eye2": [
+    0.05,
+    1.3,
+    2.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 128,
+   "part": 3,
+   "say": "It's lying there on the floor, and it's looking at him.",
+   "feel": "dread",
+   "see": "he",
+   "want": "Who is that?",
+   "tension": 8,
+   "set": "pipes",
+   "size": "close",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "head",
+     "id": "he",
+     "name": "a face in the dust",
+     "at": [
+      0.05,
+      -1.1
+     ],
+     "turn": 8
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    0.0,
+    0.32,
+    -0.1
+   ],
+   "look": [
+    0.05,
+    0.12,
+    -1.1
+   ],
+   "fov": 34,
+   "eye2": [
+    0.02,
+    0.25,
+    -0.35
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 129,
+   "part": 3,
+   "say": "It's Oink.",
+   "feel": "wonder",
+   "see": "he",
+   "want": "Did they leave it for him?",
+   "tension": 7,
+   "set": "pipes",
+   "size": "extreme",
+   "from": 0,
+   "move": "still",
+   "things": [
+    {
+     "is": "head",
+     "id": "he",
+     "name": "Oink",
+     "at": [
+      0.05,
+      -1.1
+     ],
+     "turn": 2
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.25,
+   "hold": 0.81,
+   "quiet": true,
+   "hit": true,
+   "eye": [
+    0.05,
+    0.2,
+    -0.5
+   ],
+   "look": [
+    0.05,
+    0.12,
+    -1.1
+   ],
+   "fov": 30,
+   "behind_ok": true
+  },
+  {
+   "id": 130,
+   "part": 3,
+   "say": "So now he has a head for his bed.",
+   "feel": "loneliness",
+   "see": "bu",
+   "want": "And now?",
+   "tension": 5,
+   "set": "cell",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "bunk",
+     "id": "bu",
+     "name": "Oink on West's pillow",
+     "at": [
+      -0.45,
+      0
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0.4,
+      0
+     ],
+     "turn": -80,
+     "pose": "stand"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "night": true,
+   "eye": [
+    0.55,
+    1.6,
+    2.5
+   ],
+   "look": [
+    -0.3,
+    0.7,
+    -0.4
+   ],
+   "fov": 40,
+   "eye2": [
+    0.45,
+    1.5,
+    2.1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 131,
+   "part": 3,
+   "say": "He climbs up three floors. He has to take off his clothes to fit through the hole.",
+   "feel": "dread",
+   "see": "we",
+   "want": "Are they still up there?",
+   "tension": 7,
+   "set": "pipes",
+   "size": "wide",
+   "from": 180,
+   "move": "rise",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "alone, he climbs",
+     "at": [
+      0,
+      -0.9
+     ],
+     "y": 3.4,
+     "toY": 5.6,
+     "turn": 180,
+     "pose": "climb"
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "holes": false,
+   "eye": [
+    0,
+    1.6,
+    2.6
+   ],
+   "look": [
+    0,
+    4.4,
+    -1
+   ],
+   "fov": 50,
+   "eye2": [
+    0,
+    2.6,
+    2.2
+   ],
+   "look2": [
+    0,
+    6.4,
+    -1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 132,
+   "part": 3,
+   "say": "And he comes out into the night, with the vest that he made for himself.",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "Where are the others?",
+   "tension": 8,
+   "set": "rooftop",
+   "size": "vast",
+   "from": 180,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "a small man on a huge roof",
+     "at": [
+      0,
+      -3
+     ],
+     "turn": 180
+    },
+    {
+     "is": "hood",
+     "at": [
+      1.2,
+      1.2
+     ],
+     "off": true
+    },
+    {
+     "is": "vest",
+     "at": [
+      0.5,
+      -2.4
+     ],
+     "scale": 0.7
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.19,
+   "hold": 0.37,
+   "eye": [
+    1.6,
+    2.0,
+    2.6
+   ],
+   "look": [
+    0,
+    1.2,
+    -6
+   ],
+   "fov": 42,
+   "eye2": [
+    4.5,
+    7,
+    13
+   ],
+   "behind_ok": true,
+   "answers": [
+    94
+   ]
+  },
+  {
+   "id": 133,
+   "part": 3,
+   "say": "The boat's gone. Just one paddle is still lying there.",
+   "feel": "loneliness",
+   "see": "pa",
+   "want": "Whose was it?",
+   "tension": 8,
+   "set": "rooftop",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paddle",
+     "id": "pa",
+     "name": "one paddle on the bare roof",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 35
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.31,
+   "hold": 0.56,
+   "up": 30,
+   "must": true,
+   "answers": [
+    106
+   ]
+  },
+  {
+   "id": 134,
+   "part": 3,
+   "say": "He looks around, and he can't see them.",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "What will he do?",
+   "tension": 9,
+   "set": "rooftop",
+   "size": "wide",
+   "from": 180,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he stands at the edge; below him, black water, then the city",
+     "at": [
+      0,
+      -12.2
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "hold": 0.99,
+   "quiet": true,
+   "eye": [
+    2.6,
+    2.3,
+    -6.5
+   ],
+   "look": [
+    -0.6,
+    0.6,
+    -40
+   ],
+   "fov": 42,
+   "eye2": [
+    1.4,
+    2.2,
+    -7.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 135,
+   "part": 3,
+   "say": "Then he goes back down, he climbs into his cell, and he lies down in his bed.",
+   "feel": "loneliness",
+   "see": "we",
+   "want": "What will he tell them?",
+   "tension": 5,
+   "set": "cell",
+   "size": "full",
+   "from": 190,
+   "move": "pull",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he lies down with his face to the wall",
+     "at": [
+      -0.45,
+      0
+     ],
+     "y": 0.45,
+     "pose": "lie",
+     "turn": 180
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    },
+    {
+     "is": "vent",
+     "at": [
+      9,
+      9
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "night": true,
+   "air": 0.31,
+   "hold": 1.24,
+   "eye": [
+    0.45,
+    1.6,
+    2.3
+   ],
+   "look": [
+    -0.3,
+    0.6,
+    -0.1
+   ],
+   "fov": 42,
+   "eye2": [
+    0.6,
+    1.8,
+    3.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 136,
+   "part": 4,
+   "say": "Angel Island is a mile and a quarter away, and that's where they wanted to go.",
+   "feel": "tension",
+   "see": "bay",
+   "want": "Did they get there?",
+   "tension": 4,
+   "set": "table",
+   "size": "full",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "from the rock to the island in the north",
+     "at": [
+      0,
+      0
+     ],
+     "hot": "angel",
+     "fleet": [
+      "angel"
+     ],
+     "n": 1,
+     "speed": 1.2
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.62,
+   "eye": [
+    0.4,
+    1.5,
+    1.0
+   ],
+   "look": [
+    0.35,
+    0,
+    -0.22
+   ],
+   "fov": 44,
+   "eye2": [
+    0.38,
+    1.05,
+    0.65
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 137,
+   "part": 4,
+   "say": "West tells the FBI all of it.",
+   "feel": "tension",
+   "see": "we",
+   "want": "What was the plan after that?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 195,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "from behind: a man at a table, two men write",
+     "at": [
+      0,
+      0.5
+     ],
+     "pose": "sit",
+     "turn": 180
+    },
+    {
+     "is": "chair",
+     "at": [
+      0,
+      0.55
+     ],
+     "turn": 180
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.3
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.45,
+      -1.2
+     ],
+     "turn": 0,
+     "pose": "sit"
+    },
+    {
+     "is": "man",
+     "at": [
+      0.45,
+      -1.2
+     ],
+     "turn": 0,
+     "pose": "sit"
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 12,
+   "behind_ok": true
+  },
+  {
+   "id": 138,
+   "part": 4,
+   "say": "After that: clothes, guns, a stolen car. And then, as far away as possible.",
+   "feel": "tension",
+   "see": "kk",
+   "want": "Did they find a car?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 10,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "kk",
+     "name": "what he lists: clothes, guns, a car",
+     "at": [
+      0,
+      0
+     ],
+     "text": "CLOTHES\nGUNS\nA CAR",
+     "px": 110
+    },
+    {
+     "is": "key",
+     "at": [
+      0.5,
+      0.05
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 40,
+   "behind_ok": true
+  },
+  {
+   "id": 139,
+   "part": 4,
+   "say": "Soldiers search more than a hundred empty buildings there. They find nobody.",
+   "feel": "dread",
+   "see": "so",
+   "want": "Then where are they?",
+   "tension": 4,
+   "set": "field",
+   "size": "wide",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "soldier",
+     "id": "so",
+     "name": "a line of soldiers in high grass, empty houses",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      3
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -6,
+      0.0
+     ],
+     "to": [
+      -6,
+      3.0
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -4,
+      0.4
+     ],
+     "to": [
+      -4,
+      3.4
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      -2,
+      0.0
+     ],
+     "to": [
+      -2,
+      3.0
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2,
+      0.4
+     ],
+     "to": [
+      2,
+      3.4
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      4,
+      0.0
+     ],
+     "to": [
+      4,
+      3.0
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      6,
+      0.4
+     ],
+     "to": [
+      6,
+      3.4
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      -16,
+      -16
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      -5,
+      -21
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      7,
+      -16
+     ]
+    },
+    {
+     "is": "house",
+     "at": [
+      18,
+      -21
+     ]
+    },
+    {
+     "is": "helicopter",
+     "at": [
+      -14,
+      -34
+     ],
+     "to": [
+      4,
+      -30
+     ],
+     "y": 10,
+     "turn": 70
+    }
+   ],
+   "mood": "cold_sea",
+   "eye": [
+    7,
+    2.6,
+    13
+   ],
+   "look": [
+    0,
+    2.2,
+    -2
+   ],
+   "fov": 44,
+   "eye2": [
+    4,
+    2.6,
+    13
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 140,
+   "part": 4,
+   "say": "But the water starts to give things back.",
+   "feel": "dread",
+   "see": "se",
+   "want": "What things?",
+   "tension": 7,
+   "set": "sea",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "se",
+     "name": "something small in the grey swell",
+     "at": [
+      0,
+      0
+     ],
+     "y": -0.35,
+     "size": [
+      0.5,
+      0.06,
+      0.3
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.37,
+   "hold": 0.31,
+   "quiet": true,
+   "eye": [
+    1.5,
+    1.6,
+    4.2
+   ],
+   "look": [
+    0,
+    -0.2,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    1.1,
+    1.3,
+    3.3
+   ],
+   "behind_ok": true,
+   "answers": [
+    123
+   ]
+  },
+  {
+   "id": 141,
+   "part": 4,
+   "say": "First, a paddle, by Angel Island.",
+   "feel": "tension",
+   "see": "pa",
+   "want": "Did they lose it?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paddle",
+     "id": "pa",
+     "name": "a wooden paddle, dripping",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 60
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 36,
+   "text": "12 JUNE",
+   "answers": [
+    133
+   ]
+  },
+  {
+   "id": 142,
+   "part": 4,
+   "say": "Then a packet, wrapped in raincoat rubber.",
+   "feel": "tension",
+   "see": "pk",
+   "want": "What is inside?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "packet",
+     "id": "pk",
+     "name": "a small rubber packet, tied",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "photo",
+     "at": [
+      -0.34,
+      0.02
+     ],
+     "scale": 0.12,
+     "turn": 12,
+     "text": " "
+    },
+    {
+     "is": "photo",
+     "at": [
+      0.34,
+      0.04
+     ],
+     "scale": 0.12,
+     "turn": -10,
+     "text": " "
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 34,
+   "text": "14 JUNE",
+   "behind_ok": true
+  },
+  {
+   "id": 143,
+   "part": 4,
+   "say": "Inside are the Anglin brothers' photographs, and their addresses.",
+   "feel": "tension",
+   "see": "pk",
+   "want": "Would you leave that behind?",
+   "tension": 7,
+   "set": "table",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "packet",
+     "id": "pk",
+     "name": "a small rubber packet, tied",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "photo",
+     "at": [
+      -0.34,
+      0.02
+     ],
+     "scale": 0.12,
+     "turn": 12,
+     "text": " "
+    },
+    {
+     "is": "photo",
+     "at": [
+      0.34,
+      0.04
+     ],
+     "scale": 0.12,
+     "turn": -10,
+     "text": " "
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 52,
+   "behind_ok": true
+  },
+  {
+   "id": 144,
+   "part": 4,
+   "say": "Everything you'd want to take with you. And everything you'd lose, if you went under.",
+   "feel": "dread",
+   "see": "pk",
+   "want": "Which of the two was it?",
+   "tension": 7,
+   "set": "table",
+   "size": "extreme",
+   "from": 50,
+   "move": "pan",
+   "things": [
+    {
+     "is": "packet",
+     "id": "pk",
+     "name": "a drop of water runs over the rubber",
+     "at": [
+      0,
+      0
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 14,
+   "hold": 0.31,
+   "must": true
+  },
+  {
+   "id": 145,
+   "part": 4,
+   "say": "Then a life vest, on a beach outside the Golden Gate.",
+   "feel": "loneliness",
+   "see": "ve",
+   "want": "Only one?",
+   "tension": 4,
+   "set": "beach",
+   "size": "full",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "ve",
+     "name": "an olive vest at the edge of the water",
+     "at": [
+      0,
+      1.0
+     ],
+     "turn": 30
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 16,
+   "text": "15 AND 22 JUNE"
+  },
+  {
+   "id": 146,
+   "part": 4,
+   "say": "And a week later another one, fifty yards from Alcatraz.",
+   "feel": "loneliness",
+   "see": "v2",
+   "want": "Where are the men who wore them?",
+   "tension": 6,
+   "set": "sea",
+   "size": "wide",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "v2",
+     "name": "another one, in the swell; behind it, the rock",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.12,
+     "turn": -20
+    },
+    {
+     "is": "island",
+     "at": [
+      20,
+      -230
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 16,
+   "eye": [
+    1.6,
+    1.5,
+    5
+   ],
+   "look": [
+    0,
+    0.4,
+    -3
+   ],
+   "fov": 44,
+   "eye2": [
+    1.3,
+    1.3,
+    4
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 147,
+   "part": 4,
+   "say": "No stolen car, says the FBI. No break-in. No boat. And no bodies.",
+   "feel": "tension",
+   "see": "pn",
+   "want": "How can there be nothing?",
+   "tension": 7,
+   "set": "table",
+   "size": "full",
+   "from": 15,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "pn",
+     "name": "the file: empty lines",
+     "at": [
+      0,
+      0
+     ],
+     "text": "CAR       NO\nBREAK-IN  NO\nBOAT      NO\nBODIES    NO",
+     "px": 90
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.55,
+      -0.05
+     ],
+     "turn": 8
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.56,
+      0
+     ],
+     "turn": -9
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 50,
+   "hold": 0.25
+  },
+  {
+   "id": 148,
+   "part": 4,
+   "say": "Five weeks later, a Norwegian ship is twenty miles out.",
+   "feel": "dread",
+   "see": "sh",
+   "want": "What does it see?",
+   "tension": 4,
+   "set": "sea",
+   "size": "vast",
+   "from": 40,
+   "move": "follow",
+   "things": [
+    {
+     "is": "ship",
+     "id": "sh",
+     "name": "a freighter on the open sea, evening",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      12
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "air": 0.31,
+   "text": "17 JULY 1962",
+   "eye": [
+    95,
+    16,
+    120
+   ],
+   "look": [
+    0,
+    8,
+    4
+   ],
+   "fov": 38,
+   "eye2": [
+    88,
+    15,
+    112
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 149,
+   "part": 4,
+   "say": "Two officers see somebody floating in the water, face down, in pale trousers.",
+   "feel": "dread",
+   "see": "bo",
+   "want": "Who is it?",
+   "tension": 8,
+   "set": "sea",
+   "size": "wide",
+   "from": 40,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "bo",
+     "name": "through binoculars, very far: something pale",
+     "at": [
+      0,
+      0
+     ],
+     "y": -0.3,
+     "size": [
+      1.1,
+      0.12,
+      0.4
+     ],
+     "turn": 30
+    }
+   ],
+   "mood": "cold_sea",
+   "hold": 0.31,
+   "quiet": true,
+   "eye": [
+    4,
+    4.5,
+    30
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "fov": 12,
+   "eye2": [
+    4,
+    4.4,
+    29
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 150,
+   "part": 4,
+   "say": "Prison trousers were blue. But in salt water, they'd turn almost white.",
+   "feel": "tension",
+   "see": "cl",
+   "want": "So it was one of them?",
+   "tension": 7,
+   "set": "table",
+   "size": "wide",
+   "from": 20,
+   "move": "pan",
+   "things": [
+    {
+     "is": "box",
+     "at": [
+      -0.3,
+      0
+     ],
+     "size": [
+      0.42,
+      0.05,
+      0.5
+     ]
+    },
+    {
+     "is": "box",
+     "id": "cl",
+     "name": "two pieces of cloth: blue, and bleached",
+     "at": [
+      0.3,
+      0
+     ],
+     "size": [
+      0.42,
+      0.05,
+      0.5
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 42
+  },
+  {
+   "id": 151,
+   "part": 4,
+   "say": "The ship doesn't stop. They only mention it three weeks later.",
+   "feel": "loneliness",
+   "see": "sh",
+   "want": "Why not?",
+   "tension": 6,
+   "set": "sea",
+   "size": "vast",
+   "from": 190,
+   "move": "pull",
+   "things": [
+    {
+     "is": "ship",
+     "id": "sh",
+     "name": "the ship gets smaller",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -60
+     ],
+     "turn": 180
+    }
+   ],
+   "mood": "cold_sea",
+   "eye": [
+    20,
+    9,
+    70
+   ],
+   "look": [
+    0,
+    6,
+    -20
+   ],
+   "fov": 40,
+   "eye2": [
+    24,
+    10,
+    84
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 152,
+   "part": 4,
+   "say": "And nobody ever finds out who it was.",
+   "feel": "loneliness",
+   "see": "bo",
+   "want": "Will we ever know?",
+   "tension": 5,
+   "set": "sea",
+   "size": "vast",
+   "from": 190,
+   "move": "pull",
+   "things": [
+    {
+     "is": "box",
+     "id": "bo",
+     "name": "empty sea; the pale thing is gone",
+     "at": [
+      0,
+      0
+     ],
+     "y": -0.42,
+     "size": [
+      1.2,
+      0.05,
+      1.2
+     ]
+    }
+   ],
+   "mood": "cold_sea",
+   "hold": 0.5,
+   "eye": [
+    0,
+    5,
+    34
+   ],
+   "look": [
+    0,
+    1,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    0,
+    6,
+    40
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 153,
+   "part": 4,
+   "say": "Did they make it?",
+   "feel": "tension",
+   "see": "bay",
+   "want": "What does it depend on?",
+   "tension": 7,
+   "set": "table",
+   "size": "full",
+   "from": 0,
+   "move": "still",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "the bay at night, still",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 0.3,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "air": 0.37,
+   "hold": 0.56,
+   "quiet": true,
+   "hit": true,
+   "eye": [
+    0,
+    2.5,
+    1.5
+   ],
+   "look": [
+    0,
+    0,
+    0
+   ],
+   "fov": 42,
+   "behind_ok": true,
+   "turn": "the map again: one question"
+  },
+  {
+   "id": 154,
+   "part": 4,
+   "say": "It depends on one thing. What time was it?",
+   "feel": "tension",
+   "see": "ck",
+   "want": "Why the time?",
+   "tension": 7,
+   "set": "room",
+   "size": "close",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "a clock, close",
+     "at": [
+      0,
+      0
+     ],
+     "time": [
+      22,
+      0
+     ],
+     "y": 1.2,
+     "sec": [
+      0,
+      4
+     ]
+    }
+   ],
+   "mood": "table",
+   "hold": 0.25,
+   "up": 0
+  },
+  {
+   "id": 155,
+   "part": 4,
+   "say": "At ten that night, the water was still.",
+   "feel": "calm",
+   "see": "bay",
+   "want": "How long does it stay still?",
+   "tension": 3,
+   "set": "table",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "the lines hardly move",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 0.25,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "text": "10 PM",
+   "eye": [
+    0.1,
+    1.5,
+    1.05
+   ],
+   "look": [
+    0.1,
+    0,
+    0.02
+   ],
+   "fov": 44,
+   "eye2": [
+    0.05,
+    1.35,
+    0.95
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 156,
+   "part": 4,
+   "say": "Then it began to pour out of the bay, under the bridge, and into the ocean.",
+   "feel": "tension",
+   "see": "bay",
+   "want": "How strong is it?",
+   "tension": 7,
+   "set": "table",
+   "size": "full",
+   "from": 0,
+   "move": "pan",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "thousands of lines race out through the gate",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 3,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "text": "MIDNIGHT",
+   "eye": [
+    0.3,
+    1.5,
+    1.1
+   ],
+   "look": [
+    0.1,
+    0,
+    0.02
+   ],
+   "fov": 44,
+   "eye2": [
+    -0.7,
+    1.35,
+    1.0
+   ],
+   "behind_ok": true,
+   "look2": [
+    -0.6,
+    0,
+    0.08
+   ]
+  },
+  {
+   "id": 157,
+   "part": 4,
+   "say": "By midnight, it was at its strongest.",
+   "feel": "tension",
+   "see": "bay",
+   "want": "Can you paddle against that?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 0,
+   "move": "pan",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "thousands of lines race out through the gate",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 3,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "eye": [
+    -0.15,
+    0.7,
+    0.75
+   ],
+   "look": [
+    -0.25,
+    0,
+    0.0
+   ],
+   "fov": 44,
+   "eye2": [
+    -0.5,
+    0.65,
+    0.7
+   ],
+   "behind_ok": true,
+   "look2": [
+    -0.6,
+    0,
+    0.08
+   ]
+  },
+  {
+   "id": 158,
+   "part": 4,
+   "say": "Fifty years later, Dutch scientists put that night into a computer.",
+   "feel": "curiosity",
+   "see": "bay",
+   "want": "How do you test that?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "fifty tiny boats leave the rock",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 1.5,
+     "fleet": [
+      "sea"
+     ],
+     "speed": 0.55,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "air": 0.19,
+   "eye": [
+    0.35,
+    1.2,
+    0.85
+   ],
+   "look": [
+    0.25,
+    0,
+    0.02
+   ],
+   "fov": 44,
+   "eye2": [
+    0.25,
+    1.0,
+    0.7
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 159,
+   "part": 4,
+   "say": "They sent out fifty boats at a time.",
+   "feel": "curiosity",
+   "see": "bay",
+   "want": "What happened to them?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "fifty tiny boats leave the rock",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 1.5,
+     "fleet": [
+      "sea"
+     ],
+     "speed": 0.55,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "eye": [
+    0.45,
+    0.75,
+    0.55
+   ],
+   "look": [
+    0.22,
+    0,
+    0.0
+   ],
+   "fov": 44,
+   "eye2": [
+    0.25,
+    0.7,
+    0.5
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 160,
+   "part": 4,
+   "say": "The ones that left early were pulled out to sea.",
+   "feel": "tension",
+   "see": "bay",
+   "want": "All of them?",
+   "tension": 7,
+   "set": "table",
+   "size": "full",
+   "from": 0,
+   "move": "pan",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "they all curve out through the gate",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 2,
+     "fleet": [
+      "sea"
+     ],
+     "speed": 1.5,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "eye": [
+    -0.1,
+    1.5,
+    1.1
+   ],
+   "look": [
+    -0.1,
+    0,
+    0.05
+   ],
+   "fov": 44,
+   "eye2": [
+    -0.7,
+    1.5,
+    1.1
+   ],
+   "behind_ok": true,
+   "look2": [
+    -0.7,
+    0,
+    0.1
+   ]
+  },
+  {
+   "id": 161,
+   "part": 4,
+   "say": "The ones that left late never got across.",
+   "feel": "tension",
+   "see": "bay",
+   "want": "So there was no chance?",
+   "tension": 7,
+   "set": "table",
+   "size": "medium",
+   "from": 0,
+   "move": "pan",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "the late ones are carried back into the bay",
+     "at": [
+      0,
+      0
+     ],
+     "flow": -1,
+     "fleet": [
+      "back"
+     ],
+     "speed": 1.3,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "eye": [
+    0.3,
+    1.35,
+    0.95
+   ],
+   "look": [
+    0.3,
+    0,
+    -0.02
+   ],
+   "fov": 44,
+   "eye2": [
+    0.55,
+    1.35,
+    0.9
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 162,
+   "part": 4,
+   "say": "But in between, there's a gap. Around half past eleven.",
+   "feel": "curiosity",
+   "see": "t",
+   "want": "How small is it?",
+   "tension": 8,
+   "set": "black",
+   "size": "full",
+   "from": "front",
+   "move": "push",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "one half hour",
+     "at": [
+      0,
+      0
+     ],
+     "text": "11:30",
+     "px": 420
+    }
+   ],
+   "mood": "table",
+   "air": 0.25,
+   "hold": 0.37,
+   "quiet": true
+  },
+  {
+   "id": 163,
+   "part": 4,
+   "say": "If they left then, and paddled hard to the north,",
+   "feel": "tension",
+   "see": "bay",
+   "want": "Where does it take them?",
+   "tension": 8,
+   "set": "table",
+   "size": "full",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "one single boat fights its way sideways and touches land",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 1.5,
+     "fleet": [
+      "land"
+     ],
+     "n": 1,
+     "speed": 1.3,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "eye": [
+    0.1,
+    1.3,
+    0.95
+   ],
+   "look": [
+    0.05,
+    0,
+    0.0
+   ],
+   "fov": 44,
+   "eye2": [
+    -0.05,
+    0.8,
+    0.6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 164,
+   "part": 4,
+   "say": "they could have reached land, at the far end of the bridge.",
+   "feel": "tension",
+   "see": "bay",
+   "want": "When did they leave?",
+   "tension": 9,
+   "set": "table",
+   "size": "close",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "it touches the land",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 1.5,
+     "fleet": [
+      "land"
+     ],
+     "n": 1,
+     "speed": 3,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "hold": 0.37,
+   "must": true,
+   "eye": [
+    -0.1,
+    0.75,
+    0.55
+   ],
+   "look": [
+    -0.13,
+    0,
+    -0.06
+   ],
+   "fov": 44,
+   "eye2": [
+    -0.15,
+    0.6,
+    0.45
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 165,
+   "part": 4,
+   "say": "West thought that they were in the water by eleven.",
+   "feel": "tension",
+   "see": "bay",
+   "want": "Too early?",
+   "tension": 8,
+   "set": "table",
+   "size": "medium",
+   "from": 0,
+   "move": "still",
+   "things": [
+    {
+     "is": "bay",
+     "id": "bay",
+     "name": "the boat flickers, and is back at the start",
+     "at": [
+      0,
+      0
+     ],
+     "flow": 1.5,
+     "fleet": [
+      "sea"
+     ],
+     "n": 1,
+     "speed": 0.3,
+     "tags": false
+    }
+   ],
+   "mood": "table",
+   "air": 0.25,
+   "hold": 0.25,
+   "eye": [
+    0.35,
+    0.9,
+    0.7
+   ],
+   "look": [
+    0.28,
+    0,
+    0.0
+   ],
+   "fov": 44,
+   "behind_ok": true,
+   "answers": [
+    164
+   ]
+  },
+  {
+   "id": 166,
+   "part": 4,
+   "say": "So half an hour decides it. And nobody was looking at a clock.",
+   "feel": "tension",
+   "see": "ck",
+   "want": "Is there any proof?",
+   "tension": 8,
+   "set": "room",
+   "size": "medium",
+   "from": 20,
+   "move": "pull",
+   "things": [
+    {
+     "is": "clock",
+     "id": "ck",
+     "name": "the clock runs on",
+     "at": [
+      0,
+      0
+     ],
+     "time": [
+      23,
+      30
+     ],
+     "y": 1.2,
+     "sec": [
+      50,
+      56
+     ]
+    }
+   ],
+   "mood": "table",
+   "hold": 0.43,
+   "up": 0
+  },
+  {
+   "id": 167,
+   "part": 4,
+   "say": "That December, another prisoner swam for it.",
+   "feel": "dread",
+   "see": "sw",
+   "want": "Did he get there?",
+   "tension": 6,
+   "set": "beach",
+   "size": "full",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "sw",
+     "name": "a man lies on the rocks at the water's edge",
+     "at": [
+      0,
+      0.6
+     ],
+     "pose": "lie",
+     "turn": 150
+    },
+    {
+     "is": "rock",
+     "at": [
+      1.5,
+      -0.3
+     ]
+    },
+    {
+     "is": "rock",
+     "at": [
+      -1.6,
+      0.2
+     ],
+     "scale": 0.7
+    },
+    {
+     "is": "person",
+     "at": [
+      0.9,
+      3.2
+     ],
+     "turn": 200
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.4,
+      3.6
+     ],
+     "turn": 170
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 14,
+   "text": "16 DECEMBER 1962",
+   "behind_ok": true,
+   "turn": "a man who did it"
+  },
+  {
+   "id": 168,
+   "part": 4,
+   "say": "They found him under the bridge, half frozen. But he was alive.",
+   "feel": "dread",
+   "see": "sw",
+   "want": "Then it can be done?",
+   "tension": 7,
+   "set": "beach",
+   "size": "wide",
+   "from": 40,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "sw",
+     "name": "a man lies on the rocks at the water's edge",
+     "at": [
+      0,
+      0.6
+     ],
+     "pose": "lie",
+     "turn": 150
+    },
+    {
+     "is": "rock",
+     "at": [
+      1.5,
+      -0.3
+     ]
+    },
+    {
+     "is": "rock",
+     "at": [
+      -1.6,
+      0.2
+     ],
+     "scale": 0.7
+    },
+    {
+     "is": "person",
+     "at": [
+      0.9,
+      3.2
+     ],
+     "turn": 200
+    },
+    {
+     "is": "person",
+     "at": [
+      -0.4,
+      3.6
+     ],
+     "turn": 170
+    }
+   ],
+   "mood": "cold_sea",
+   "up": 14,
+   "behind_ok": true,
+   "eye": [
+    -4.2,
+    1.9,
+    6.4
+   ],
+   "look": [
+    0.2,
+    0.7,
+    0.6
+   ],
+   "fov": 40,
+   "eye2": [
+    -3.6,
+    1.7,
+    5.6
+   ]
+  },
+  {
+   "id": 169,
+   "part": 4,
+   "say": "So it was possible.",
+   "feel": "hope",
+   "see": "br",
+   "want": "Did they write home?",
+   "tension": 4,
+   "set": "sea",
+   "size": "wide",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "box",
+     "id": "br",
+     "name": "morning light under the bridge",
+     "at": [
+      0,
+      -60
+     ],
+     "y": 18,
+     "size": [
+      160,
+      1.2,
+      4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      -40,
+      -60
+     ],
+     "size": [
+      4,
+      52,
+      4
+     ]
+    },
+    {
+     "is": "box",
+     "at": [
+      40,
+      -60
+     ],
+     "size": [
+      4,
+      52,
+      4
+     ]
+    }
+   ],
+   "mood": "victory",
+   "air": 0.15,
+   "hold": 0.62,
+   "eye": [
+    10,
+    4,
+    40
+   ],
+   "look": [
+    0,
+    20,
+    -60
+   ],
+   "fov": 48,
+   "eye2": [
+    8,
+    7,
+    34
+   ],
+   "behind_ok": true,
+   "turn": "a little hope"
+  },
+  {
+   "id": 170,
+   "part": 4,
+   "say": "The brothers' mother got flowers, for years, without a name.",
+   "feel": "curiosity",
+   "see": "fl",
+   "want": "From whom?",
+   "tension": 3,
+   "set": "room",
+   "size": "medium",
+   "from": 25,
+   "move": "push",
+   "things": [
+    {
+     "is": "flowers",
+     "id": "fl",
+     "name": "flowers on a kitchen table, a card with nothing on it",
+     "at": [
+      0,
+      0
+     ],
+     "y": 0.78
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.35,
+      0.1
+     ],
+     "y": 0.78,
+     "scale": 0.4
+    },
+    {
+     "is": "woman",
+     "at": [
+      -0.3,
+      -1.0
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "warm_office",
+   "up": 14,
+   "air": 0.15,
+   "behind_ok": true,
+   "turn": "a kitchen table, letters"
+  },
+  {
+   "id": 171,
+   "part": 4,
+   "say": "And in two thousand and thirteen, the San Francisco police got a letter.",
+   "feel": "curiosity",
+   "see": "en",
+   "want": "What does it say?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "envelope",
+     "id": "en",
+     "name": "an envelope",
+     "at": [
+      0,
+      -0.4
+     ],
+     "to": [
+      0,
+      0
+     ],
+     "turn": 6
+    }
+   ],
+   "mood": "warm_office",
+   "up": 34,
+   "text": "2013"
+  },
+  {
+   "id": 172,
+   "part": 4,
+   "say": "My name is John Anglin, it says. I'm eighty-three years old, and in bad shape.",
+   "feel": "curiosity",
+   "see": "le",
+   "want": "Is it really him?",
+   "tension": 7,
+   "set": "table",
+   "size": "close",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "le",
+     "name": "handwriting, blurred",
+     "at": [
+      0,
+      0
+     ],
+     "text": "~~~~ ~~ ~~~~\n~~~~~~~ ~~~\n~~~ ~~~~ ~~\n~~~~~~~~",
+     "px": 80
+    }
+   ],
+   "mood": "warm_office",
+   "up": 44
+  },
+  {
+   "id": 173,
+   "part": 4,
+   "say": "And: \"Yes we all made it that night but barely!\"",
+   "feel": "curiosity",
+   "see": "le",
+   "want": "Can it be true?",
+   "tension": 9,
+   "set": "table",
+   "size": "extreme",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "le",
+     "name": "one line of it, very large",
+     "at": [
+      0,
+      0
+     ],
+     "text": "~~~~ ~~ ~~~~\n~~~~~~~ ~~~\n~~~ ~~~~ ~~\n~~~~~~~~",
+     "px": 80
+    }
+   ],
+   "mood": "warm_office",
+   "up": 24,
+   "air": 0.19,
+   "hold": 0.74,
+   "hit": true,
+   "quiet": true,
+   "must": true
+  },
+  {
+   "id": 174,
+   "part": 4,
+   "say": "The FBI tested it. They couldn't say yes, and they couldn't say no.",
+   "feel": "curiosity",
+   "see": "le",
+   "want": "What do others say?",
+   "tension": 5,
+   "set": "table",
+   "size": "medium",
+   "from": 60,
+   "move": "pan",
+   "things": [
+    {
+     "is": "paper",
+     "id": "le",
+     "name": "a gloved hand turns it over: the back is empty",
+     "at": [
+      0,
+      0
+     ]
+    },
+    {
+     "is": "lamp",
+     "at": [
+      0.5,
+      -0.3
+     ]
+    },
+    {
+     "is": "scope",
+     "at": [
+      -0.9,
+      -0.5
+     ],
+     "scale": 0.8,
+     "still": true
+    }
+   ],
+   "mood": "enemy",
+   "up": 34,
+   "behind_ok": true,
+   "turn": "under the laboratory lamp",
+   "answers": [
+    173
+   ]
+  },
+  {
+   "id": 175,
+   "part": 4,
+   "say": "The Marshals don't believe it.",
+   "feel": "curiosity",
+   "see": "ma",
+   "want": "Is there nothing better?",
+   "tension": 4,
+   "set": "room",
+   "size": "medium",
+   "from": 60,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "ma",
+     "name": "a marshal closes the folder, from behind",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 180,
+     "pose": "read"
+    },
+    {
+     "is": "table",
+     "at": [
+      0,
+      -0.8
+     ]
+    }
+   ],
+   "mood": "enemy",
+   "up": 8,
+   "behind_ok": true
+  },
+  {
+   "id": 176,
+   "part": 4,
+   "say": "And then there is the thing that they found out in the laboratory.",
+   "feel": "curiosity",
+   "see": "do",
+   "want": "What thing?",
+   "tension": 6,
+   "set": "corridor",
+   "size": "full",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "door",
+     "id": "do",
+     "name": "a white door at the end of a corridor",
+     "at": [
+      0,
+      -5
+     ],
+     "turn": 0
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.37,
+   "hold": 0.25,
+   "up": 5,
+   "behind_ok": true
+  },
+  {
+   "id": 177,
+   "part": 4,
+   "say": "Allen West had made four vests. Three went into the water.",
+   "feel": "curiosity",
+   "see": "v4",
+   "want": "And the fourth?",
+   "tension": 6,
+   "set": "loft",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "v4",
+     "name": "the fourth vest, left under the roof",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "enemy",
+   "night": true,
+   "eye": [
+    1.4,
+    1.5,
+    2.2
+   ],
+   "look": [
+    0,
+    0.1,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    1.0,
+    1.1,
+    1.6
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 178,
+   "part": 4,
+   "say": "The fourth stayed behind on top of the cells, and that was his.",
+   "feel": "curiosity",
+   "see": "v4",
+   "want": "What is special about it?",
+   "tension": 7,
+   "set": "loft",
+   "size": "close",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "v4",
+     "name": "the fourth vest, left under the roof",
+     "at": [
+      0,
+      0
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "enemy",
+   "night": true,
+   "eye": [
+    0.7,
+    0.8,
+    1.3
+   ],
+   "look": [
+    0,
+    0.1,
+    0
+   ],
+   "fov": 38,
+   "eye2": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 179,
+   "part": 4,
+   "say": "The FBI pumped up the three that they had, and put weights on them.",
+   "feel": "tension",
+   "see": "va",
+   "want": "Do they hold?",
+   "tension": 7,
+   "set": "table",
+   "size": "full",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "va",
+     "name": "three vests side by side, a weight on each",
+     "at": [
+      -0.85,
+      0
+     ],
+     "load": true
+    },
+    {
+     "is": "vest",
+     "at": [
+      0,
+      0
+     ],
+     "load": true
+    },
+    {
+     "is": "vest",
+     "at": [
+      0.85,
+      0
+     ],
+     "load": true
+    }
+   ],
+   "mood": "enemy",
+   "eye": [
+    0.5,
+    1.3,
+    2.5
+   ],
+   "look": [
+    0,
+    0.05,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    0.35,
+    1.1,
+    2.1
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 180,
+   "part": 4,
+   "say": "The two from the bay lost most of their air, within about an hour.",
+   "feel": "dread",
+   "see": "va",
+   "want": "And the third?",
+   "tension": 9,
+   "set": "table",
+   "size": "medium",
+   "from": 10,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "va",
+     "name": "two of them sink down",
+     "at": [
+      -0.85,
+      0
+     ],
+     "load": true,
+     "sink": true
+    },
+    {
+     "is": "vest",
+     "at": [
+      0,
+      0
+     ],
+     "load": true,
+     "sink": true
+    },
+    {
+     "is": "vest",
+     "at": [
+      0.85,
+      0
+     ],
+     "load": true
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.19,
+   "hold": 0.56,
+   "quiet": true,
+   "must": true,
+   "eye": [
+    -0.3,
+    0.75,
+    1.9
+   ],
+   "look": [
+    -0.35,
+    0.08,
+    0
+   ],
+   "fov": 42,
+   "eye2": [
+    -0.3,
+    0.6,
+    1.6
+   ],
+   "behind_ok": true,
+   "answers": [
+    144
+   ]
+  },
+  {
+   "id": 181,
+   "part": 4,
+   "say": "The one from the cell block stayed hard, for several hours. Completely airtight.",
+   "feel": "tension",
+   "see": "v4",
+   "want": "Whose was it?",
+   "tension": 9,
+   "set": "table",
+   "size": "medium",
+   "from": 30,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "v4",
+     "name": "the third one doesn't sink",
+     "at": [
+      0.85,
+      0
+     ],
+     "load": true
+    },
+    {
+     "is": "vest",
+     "at": [
+      0,
+      0
+     ],
+     "load": true,
+     "flat": true
+    },
+    {
+     "is": "vest",
+     "at": [
+      -0.85,
+      0
+     ],
+     "load": true,
+     "flat": true
+    }
+   ],
+   "mood": "enemy",
+   "hold": 0.62,
+   "eye": [
+    1.5,
+    0.7,
+    1.8
+   ],
+   "look": [
+    0.75,
+    0.1,
+    0
+   ],
+   "fov": 40,
+   "eye2": [
+    1.25,
+    0.5,
+    1.3
+   ],
+   "behind_ok": true,
+   "answers": [
+    180
+   ]
+  },
+  {
+   "id": 182,
+   "part": 4,
+   "say": "The best life vest on Alcatraz belonged to the man who never got to use it.",
+   "feel": "dread",
+   "see": "v4",
+   "want": "Did he know?",
+   "tension": 10,
+   "set": "table",
+   "size": "close",
+   "from": 15,
+   "move": "push",
+   "things": [
+    {
+     "is": "vest",
+     "id": "v4",
+     "name": "the perfect vest, alone in the light",
+     "at": [
+      0,
+      0
+     ],
+     "up": true
+    }
+   ],
+   "mood": "enemy",
+   "air": 0.31,
+   "hold": 1.36,
+   "hit": true,
+   "quiet": true,
+   "up": 6,
+   "answers": [
+    77
+   ]
+  },
+  {
+   "id": 183,
+   "part": 4,
+   "say": "Some of the agents never believed his story.",
+   "feel": "dread",
+   "see": "we",
+   "want": "What do they think happened?",
+   "tension": 7,
+   "set": "cell",
+   "size": "medium",
+   "from": 190,
+   "move": "push",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "a man on his bed in front of an open hole",
+     "at": [
+      -0.3,
+      0
+     ],
+     "pose": "sit",
+     "turn": 160
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "night": true,
+   "air": 0.19,
+   "eye": [
+    0.6,
+    1.5,
+    3.2
+   ],
+   "look": [
+    0,
+    0.85,
+    -0.6
+   ],
+   "fov": 38,
+   "eye2": [
+    0.5,
+    1.4,
+    2.6
+   ],
+   "behind_ok": true,
+   "turn": "doubt"
+  },
+  {
+   "id": 184,
+   "part": 4,
+   "say": "They thought that the wall didn't stop him. That he simply lost his nerve.",
+   "feel": "dread",
+   "see": "ve",
+   "want": "Did he lie?",
+   "tension": 8,
+   "set": "cell",
+   "size": "full",
+   "from": 190,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "ve",
+     "name": "over his shoulder: the hole",
+     "at": [
+      0.3,
+      -1.6
+     ],
+     "y": 0.4,
+     "size": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.3,
+      0
+     ],
+     "pose": "sit",
+     "turn": 160
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "night": true,
+   "eye": [
+    -0.45,
+    1.35,
+    0.9
+   ],
+   "look": [
+    0.25,
+    0.5,
+    -1.5
+   ],
+   "fov": 50,
+   "eye2": [
+    0.5,
+    1.4,
+    2.6
+   ],
+   "behind_ok": true,
+   "bars": false
+  },
+  {
+   "id": 185,
+   "part": 4,
+   "say": "Maybe. Nobody heard it but him.",
+   "feel": "loneliness",
+   "see": "ve",
+   "want": "Who can we believe?",
+   "tension": 6,
+   "set": "pipes",
+   "size": "full",
+   "from": 180,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "ve",
+     "name": "one hole of light in the dark corridor",
+     "at": [
+      -0.46,
+      -1.7
+     ],
+     "y": 0.28,
+     "size": [
+      0.02,
+      0.28,
+      0.34
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "air": 0.19,
+   "hold": 0.68,
+   "quiet": true,
+   "eye": [
+    0.2,
+    1.2,
+    1.6
+   ],
+   "look": [
+    -0.3,
+    0.6,
+    -1.7
+   ],
+   "fov": 42,
+   "behind_ok": true
+  },
+  {
+   "id": 186,
+   "part": 4,
+   "say": "Nine months later, they closed Alcatraz for good.",
+   "feel": "calm",
+   "see": "l0",
+   "want": "And the men?",
+   "tension": 3,
+   "set": "field",
+   "size": "wide",
+   "from": 30,
+   "move": "pan",
+   "things": [
+    {
+     "is": "man",
+     "id": "l0",
+     "name": "a long line of men walks down to the boat",
+     "at": [
+      0,
+      4
+     ],
+     "to": [
+      0,
+      6.4
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      2.7
+     ],
+     "to": [
+      0,
+      5.1000000000000005
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      1.4
+     ],
+     "to": [
+      0,
+      3.8000000000000003
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      0.09999999999999964
+     ],
+     "to": [
+      0,
+      2.5
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -1.2000000000000002
+     ],
+     "to": [
+      0,
+      1.2000000000000002
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -2.5
+     ],
+     "to": [
+      0,
+      -0.09999999999999964
+     ]
+    },
+    {
+     "is": "man",
+     "at": [
+      0,
+      -3.8000000000000007
+     ],
+     "to": [
+      0,
+      -1.4000000000000004
+     ]
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2,
+      5
+     ],
+     "turn": -90
+    },
+    {
+     "is": "soldier",
+     "at": [
+      2,
+      0
+     ],
+     "turn": -90
+    },
+    {
+     "is": "building",
+     "at": [
+      -12,
+      -14
+     ],
+     "size": [
+      30,
+      12,
+      10
+     ]
+    }
+   ],
+   "mood": "grief",
+   "air": 0.31,
+   "text": "21 MARCH 1963",
+   "eye": [
+    8,
+    3.2,
+    13
+   ],
+   "look": [
+    0,
+    1.4,
+    1
+   ],
+   "fov": 42,
+   "eye2": [
+    6.5,
+    3.0,
+    13
+   ],
+   "behind_ok": true,
+   "turn": "the end of the prison"
+  },
+  {
+   "id": 187,
+   "part": 4,
+   "say": "West was sent to another prison. He died in nineteen seventy-eight.",
+   "feel": "sadness",
+   "see": "we",
+   "want": "And the case?",
+   "tension": 3,
+   "set": "corridor",
+   "size": "full",
+   "from": 178,
+   "move": "follow",
+   "things": [
+    {
+     "is": "man",
+     "id": "we",
+     "name": "he walks away, from behind",
+     "at": [
+      0,
+      1.5
+     ],
+     "to": [
+      0,
+      -2
+     ]
+    }
+   ],
+   "mood": "grief",
+   "hold": 0.37,
+   "up": 6,
+   "behind_ok": true
+  },
+  {
+   "id": 188,
+   "part": 4,
+   "say": "But the search went on.",
+   "feel": "loneliness",
+   "see": "fo",
+   "want": "How long do you look for a man?",
+   "tension": 4,
+   "set": "table",
+   "size": "medium",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "fo",
+     "name": "three warrants in a folder",
+     "at": [
+      0,
+      0
+     ],
+     "text": "WANTED",
+     "px": 130
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.5,
+      0
+     ],
+     "turn": 6,
+     "text": "WANTED",
+     "px": 130
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.5,
+      0.02
+     ],
+     "turn": -7,
+     "text": "WANTED",
+     "px": 130
+    }
+   ],
+   "mood": "grief",
+   "up": 46
+  },
+  {
+   "id": 189,
+   "part": 4,
+   "say": "The Marshals said that they'd keep looking, until each man was found, or had turned a hundred.",
+   "feel": "loneliness",
+   "see": "fo",
+   "want": "How old would they be?",
+   "tension": 5,
+   "set": "table",
+   "size": "full",
+   "from": 20,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "fo",
+     "name": "a drawer of old warrants, one date after another",
+     "at": [
+      0,
+      0
+     ],
+     "text": "1926\n1930\n1931",
+     "px": 170
+    },
+    {
+     "is": "paper",
+     "at": [
+      -0.5,
+      0
+     ],
+     "turn": 6
+    },
+    {
+     "is": "paper",
+     "at": [
+      0.5,
+      0.02
+     ],
+     "turn": -7
+    }
+   ],
+   "mood": "grief",
+   "up": 46
+  },
+  {
+   "id": 190,
+   "part": 4,
+   "say": "On the first of September, twenty twenty-six, Frank Morris turned a hundred.",
+   "feel": "calm",
+   "see": "ca",
+   "want": "Did he see that day?",
+   "tension": 6,
+   "set": "table",
+   "size": "close",
+   "from": 8,
+   "move": "push",
+   "things": [
+    {
+     "is": "paper",
+     "id": "ca",
+     "name": "a calendar page",
+     "at": [
+      0,
+      0
+     ],
+     "text": "SEPTEMBER 2026\n1",
+     "px": 150
+    }
+   ],
+   "mood": "grief",
+   "up": 40,
+   "air": 0.19
+  },
+  {
+   "id": 191,
+   "part": 4,
+   "say": "If he lived.",
+   "feel": "loneliness",
+   "see": "ma",
+   "want": "If?",
+   "tension": 8,
+   "set": "sea",
+   "size": "vast",
+   "from": 180,
+   "move": "still",
+   "things": [
+    {
+     "is": "box",
+     "id": "ma",
+     "name": "a small empty place on a wide sea",
+     "at": [
+      0,
+      0
+     ],
+     "y": -0.4,
+     "size": [
+      1.9,
+      0.05,
+      1.9
+     ],
+     "turn": 20
+    }
+   ],
+   "mood": "grief",
+   "air": 0.31,
+   "hold": 0.87,
+   "quiet": true,
+   "eye": [
+    0,
+    3,
+    26
+   ],
+   "look": [
+    0,
+    1,
+    0
+   ],
+   "fov": 40,
+   "behind_ok": true
+  },
+  {
+   "id": 192,
+   "part": 4,
+   "say": "Three men went out through that roof.",
+   "feel": "wonder",
+   "see": "ho",
+   "want": "What happened to them?",
+   "tension": 7,
+   "set": "rooftop",
+   "size": "full",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "hood",
+     "id": "ho",
+     "name": "the open hole in the roof, the city behind it",
+     "at": [
+      0,
+      0
+     ],
+     "off": true
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    1.8,
+    1.2,
+    3.4
+   ],
+   "look": [
+    0.2,
+    0.5,
+    -1
+   ],
+   "fov": 42,
+   "eye2": [
+    2.6,
+    4.4,
+    5.6
+   ],
+   "behind_ok": true,
+   "turn": "back to the hole",
+   "answers": [
+    "film"
+   ]
+  },
+  {
+   "id": 193,
+   "part": 4,
+   "say": "Either they died that same night, or they pulled off the greatest escape in history.",
+   "feel": "wonder",
+   "see": "ra",
+   "want": "Which one is true?",
+   "tension": 8,
+   "set": "sea",
+   "size": "vast",
+   "from": 20,
+   "move": "rise",
+   "things": [
+    {
+     "is": "raft",
+     "id": "ra",
+     "name": "a small raft, black water, far lights",
+     "at": [
+      0,
+      0
+     ],
+     "to": [
+      0,
+      -10
+     ],
+     "turn": 0,
+     "y": -0.12
+    },
+    {
+     "is": "man",
+     "at": [
+      0.35,
+      1
+     ],
+     "to": [
+      0.35,
+      -9
+     ],
+     "y": 0.1,
+     "turn": 180,
+     "pose": "row",
+     "slide": true
+    },
+    {
+     "is": "man",
+     "at": [
+      -0.35,
+      0
+     ],
+     "to": [
+      -0.35,
+      -10
+     ],
+     "y": 0.1,
+     "turn": 180,
+     "pose": "row",
+     "slide": true
+    },
+    {
+     "is": "man",
+     "at": [
+      0.2,
+      -1.1
+     ],
+     "to": [
+      0.2,
+      -11.1
+     ],
+     "y": 0.1,
+     "turn": 180,
+     "pose": "sit",
+     "slide": true
+    },
+    {
+     "is": "city",
+     "at": [
+      0,
+      -420
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "night": true,
+   "eye": [
+    1,
+    5,
+    22
+   ],
+   "look": [
+    0,
+    1,
+    -10
+   ],
+   "fov": 40,
+   "eye2": [
+    1,
+    8,
+    32
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 194,
+   "part": 4,
+   "say": "The one man who could tell us the story, is the one who doesn't know how it ends.",
+   "feel": "loneliness",
+   "see": "ve",
+   "want": "Who is behind the wall?",
+   "tension": 9,
+   "set": "cell",
+   "size": "full",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ve",
+     "name": "cell 140 today: the bed, the hole",
+     "at": [
+      0.3,
+      -1.44
+     ],
+     "y": 0.38,
+     "size": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    },
+    {
+     "is": "bunk",
+     "at": [
+      -0.45,
+      0
+     ],
+     "who": "nobody"
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "night": true,
+   "air": 0.31,
+   "hold": 0.5,
+   "eye": [
+    0.35,
+    1.3,
+    3.0
+   ],
+   "look": [
+    0.2,
+    0.6,
+    -1.5
+   ],
+   "fov": 42,
+   "eye2": [
+    0.3,
+    0.7,
+    0.4
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 195,
+   "part": 4,
+   "say": "",
+   "feel": "dread",
+   "see": "ve",
+   "want": "Who knocked?",
+   "tension": 9,
+   "set": "cell",
+   "size": "extreme",
+   "from": 0,
+   "move": "push",
+   "things": [
+    {
+     "is": "box",
+     "id": "ve",
+     "name": "the black opening. Something taps, three times",
+     "at": [
+      0.3,
+      -1.6
+     ],
+     "y": 0.41,
+     "size": [
+      0.02,
+      0.02,
+      0.02
+     ]
+    }
+   ],
+   "mood": "still_night",
+   "vent": "open",
+   "bars": false,
+   "night": true,
+   "secs": 6.5,
+   "quiet": true,
+   "hit": true,
+   "eye": [
+    0.3,
+    0.5,
+    0.2
+   ],
+   "look": [
+    0.3,
+    0.42,
+    -1.6
+   ],
+   "fov": 40,
+   "eye2": [
+    0.3,
+    0.43,
+    -1.0
+   ],
+   "behind_ok": true
+  },
+  {
+   "id": 196,
+   "part": 4,
+   "say": "",
+   "feel": "wonder",
+   "see": "t",
+   "want": "What do you believe?",
+   "tension": 4,
+   "set": "black",
+   "size": "medium",
+   "from": "front",
+   "move": "still",
+   "things": [
+    {
+     "is": "text",
+     "id": "t",
+     "name": "black",
+     "at": [
+      0,
+      0
+     ],
+     "text": " ",
+     "px": 60
+    }
+   ],
+   "mood": "black",
+   "secs": 2.6,
+   "quiet": true,
+   "turn": "the light goes out"
+  }
+ ]
+}

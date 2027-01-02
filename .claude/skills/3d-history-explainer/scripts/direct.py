@@ -169,7 +169,7 @@ def check(d, quiet=False):
 
 
 # ---------------------------------------------------------------- the rough film
-PIC = ("things", "box", "see", "mood", "set", "size", "from", "move", "place", "up", "flip", "eye", "eye2", "look", "look2", "fov", "world", "hold_on", "sky", "pan", "behind_ok", "open", "night")
+PIC = ("things", "box", "see", "mood", "set", "size", "from", "move", "place", "up", "flip", "eye", "eye2", "look", "look2", "fov", "world", "hold_on", "sky", "pan", "behind_ok", "open", "night", "vent", "holes", "grow", "bars", "side", "lit")
 key = lambda s: hashlib.sha1(json.dumps([s.get(k) for k in PIC if k != "night" or k in s], sort_keys=True).encode()).hexdigest()[:12]
 RW, RH, FPS = 960, 540, 12
 
@@ -314,7 +314,7 @@ if __name__ == "__main__":
     if not a: sys.exit(__doc__)
     if a[0] == "moods": [print(f"{k:12} {m['say']}\n{'':12} light: {m['light']}; feel: {', '.join(m['feel'])}") for k, m in MOODS.items()]
     elif a[0] == "things":
-        t = open(os.path.join(ENG, "rough.js")).read(); f = lambda b: " ".join(re.findall(r"(?:^|\s)(\w+): \(", b)); print("things: man woman person soldier", f(t[t.index("const MAKE"):t.index("const SETS")]), "\nsets:  ", f(t[t.index("const SETS"):t.index("const S =")]), "\npose:   stand walk run sit kneel lie float bend point phone hold read write salute wave\nsize:  ", *SIZES, "\nfrom:   front half side behind back above low, or degrees\nmove:  ", *MOVES)
+        t = open(os.path.join(ENG, "rough.js")).read(); f = lambda b: " ".join(re.findall(r"(?:^|\s)(\w+): \(", b)); print("things: man woman person soldier", f(t[t.index("const MAKE"):t.index("const SETS")]), "\nsets:  ", f(t[t.index("const SETS"):t.index("const S =")]), "\npose:   stand walk run sit kneel lie float bend point phone hold read write salute wave kick crawl climb row\nsize:  ", *SIZES, "\nfrom:   front half side behind back above low, or degrees\nmove:  ", *MOVES)
     elif a[0] == "new": new(a[1], a[a.index("-o") + 1])
     else:
         d = load(a[1])
