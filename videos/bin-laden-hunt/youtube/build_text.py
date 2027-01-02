@@ -4,9 +4,11 @@ import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); F = H + "/.."; C = open(F + "/CREDITS.md").read()
 M = re.findall(r'^- "(.+?)" by (.+?) \(https://sketchfab.com/[^)]+\), CC-BY-4.0[:,] (https://\S+?)$', C, re.M); assert len(M) == C.count("CC-BY-4.0"), (len(M), C.count("CC-BY-4.0"))
 short = lambda n: re.sub(r"\s*(3D Model \| High Quality|- Low poly model|low poly model|\.\.\.|\.)$", "", n)
-D = f"""Behind high walls in Pakistan, a tall man walks in circles. The CIA watches from above, and nobody can say for sure who he is.
+D = f"""In May 2011, two American helicopters flew into Pakistan to get Osama bin Laden. Nobody, not even the President, knew if he was really there.
 
-This is the ten-year hunt for Osama bin Laden: the courier with a rhinoceros on his spare tyre, the house with no telephone and no internet, and the night of 2 May 2011, when two helicopters flew in without permission and without certainty. It ends with a dead man on the floor of a hangar, and nobody who has brought a tape measure.
+This is the true story of the hunt for Osama bin Laden and the raid in Abbottabad (Operation Neptune Spear). It took ten years. A courier with a rhinoceros on his spare tyre led the CIA to a house with no telephone and no internet, where a tall man walked in circles behind high walls. Then Navy SEALs went in, and the first helicopter came down in the yard. At the end there was one question left, and nobody had brought a tape measure: is it really him?
+
+Would you have said yes to this mission? Tell us in the comments. Subscribe to Pages Withheld for more true stories.
 
 CHAPTERS
 0:00 A rare event

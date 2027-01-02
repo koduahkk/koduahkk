@@ -1,34 +1,65 @@
 # Upload sheet: The Hunt for Bin Laden (the new version)
 
-**Title (recommended):** They Killed Bin Laden. Then They Had to Prove It Was Him (goes with `thumbnail-1-tape.jpg` or `thumbnail-4-eyes.jpg`)
+Work from top to bottom in YouTube Studio, on a computer.
 
-**Other titles:**
-- The Helicopter Crashed in Bin Laden's Yard. They Went In Anyway (goes with `thumbnail-5-crash.jpg`)
-- The CIA Watched This Man for Months. Nobody Was Sure Who He Was (goes with `thumbnail-2-yard.jpg` or `thumbnail-6-window.jpg`)
-- The Spare Tyre That Led the CIA to Bin Laden (goes with `thumbnail-3-rhino.jpg`)
-- One Dark Week: How the US Found Bin Laden
+## Before the upload
+1. **Verify your phone** (Studio, Settings, Channel, Feature eligibility, Intermediate features). Without it you cannot add your own thumbnail. It can take up to a day.
+2. Look at **Advanced features** on the same page. Without them, links in the description are plain text, and the test of titles and thumbnails is not offered. You can still upload.
+3. Check that your **ElevenLabs plan** allows commercial use of the voice.
 
-**Video file:** `the-hunt-for-bin-laden_HD.mp4` (1080p, 12:14), the copy that was sent. It is not in the repository because of its size.
+## Files
+| what | file |
+|---|---|
+| video | `the-hunt-for-bin-laden_HD.mp4` (1080p, 12:14; not in the repository because of its size) |
+| thumbnail | `thumbnail-5-crash.jpg` |
+| description | `description.txt` |
+| tags | `tags.txt` |
+| subtitles | `subtitles_en.srt` |
+| first comment | `pinned-comment.txt` |
 
-**Only one of the two Bin Laden films.** This film uses the same words as the first version (`videos/bin-laden-raid`). Two uploads with the same story and the same text would compete with each other, and YouTube may see them as repetition. Upload this one and leave the first one out.
+## Title
+**The Bin Laden Raid Went Wrong in the First Minute** (goes with `thumbnail-5-crash.jpg`)
 
-**Description:** paste all of `description.txt`. It holds the chapters, the sources and the credits.
+Two more for the A/B test, each with its own thumbnail:
+- They Killed Bin Laden. Then They Had to Prove It Was Him (`thumbnail-1-tape.jpg`)
+- The CIA Wasn't Sure It Was Bin Laden. They Went In Anyway (`thumbnail-4-eyes.jpg`)
 
-**Pinned comment:** paste all of `pinned-comment.txt`, then pin it. The free licences ask for these links, so do not skip it.
+## Page "Details"
+- **Description:** paste all of `description.txt`. It holds the chapters, sources and credits.
+- **Thumbnail:** `thumbnail-5-crash.jpg`
+- **Playlist:** make one, "True Stories in 3D", and put the film in it
+- **Audience:** No, it is not made for kids
+- **Age restriction:** No, do not restrict. Nothing graphic is shown.
+- **Paid promotion:** No
+- **AI use / altered content:** No. The scenes are clearly animated and the voice does not imitate a real person. The description says openly that both are made. If the question on your screen is worded differently and a narrator's computer voice is named in it, choose Yes.
+- **Automatic chapters:** off (the film has its own)
+- **Tags:** paste `tags.txt`
+- **Language:** English. **Title and description language:** English
+- **Recording date and location:** leave empty
+- **Licence:** Standard YouTube Licence. **Allow embedding:** yes
+- **Category:** Education
+- **Comments:** on, and hold possibly inappropriate comments for review (the subject attracts them)
 
-**Subtitles:** in YouTube Studio open Subtitles, choose English, Upload file, "With timing", and take `subtitles_en.srt`. They are timed from the voice itself.
+## Page "Monetisation" (only when your channel can earn money)
+Answer the questions honestly: the film is a documentary about terrorism, people are killed, nothing graphic. YouTube may limit the advertising on it.
 
-**Thumbnails:** made in 3D for this film, no photographs, no likeness of a real person.
-- `thumbnail-1-tape.jpg`: a tall man in a doorway, and a tape measure beside him
-- `thumbnail-2-yard.jpg`: behind high walls a man walks in circles, and his shadow is longer than he is
-- `thumbnail-3-rhino.jpg`: the white jeep, and the rhinoceros that made it easy to follow
-- `thumbnail-4-eyes.jpg`: a soldier's night-vision goggles, and the same tall man in both lenses
-- `thumbnail-5-crash.jpg` (my choice): the helicopter with its tail on the wall, and a soldier who has to go on
-- `thumbnail-6-window.jpg`: three soldiers before a dark house, and one lit window with somebody in it
-- "Test & compare" takes three at a time: best start with 5 (crash), 4 (goggles) and 1 (tape measure)
+## Page "Video elements"
+- **Subtitles:** Add, Upload file, With timing, `subtitles_en.srt`
+- **End screen:** from 12:01 to the end: the Subscribe button, and later "Best for viewer" when there is a second film
+- **Cards:** none for the first film
 
-The pictures stand for things the film tells: the height that had to be measured, the walks in the garden, the cover of the spare tyre, the helicopter that came down with its tail on the wall, the goggles, the man on the top floor. In reality nobody measured him in a doorway, the path in the grass is imagined, the drawing of the rhinoceros is ours, the red glow is only light for the picture, and on the night itself the house was dark: nobody stood in a lit window or door.
+## Page "Visibility"
+1. Save it as **Private** first and wait until HD is ready and the copyright check is done.
+2. Watch the start, the middle and the end once on your phone.
+3. Then make it **Public**. Not a Premiere: the channel has no audience yet that would wait for it, and a Premiere cannot start the A/B test.
 
-**Tags:** bin laden, osama bin laden, bin laden raid, hunt for bin laden, abbottabad, operation neptune spear, seal team six, navy seals, black hawk, mcraven, cia, the pacer, geronimo, tora bora, 3d documentary, animated documentary, military documentary, history documentary, true story, pages withheld
+## Right after it is public
+1. Paste `pinned-comment.txt` as a comment and **pin** it. The free licences ask for these links, so do not skip it.
+2. Open the video in a private browser window, where you are not signed in, and check that the comment is there. YouTube sometimes hides comments with many links.
+3. Start the A/B test with the three titles and thumbnails above, if it is offered.
+4. After a week, write down views, click rate and average view duration.
 
-**Settings:** Category Education. Not made for kids. Language English. If YouTube asks about altered or synthetic content: the scenes are clearly animated, the voice is synthetic. The film is about terrorism and speaks of deaths (nothing graphic), so YouTube may limit advertising on it.
+## Good to know
+- **Upload only one of the two Bin Laden films.** The first version (`videos/bin-laden-raid`) uses the same words. YouTube may see two as repetition.
+- The thumbnails stand for things the film tells. The helicopter really came down with its tail on the wall; the red glow is only light for the picture. In reality nobody measured him in a doorway, and nobody stood in a lit door that night.
+- Other thumbnails: `thumbnail-2-yard.jpg` (the man who walks in circles), `thumbnail-3-rhino.jpg` (the jeep), `thumbnail-6-window.jpg` (the lit window).
